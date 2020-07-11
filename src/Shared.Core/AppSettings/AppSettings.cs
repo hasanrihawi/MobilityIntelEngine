@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace com.Shared.Core.AppSettings
+{
+    public class AppSettings
+    {
+        public AppSettings()
+        {
+        }
+        public LogSettings LogSettings { get; set; }
+      
+        public AuthenticationSettings AuthenticationSettings { get; set; }
+        public ApplicationSettings ApplicationSettings { get; set; }
+
+        
+    }
+}

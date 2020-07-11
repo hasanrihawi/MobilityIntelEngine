@@ -1,0 +1,19 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/src/Api/bin/Debug/netcoreapp3.0
+/src/Api/obj
+/src/API.Models/bin/Debug/netcoreapp3.0
+/src/API.Models/obj
+/src/Service/bin/Debug/netcoreapp3.0
+/src/Service/obj
+/src/Service.Authentication/bin/Debug/netcoreapp3.0
+/src/Service.Authentication/obj
+/src/Service.Contracts/bin/Debug/netcoreapp3.0
+/src/Service.Contracts/obj
+/src/Shared.Core/bin/Debug/netcoreapp3.0
+/src/Shared.Core/obj
+/src/Shared.Core.IOC/bin/Debug/netcoreapp3.0
+/src/Shared.Core.IOC/obj
+/.vs/MIE/config/applicationhost.config

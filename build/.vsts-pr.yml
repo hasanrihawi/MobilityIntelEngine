@@ -1,0 +1,33 @@
+name: 0.0.$(Rev:r)
+
+variables:
+  BuildConfiguration: 'Release'
+
+trigger:
+  branches:
+    include:
+    - master
+
+phases:
+- phase: Phase1
+  queue:
+    name: Hosted Ubuntu 1604
+  variables:
+    - group : 'Pact'
+
+  steps:
+  - checkout: self
+    clean: true
+  - task: DotNetCoreCLI@2
+    displayName: Test
+    env:
+      PactToken: $(PactToken)
+      PactUri: $(PactUri)
+      ServiceName: $(ServiceName)
+    inputs:
+      command: test
+      projects: '**/*[Tt]ests/**/*.csproj'
+      arguments: '--configuration $(BuildConfiguration)'
+  - script: |
+      dotnet build src/Api --configuration release
+
