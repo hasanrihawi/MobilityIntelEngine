@@ -6,6 +6,6 @@
 		public string ApiResourceName { get; set; }
 		public int RetryAttempts { get; set; }
 		public int RetryInterval { get; set; }
-		public string RequiredScope { get; set; }
+		public string RequiredPermissions { get; set; }
 	}
 }

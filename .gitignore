@@ -17,3 +17,5 @@
 /src/Shared.Core.IOC/bin/Debug/netcoreapp3.0
 /src/Shared.Core.IOC/obj
 /.vs/MIE/config/applicationhost.config
+/.vs/MIE/DesignTimeBuild/.dtbcache.v2
+/.vs/VSWorkspaceState.json

@@ -5,6 +5,8 @@
 		public const string ServiceId = "DataApi/{version}";
 	
 		public const string AuthorizationPolicy = "authorization_policy";
+
+		public const string RequiredPermissionsConst = "permissions";
 	}
 
 	public class PoliciesConsts

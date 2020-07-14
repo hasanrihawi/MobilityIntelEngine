@@ -18,12 +18,13 @@ namespace com.Service.Authentication
 			if (!context.User.Identity.IsAuthenticated)
 				return Task.CompletedTask;
 
-			var commingScopes = context.User.Claims.Where(s => s.Type == "scope").ToList();
-			var currentRequirment = context.Requirements
-				.Select(s => (ClaimsAuthorizationRequirement)s).FirstOrDefault(s => s.ClaimType == "scope");
-			foreach (var scope in currentRequirment.AllowedValues)
+			var userPermissions = context.User.Claims.Where(s => s.Type == ConfigurationConsts.RequiredPermissionsConst).ToList();
+			var allowedPermissions = context.Requirements
+				.Select(s => (ClaimsAuthorizationRequirement)s).FirstOrDefault(s => s.ClaimType == ConfigurationConsts.RequiredPermissionsConst);
+
+			foreach (var ap in allowedPermissions.AllowedValues)
 			{
-				if (!commingScopes.Select(s => s.Value).Contains(scope))
+				if (!userPermissions.Select(s => s.Value).Contains(ap))
 					throw new Shared.Core.AuthenticationException(StringsConsts.Locations.Authorization, ErrorCodes.NotAuthorized, "", null);
 			}
 			return Task.CompletedTask;

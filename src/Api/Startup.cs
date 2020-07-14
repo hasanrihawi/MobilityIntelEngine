@@ -54,11 +54,11 @@ namespace com.API
 					options.AddPolicy(ConfigurationConsts.AuthorizationPolicy,
 						policy =>
 						{
-							policy.RequireScope(appSettings.AuthenticationSettings.RequiredScope);
+							policy.RequireClaim(ConfigurationConsts.RequiredPermissionsConst, appSettings.AuthenticationSettings.RequiredPermissions);
 						});
 				});
 				services.AddAuthentication(appSettings.AuthenticationSettings);
-                services.AddServiceClient();
+				services.AddServiceClient();
 				services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
 				services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();

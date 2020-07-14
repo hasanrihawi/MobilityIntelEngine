@@ -102,8 +102,8 @@ namespace com.Shared.Core
             Catalogs.Add(new ErrorCatalog()
             {
                 Code = ErrorCodes.TokenIsInvalid,
-                Problem = "Not Authorized",
-                Action = "Please be sure that you have correct permissions"
+                Problem = "Not Authenticated",
+                Action = "Please be sure that you provide valid/non-expired token."
             });
 
             Catalogs.Add(new ErrorCatalog()
