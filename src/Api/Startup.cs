@@ -58,12 +58,12 @@ namespace com.API
 						});
 				});
 				services.AddAuthentication(appSettings.AuthenticationSettings);
-				services.AddServiceClient();
+				services.AddServices();
 				services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
 				services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
 
-                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
+                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
 			}
 			catch (Exception exceptionDuringConfigure)
 			{

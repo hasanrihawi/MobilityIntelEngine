@@ -2,10 +2,9 @@
 {
     public static class StringsConsts
     {
-   public static class HttpClientServices
+        public static class HttpClientServices
         {
             public static string AuthenticationService = "authenticationService";
-
         }
 
         public static class Locations

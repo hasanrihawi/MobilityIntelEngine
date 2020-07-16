@@ -20,11 +20,6 @@ namespace com.Shared.Core
 		public const int RecoverableTechnicalIssue = 3001;
 		public const int UnrecoverableTechnicalIssue = 3002;
 
-		public const int UnreachableAuthenticationService = 3010;
-
-		public const int IncidentErrorCodesStartRange = 3000;
-		public const int IncidentErrorCodesEndRange = 3999;
-
         public static int TokenIsInvalid = 2020;
     }
 	public class ErrorsInformation
@@ -86,12 +81,6 @@ namespace com.Shared.Core
 				HttpResponseCode = (int)HttpStatusCode.GatewayTimeout
 			});
 		
-			Catalogs.Add(new ErrorCatalog()
-			{
-				Code = ErrorCodes.UnreachableAuthenticationService,
-				Problem = "Could not communicate with some internal dependencies",
-				Action = "Try again in few seconds or contact the support team"
-			});
 			Catalogs.Add(new ErrorCatalog()
 			{
 				Code = ErrorCodes.NotAuthorized,
