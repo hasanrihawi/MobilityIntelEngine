@@ -13,7 +13,7 @@ namespace com.Service
     {
         public ICurrentRequestData currentRequestData { get; }
 
-        public Service( ICurrentRequestData currentRequestData)
+        public Service(ICurrentRequestData currentRequestData)
         {
             this.currentRequestData = currentRequestData;
         }

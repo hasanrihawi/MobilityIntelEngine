@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using com.API.Models.ReturnModel;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -14,9 +15,9 @@ namespace com.API.Controllers
     {
         // GET: api/Products
         [HttpGet]
-        public IEnumerable<string> Get()
+        public IEnumerable<BrandForReturn> Get()
         {
-            return new string[] { "value1", "value2" };
+            return new BrandForReturn[] {  };
         }
 
         // GET api/Products/5

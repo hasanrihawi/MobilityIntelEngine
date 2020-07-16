@@ -6,10 +6,12 @@ namespace com.API.Models.ReturnModel
 {
     public class ProductOverviewForReturn
     {
-        public string Average { get; set; }
-        public string Open { get; set; }
-        public string Highest { get; set; }
-        public string Lowest { get; set; }
+        public string Id { get; set; }
+        public string AveragePrice { get; set; }
+        public string OpenPrice { get; set; }
+        public string ClosePrice { get; set; }
+        public string HighestPrice { get; set; }
+        public string LowestPrice { get; set; }
         public DateTime DateTime { get; set; }
         public string Name { get; set; }
         public string Brand { get; set; }
