@@ -15,9 +15,9 @@ namespace com.API.Controllers
     {
         // GET: api/Products
         [HttpGet]
-        public IEnumerable<Status> Get()
+        public IEnumerable<MarketStatus> Get()
         {
-            return new Status[] {  };
+            return new MarketStatus[] {  };
         }
 
         // GET api/Products/5

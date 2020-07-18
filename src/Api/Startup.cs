@@ -23,6 +23,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Microsoft.IdentityModel.Logging;
 using com.Service;
+using Microsoft.OpenApi.Models;
 
 namespace com.API
 {
@@ -48,7 +49,13 @@ namespace com.API
 				services.RegisterAppComponents();
 				services.AddCorsPolicy();
 
-				var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
+                services.AddSwaggerGen(c =>
+                {
+                    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Experience API", Version = "v1" });
+                    c.EnableAnnotations();
+                });
+
+                var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
 				services.AddAuthorization(options =>
 				{
 					options.AddPolicy(ConfigurationConsts.AuthorizationPolicy,
@@ -89,7 +96,13 @@ namespace com.API
 			app.UseMiddleware<LoggingMiddleware>();
 			app.UseMiddleware<ExceptionMiddleware>();
 
-			app.UseHttpsRedirection();
+            // Enable middleware to serve generated Swagger as a JSON endpoint.
+            app.UseSwagger();
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Experience API V1"));
+
+            app.UseHttpsRedirection();
 
             app.UseRouting();
             app.UseAuthentication();

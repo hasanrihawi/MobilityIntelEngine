@@ -2,6 +2,8 @@
 using System.Threading.Tasks;
 using com.API.Models.ReturnModel;
 using com.Service.Interfaces;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -10,6 +12,7 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class ProductsOverviewController : ControllerBase
     {
         private readonly IProductsOverviewService productsOverviewService;
@@ -17,14 +20,13 @@ namespace com.API.Controllers
         public ProductsOverviewController(IProductsOverviewService productsOverviewService)
         {
             this.productsOverviewService = productsOverviewService;
-
         }
 
         // GET: api/Products
         [HttpGet]
-        public async Task<ActionResult<List<ProductOverviewForReturn>>> Get()
+        public async Task<ActionResult<List<ProductOverviewForReturn>>> Get(string[] ids)
         {
-            return await productsOverviewService.Get();
+            return await productsOverviewService.GetByIds(ids);
         }
 
         // GET api/Products/5

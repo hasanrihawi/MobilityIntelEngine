@@ -19,18 +19,18 @@ namespace com.Service
             this.currentRequestData = currentRequestData;
         }
 
-        public async Task<List<ProductOverviewForReturn>> Get()
+        public async Task<List<ProductOverviewForReturn>> GetByIds(string[] ids)
         {
-            return await Task.FromResult(new List<ProductOverviewForReturn> { 
+            return await Task.FromResult(new List<ProductOverviewForReturn> {
             new ProductOverviewForReturn()
             {
-                Id=Guid.NewGuid().ToString(),
+                ReferenceId=Guid.NewGuid().ToString(),
                 Name="Samsung",
                 FullName="Samsung S6 32 GB",
                 AveragePrice= 520,
-            }
-            });
+            }});
         }
 
+ 
     }
 }

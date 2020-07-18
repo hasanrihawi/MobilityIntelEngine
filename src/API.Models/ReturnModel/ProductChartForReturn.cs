@@ -6,7 +6,7 @@ namespace com.API.Models.ReturnModel
 {
     public class ProductChartForReturn
     {
-        public string Id { get; set; }
+        public string ReferenceIdId { get; set; }
         public string Name { get; set; }
         public string FullName { get; set; }
         public List<ChartValue> Values { get; set; }

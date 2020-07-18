@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models.ReturnModel;
+using com.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -13,18 +14,25 @@ namespace com.API.Controllers
     [ApiController]
     public class BrandsController : ControllerBase
     {
+        private readonly IBrandsService brandsService;
+
+        public BrandsController(IBrandsService brandsService)
+        {
+            this.brandsService = brandsService;
+        }
+
         // GET: api/Products
         [HttpGet]
-        public IEnumerable<BrandForReturn> Get()
+        public async Task<ActionResult<List<BrandForReturn>>> Get()
         {
-            return new BrandForReturn[] {  };
+            return await brandsService.GetAll();
         }
 
         // GET api/Products/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public async Task<ActionResult<BrandForReturn>> Get(string id)
         {
-            return "value";
+            return await brandsService.GetById(id);
         }
 
 

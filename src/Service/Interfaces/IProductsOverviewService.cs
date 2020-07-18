@@ -7,7 +7,7 @@ namespace com.Service.Interfaces
 {
     public interface IProductsOverviewService
     {
-        public Task<List<ProductOverviewForReturn>> Get();
+        public Task<List<ProductOverviewForReturn>> GetByIds(string[] ids);
       
     }
 }

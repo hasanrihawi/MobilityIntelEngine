@@ -6,7 +6,7 @@ namespace com.API.Models.ReturnModel
 {
     public class ProductOverviewForReturn
     {
-        public string Id { get; set; }
+        public string ReferenceId { get; set; }
         public double AveragePrice { get; set; }
         public string OpenPrice { get; set; }
         public string ClosePrice { get; set; }
