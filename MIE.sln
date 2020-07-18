@@ -40,6 +40,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AdminApi", "AdminApi", "{E2
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Api", "Api", "{FD00CEF6-41E1-4AF9-B77A-1AAFA5013A09}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service.DataAccess", "Service.DataAccess\Service.DataAccess.csproj", "{B817947B-5AB9-4B09-B937-7B7AF4228430}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -74,6 +76,10 @@ Global
 		{72D1D507-4736-4059-8B65-1CBC24FDB966}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{72D1D507-4736-4059-8B65-1CBC24FDB966}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{72D1D507-4736-4059-8B65-1CBC24FDB966}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B817947B-5AB9-4B09-B937-7B7AF4228430}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B817947B-5AB9-4B09-B937-7B7AF4228430}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B817947B-5AB9-4B09-B937-7B7AF4228430}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B817947B-5AB9-4B09-B937-7B7AF4228430}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -94,6 +100,7 @@ Global
 		{A91F0991-CCBD-4F9A-8650-184BE6F1D33E} = {FD00CEF6-41E1-4AF9-B77A-1AAFA5013A09}
 		{E2C3AE5F-164E-4EB4-86BA-7FA697074C98} = {FD00CEF6-41E1-4AF9-B77A-1AAFA5013A09}
 		{FD00CEF6-41E1-4AF9-B77A-1AAFA5013A09} = {5EC21C95-CFD8-4AED-83E9-1D5DC7859A5B}
+		{B817947B-5AB9-4B09-B937-7B7AF4228430} = {93DCD768-27FA-4B87-A5AF-B410F3D7E322}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {76C9F8C8-4980-4C73-A763-B48E81159238}
