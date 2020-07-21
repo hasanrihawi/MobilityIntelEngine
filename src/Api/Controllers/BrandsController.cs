@@ -21,14 +21,14 @@ namespace com.API.Controllers
             this.brandsService = brandsService;
         }
 
-        // GET: api/Products
+        // GET: api/Brands
         [HttpGet]
         public async Task<ActionResult<List<BrandForReturn>>> Get()
         {
             return await brandsService.GetAll();
         }
 
-        // GET api/Products/5
+        // GET api/Brands/5
         [HttpGet("{id}")]
         public async Task<ActionResult<BrandForReturn>> Get(string id)
         {

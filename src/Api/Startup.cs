@@ -24,6 +24,7 @@ using Newtonsoft.Json;
 using Microsoft.IdentityModel.Logging;
 using com.Service;
 using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Service.DataAccess;
 
 namespace com.API
@@ -52,7 +53,19 @@ namespace com.API
 
                 services.AddCorsPolicy();
 
-                services.AddSwaggerGen(c =>
+				// If using Kestrel:
+				services.Configure<KestrelServerOptions>(options =>
+				{
+					options.AllowSynchronousIO = true;
+				});
+
+				// If using IIS:
+				services.Configure<IISServerOptions>(options =>
+				{
+					options.AllowSynchronousIO = true;
+				});
+
+				services.AddSwaggerGen(c =>
                 {
                     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Experience API", Version = "v1" });
                     c.EnableAnnotations();
