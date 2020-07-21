@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Service.DataAccess.Model
+{
+    public class Link : BaseModel
+    {
+        public Specification Specification { get; set; }
+        public int SpecificationId { get; set; }
+
+        public Provider Provider { get; set; }
+        public int ProviderId { get; set; }
+
+        public string URL { get; set; }
+    }
+}

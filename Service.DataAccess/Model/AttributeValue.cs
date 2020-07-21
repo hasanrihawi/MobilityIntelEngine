@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Service.DataAccess.Model
+{
+    public class AttributeValue : BaseModel
+    {
+        public int AttributeNameId { get; set; }
+        public AttributeName AttributeName { get; set; }
+
+        public string Value { get; set; }
+
+        public override string ToString()
+        {
+            if (AttributeName != null)
+                return $"{AttributeName.Name}: {Value}";
+
+            return $"{AttributeNameId}: {Value}";
+        }
+    }
+}
