@@ -40,7 +40,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AdminApi", "AdminApi", "{E2
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Api", "Api", "{FD00CEF6-41E1-4AF9-B77A-1AAFA5013A09}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service.DataAccess", "Service.DataAccess\Service.DataAccess.csproj", "{B817947B-5AB9-4B09-B937-7B7AF4228430}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Service.DataAccess", "Service.DataAccess\Service.DataAccess.csproj", "{B817947B-5AB9-4B09-B937-7B7AF4228430}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
