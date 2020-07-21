@@ -22,14 +22,14 @@ namespace com.API.Controllers
             this.productsOverviewService = productsOverviewService;
         }
 
-        // GET: api/Products
+        // GET: api/ProductsOverview
         [HttpGet]
         public async Task<ActionResult<List<ProductOverviewForReturn>>> Get(string[] ids)
         {
             return await productsOverviewService.GetByIds(ids);
         }
 
-        // GET api/Products/5
+        // GET api/ProductsOverview/5
         [HttpGet("{id}")]
         public string Get(int id)
         {

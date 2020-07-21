@@ -12,14 +12,14 @@ namespace com.API.Controllers
     [ApiController]
     public class CategoriesController : ControllerBase
     {
-        // GET: api/Products
+        // GET: api/Categories
         [HttpGet]
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };
         }
 
-        // GET api/Products/5
+        // GET api/Categories/5
         [HttpGet("{id}")]
         public string Get(int id)
         {

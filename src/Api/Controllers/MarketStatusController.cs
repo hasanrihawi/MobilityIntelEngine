@@ -13,14 +13,14 @@ namespace com.API.Controllers
     [ApiController]
     public class MarketStatusController : ControllerBase
     {
-        // GET: api/Products
+        // GET: api/MarketStatus
         [HttpGet]
         public IEnumerable<MarketStatus> Get()
         {
             return new MarketStatus[] {  };
         }
 
-        // GET api/Products/5
+        // GET api/MarketStatus/5
         [HttpGet("{id}")]
         public string Get(int id)
         {
