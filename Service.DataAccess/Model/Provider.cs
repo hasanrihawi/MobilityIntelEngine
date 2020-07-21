@@ -7,7 +7,6 @@ namespace Service.DataAccess.Model
     public class Provider : BaseModel
     {
         public string Name { get; set; }
-
         public string StartText { get; set; }
         public string EndText { get; set; }
         public string PriceExpressions { get; set; }
