@@ -24,6 +24,7 @@ using Newtonsoft.Json;
 using Microsoft.IdentityModel.Logging;
 using com.Service;
 using Microsoft.OpenApi.Models;
+using Service.DataAccess;
 
 namespace com.API
 {
@@ -47,7 +48,9 @@ namespace com.API
 				services.AddJsonSettings();
 				services.AddAppSettings(Configuration);
 				services.RegisterAppComponents();
-				services.AddCorsPolicy();
+                services.AddDataBaseContext();
+
+                services.AddCorsPolicy();
 
                 services.AddSwaggerGen(c =>
                 {

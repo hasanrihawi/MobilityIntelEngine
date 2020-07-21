@@ -35,6 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Service.DataAccess\Service.DataAccess.csproj" />
     <ProjectReference Include="..\API.Models\API.Models.csproj" />
  
     <ProjectReference Include="..\Service.Authentication\Service.Authentication.csproj" />

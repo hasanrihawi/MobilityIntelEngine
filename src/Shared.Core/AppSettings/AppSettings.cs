@@ -14,6 +14,7 @@ namespace com.Shared.Core.AppSettings
         public AuthenticationSettings AuthenticationSettings { get; set; }
         public ApplicationSettings ApplicationSettings { get; set; }
 
-        
+        public ConnectionStrings ConnectionStrings { get; set; }
+
     }
 }

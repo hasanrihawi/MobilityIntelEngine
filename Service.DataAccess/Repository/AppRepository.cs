@@ -1,0 +1,67 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.DataAccess.Repository
+{
+    public class AppRepository<T> : IBaseRepository<T>
+                          where T : BaseModel
+    {
+        protected readonly DbContext _context;
+
+        public AppRepository(DbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<T> AddAsync(T entity)
+        {
+            await _context.Set<T>().AddAsync(entity);
+            await _context.SaveChangesAsync();
+
+            return entity;
+
+        }
+
+        public async Task DeleteAsync(T entity)
+        {
+            _context.Set<T>().Remove(entity);
+            await _context.SaveChangesAsync();
+        }
+
+        public Task<T> GetByReferenceIdAsync(Guid referenceId)
+        {
+            return _context.Set<T>().SingleOrDefaultAsync(e => e.ReferenceId == referenceId);
+        }
+
+        public Task<T> GetByIdAsync(int id)
+        {
+            return _context.Set<T>().SingleOrDefaultAsync(e => e.Id == id);
+        }
+
+        public Task<SearchResult<T>> SearchAsync(ISpecification<T> specification)
+        {
+            return ApplySpecification(specification);
+        }
+
+        public async Task UpdateAsync(T entity)
+        {
+
+            _context.Set<T>().Attach(entity);
+            _context.Entry(entity).State = EntityState.Modified;
+
+            await _context.SaveChangesAsync();
+        }
+
+        private Task<SearchResult<T>> ApplySpecification(ISpecification<T> spec)
+        {
+            return SpecificationEvaluator<T>.GetSearch(_context.Set<T>().AsQueryable(), spec);
+        }
+    }
+}

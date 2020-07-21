@@ -1,6 +1,14 @@
 ﻿################################################################################
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
+# Build results
+
+[Dd]ebug/
+[Rr]elease/
+x64/
+[Bb]in/
+[Oo]bj/
+
 
 /src/Api/bin/Debug/netcoreapp3.0
 /src/Api/obj
@@ -22,3 +30,6 @@
 /.vs/MIE/v16/.suo
 /.vs
 /Service.DataAccess/obj
+/Service.DataAccess/bin
+
+
