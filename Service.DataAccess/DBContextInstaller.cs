@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Service.DataAccess.Interfaces;
 using Service.DataAccess.Repository;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,9 @@ namespace Service.DataAccess
         {
             var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
 
-            services.AddDbContextPool<DataContext>(options => options.UseMySql(appSettings.ConnectionStrings.DefaultConnection));
+            services.AddDbContextPool<ApplicationDbContext>(options => options.UseMySql(appSettings.ConnectionStrings.DefaultConnection));
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            //services.AddScoped<IBaseRepository, AppRepository>();
         }
     }
 }

@@ -30,9 +30,9 @@ namespace com.API.Controllers
 
         // GET api/Brands/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<BrandForReturn>> Get(string id)
+        public async Task<ActionResult<BrandForReturn>> GetByReferenceId(Guid id)
         {
-            return await brandsService.GetById(id);
+            return await brandsService.GetByReferenceId(id);
         }
 
 

@@ -23,16 +23,14 @@ namespace Service.DataAccess.Repository
         public async Task<T> AddAsync(T entity)
         {
             await _context.Set<T>().AddAsync(entity);
-            await _context.SaveChangesAsync();
-
+            //await _context.SaveChangesAsync();
             return entity;
-
         }
 
         public async Task DeleteAsync(T entity)
         {
             _context.Set<T>().Remove(entity);
-            await _context.SaveChangesAsync();
+            //await _context.SaveChangesAsync();
         }
 
         public Task<T> GetByReferenceIdAsync(Guid referenceId)
@@ -52,7 +50,6 @@ namespace Service.DataAccess.Repository
 
         public async Task UpdateAsync(T entity)
         {
-
             _context.Set<T>().Attach(entity);
             _context.Entry(entity).State = EntityState.Modified;
 

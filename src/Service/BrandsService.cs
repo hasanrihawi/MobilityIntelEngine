@@ -2,6 +2,8 @@
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.AspNetCore.Http;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,11 +14,13 @@ namespace com.Service
 {
     public class BrandsService : IBrandsService
     {
-        public ICurrentRequestData currentRequestData { get; }
+        private ICurrentRequestData currentRequestData { get; }
+        private IUnitOfWork unitOfWork { get; }
 
-        public BrandsService(ICurrentRequestData currentRequestData)
+        public BrandsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork)
         {
             this.currentRequestData = currentRequestData;
+            this.unitOfWork = unitOfWork;
         }
 
         public Task<List<BrandForReturn>> GetAll()
@@ -24,9 +28,12 @@ namespace com.Service
             throw new NotImplementedException();
         }
 
-        public Task<BrandForReturn> GetById(string id)
+        public async Task<BrandForReturn> GetByReferenceId(Guid id)
         {
-            throw new NotImplementedException();
+            var model = await unitOfWork.Repository<Brand>().GetByReferenceIdAsync(id);
+
+            return await Task.FromResult<BrandForReturn>(null);
+
         }
     }
 }
