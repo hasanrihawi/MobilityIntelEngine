@@ -10,7 +10,7 @@ namespace Service.DataAccess.Interfaces
     {
         Task<T> GetByIdAsync(int id);
         Task<T> GetByReferenceIdAsync(Guid referenceId);
-        Task<SearchResult<T>> SearchAsync(ISpecification<T> specification);
+        Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null);
         Task<T> AddAsync(T entity);
         Task UpdateAsync(T entity);
         Task DeleteAsync(T entity);

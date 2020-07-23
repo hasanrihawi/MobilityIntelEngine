@@ -1,9 +1,11 @@
 ﻿using com.API.Models.ReturnModel;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.AspNetCore.Http;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,9 +25,15 @@ namespace com.Service
             this.unitOfWork = unitOfWork;
         }
 
-        public Task<List<BrandForReturn>> GetAll()
+        public async Task<List<BrandForReturn>> GetAll()
         {
-            throw new NotImplementedException();
+            var model = await unitOfWork.Repository<Brand>().SearchAsync();
+
+            SearchCriteriaSpec<Brand> criteria = new SearchCriteriaSpec<Brand>(c => c.Name == "Apple");
+            
+            var model2 = await unitOfWork.Repository<Brand>().SearchAsync(criteria);
+
+            return await Task.FromResult<List<BrandForReturn>>(null);
         }
 
         public async Task<BrandForReturn> GetByReferenceId(Guid id)

@@ -1,4 +1,5 @@
 ﻿using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
@@ -6,7 +7,7 @@ using System.Text;
 
 namespace Service.DataAccess.Specifications
 {
-    public abstract class BaseSpecification<T> : ISpecification<T>
+    public abstract class BaseSpecification<T> : ISpecification<T> where T : BaseModel
     {
         protected BaseSpecification(Expression<Func<T, bool>> criteria)
         {
@@ -28,34 +29,34 @@ namespace Service.DataAccess.Specifications
         public int Skip { get; private set; }
         public bool IsPagingEnabled { get; private set; } = false;
 
-        protected virtual void AddInclude(Expression<Func<T, object>> includeExpression)
+        public virtual void AddInclude(Expression<Func<T, object>> includeExpression)
         {
             Includes.Add(includeExpression);
         }
 
-        protected virtual void AddInclude(string includeString)
+        public virtual void AddInclude(string includeString)
         {
             IncludeStrings.Add(includeString);
         }
 
-        protected virtual void ApplyPaging(int skip, int take)
+        public virtual void ApplyPaging(int skip, int take)
         {
             Skip = skip;
             Take = take;
             IsPagingEnabled = true;
         }
 
-        protected virtual void ApplyOrderBy(Expression<Func<T, object>> orderByExpression)
+        public virtual void ApplyOrderBy(Expression<Func<T, object>> orderByExpression)
         {
             OrderBy = orderByExpression;
         }
 
-        protected virtual void ApplyOrderByDescending(Expression<Func<T, object>> orderByDescendingExpression)
+        public virtual void ApplyOrderByDescending(Expression<Func<T, object>> orderByDescendingExpression)
         {
             OrderByDescending = orderByDescendingExpression;
         }
 
-        protected virtual void ApplyGroupBy(Expression<Func<T, object>> groupByExpression)
+        public virtual void ApplyGroupBy(Expression<Func<T, object>> groupByExpression)
         {
             GroupBy = groupByExpression;
         }
