@@ -31,7 +31,7 @@ namespace com.Service
         public async Task<BrandForReturn> GetByReferenceId(Guid id)
         {
             var model = await unitOfWork.Repository<Brand>().GetByReferenceIdAsync(id);
-
+            unitOfWork.Complete();
             return await Task.FromResult<BrandForReturn>(null);
 
         }
