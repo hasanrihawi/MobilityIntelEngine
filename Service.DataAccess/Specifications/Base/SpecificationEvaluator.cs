@@ -16,6 +16,9 @@ namespace Service.DataAccess.Specifications
         {
             var query = inputQuery;
 
+            if (specification == null)
+                return query;
+
             // modify the IQueryable using the specification's criteria expression
             if (specification.Criteria != null)
             {

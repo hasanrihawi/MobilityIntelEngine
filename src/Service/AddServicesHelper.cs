@@ -12,6 +12,7 @@ namespace com.Service
     {
         public static void AddServices(this IServiceCollection services)
         {
+            services.AddScoped<IBrandsService, BrandsService>();
             services.AddScoped<IProductsOverviewService, ProductsOverviewService>();
         }
     }
