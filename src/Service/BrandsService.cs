@@ -1,4 +1,5 @@
-﻿using com.API.Models.ReturnModel;
+﻿using AutoMapper;
+using com.API.Models.ReturnModel;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.AspNetCore.Http;
@@ -17,23 +18,27 @@ namespace com.Service
         private ICurrentRequestData currentRequestData { get; }
         private IUnitOfWork unitOfWork { get; }
 
-        public BrandsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork)
+        private readonly IMapper mapper;
+
+        public BrandsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
         {
             this.currentRequestData = currentRequestData;
             this.unitOfWork = unitOfWork;
+            this.mapper = mapper;
         }
 
-        public Task<List<BrandForReturn>> GetAll()
+        public async Task<List<BrandForReturn>> GetAll()
         {
-            throw new NotImplementedException();
+            var brands = await unitOfWork.Repository<Brand>().SearchAsync(null);
+            var brandForReturn = mapper.Map<List<BrandForReturn>>(brands);
+            return brandForReturn;
         }
 
         public async Task<BrandForReturn> GetByReferenceId(Guid id)
         {
-            var model = await unitOfWork.Repository<Brand>().GetByReferenceIdAsync(id);
-            unitOfWork.Complete();
-            return await Task.FromResult<BrandForReturn>(null);
-
+            var brand = await unitOfWork.Repository<Brand>().GetByReferenceIdAsync(id);
+            var brandForReturn = mapper.Map<BrandForReturn>(brand);
+            return brandForReturn;
         }
     }
 }

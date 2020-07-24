@@ -2,7 +2,7 @@
 {
     public class BrandForReturn
     {
-        public string ReferenceIdId { get; set; }
+        public string ReferenceId { get; set; }
         public string Name { get; set; }
 
     }
