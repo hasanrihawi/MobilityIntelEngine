@@ -16,7 +16,10 @@ namespace Service.DataAccess.Specifications
 
         public void And(Expression<Func<T, bool>> newCriteria)
         {
-            Criteria = Criteria.And(newCriteria);
+            if (Criteria == null)
+                Criteria = newCriteria;
+            else
+                Criteria = Criteria.And(newCriteria);
         }
 
         public void Or(Expression<Func<T, bool>> newCriteria)

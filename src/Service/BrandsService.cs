@@ -31,12 +31,8 @@ namespace com.Service
 
         public async Task<SearchResult<BrandForReturn>> GetAll()
         {
-
-            var criteriaSpec = new SearchCriteriaSpec<Brand>(c => c.Name == "Samsung");
-            //criteriaSpec.And(c => c.IsDeleted == true);
-
-            var brands = await unitOfWork.Repository<Brand>().SearchAsync(criteriaSpec);
-            var brandForReturn = mapper.Map<List<BrandForReturn>>(brands);
+            var brands = await unitOfWork.Repository<Brand>().SearchAsync();
+            var brandForReturn = mapper.Map<SearchResult<BrandForReturn>>(brands);
             return brandForReturn;
         }
 
@@ -46,7 +42,5 @@ namespace com.Service
             var brandForReturn = mapper.Map<BrandForReturn>(brand);
             return brandForReturn;
         }
-
-
     }
 }

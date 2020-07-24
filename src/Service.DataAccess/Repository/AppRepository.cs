@@ -44,7 +44,7 @@ namespace Service.DataAccess.Repository
             return _context.Set<T>().SingleOrDefaultAsync(e => e.Id == id);
         }
 
-        public async Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)
+        public Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)
         {
             return ApplySpecification(specification);
         }
