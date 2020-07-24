@@ -45,7 +45,7 @@ namespace Service.DataAccess.Repository
 
         public Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)
         {
-            return await ApplySpecification(specification);
+            return ApplySpecification(specification);
         }
 
         public async Task UpdateAsync(T entity)
