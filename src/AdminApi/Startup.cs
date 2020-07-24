@@ -48,7 +48,6 @@ namespace com.API
                 services.AddJsonSettings();
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
-                services.AddDataBaseContext();
 
                 services.AddCorsPolicy();
 
@@ -80,6 +79,7 @@ namespace com.API
                         });
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
+                services.AddDbContext();
                 services.AddServices();
                 services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");

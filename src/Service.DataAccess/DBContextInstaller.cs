@@ -12,7 +12,7 @@ namespace Service.DataAccess
 {
     public static class DBContextInstaller
     {
-        public static void AddDataBaseContext(this IServiceCollection services)
+        public static void AddApplicationDbContext(this IServiceCollection services)
         {
             var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
 
