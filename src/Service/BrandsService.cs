@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
 using com.API.Models.ReturnModel;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.AspNetCore.Http;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.IO;

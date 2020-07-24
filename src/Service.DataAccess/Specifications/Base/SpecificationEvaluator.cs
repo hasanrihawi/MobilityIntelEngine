@@ -62,14 +62,15 @@ namespace Service.DataAccess.Specifications
             SearchResult<TEntity> result = new SearchResult<TEntity>();
 
             Task<int> resultTotalCount = Task.FromResult(0);
-            if (specification.Criteria != null)
+            if (specification != null && specification.Criteria != null)
                 resultTotalCount = inputQuery.CountAsync(specification.Criteria);
-
+            else
+                resultTotalCount = inputQuery.CountAsync();
 
             var query = GetQuery(inputQuery, specification);
 
-            result.List = await query.ToListAsync();
             result.TotalCount = await resultTotalCount;
+            result.List = await query.ToListAsync();
             return result;
 
         }
