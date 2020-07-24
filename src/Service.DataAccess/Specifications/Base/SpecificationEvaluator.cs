@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using com.API.Models.SearchModel;
+using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using System;
@@ -60,19 +61,18 @@ namespace Service.DataAccess.Specifications
         public static async Task<SearchResult<TEntity>> GetSearch(IQueryable<TEntity> inputQuery, ISpecification<TEntity> specification)
         {
             SearchResult<TEntity> result = new SearchResult<TEntity>();
-
-            Task<int> resultTotalCount = Task.FromResult(0);
+            Task<int> resultTotalCount;
             if (specification != null && specification.Criteria != null)
                 resultTotalCount = inputQuery.CountAsync(specification.Criteria);
             else
                 resultTotalCount = inputQuery.CountAsync();
 
+            result.TotalCount = await resultTotalCount;
+
             var query = GetQuery(inputQuery, specification);
 
-            result.TotalCount = await resultTotalCount;
-            result.List = await query.ToListAsync();
+            result.Result = await query.ToListAsync();
             return result;
-
         }
     }
 }

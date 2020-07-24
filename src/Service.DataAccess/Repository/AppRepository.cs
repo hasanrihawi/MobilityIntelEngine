@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using com.API.Models.SearchModel;
+using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -43,7 +44,7 @@ namespace Service.DataAccess.Repository
             return _context.Set<T>().SingleOrDefaultAsync(e => e.Id == id);
         }
 
-        public Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)
+        public async Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)
         {
             return await ApplySpecification(specification);
         }

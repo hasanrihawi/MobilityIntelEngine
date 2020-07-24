@@ -29,10 +29,10 @@ namespace com.Service
             this.mapper = mapper;
         }
 
-        public async Task<List<BrandForReturn>> GetAll()
+        public async Task<SearchResult<BrandForReturn>> GetAll()
         {
-            var brands = await unitOfWork.Repository<Brand>().SearchAsync(null);
-            var brandForReturn = mapper.Map<List<BrandForReturn>>(brands);
+            var brands = await unitOfWork.Repository<Brand>().SearchAsync();
+            var brandForReturn = mapper.Map<SearchResult<BrandForReturn>>(brands);
             return brandForReturn;
         }
 
@@ -42,5 +42,7 @@ namespace com.Service
             var brandForReturn = mapper.Map<BrandForReturn>(brand);
             return brandForReturn;
         }
+
+
     }
 }

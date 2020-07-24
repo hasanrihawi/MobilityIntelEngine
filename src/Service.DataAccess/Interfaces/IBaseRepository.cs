@@ -1,4 +1,5 @@
-﻿using Service.DataAccess.Model;
+﻿using com.API.Models.SearchModel;
+using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
 using System.Text;
