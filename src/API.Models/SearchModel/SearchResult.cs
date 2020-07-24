@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Service.DataAccess.Model
+namespace com.API.Models.SearchModel
 {
-    public class SearchResult<T> where T : BaseModel
+    public class SearchResult<T>
     {
-        public List<T> List { get; set; }
+        public List<T> Result { get; set; }
         public int TotalCount { get; set; }
     }
 }

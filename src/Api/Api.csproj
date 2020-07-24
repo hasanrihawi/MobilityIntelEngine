@@ -41,8 +41,6 @@
  
     <ProjectReference Include="..\Service.Authentication\Service.Authentication.csproj" />
  
-    <ProjectReference Include="..\Service.DataAccess\Service.DataAccess.csproj" />
- 
     <ProjectReference Include="..\Service\Service.csproj" />
     <ProjectReference Include="..\Shared.Core.IOC\Shared.Core.IOC.csproj" />
     <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />

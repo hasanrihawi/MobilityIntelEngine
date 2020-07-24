@@ -25,7 +25,6 @@ using Microsoft.IdentityModel.Logging;
 using com.Service;
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
-using Service.DataAccess;
 using AutoMapper;
 using com.Service.Mapping;
 
@@ -51,7 +50,6 @@ namespace com.API
                 services.AddJsonSettings();
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
-                services.AddDataBaseContext();
 
                 services.AddCorsPolicy();
 
@@ -83,6 +81,7 @@ namespace com.API
                         });
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
+                services.AddDbContext();
                 services.AddServices();
                 services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");

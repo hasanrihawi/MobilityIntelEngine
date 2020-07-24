@@ -29,7 +29,7 @@ namespace com.Service
             this.mapper = mapper;
         }
 
-        public async Task<List<BrandForReturn>> GetAll()
+        public async Task<SearchResult<BrandForReturn>> GetAll()
         {
 
             var criteriaSpec = new SearchCriteriaSpec<Brand>(c => c.Name == "Samsung");
@@ -46,5 +46,7 @@ namespace com.Service
             var brandForReturn = mapper.Map<BrandForReturn>(brand);
             return brandForReturn;
         }
+
+
     }
 }

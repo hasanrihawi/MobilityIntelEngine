@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models.ReturnModel;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,7 +24,7 @@ namespace com.API.Controllers
 
         // GET: api/Brands
         [HttpGet]
-        public async Task<ActionResult<List<BrandForReturn>>> Get()
+        public async Task<ActionResult<SearchResult<BrandForReturn>>> Get()
         {
             return await brandsService.GetAll();
         }
