@@ -13,7 +13,7 @@ namespace Service.DataAccess.Seed
         {
             modelBuilder.Entity<Brand>().HasData(SeedData.Brands);
             modelBuilder.Entity<AttributeName>().HasData(SeedData.AttributeNames);
-
+            modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);
         }
     }
 }

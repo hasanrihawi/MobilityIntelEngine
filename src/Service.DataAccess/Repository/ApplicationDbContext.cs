@@ -16,15 +16,14 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Brand> Brands { get; set; }
 
         public virtual DbSet<AttributeName> AttributeNames { get; set; }
+
+        public virtual DbSet<AttributeValue> AttributeValues { get; set; }
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-
-
             modelBuilder.Seed();
-
-
         }
 
         

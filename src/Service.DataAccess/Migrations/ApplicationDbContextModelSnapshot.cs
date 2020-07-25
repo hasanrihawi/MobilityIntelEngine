@@ -46,209 +46,1490 @@ namespace Service.DataAccess.Migrations
                         new
                         {
                             Id = 1,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5138),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3094),
                             IsDeleted = false,
                             Name = "Capacity",
-                            ReferenceId = new Guid("25c50c05-d012-4204-9bd2-7471d95ea2c2"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5142)
+                            ReferenceId = new Guid("46d0852d-99f3-46d0-a5aa-8b491a6bfc7c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3098)
                         },
                         new
                         {
                             Id = 2,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5173),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3130),
                             IsDeleted = false,
                             Name = "ChargingType",
-                            ReferenceId = new Guid("f9cd0601-d23d-4213-9e6d-04b59f1bc587"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5174)
+                            ReferenceId = new Guid("1c68b62c-9425-4b44-afe0-108a89acc2f3"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3131)
                         },
                         new
                         {
                             Id = 3,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5191),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3134),
                             IsDeleted = false,
                             Name = "Color",
-                            ReferenceId = new Guid("384c85b9-94f0-44b6-a9be-0f2562ecb88f"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5192)
+                            ReferenceId = new Guid("48ec6ae0-eedf-4745-97ce-a0898d780141"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3135)
                         },
                         new
                         {
                             Id = 4,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5194),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3137),
                             IsDeleted = false,
-                            Name = "Connection",
-                            ReferenceId = new Guid("12ce888d-f578-47ad-bead-2464be049a67"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5195)
+                            Name = "Headphones Connection",
+                            ReferenceId = new Guid("edc31b0d-edc1-42b3-be19-8b86057dc0b6"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3138)
                         },
                         new
                         {
                             Id = 5,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5197),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3141),
                             IsDeleted = false,
                             Name = "CPU",
-                            ReferenceId = new Guid("149cdcb5-4973-4283-8951-cbea19e26088"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5198)
+                            ReferenceId = new Guid("4d420f06-b7b7-49f0-b596-c3dc3269b093"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3142)
                         },
                         new
                         {
                             Id = 6,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5200),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3151),
                             IsDeleted = false,
-                            Name = "Edition",
-                            ReferenceId = new Guid("cddce976-26f0-44ee-8053-22085c464294"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5201)
+                            Name = "Game Edition",
+                            ReferenceId = new Guid("e359b630-c463-4461-a722-a31db4481b36"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3152)
                         },
                         new
                         {
                             Id = 7,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5203),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3154),
                             IsDeleted = false,
                             Name = "Gen",
-                            ReferenceId = new Guid("3faff928-213c-4987-849c-850ea7692f02"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5204)
+                            ReferenceId = new Guid("8d8910b7-b596-47a7-99ff-5a78b9cd3e18"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3155)
                         },
                         new
                         {
                             Id = 8,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5206),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3157),
                             IsDeleted = false,
                             Name = "GPS",
-                            ReferenceId = new Guid("61293bf7-c094-44ec-a362-3c2903b2e5a6"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5207)
+                            ReferenceId = new Guid("0afc5946-1b05-4e71-bb82-906a6379fc92"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3158)
                         },
                         new
                         {
                             Id = 9,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5209),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3160),
                             IsDeleted = false,
                             Name = "Grade",
-                            ReferenceId = new Guid("07da3c85-361b-49f5-9a35-e1b37d987419"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5210)
+                            ReferenceId = new Guid("07bdbb5e-56de-430e-a785-8ef1e1735116"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3161)
                         },
                         new
                         {
                             Id = 10,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5212),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3163),
                             IsDeleted = false,
                             Name = "Graphic",
-                            ReferenceId = new Guid("c25312bc-fa82-4019-91c9-83b876f14d46"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5213)
+                            ReferenceId = new Guid("f8c259cb-544e-4ac5-872c-2aadd8fd67bf"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3164)
                         },
                         new
                         {
                             Id = 11,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5219),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3167),
                             IsDeleted = false,
                             Name = "HeadphonesType",
-                            ReferenceId = new Guid("4f1d545b-6e4d-4dec-adb2-1c73c03c29a8"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5219)
+                            ReferenceId = new Guid("f38429f8-2dfb-4d79-b674-b36a91e22c01"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3168)
                         },
                         new
                         {
                             Id = 12,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5222),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3170),
                             IsDeleted = false,
                             Name = "Memory",
-                            ReferenceId = new Guid("ca2fe179-a804-4dec-9ce5-4606984a0374"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5223)
+                            ReferenceId = new Guid("aa592e38-0e30-471a-a969-0ba26c2b4abe"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3171)
                         },
                         new
                         {
                             Id = 13,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5225),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3173),
                             IsDeleted = false,
                             Name = "MobileNetwork",
-                            ReferenceId = new Guid("77e14c3c-9425-4e6b-8d06-7e6e095c4815"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5225)
+                            ReferenceId = new Guid("a08e5b09-0a2b-4994-a1f7-df8ada06d636"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3174)
                         },
                         new
                         {
                             Id = 14,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5228),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3179),
                             IsDeleted = false,
                             Name = "Network",
-                            ReferenceId = new Guid("5c917219-9d83-418f-9a71-10988b3f0069"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5229)
+                            ReferenceId = new Guid("1e3a92c9-0d44-40fe-b45e-c585df6c80ce"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3181)
                         },
                         new
                         {
                             Id = 15,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5231),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3183),
                             IsDeleted = false,
                             Name = "OS",
-                            ReferenceId = new Guid("274dacbb-cd97-4910-a54a-d9799f9d351f"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5232)
+                            ReferenceId = new Guid("a33fd8d7-2e31-48f0-a734-ad1d4dc3ff48"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3184)
                         },
                         new
                         {
                             Id = 16,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5234),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3186),
                             IsDeleted = false,
                             Name = "RAM",
-                            ReferenceId = new Guid("8e1bc7e9-f520-4f26-a1fe-7e5c20267200"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5235)
+                            ReferenceId = new Guid("96f40705-9831-46c1-8aeb-c5a5c45e6c38"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3187)
                         },
                         new
                         {
                             Id = 17,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5237),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3189),
                             IsDeleted = false,
                             Name = "Resolution",
-                            ReferenceId = new Guid("bb4bcb0e-042d-430c-b0e5-8010ad876c15"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5238)
+                            ReferenceId = new Guid("fd42b7be-92c8-4925-b1d4-7b54614a3a60"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3190)
                         },
                         new
                         {
                             Id = 18,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5240),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3192),
                             IsDeleted = false,
                             Name = "ROM",
-                            ReferenceId = new Guid("f60a75a4-a5e2-4c51-9f59-7f2a7fc40619"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5241)
+                            ReferenceId = new Guid("7e523223-ce64-45c6-9f99-010a4bb08b46"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3193)
                         },
                         new
                         {
                             Id = 19,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5245),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3196),
                             IsDeleted = false,
-                            Name = "Screen",
-                            ReferenceId = new Guid("9e0ec3f7-c864-4759-a13d-aae9c1dc30fc"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5246)
+                            Name = "Laptop Screen",
+                            ReferenceId = new Guid("73b822b8-fd15-4b5c-88d0-b966785864af"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3196)
                         },
                         new
                         {
                             Id = 20,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5248),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3199),
                             IsDeleted = false,
-                            Name = "Size",
-                            ReferenceId = new Guid("01e27cb1-3e91-4152-ac3f-e64079e42a21"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5249)
+                            Name = "Watch Size",
+                            ReferenceId = new Guid("4b592e3b-7a0e-46cd-9d01-1c22bdc0b40e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3200)
                         },
                         new
                         {
                             Id = 21,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5251),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3202),
                             IsDeleted = false,
                             Name = "Smart",
-                            ReferenceId = new Guid("b2b46c69-9edd-412f-91a1-094d05731bd1"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5252)
+                            ReferenceId = new Guid("7a142530-6870-4238-9414-10c289142b07"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3203)
                         },
                         new
                         {
                             Id = 22,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5254),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3208),
                             IsDeleted = false,
                             Name = "Spec",
-                            ReferenceId = new Guid("92a122d8-1c33-4cb5-b3b7-be305f91edaf"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5255)
+                            ReferenceId = new Guid("1ca24215-a298-4d7f-bab3-a68f11b6bf93"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3209)
                         },
                         new
                         {
                             Id = 23,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5257),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3211),
                             IsDeleted = false,
                             Name = "TouchScreen",
-                            ReferenceId = new Guid("d72c8ac7-a866-4f91-a49c-3792122b1521"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(5258)
+                            ReferenceId = new Guid("a37fda72-7e9b-4aad-9186-6ab3f3e6efdd"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3212)
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3215),
+                            IsDeleted = false,
+                            Name = "HDD",
+                            ReferenceId = new Guid("9c67cec0-3202-4301-a3c0-c5dc8c3ac467"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3215)
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3218),
+                            IsDeleted = false,
+                            Name = "TV Size",
+                            ReferenceId = new Guid("abc8f2fd-4c29-4b00-bda0-2ae4fa9f4fe9"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(3219)
+                        });
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttributeNameId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttributeNameId");
+
+                    b.ToTable("AttributeValues");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4087),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("8032e29f-11c8-43bb-bd14-f1da34dcfebb"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4091),
+                            Value = "128GB"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4129),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("5f437b05-0eff-44c7-8899-e539152a0ca1"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4130),
+                            Value = "1TB"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4133),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("0a8aebcd-91cc-4dc7-ab9f-c7ff5345e2a5"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4134),
+                            Value = "256GB"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4137),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("8aec125d-07d8-4ff9-908d-a61c5ae145a1"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4138),
+                            Value = "2TB"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4145),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("ba42ec91-6616-4888-8f1c-9b0aa2a17750"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4147),
+                            Value = "32GB"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4149),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("f8c04d29-2afe-4fd6-be37-5c365f9f24ee"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4150),
+                            Value = "512GB"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AttributeNameId = 1,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4152),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("393bc3eb-2261-4ca1-a7b5-4f2bea63bc2b"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4153),
+                            Value = "64GB"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AttributeNameId = 2,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4156),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4124c5b8-5864-47ce-94a1-6e01610cf328"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4157),
+                            Value = "Wired"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AttributeNameId = 2,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4159),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4e0cf77e-0af3-4d45-b6a1-bfa63ecb8eb1"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4160),
+                            Value = "Wireless Charging"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4163),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7bd069f3-52c3-479c-96d9-f920d1193966"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4164),
+                            Value = "Black"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4166),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("068ac6b7-77dc-4117-a675-9cc96b5d50c7"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4167),
+                            Value = "Blue"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4169),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("ac211d2d-de0f-41cd-9fca-e1ece4485a97"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4170),
+                            Value = "Coral"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4175),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("a74d5eed-15dd-4c35-bca9-53d2ac9fb452"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4176),
+                            Value = "Gold"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4178),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("f3e6e2a2-de9a-4c7c-b424-c7a2a88467d7"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4179),
+                            Value = "Green"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4181),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("3766cba8-6852-4477-90bc-81a5da1c80b3"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4182),
+                            Value = "Jet Black"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4184),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("99ec6fd5-7347-4591-b0ca-50abbf08b2ff"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4185),
+                            Value = "Matt Black"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4187),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("f98e529f-b2e7-4a6e-9c69-be26f1700381"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4188),
+                            Value = "Perl"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4191),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7b213303-0098-4dfa-8b29-6fa0695e4898"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4192),
+                            Value = "Red"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4194),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("75b5ce54-f9a9-4e29-aa98-9ff82d1434d8"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4195),
+                            Value = "Rose Gold"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4197),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("d3fc53d3-2ca2-4cbd-ad61-9160ddc9c108"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4198),
+                            Value = "Silver"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4203),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("5e7990d2-f49b-4652-835a-92009c3b9c42"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4204),
+                            Value = "Silver"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4208),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("aef31d3c-7489-44aa-855a-e74ca05460a0"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4209),
+                            Value = "White"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            AttributeNameId = 3,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4211),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("0ac6cf56-1fd9-4cff-8686-07f596bd617d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4212),
+                            Value = "Yellow"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            AttributeNameId = 4,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4214),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("6ed4bc99-b458-45de-b594-683a41816eaa"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4215),
+                            Value = "Wired"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            AttributeNameId = 4,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4217),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("82d69699-cd72-4ee6-af64-3f96c6a8b6b6"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4218),
+                            Value = "Wireless"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4220),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("a81d17ff-a11e-4355-8df2-e67311e89ba3"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4221),
+                            Value = "AMD A10"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4224),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("bf71d64a-3e8c-489f-8c5e-9dab7b6c7a2a"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4225),
+                            Value = "AMD A6"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4227),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("5e44dbb4-da15-499a-9fbb-af661fe3cff1"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4228),
+                            Value = "AMD A8"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4233),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("bf5cc42f-4922-43c1-8e9c-62a75f93573b"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4235),
+                            Value = "AMD A9"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4237),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("ab9475eb-d964-492f-8e8e-173526850951"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4238),
+                            Value = "AMD Ryzen 3"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4240),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("6668f754-8cd2-4caa-b302-46dfb83712cb"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4241),
+                            Value = "AMD Ryzen 5"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4243),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7c46875d-eadc-4d4b-9e95-9ac55e066014"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4244),
+                            Value = "AMD Ryzen 7"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4246),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("710e4bd3-9679-4d8d-9668-854a76851efd"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4247),
+                            Value = "AMD Ryzen 9"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4249),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("53d3127a-0bbb-48c1-9d26-0ec577b035ed"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4250),
+                            Value = "Intel Celeron"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4252),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4ceeef3f-e8eb-4269-91c0-90869417588d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4253),
+                            Value = "Intel Core2 Duo"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4255),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4223cfe3-262d-49c6-ac6d-48701168a498"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4256),
+                            Value = "Intel Core I3"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4261),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("d8cfe4d4-73b9-4b9a-ac40-b8e070ffbf3d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4262),
+                            Value = "Intel Core I5"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4264),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("be83fc68-b7a3-431c-99b5-483fa0524b2d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4265),
+                            Value = "Intel Core I7"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            AttributeNameId = 5,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4267),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("75ffa1e8-eb8a-40bd-be07-7f8913a62a80"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4268),
+                            Value = "Intel Core I9"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            AttributeNameId = 6,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4270),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("d52151a4-1784-4938-be96-fcfb8c4e7971"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4271),
+                            Value = "LIMITED"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            AttributeNameId = 6,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4273),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("c0f21707-6970-466b-a86a-0ec1c60a6515"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4274),
+                            Value = "PRO"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            AttributeNameId = 6,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4276),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("325ecf2d-c5ac-4685-8ac3-2920c53d4104"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4277),
+                            Value = "SLIM"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4279),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("ab0ca41b-a725-4a9f-841e-c4c45307455b"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4280),
+                            Value = "1st"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4282),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("bc020ca8-c588-47bf-a4bf-3141e4b38050"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4283),
+                            Value = "2nd"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4288),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("245ee5ac-fbac-45bc-819c-f5fa49747b57"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4289),
+                            Value = "3rd"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4344),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("231e1c6c-f6e9-42c9-bff2-22442911ce37"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4345),
+                            Value = "4th"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4347),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("e7cb239e-c9d1-4cd6-a693-8cf0623e9701"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4348),
+                            Value = "5th"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4350),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("6ac092e7-be9e-42a2-8038-b678e1d73d7c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4351),
+                            Value = "6th"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4353),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("25660db5-9e80-4237-b384-7d84eaafe412"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4354),
+                            Value = "7th"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4356),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("8487aa8a-ccdb-42eb-ba64-2a41a3b9ee99"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4357),
+                            Value = "9th"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            AttributeNameId = 7,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4359),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("88dd0ceb-d7f1-4f18-8789-72da0b91fb9c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4360),
+                            Value = "10th"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            AttributeNameId = 8,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4362),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("3c34f54f-519a-4671-a1a8-4724e6fa4e5e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4363),
+                            Value = "GPS"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            AttributeNameId = 9,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4369),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("85306945-75f8-4137-8dea-1b8bc876a18c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4370),
+                            Value = "A"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            AttributeNameId = 9,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4372),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4195aacb-ff32-4cd5-ae54-a155eaa94554"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4373),
+                            Value = "B"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            AttributeNameId = 9,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4376),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("100cd312-203c-4534-bec8-1d9888ad8400"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4377),
+                            Value = "C"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            AttributeNameId = 9,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4380),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("cf57b3d5-9b57-4755-a4c1-daa6ad070b8f"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4381),
+                            Value = "D"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            AttributeNameId = 9,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4383),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("42e5a62b-9b89-4375-aca2-e971ff5affef"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4384),
+                            Value = "F"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            AttributeNameId = 9,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4386),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("13738f23-ab41-4cd5-a3a0-25eeb6e1131d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4387),
+                            Value = "New"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4390),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7f7ea127-bbca-4ebd-8510-0d20ef6d825a"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4391),
+                            Value = "16 GB"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4393),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("c3a3b22b-d8d3-44cd-9eaa-21b65d1ddaac"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4394),
+                            Value = "1 GB"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4399),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("84045410-7699-4fc6-8320-dce2fb135250"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4400),
+                            Value = "2 GB"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4402),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("008bd7ef-8a3a-422a-ab0d-74b76605fd3c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4403),
+                            Value = "3 GB"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4405),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("1b312b4e-e848-4715-a41f-6985f3a410be"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4406),
+                            Value = "4 GB"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4408),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("d2853931-b25a-48e0-855a-5960f4ffcd55"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4409),
+                            Value = "7 GB"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            AttributeNameId = 10,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4411),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("df7e1710-d181-4bc7-be6c-e8fcc23332d1"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4412),
+                            Value = "8 GB"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            AttributeNameId = 11,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4414),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("821fbd64-ae25-4964-a1c6-1e1b2417b987"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4415),
+                            Value = "In-Ear"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            AttributeNameId = 11,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4418),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("3ff0818e-dc7e-45ac-9430-4608bde15f2e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4419),
+                            Value = "On-Ear"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4421),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("23cbe644-fada-48a5-b605-2acd86185223"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4422),
+                            Value = "12 GB"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4426),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("2e52afcd-057c-4c23-84ac-86545ed8b950"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4428),
+                            Value = "128 GB"
+                        },
+                        new
+                        {
+                            Id = 70,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4430),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("c9e142ad-bcd0-4d81-9fa8-86ef9eea8aed"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4431),
+                            Value = "16 GB"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4433),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("e9be1cc4-25c4-4a8e-aba9-fd9b42611eca"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4434),
+                            Value = "2 GB"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4436),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7a2a4eeb-a1d2-47ed-87c2-dbf3b6739b74"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4437),
+                            Value = "24 GB"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4439),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("1258d29e-2c88-47ab-9c67-de473282047c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4440),
+                            Value = "3 GB"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4442),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("8f5a061b-822d-4550-8933-20f8514f7f6d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4443),
+                            Value = "32 GB"
+                        },
+                        new
+                        {
+                            Id = 75,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4446),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("349e7fc7-3929-4a42-a2e8-9059f8eb4920"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4447),
+                            Value = "4 GB"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4449),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("e1b2161e-4a26-44c3-89ec-dede405133b1"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4450),
+                            Value = "6 GB"
+                        },
+                        new
+                        {
+                            Id = 77,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4455),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("5df0e68f-2112-4fc0-985c-45d82dea9e31"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4456),
+                            Value = "64 GB"
+                        },
+                        new
+                        {
+                            Id = 78,
+                            AttributeNameId = 12,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4458),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("2860c58a-13e4-4e67-8841-493aadcb8257"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4459),
+                            Value = "8 GB"
+                        },
+                        new
+                        {
+                            Id = 79,
+                            AttributeNameId = 13,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4461),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("9efa7554-5b75-462c-a6cc-d7b2e20bb01c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4462),
+                            Value = "CDMA"
+                        },
+                        new
+                        {
+                            Id = 80,
+                            AttributeNameId = 13,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4465),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("fc2a4231-369b-4f40-bbb5-54285ad4b680"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4466),
+                            Value = "GSM"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            AttributeNameId = 14,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4468),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("54c777fd-fe16-40e2-9fb7-1a74829c3720"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4469),
+                            Value = "Wi-Fi"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            AttributeNameId = 14,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4471),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("21940b0a-6384-4945-9439-4e7393ddb578"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4472),
+                            Value = "Wi-Fi + Cellular"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            AttributeNameId = 15,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4475),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("09f42d15-8686-4577-81af-bdea9c06d05d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4476),
+                            Value = "Windows 10"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            AttributeNameId = 17,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4478),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("be4ef5d2-cdfe-4c0f-8efe-a67431ddd5a4"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4479),
+                            Value = "16K"
+                        },
+                        new
+                        {
+                            Id = 85,
+                            AttributeNameId = 17,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4483),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("c2b147d0-bb79-4f46-91aa-41f11decc76a"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4485),
+                            Value = "4K"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            AttributeNameId = 17,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4487),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4f4347f1-ddae-415a-bab5-2514b9dfb023"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4488),
+                            Value = "8K"
+                        },
+                        new
+                        {
+                            Id = 87,
+                            AttributeNameId = 17,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4490),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("672f3b36-b29b-47dd-93d7-dcc2e0a3b313"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4491),
+                            Value = "FULL HD"
+                        },
+                        new
+                        {
+                            Id = 88,
+                            AttributeNameId = 17,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4494),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("a53670bb-138a-4bec-871c-ce7453fab3ab"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4494),
+                            Value = "HD"
+                        },
+                        new
+                        {
+                            Id = 90,
+                            AttributeNameId = 19,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4497),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("008fc266-1a80-4f91-91c9-6b8a5be38b2c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4497),
+                            Value = "11.6-In"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            AttributeNameId = 19,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4500),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("b04fe7f8-b114-4e44-9a8c-f847e56adec7"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4500),
+                            Value = "13.4-In"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            AttributeNameId = 19,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4502),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("3735957f-36b7-4b1f-a5b0-0cb3fd1b2a9e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4503),
+                            Value = "15.6-In"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            AttributeNameId = 19,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4505),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("746709fd-0f78-4cee-9bba-cf21ce12845e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4506),
+                            Value = "17.3-In"
+                        },
+                        new
+                        {
+                            Id = 94,
+                            AttributeNameId = 20,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4511),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("6dcafe32-1df2-4dd7-829d-f116287ff498"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4512),
+                            Value = "38mm"
+                        },
+                        new
+                        {
+                            Id = 95,
+                            AttributeNameId = 20,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4514),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("55572368-a93d-4778-820e-ca756f3bbf18"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4515),
+                            Value = "40mm"
+                        },
+                        new
+                        {
+                            Id = 96,
+                            AttributeNameId = 20,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4517),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("0b5c505c-932a-4aa7-987a-46e647dafba8"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4518),
+                            Value = "38mm"
+                        },
+                        new
+                        {
+                            Id = 97,
+                            AttributeNameId = 20,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4520),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("fd7366ea-f1e3-457e-a454-650348522b4e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4521),
+                            Value = "44mm"
+                        },
+                        new
+                        {
+                            Id = 98,
+                            AttributeNameId = 21,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4523),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("93ad87e9-9bf1-4891-a2fb-0753a03e6b00"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4524),
+                            Value = "Smart"
+                        },
+                        new
+                        {
+                            Id = 99,
+                            AttributeNameId = 22,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4526),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("adb9f8d5-229c-4545-9567-64f9474c9219"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4527),
+                            Value = "Smart"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            AttributeNameId = 23,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4529),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("eb2f22ae-4125-4121-98ed-209ac1aea3f5"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4530),
+                            Value = "TouchScreen"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4533),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("881108cc-404e-4368-a789-d902d6e55b0e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4534),
+                            Value = "128GB SSD"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4539),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("58fa46ab-2678-4c1e-9637-9184abc3b075"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4540),
+                            Value = "1TB SATA"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4542),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("935a73dc-c173-4cd0-8e8f-ca90f7a7f855"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4543),
+                            Value = "1TB SSD"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4545),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("be76a872-80b3-4d7e-8347-774a566dcb5e"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4546),
+                            Value = "1.5TB SATA"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4548),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("ef4450db-fde7-4182-ac92-6b48359ff13f"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4549),
+                            Value = "256GB SSD"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4551),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("b94eab4b-3d84-4139-9ae3-226d31e0e6df"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4552),
+                            Value = "2TB SATA"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4554),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("287b5082-fe02-48f2-bb8d-7ab22c82bb3d"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4555),
+                            Value = "320GB SATA"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4557),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("4276ef5c-9633-4c46-9388-cb868c33f708"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4558),
+                            Value = "3TB SATA"
+                        },
+                        new
+                        {
+                            Id = 109,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4560),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7d595178-0e9e-450d-849f-fdffd044edab"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4561),
+                            Value = "4TB SATA"
+                        },
+                        new
+                        {
+                            Id = 110,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4566),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("c75c7d20-e12b-48ea-a1b1-18d50d890696"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4567),
+                            Value = "500GB SATA"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            AttributeNameId = 24,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4569),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("1f9738e3-ddf7-412e-97f2-88341fe462cc"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4570),
+                            Value = "512 SSD"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4572),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("2813c299-75d0-4196-b146-451cbfb87c64"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4573),
+                            Value = "24-Inch"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4575),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("199abe2b-f2d6-4e1b-9689-ae4145fa24ab"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4576),
+                            Value = "32-Inch"
+                        },
+                        new
+                        {
+                            Id = 114,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4578),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7e56d069-4b1f-4dee-a0c5-7b5ef379389b"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4579),
+                            Value = "40-Inch"
+                        },
+                        new
+                        {
+                            Id = 115,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4581),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("e3364f4b-16b4-493e-a5b6-e330016b1cbd"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4582),
+                            Value = "42-Inch"
+                        },
+                        new
+                        {
+                            Id = 116,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4584),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("d13e1728-a20f-4b10-bdf2-669131f33ea6"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4585),
+                            Value = "49-Inch"
+                        },
+                        new
+                        {
+                            Id = 117,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4587),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("0c2113e4-c478-4dc3-97e4-c07e6fa2302c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4588),
+                            Value = "50-Inch"
+                        },
+                        new
+                        {
+                            Id = 118,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4593),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7c8516f8-6207-4058-b6b3-842785d5c38c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4594),
+                            Value = "60-Inch"
+                        },
+                        new
+                        {
+                            Id = 119,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4596),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("7bf5d31e-129a-4ce6-8527-2f080c1bf832"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4597),
+                            Value = "65-Inch"
+                        },
+                        new
+                        {
+                            Id = 120,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4599),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("3ea7006b-820a-4184-b740-13a81c9e80f4"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4600),
+                            Value = "70-Inch"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4602),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("ab7f2326-c34d-4e74-a99c-298297c58f76"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4603),
+                            Value = "75-Inch"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4605),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("d8aa3a18-adba-4219-a105-9f048468232b"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4606),
+                            Value = "82-Inch"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4608),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("f9939f16-4a47-4433-8065-e6e151e66de8"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4609),
+                            Value = "85-Inch"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            AttributeNameId = 25,
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4611),
+                            IsDeleted = false,
+                            ReferenceId = new Guid("e2916130-deea-48f2-9e74-0ac353143204"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(4612),
+                            Value = "20-Inch"
                         });
                 });
 
@@ -281,30 +1562,39 @@ namespace Service.DataAccess.Migrations
                         new
                         {
                             Id = 1,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(3734),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(1624),
                             IsDeleted = false,
                             Name = "Apple",
-                            ReferenceId = new Guid("0764b1ae-480f-4144-a0cb-93ebb993c344"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(4103)
+                            ReferenceId = new Guid("5a286d48-9058-4f06-8f34-ced533c68a2c"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(2012)
                         },
                         new
                         {
                             Id = 2,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(4492),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(2435),
                             IsDeleted = false,
                             Name = "Samsung",
-                            ReferenceId = new Guid("5102c1f7-d3a1-4564-b349-3d824d6e60f0"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(4503)
+                            ReferenceId = new Guid("f6b66c7c-b8ef-4deb-b761-0be39d734e16"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(2452)
                         },
                         new
                         {
                             Id = 3,
-                            CreateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(4514),
+                            CreateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(2464),
                             IsDeleted = false,
                             Name = "Huawei",
-                            ReferenceId = new Guid("141e3c15-6013-476d-a6e9-0b6efa9a9cf7"),
-                            UpdateDate = new DateTime(2020, 7, 25, 8, 38, 20, 7, DateTimeKind.Utc).AddTicks(4516)
+                            ReferenceId = new Guid("6535ed82-1e4c-4441-a77f-4bf4dadefedf"),
+                            UpdateDate = new DateTime(2020, 7, 25, 11, 57, 38, 416, DateTimeKind.Utc).AddTicks(2465)
                         });
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.AttributeName", "AttributeName")
+                        .WithMany()
+                        .HasForeignKey("AttributeNameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
