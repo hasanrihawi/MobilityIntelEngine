@@ -49,17 +49,24 @@ namespace Service.DataAccess.Repository
             return ApplySpecification(specification);
         }
 
-        public async Task UpdateAsync(T entity)
+        public async Task<T> UpdateAsync(T entity)
         {
             _context.Set<T>().Attach(entity);
             _context.Entry(entity).State = EntityState.Modified;
 
             await _context.SaveChangesAsync();
+            return entity;
         }
 
         private Task<SearchResult<T>> ApplySpecification(ISpecification<T> spec)
         {
             return SpecificationEvaluator<T>.GetSearch(_context.Set<T>().AsQueryable(), spec);
+        }
+
+        public async Task DeleteByReferenceIdAsync(Guid referenceId)
+        {
+            var itemToDelete = await GetByReferenceIdAsync(referenceId);
+            await DeleteAsync(itemToDelete);
         }
     }
 }

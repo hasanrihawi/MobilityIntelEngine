@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Service.DataAccess.Repository
 {
@@ -17,9 +18,9 @@ namespace Service.DataAccess.Repository
             _context = context;
         }
 
-        public int Complete()
+        public Task<int> CompleteAsync()
         {
-            return _context.SaveChanges();
+            return _context.SaveChangesAsync();
         }
 
         public IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseModel
