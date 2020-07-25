@@ -1,4 +1,4 @@
-﻿namespace com.API.Models.ReturnModel
+﻿namespace com.API.Models
 {
     public class BrandOverviewForReturn
     {

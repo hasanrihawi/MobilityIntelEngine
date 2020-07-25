@@ -1,5 +1,5 @@
 ﻿
-using com.API.Models.ReturnModel;
+using com.API.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 

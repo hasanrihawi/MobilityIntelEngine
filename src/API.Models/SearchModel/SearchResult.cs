@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace com.API.Models.SearchModel
+namespace com.API.Models
 {
     public class SearchResult<T>
     {
