@@ -14,6 +14,6 @@ namespace Service.DataAccess.Model
 
         public DateTime CreateDate { get; set; }
 
-        public DateTime UpldateDate { get; set; }
+        public DateTime UpdateDate { get; set; }
     }
 }
