@@ -40,12 +40,18 @@ namespace Service.DataAccess.Migrations
                     { 4, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5690), false, "Connection", new Guid("6fe65637-e012-46a6-8b34-bf96e860c6ef"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5692) },
                     { 3, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5673), false, "Color", new Guid("caa31ed7-3425-40fb-a028-f67a0f8e44ca"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5674) },
                     { 12, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5719), false, "Memory", new Guid("b76903f1-d000-4709-8d1d-9b0375234016"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5720) },
-                    { 2, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5649), false, "ChargingType", new Guid("49f77a62-f690-48e3-b2f8-149d3a6ef73d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5662) }
+                    { 2, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5649), false, "ChargingType", new Guid("49f77a62-f690-48e3-b2f8-149d3a6ef73d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5662) },
+                    { 1, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5649), false, "Capacity", new Guid("49577a62-f690-48e3-b2f8-149d3a6ef83d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5662) }
                 });
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DeleteData(
+                table: "AttributeNames",
+                keyColumn: "Id",
+                keyValue: 1);
+
             migrationBuilder.DeleteData(
                 table: "AttributeNames",
                 keyColumn: "Id",
