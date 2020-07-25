@@ -25,6 +25,8 @@ using com.Service;
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Service.DataAccess;
+using AutoMapper;
+using com.Service.Mapping;
 
 namespace com.API
 {
@@ -84,6 +86,14 @@ namespace com.API
                 services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
+
+                // Auto Mapper Configurations
+                var mappingConfig = new MapperConfiguration(mc =>
+                {
+                    mc.AddProfile(new MappingProfile());
+                });
+                IMapper mapper = mappingConfig.CreateMapper();
+                services.AddSingleton(mapper);
 
                 services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
             }

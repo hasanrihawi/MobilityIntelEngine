@@ -8,12 +8,12 @@ namespace Service.DataAccess.Model
     {
         public int Id { get; set; }
 
-        public Guid ReferenceId { get; set; }
+        public Guid ReferenceId { get; set; } = Guid.NewGuid();
 
         public bool IsDeleted { get; set; }
 
         public DateTime CreateDate { get; set; }
 
-        public DateTime UpldateDate { get; set; }
+        public DateTime UpdateDate { get; set; }
     }
 }

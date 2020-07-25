@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IBrandsService
+    public interface IBrandsService : IBaseService
     {
-        public Task<SearchResult<BrandForReturn>> GetAll();
-        public Task<BrandForReturn> GetByReferenceId(Guid id);
+        //public Task<SearchResult<BrandForReturn>> GetAll();
+        //public Task<BrandForReturn> GetByReferenceId(Guid id);
 
     }
 }
