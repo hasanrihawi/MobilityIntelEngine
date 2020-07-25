@@ -1,7 +1,5 @@
 ﻿using AutoMapper;
-using com.API.Models.BrandForAdd;
-using com.API.Models.ReturnModel;
-using com.API.Models.SearchModel;
+using com.API.Models;
 using Service.DataAccess.Model;
 
 namespace com.Service.Mapping

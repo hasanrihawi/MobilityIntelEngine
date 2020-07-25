@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using com.API.Models.SearchModel;
+using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Service.DataAccess.Interfaces;

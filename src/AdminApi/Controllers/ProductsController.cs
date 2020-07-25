@@ -2,8 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using com.API.Models.ReturnModel;
-using com.API.Models.SearchModel;
+using com.API.Models;
 using com.Service;
 using com.Service.Interfaces;
 using com.Shared.Core.Consts;

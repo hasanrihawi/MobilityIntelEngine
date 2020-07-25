@@ -1,5 +1,4 @@
-﻿using com.API.Models.ReturnModel;
-using com.API.Models.SearchModel;
+﻿using com.API.Models;
 using com.Service.Interfaces;
 using System;
 using System.Collections.Generic;

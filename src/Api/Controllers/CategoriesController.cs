@@ -1,12 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using com.API.Models.ReturnModel;
-using com.API.Models.SearchModel;
+using com.API.Models;
 using com.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Operations;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -27,14 +23,14 @@ namespace com.API.Controllers
         [HttpGet]
         public async Task<ActionResult<SearchResult<CategoryForReturn>>> Get()
         {
-            return await categoriesService.GetAll();
+            return await categoriesService.GetAll<CategoryForReturn>();
         }
 
         // GET api/Categories/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<CategoryForReturn>> GetByReferenceId(Guid id)
+        [HttpGet("{referenceId}")]
+        public async Task<ActionResult<CategoryForReturn>> GetByReferenceId(Guid referenceId)
         {
-            return await categoriesService.GetByReferenceId(id);
+            return await categoriesService.GetByReferenceId<CategoryForReturn>(referenceId);
         }
 
 

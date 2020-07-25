@@ -1,4 +1,4 @@
-﻿using com.API.Models.ReturnModel;
+﻿using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.AspNetCore.Http;

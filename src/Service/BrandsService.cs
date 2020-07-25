@@ -6,7 +6,7 @@ using Service.DataAccess.Model;
 
 namespace com.Service
 {
-    public class BrandsService : BaseService<Brand>, IBaseService, IBrandsService
+    public class BrandsService : BaseService<Brand>, IBrandsService
     {
         public BrandsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
             : base(currentRequestData, unitOfWork, mapper)

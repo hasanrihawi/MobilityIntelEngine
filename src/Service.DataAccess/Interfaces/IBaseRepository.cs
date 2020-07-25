@@ -1,4 +1,4 @@
-﻿using com.API.Models.SearchModel;
+﻿using com.API.Models;
 using Service.DataAccess.Model;
 using System;
 using System.Threading.Tasks;
