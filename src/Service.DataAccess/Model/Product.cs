@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace Service.DataAccess.Model
@@ -10,8 +11,9 @@ namespace Service.DataAccess.Model
         public Category Category { get; set; }
         public int BrandId { get; set; }
         public Brand Brand { get; set; }
+        [Required]
         public string Name { get; set; }
-
+        public bool IsActive { get; set; }
         public override string ToString()
         {
             return this.Name;

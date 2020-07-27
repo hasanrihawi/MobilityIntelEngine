@@ -19,6 +19,8 @@ namespace Service.DataAccess.Repository
 
         public virtual DbSet<AttributeValue> AttributeValues { get; set; }
 
+        public virtual DbSet<Category> Categories { get; set; }
+        public virtual DbSet<CategoryAttribute> CategoryAttributes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,7 +28,7 @@ namespace Service.DataAccess.Repository
             modelBuilder.Seed();
         }
 
-        
+
         //public virtual DbSet<Category> Categories { get; set; }
     }
 }
