@@ -1,8 +1,6 @@
 ﻿using com.Shared.Core.Consts.Attributes;
 using Service.DataAccess.Model;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Service.DataAccess.Seed
 {
@@ -15,9 +13,17 @@ namespace Service.DataAccess.Seed
             new Brand() { Id = 1, ReferenceId = Guid.Parse("d4737a77-0127-4303-bab4-8f65141d910a"), Name = "Apple", CreateDate=dateTime, UpdateDate=dateTime },
             new Brand() { Id = 2, ReferenceId = Guid.Parse("783c33a8-93d1-49f6-bd29-d3c59e54d4ee"), Name = "Samsung", CreateDate=dateTime, UpdateDate=dateTime },
             new Brand() { Id = 3, ReferenceId = Guid.Parse("bcfc699a-9e9d-4340-98ad-ffb3743eedd7"), Name = "Huawei", CreateDate=dateTime, UpdateDate=dateTime },
+
+            new Brand() { Id = 4, ReferenceId = Guid.Parse("70994218-bf89-4238-a24c-c1dd67323651"), Name = "Nokia", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 5, ReferenceId = Guid.Parse("4e09b818-f95c-4b3b-9854-5a4c33516acd"), Name = "Sony", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 6, ReferenceId = Guid.Parse("5d4ef3a4-593b-41fa-ba87-ff266ce0f65a"), Name = "LG", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 7, ReferenceId = Guid.Parse("9fd6b27c-ef11-47ce-86b9-1359ba64b5a3"), Name = "Google", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 8, ReferenceId = Guid.Parse("5a55de2b-e24f-49f6-958a-c3471b136bf8"), Name = "HTC", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 9, ReferenceId = Guid.Parse("62ea00d5-da26-4a12-9cf5-6133320933d2"), Name = "Motorola", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 10, ReferenceId = Guid.Parse("6204fe18-1155-4a08-80ea-182accf9e23e"), Name = "Xiaomi", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 11, ReferenceId = Guid.Parse("18e52173-68f5-461c-9b69-49e636d3b6e3"), Name = "Lenovo", CreateDate=dateTime, UpdateDate=dateTime },
+            new Brand() { Id = 12, ReferenceId = Guid.Parse("a9a9ad15-8259-43f6-8e29-6c165d75b63c"), Name = "Oppo", CreateDate=dateTime, UpdateDate=dateTime },
         };
-
-
 
         internal static readonly AttributeName[] AttributeNames =
         {
@@ -51,7 +57,6 @@ namespace Service.DataAccess.Seed
             new AttributeName() { Id = 24, ReferenceId = Guid.Parse("475ce9b9-3018-41a2-8e89-45a5ed2e3e8f"), Name = AttributeNameConsts.HDD,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeName() { Id = 25, ReferenceId = Guid.Parse("ae48f551-af17-4983-9163-de0b6881f7a5"), Name = AttributeNameConsts.TVSize,CreateDate=dateTime,UpdateDate=dateTime },
         };
-
 
         internal static readonly AttributeValue[] AttributeValues =
         {
@@ -207,5 +212,30 @@ namespace Service.DataAccess.Seed
             new AttributeValue() { Id = 124, AttributeNameId = 25, ReferenceId = Guid.Parse("f03f5164-be60-d9f1-bfa0-a0e1857e4527"), Value = AttributeValueConsts.TVSize_20,CreateDate=dateTime,UpdateDate=dateTime },
 
         };
+
+        internal static readonly Category[] Categories =
+        {
+            new Category() { Id = 1, ReferenceId = Guid.Parse("0800bdee-fff7-43d8-8c62-911ad1d5488b"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Phone" },
+            new Category() { Id = 2, ReferenceId = Guid.Parse("564c4382-c0c1-47e4-aaf5-330bd68b7702"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Tablet" },
+            new Category() { Id = 3, ReferenceId = Guid.Parse("2c408f1d-1688-4dcd-8177-8c68845ac2f0"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Smart Watch" },
+            new Category() { Id = 4, ReferenceId = Guid.Parse("0e25a406-68f7-4e06-9e90-f9e8fca07006"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Gaming Console" },
+            new Category() { Id = 5, ReferenceId = Guid.Parse("c3b85d21-c5fe-49c4-8c12-1d22cddeac88"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Laptop" },
+            new Category() { Id = 6, ReferenceId = Guid.Parse("ab355244-125a-49ef-a80e-ce797fc4fdcf"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Television" },
+            new Category() { Id = 7, ReferenceId = Guid.Parse("93565086-1008-47d2-bc90-03ba929d97ec"), CreateDate = dateTime, UpdateDate = dateTime, Name = "TV Box" },
+            new Category() { Id = 8, ReferenceId = Guid.Parse("d9b6b403-cd0b-4c2e-aa06-8a618eecdf87"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Headphone" },
+            new Category() { Id = 9, ReferenceId = Guid.Parse("191f05b6-6b6c-4ee8-af0c-a8d4d6c2b6be"), CreateDate = dateTime, UpdateDate = dateTime, Name = "Speaker" },
+        };
+
+
+        internal static readonly CategoryAttribute[] CategoryAttributes =
+        {
+            new CategoryAttribute() {Id=1, CategoryId = 1,ReferenceId =  new Guid("032604df-0556-4a54-83e2-cdbd3e70abea"),   AttributeNameId = 1,IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=2, CategoryId = 1,ReferenceId =  new Guid("8610f73c-a9c7-45e2-8d26-4e2265bcd848") , AttributeNameId = 13, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=3, CategoryId = 1,ReferenceId =  new Guid("8e8517ad-ca74-4e43-8d6f-d363c288fa0c"),  AttributeNameId = 3,IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=4, CategoryId = 1,ReferenceId =  new Guid("b2a434ad-7746-4413-bffe-3e816064befa"),  AttributeNameId = 9,IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=5, CategoryId = 1,ReferenceId =  new Guid("15df3fae-6d70-42db-8375-82dd40cc52b9"),  AttributeNameId = 22, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+        };
+
     }
+
 }

@@ -1586,6 +1586,87 @@ namespace Service.DataAccess.Migrations
                             Name = "Huawei",
                             ReferenceId = new Guid("bcfc699a-9e9d-4340-98ad-ffb3743eedd7"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Nokia",
+                            ReferenceId = new Guid("70994218-bf89-4238-a24c-c1dd67323651"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Sony",
+                            ReferenceId = new Guid("4e09b818-f95c-4b3b-9854-5a4c33516acd"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "LG",
+                            ReferenceId = new Guid("5d4ef3a4-593b-41fa-ba87-ff266ce0f65a"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Google",
+                            ReferenceId = new Guid("9fd6b27c-ef11-47ce-86b9-1359ba64b5a3"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "HTC",
+                            ReferenceId = new Guid("5a55de2b-e24f-49f6-958a-c3471b136bf8"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Motorola",
+                            ReferenceId = new Guid("62ea00d5-da26-4a12-9cf5-6133320933d2"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Xiaomi",
+                            ReferenceId = new Guid("6204fe18-1155-4a08-80ea-182accf9e23e"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Lenovo",
+                            ReferenceId = new Guid("18e52173-68f5-461c-9b69-49e636d3b6e3"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Oppo",
+                            ReferenceId = new Guid("a9a9ad15-8259-43f6-8e29-6c165d75b63c"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 
@@ -1614,6 +1695,89 @@ namespace Service.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Phone",
+                            ReferenceId = new Guid("0800bdee-fff7-43d8-8c62-911ad1d5488b"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Tablet",
+                            ReferenceId = new Guid("564c4382-c0c1-47e4-aaf5-330bd68b7702"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Smart Watch",
+                            ReferenceId = new Guid("2c408f1d-1688-4dcd-8177-8c68845ac2f0"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Gaming Console",
+                            ReferenceId = new Guid("0e25a406-68f7-4e06-9e90-f9e8fca07006"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Laptop",
+                            ReferenceId = new Guid("c3b85d21-c5fe-49c4-8c12-1d22cddeac88"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Television",
+                            ReferenceId = new Guid("ab355244-125a-49ef-a80e-ce797fc4fdcf"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "TV Box",
+                            ReferenceId = new Guid("93565086-1008-47d2-bc90-03ba929d97ec"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Headphone",
+                            ReferenceId = new Guid("d9b6b403-cd0b-4c2e-aa06-8a618eecdf87"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "Speaker",
+                            ReferenceId = new Guid("191f05b6-6b6c-4ee8-af0c-a8d4d6c2b6be"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.CategoryAttribute", b =>
@@ -1650,6 +1814,277 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("CategoryAttributes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AttributeNameId = 1,
+                            CategoryId = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("032604df-0556-4a54-83e2-cdbd3e70abea"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AttributeNameId = 13,
+                            CategoryId = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("8610f73c-a9c7-45e2-8d26-4e2265bcd848"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AttributeNameId = 3,
+                            CategoryId = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("8e8517ad-ca74-4e43-8d6f-d363c288fa0c"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AttributeNameId = 9,
+                            CategoryId = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("b2a434ad-7746-4413-bffe-3e816064befa"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AttributeNameId = 22,
+                            CategoryId = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("15df3fae-6d70-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        });
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Edition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("Close")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("CurrentAverage")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Highest")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<double>("Lowest")
+                        .HasColumnType("double");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Ratio")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Editions");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.EditionAttribute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttributeNameId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttributeValueId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("EditionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttributeNameId");
+
+                    b.HasIndex("AttributeValueId");
+
+                    b.HasIndex("EditionId");
+
+                    b.ToTable("EditionAttribute");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("BrandId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BrandId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("Close")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("CurrentAverage")
+                        .HasColumnType("double");
+
+                    b.Property<int?>("EditionId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Highest")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<double>("Lowest")
+                        .HasColumnType("double");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Ratio")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EditionId");
+
+                    b.ToTable("Specifications");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationAttribute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttributeNameId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttributeValueId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("SpecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttributeNameId");
+
+                    b.HasIndex("AttributeValueId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.ToTable("SpecificationAttribute");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>
@@ -1674,6 +2109,75 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Edition", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Product", "Product")
+                        .WithMany("Editions")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.EditionAttribute", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.AttributeName", "AttributeName")
+                        .WithMany()
+                        .HasForeignKey("AttributeNameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.AttributeValue", "AttributeValue")
+                        .WithMany()
+                        .HasForeignKey("AttributeValueId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Edition", null)
+                        .WithMany("Attribute")
+                        .HasForeignKey("EditionId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Brand", "Brand")
+                        .WithMany()
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Edition", null)
+                        .WithMany("Specifications")
+                        .HasForeignKey("EditionId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationAttribute", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.AttributeName", "AttributeName")
+                        .WithMany()
+                        .HasForeignKey("AttributeNameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.AttributeValue", "AttributeValue")
+                        .WithMany()
+                        .HasForeignKey("AttributeValueId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Specification", null)
+                        .WithMany("Attributes")
+                        .HasForeignKey("SpecificationId");
                 });
 #pragma warning restore 612, 618
         }

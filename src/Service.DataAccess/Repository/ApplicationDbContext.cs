@@ -20,8 +20,13 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<AttributeValue> AttributeValues { get; set; }
 
         public virtual DbSet<Category> Categories { get; set; }
+
         public virtual DbSet<CategoryAttribute> CategoryAttributes { get; set; }
 
+        public virtual DbSet<Product> Products { get; set; }
+
+        public virtual DbSet<Edition> Editions { get; set; }
+        public virtual DbSet<Specification> Specifications { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
