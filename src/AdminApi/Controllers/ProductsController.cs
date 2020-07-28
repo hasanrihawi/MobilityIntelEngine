@@ -41,9 +41,9 @@ namespace com.API.Controllers
 
         // GET api/Products/Search
         [HttpGet("{searchCriteria}")]
-        public async Task<ActionResult<List<ProductForReturn>>> Search([FromQuery] SearchCriteria searchCriteria)
+        public async Task<ActionResult<SearchResult<ProductForReturn>>> Search([FromQuery] SearchCriteria searchCriteria)
         {
-            return await productsService.Search(searchCriteria);
+            return await productsService.Find<ProductForReturn> (searchCriteria);
         }
 
 
