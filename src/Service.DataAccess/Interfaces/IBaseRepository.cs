@@ -1,6 +1,7 @@
 ﻿using com.API.Models;
 using Service.DataAccess.Model;
 using System;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace Service.DataAccess.Interfaces
@@ -8,6 +9,7 @@ namespace Service.DataAccess.Interfaces
     public interface IBaseRepository<T> where T : BaseModel
     {
         Task<T> GetByIdAsync(int id);
+        Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate);
         Task<T> GetByReferenceIdAsync(Guid referenceId);
         Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null);
         Task<T> AddAsync(T entity);

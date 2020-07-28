@@ -17,6 +17,7 @@ namespace com.API.Models
         public string BrandName { get; set; }
         public string CategoryName { get; set; }
         public List<AttributeCriteria> AttributeCriteria { get; set; }
+        public string ProductName { get; set; }
     }
 
     public class AttributeCriteria

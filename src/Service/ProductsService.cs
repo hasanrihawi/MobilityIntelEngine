@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class ProductsService : BaseService<Brand>, IProductsService
+    public class ProductsService : BaseService<Product>, IProductsService
     {
         public ProductsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
             : base(currentRequestData, unitOfWork, mapper)
@@ -18,13 +18,25 @@ namespace com.Service
 
         }
 
+        public async Task<ProductForReturn> Add(ProductForAdd objFoAdd)
+        {
+            var entity = mapper.Map<Product>(objFoAdd);
+            var brand = await unitOfWork.Repository<Brand>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.BrandName.ToLower());
+            entity.Brand = brand;
+            var category = await unitOfWork.Repository<Category>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.CategoryName.ToLower());
+            entity.Category = category;
+            var result = await unitOfWork.Repository<Product>().AddAsync(entity);
+            await unitOfWork.CompleteAsync();
+            return mapper.Map<ProductForReturn>(result);
+        }
+
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
-            var spec = new SearchCriteriaSpec<Brand>();
-            //if (searchCriteria?.AttributeCriteria != null)
-            //    spec.And(x => x.Name == searchCriteria.BrandName);
+            var spec = new SearchCriteriaSpec<Product>();
+            if (searchCriteria?.AttributeCriteria != null)
+                spec.And(x => x.Name == searchCriteria.ProductName);
 
-            var result = await unitOfWork.Repository<Brand>().SearchAsync(spec);
+            var result = await unitOfWork.Repository<Product>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
