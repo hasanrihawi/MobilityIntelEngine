@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IProductsService
+    public interface IProductsService : IBaseService
     {
-        public Task<List<ProductForReturn>> Search(SearchCriteria searchCriteria);
+
     }
 }

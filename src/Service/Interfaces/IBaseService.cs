@@ -6,7 +6,7 @@ namespace com.Service.Interfaces
 {
     public interface IBaseService
     {
-        public Task<SearchResult<TReturn>> GetAll<TReturn>();
+        public Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null);
         public Task<TReturn> GetByReferenceId<TReturn>(Guid id);
         public Task<TReturn> Add<TReturn, TInput>(TInput obj);
         public Task<TReturn> Update<TReturn>(TReturn obj);

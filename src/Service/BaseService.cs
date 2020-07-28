@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class BaseService<TEntity> : IBaseService where TEntity : BaseModel
+    public abstract class BaseService<TEntity> : IBaseService where TEntity : BaseModel
     {
         protected readonly ICurrentRequestData currentRequestData;
 
@@ -38,11 +38,7 @@ namespace com.Service
             await unitOfWork.CompleteAsync();
         }
 
-        public async Task<SearchResult<TReturn>> GetAll<TReturn>()
-        {
-            var result = await unitOfWork.Repository<TEntity>().SearchAsync();
-            return mapper.Map<SearchResult<TReturn>>(result);
-        }
+        public abstract Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null);
 
         public async Task<TReturn> GetByReferenceId<TReturn>(Guid id)
         {
