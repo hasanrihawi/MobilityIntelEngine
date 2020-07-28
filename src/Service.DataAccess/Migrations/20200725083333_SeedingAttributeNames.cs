@@ -21,8 +21,8 @@ namespace Service.DataAccess.Migrations
                 {
                     { 22, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5753), false, "Spec", new Guid("10b8634b-3282-4aa8-91e2-9b8019e07b25"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5754) },
                     { 21, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5750), false, "Smart", new Guid("91d7bbe5-60f4-4bca-92e8-9bece690e13b"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5751) },
-                    { 20, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5747), false, "Size", new Guid("ae09664b-b1d4-4abe-9db5-7bd09f3a704e"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5748) },
-                    { 19, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5740), false, "Screen", new Guid("3e325f4d-5e82-4bf6-a2c6-f27834966335"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5741) },
+                    { 20, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5747), false, "Watch Size", new Guid("ae09664b-b1d4-4abe-9db5-7bd09f3a704e"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5748) },
+                    { 19, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5740), false, "Laptop Screen", new Guid("3e325f4d-5e82-4bf6-a2c6-f27834966335"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5741) },
                     { 18, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5737), false, "ROM", new Guid("64663c54-dd9e-4e07-b723-47316445cd0d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5738) },
                     { 17, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5734), false, "Resolution", new Guid("74333f03-ca0a-4211-903b-ab27e883dfe3"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5735) },
                     { 16, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5731), false, "RAM", new Guid("b8a6ba6b-26a5-44d6-86c7-fceeff3598b4"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5732) },
@@ -35,17 +35,23 @@ namespace Service.DataAccess.Migrations
                     { 9, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5706), false, "Grade", new Guid("fe745dfb-fd17-4919-9fae-e38f36abe482"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5707) },
                     { 8, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5703), false, "GPS", new Guid("44bb5594-d7e9-40f4-b3b8-204c337ad262"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5704) },
                     { 7, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5700), false, "Gen", new Guid("651aeeb1-50e9-4a4f-9d43-393aa50d1545"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5701) },
-                    { 6, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5697), false, "Edition", new Guid("e3605a08-a9dd-4fe9-8faa-d28937ef59f2"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5698) },
+                    { 6, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5697), false, "Game Edition", new Guid("e3605a08-a9dd-4fe9-8faa-d28937ef59f2"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5698) },
                     { 5, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5694), false, "CPU", new Guid("4578c5ae-1160-4696-ab97-6b38443741fc"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5695) },
-                    { 4, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5690), false, "Connection", new Guid("6fe65637-e012-46a6-8b34-bf96e860c6ef"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5692) },
+                    { 4, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5690), false, "Headphones Connection", new Guid("6fe65637-e012-46a6-8b34-bf96e860c6ef"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5692) },
                     { 3, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5673), false, "Color", new Guid("caa31ed7-3425-40fb-a028-f67a0f8e44ca"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5674) },
                     { 12, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5719), false, "Memory", new Guid("b76903f1-d000-4709-8d1d-9b0375234016"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5720) },
-                    { 2, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5649), false, "ChargingType", new Guid("49f77a62-f690-48e3-b2f8-149d3a6ef73d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5662) }
+                    { 2, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5649), false, "ChargingType", new Guid("49f77a62-f690-48e3-b2f8-149d3a6ef73d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5662) },
+                    { 1, new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5649), false, "Capacity", new Guid("49577a62-f690-48e3-b2f8-149d3a6ef83d"), new DateTime(2020, 7, 25, 8, 33, 33, 452, DateTimeKind.Utc).AddTicks(5662) }
                 });
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DeleteData(
+                table: "AttributeNames",
+                keyColumn: "Id",
+                keyValue: 1);
+
             migrationBuilder.DeleteData(
                 table: "AttributeNames",
                 keyColumn: "Id",

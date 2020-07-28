@@ -7,6 +7,7 @@ namespace Service.DataAccess.Model
     public class AttributeValue : BaseModel
     {
         public int AttributeNameId { get; set; }
+
         public AttributeName AttributeName { get; set; }
 
         public string Value { get; set; }

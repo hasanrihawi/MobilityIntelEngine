@@ -6,13 +6,22 @@ namespace Service.DataAccess.Model
 {
     public class Edition : BaseModel
     {
+        public Product Product { get; set; }
+
+        public int ProductId { get; set; }
+
         public string Name { get; set; }
 
         public double Open { get; set; }
+
         public double Close { get; set; }
+
         public double Highest { get; set; }
+
         public double Lowest { get; set; }
+
         public double CurrentAverage { get; set; }
+
         public double Ratio { get; set; }
 
         public List<EditionAttribute> Attribute { get; set; }

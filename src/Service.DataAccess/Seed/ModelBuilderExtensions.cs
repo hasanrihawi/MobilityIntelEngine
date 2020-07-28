@@ -13,7 +13,9 @@ namespace Service.DataAccess.Seed
         {
             modelBuilder.Entity<Brand>().HasData(SeedData.Brands);
             modelBuilder.Entity<AttributeName>().HasData(SeedData.AttributeNames);
-
+            modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);
+            modelBuilder.Entity<Category>().HasData(SeedData.Categories);
+            modelBuilder.Entity<CategoryAttribute>().HasData(SeedData.CategoryAttributes);
         }
     }
 }
