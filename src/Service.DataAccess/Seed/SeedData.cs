@@ -229,11 +229,59 @@ namespace Service.DataAccess.Seed
 
         internal static readonly CategoryAttribute[] CategoryAttributes =
         {
+            ///Phone
             new CategoryAttribute() {Id=1, CategoryId = 1,ReferenceId =  new Guid("032604df-0556-4a54-83e2-cdbd3e70abea"),   AttributeNameId = 1,IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
-            new CategoryAttribute() {Id=2, CategoryId = 1,ReferenceId =  new Guid("8610f73c-a9c7-45e2-8d26-4e2265bcd848") , AttributeNameId = 13, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=2, CategoryId = 1,ReferenceId =  new Guid("8610f73c-a9c7-45e2-8d26-4e2265bcd848"), AttributeNameId = 13, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=3, CategoryId = 1,ReferenceId =  new Guid("8e8517ad-ca74-4e43-8d6f-d363c288fa0c"),  AttributeNameId = 3,IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=4, CategoryId = 1,ReferenceId =  new Guid("b2a434ad-7746-4413-bffe-3e816064befa"),  AttributeNameId = 9,IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=5, CategoryId = 1,ReferenceId =  new Guid("15df3fae-6d70-42db-8375-82dd40cc52b9"),  AttributeNameId = 22, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Tablet
+            new CategoryAttribute() {Id=6, CategoryId = 2,ReferenceId =  new Guid("15df3fae-2d75-42db-8375-82dd40cc52b9"),  AttributeNameId = 1, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=7, CategoryId = 2,ReferenceId =  new Guid("15df3fae-3d71-42db-8375-82dd40cc52b9"),  AttributeNameId = 14, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=8, CategoryId = 2,ReferenceId =  new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=9, CategoryId = 2,ReferenceId =  new Guid("15df3fae-5d73-42db-8375-82dd40cc52b9"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=10, CategoryId = 2,ReferenceId =  new Guid("25df3fae-5d76-42db-8375-82dd40cc52b9"),  AttributeNameId = 22, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Smart Watch
+            new CategoryAttribute() {Id=11, CategoryId = 3,ReferenceId =  new Guid("7592d657-6c30-4c84-968e-d4cf35d3e9f9"),  AttributeNameId = 1, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=12, CategoryId = 3,ReferenceId =  new Guid("46b9e41b-0fb1-4f3a-a5e2-c6c8cd975043"),  AttributeNameId = 14, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=13, CategoryId = 3,ReferenceId =  new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=14, CategoryId = 3,ReferenceId =  new Guid("7dc3919a-a887-40af-ba04-c58785ff0dff"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=15, CategoryId = 3,ReferenceId =  new Guid("7fbf4e9b-00a0-40f5-8eec-497cfc41b6ae"),  AttributeNameId = 20, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=16, CategoryId = 3,ReferenceId =  new Guid("6330eb1a-1e86-465e-9bd7-623f1dd08be2"),  AttributeNameId = 8, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Gaming Console
+            new CategoryAttribute() {Id=17, CategoryId = 4, ReferenceId =  new Guid("caa3b4f6-322b-4019-a2f8-03498be48342"),  AttributeNameId = 1, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=18, CategoryId = 4, ReferenceId =  new Guid("23af5bed-82fb-497a-9df4-817547e7e4a5"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=19, CategoryId = 4, ReferenceId =  new Guid("353b86a1-7d37-4571-905a-0e3ea0ba44ef"),  AttributeNameId = 6, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=20, CategoryId = 4, ReferenceId =  new Guid("b34c97d3-905b-4bfb-a5be-9391b64d8b8c"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Laptop													
+            new CategoryAttribute() {Id=21, CategoryId = 5, ReferenceId =  new Guid("c728d940-a93b-492c-915e-d3e45b95365f"),  AttributeNameId = 5, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=22, CategoryId = 5, ReferenceId =  new Guid("acce1287-d483-4950-83bf-a6abd5d25ec7"),  AttributeNameId = 7, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=23, CategoryId = 5, ReferenceId =  new Guid("0991b01f-b6d4-4d4b-be8b-c93be87717d7"),  AttributeNameId = 24, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=24, CategoryId = 5, ReferenceId =  new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=25, CategoryId = 5, ReferenceId =  new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=26, CategoryId = 5, ReferenceId =  new Guid("e4ee507d-2e95-4128-82bc-8f1ef73d7e1f"),  AttributeNameId = 19, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=27, CategoryId = 5, ReferenceId =  new Guid("705c3868-61e0-4261-ab8f-73dcd8ca26c2"),  AttributeNameId = 12, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=28, CategoryId = 5, ReferenceId =  new Guid("49aeb52a-fb2c-4d1a-a9e4-556dca56afcf"),  AttributeNameId = 10, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=29, CategoryId = 5, ReferenceId =  new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),  AttributeNameId = 23, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=30, CategoryId = 5, ReferenceId =  new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),  AttributeNameId = 15, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Television
+            new CategoryAttribute() {Id=31, CategoryId = 6, ReferenceId =  new Guid("8e00afcf-0c00-4a14-839d-b1efbf57ec24"),  AttributeNameId = 21, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=33, CategoryId = 6, ReferenceId =  new Guid("582f2a63-0861-4abc-89b2-ccfb38c2df8f"),  AttributeNameId = 17, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=34, CategoryId = 6, ReferenceId =  new Guid("c3b72b43-a084-4c2c-9be2-df87b7709247"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=35, CategoryId = 6, ReferenceId =  new Guid("635781d8-39b8-4802-82dc-4cfc28cebeaf"),  AttributeNameId = 25, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Headphones
+            new CategoryAttribute() {Id=36, CategoryId = 8, ReferenceId =  new Guid("6588e2a1-ce29-45fa-9488-48f6cf58614d"),  AttributeNameId = 4, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=37, CategoryId = 8, ReferenceId =  new Guid("47520495-6e9b-4a72-b485-13fbd92be57a"),  AttributeNameId = 2, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=38, CategoryId = 8, ReferenceId =  new Guid("9b181b2a-6b3e-4227-b720-8aa625e77a4f"),  AttributeNameId = 11, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=39, CategoryId = 8, ReferenceId =  new Guid("871105a0-d0b0-4d3e-9b2c-102a804ed33a"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            ///TV Box
+            new CategoryAttribute() {Id=40, CategoryId = 7, ReferenceId =  new Guid("6700867e-d3b7-4db7-815f-44d5489ede3f"),  AttributeNameId = 16, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=41, CategoryId = 7, ReferenceId =  new Guid("c5c17cb3-ba28-4f21-a509-eb56023c9fd9"),  AttributeNameId = 18, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=42, CategoryId = 7, ReferenceId =  new Guid("cc7b65bb-df23-4159-9b12-1b3cd0852346"),  AttributeNameId = 17, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=43, CategoryId = 7, ReferenceId =  new Guid("4f2844db-ce0d-4b05-8d4a-e2876bd9a251"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            ///Speaker
+            new CategoryAttribute() {Id=44, CategoryId = 9, ReferenceId =  new Guid("450ecadc-ba1e-4970-8ce4-265793b2dd8c"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=45, CategoryId = 9, ReferenceId =  new Guid("f71db21d-ae8f-4fe8-a905-6eb64da29e65"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
         };
 
     }
