@@ -23,7 +23,7 @@ namespace com.API.Controllers
         [HttpGet]
         public async Task<ActionResult<SearchResult<CategoryForReturn>>> Get()
         {
-            return await categoriesService.GetAll<CategoryForReturn>();
+            return await categoriesService.Find<CategoryForReturn>();
         }
 
         // GET api/Categories/5

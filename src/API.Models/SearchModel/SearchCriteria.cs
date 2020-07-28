@@ -1,6 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
-using System.Text;
 
 namespace com.API.Models
 {
@@ -10,12 +9,19 @@ namespace com.API.Models
         {
             Take = 20;
             Skip = 0;
+            AttributeCriteria = new List<AttributeCriteria>();
         }
 
         public int Take { get; set; }
         public int Skip { get; set; }
         public string BrandName { get; set; }
         public string CategoryName { get; set; }
-        public string Capacity { get; set; }
+        public List<AttributeCriteria> AttributeCriteria { get; set; }
+    }
+
+    public class AttributeCriteria
+    {
+        public string AttributeKey { get; set; }
+        public List<string> AttributeValues { get; set; }
     }
 }

@@ -1,17 +1,33 @@
-﻿using com.API.Models;
+﻿using AutoMapper;
+using com.API.Models;
 using com.Service.Interfaces;
+using com.Shared.Core;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class ProductsService : IProductsService
+    public class ProductsService : BaseService<Brand>, IProductsService
     {
-        public Task<List<ProductForReturn>> Search(SearchCriteria searchCriteria)
+        public ProductsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+            : base(currentRequestData, unitOfWork, mapper)
         {
-            throw new NotImplementedException();
+
         }
+
+        public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            var spec = new SearchCriteriaSpec<Brand>();
+            //if (searchCriteria?.AttributeCriteria != null)
+            //    spec.And(x => x.Name == searchCriteria.BrandName);
+
+            var result = await unitOfWork.Repository<Brand>().SearchAsync(spec);
+            return mapper.Map<SearchResult<TReturn>>(result);
+        }
+
     }
+
 }

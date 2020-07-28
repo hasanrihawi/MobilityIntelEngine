@@ -23,7 +23,7 @@ namespace com.API.Controllers
         [HttpGet]
         public async Task<ActionResult<SearchResult<BrandForReturn>>> Get()
         {
-            return await brandsService.GetAll<BrandForReturn>();
+            return await brandsService.Find<BrandForReturn>();
         }
 
         // GET api/Brands/5

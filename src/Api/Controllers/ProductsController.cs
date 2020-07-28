@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models;
-using com.Service;
 using com.Service.Interfaces;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
@@ -18,33 +15,27 @@ namespace com.API.Controllers
     [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class ProductsController : ControllerBase
     {
-        private readonly ProductsService productsService;
+        private readonly IProductsService productsService;
 
-        public ProductsController(ProductsService productsService)
+        public ProductsController(IProductsService productsService)
         {
             this.productsService = productsService;
         }
 
         // GET: api/Products
-        [HttpGet]
-        public IEnumerable<string> Get()
+        [HttpPost]
+        public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria)
         {
-            return new string[] { "value1", "value2" };
+            return await productsService.Find<ProductForReturn>(searchCriteria);
         }
 
         // GET api/Products/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        [HttpGet("{referenceId}")]
+        public async Task<ActionResult<ProductForReturn>> GetByReferenceId(Guid referenceId)
         {
-            return "value";
+            return await productsService.GetByReferenceId<ProductForReturn>(referenceId);
         }
 
-        // GET api/Products/Search
-        [HttpGet("{searchCriteria}")]
-        public async Task<ActionResult<List<ProductForReturn>>> Search([FromQuery] SearchCriteria searchCriteria)
-        {
-            return await productsService.Search(searchCriteria);
-        }
 
 
     }
