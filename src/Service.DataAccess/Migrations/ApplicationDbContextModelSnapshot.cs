@@ -1870,6 +1870,435 @@ namespace Service.DataAccess.Migrations
                             IsEditionAttribute = false,
                             ReferenceId = new Guid("15df3fae-6d70-42db-8375-82dd40cc52b9"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AttributeNameId = 1,
+                            CategoryId = 2,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("15df3fae-2d75-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AttributeNameId = 14,
+                            CategoryId = 2,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("15df3fae-3d71-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AttributeNameId = 3,
+                            CategoryId = 2,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AttributeNameId = 9,
+                            CategoryId = 2,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("15df3fae-5d73-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AttributeNameId = 22,
+                            CategoryId = 2,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("25df3fae-5d76-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AttributeNameId = 1,
+                            CategoryId = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("7592d657-6c30-4c84-968e-d4cf35d3e9f9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AttributeNameId = 14,
+                            CategoryId = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("46b9e41b-0fb1-4f3a-a5e2-c6c8cd975043"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AttributeNameId = 3,
+                            CategoryId = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AttributeNameId = 9,
+                            CategoryId = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("7dc3919a-a887-40af-ba04-c58785ff0dff"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AttributeNameId = 20,
+                            CategoryId = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("7fbf4e9b-00a0-40f5-8eec-497cfc41b6ae"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AttributeNameId = 8,
+                            CategoryId = 3,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("6330eb1a-1e86-465e-9bd7-623f1dd08be2"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 17,
+                            AttributeNameId = 1,
+                            CategoryId = 4,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("caa3b4f6-322b-4019-a2f8-03498be48342"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 18,
+                            AttributeNameId = 3,
+                            CategoryId = 4,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("23af5bed-82fb-497a-9df4-817547e7e4a5"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 19,
+                            AttributeNameId = 6,
+                            CategoryId = 4,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("353b86a1-7d37-4571-905a-0e3ea0ba44ef"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 20,
+                            AttributeNameId = 9,
+                            CategoryId = 4,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("b34c97d3-905b-4bfb-a5be-9391b64d8b8c"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 21,
+                            AttributeNameId = 5,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("c728d940-a93b-492c-915e-d3e45b95365f"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 22,
+                            AttributeNameId = 7,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("acce1287-d483-4950-83bf-a6abd5d25ec7"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 23,
+                            AttributeNameId = 24,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("0991b01f-b6d4-4d4b-be8b-c93be87717d7"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 24,
+                            AttributeNameId = 3,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 25,
+                            AttributeNameId = 9,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 26,
+                            AttributeNameId = 19,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("e4ee507d-2e95-4128-82bc-8f1ef73d7e1f"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 27,
+                            AttributeNameId = 12,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("705c3868-61e0-4261-ab8f-73dcd8ca26c2"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 28,
+                            AttributeNameId = 10,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("49aeb52a-fb2c-4d1a-a9e4-556dca56afcf"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 29,
+                            AttributeNameId = 23,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 30,
+                            AttributeNameId = 15,
+                            CategoryId = 5,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 31,
+                            AttributeNameId = 21,
+                            CategoryId = 6,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("8e00afcf-0c00-4a14-839d-b1efbf57ec24"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 33,
+                            AttributeNameId = 17,
+                            CategoryId = 6,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("582f2a63-0861-4abc-89b2-ccfb38c2df8f"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 34,
+                            AttributeNameId = 9,
+                            CategoryId = 6,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("c3b72b43-a084-4c2c-9be2-df87b7709247"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 35,
+                            AttributeNameId = 25,
+                            CategoryId = 6,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("635781d8-39b8-4802-82dc-4cfc28cebeaf"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 36,
+                            AttributeNameId = 4,
+                            CategoryId = 8,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("6588e2a1-ce29-45fa-9488-48f6cf58614d"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 37,
+                            AttributeNameId = 2,
+                            CategoryId = 8,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("47520495-6e9b-4a72-b485-13fbd92be57a"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 38,
+                            AttributeNameId = 11,
+                            CategoryId = 8,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("9b181b2a-6b3e-4227-b720-8aa625e77a4f"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 39,
+                            AttributeNameId = 9,
+                            CategoryId = 8,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("871105a0-d0b0-4d3e-9b2c-102a804ed33a"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 40,
+                            AttributeNameId = 16,
+                            CategoryId = 7,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("6700867e-d3b7-4db7-815f-44d5489ede3f"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 41,
+                            AttributeNameId = 18,
+                            CategoryId = 7,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("c5c17cb3-ba28-4f21-a509-eb56023c9fd9"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 42,
+                            AttributeNameId = 17,
+                            CategoryId = 7,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = true,
+                            ReferenceId = new Guid("cc7b65bb-df23-4159-9b12-1b3cd0852346"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 43,
+                            AttributeNameId = 9,
+                            CategoryId = 7,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("4f2844db-ce0d-4b05-8d4a-e2876bd9a251"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 44,
+                            AttributeNameId = 3,
+                            CategoryId = 9,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("450ecadc-ba1e-4970-8ce4-265793b2dd8c"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 45,
+                            AttributeNameId = 9,
+                            CategoryId = 9,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsEditionAttribute = false,
+                            ReferenceId = new Guid("f71db21d-ae8f-4fe8-a905-6eb64da29e65"),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 
