@@ -57,8 +57,8 @@ namespace Service.DataAccess.Repository
             modelBuilder.Entity<Link>().HasAlternateKey(c => c.ReferenceId);
 
 
-            //modelBuilder.Entity<AttributeValue>().HasAlternateKey(c => c.ReferenceId);
-            //modelBuilder.Entity<CategoryAttribute>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<AttributeValue>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<CategoryAttribute>().HasAlternateKey(c => c.ReferenceId);
 
 
 

@@ -114,8 +114,8 @@ namespace Service.DataAccess.Seed
             new AttributeValue() { Id = 45, AttributeNameId = 7, ReferenceId = Guid.Parse("1040ed9a-6579-8187-428c-42dbf4bfe53c"), Value = AttributeValueConsts.Gen_3,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 46, AttributeNameId = 7, ReferenceId = Guid.Parse("ec57b816-c930-ac85-84c9-56dcb7d4a863"), Value = AttributeValueConsts.Gen_4,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 47, AttributeNameId = 7, ReferenceId = Guid.Parse("fc2abc1f-181f-4732-9464-409a838c6b3a"), Value = AttributeValueConsts.Gen_5,CreateDate=dateTime,UpdateDate=dateTime },
-            new AttributeValue() { Id = 48, AttributeNameId = 7, ReferenceId = Guid.Parse("fd30b229-4c85-24f0-3070-2085469c7b20"), Value = AttributeValueConsts.Gen_6,CreateDate=dateTime,UpdateDate=dateTime },
-            new AttributeValue() { Id = 49, AttributeNameId = 7, ReferenceId = Guid.Parse("3821e18f-9f26-3c7f-78bf-b36502ef3e48"), Value = AttributeValueConsts.Gen_7,CreateDate=dateTime,UpdateDate=dateTime },
+            new AttributeValue() { Id = 48, AttributeNameId = 7, ReferenceId = Guid.Parse("519ff6e7-879d-4840-844b-9d128067cf22"), Value = AttributeValueConsts.Gen_6,CreateDate=dateTime,UpdateDate=dateTime },
+            new AttributeValue() { Id = 49, AttributeNameId = 7, ReferenceId = Guid.Parse("fd4b9258-6377-48f9-beb9-c687efb7760c"), Value = AttributeValueConsts.Gen_7,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 50, AttributeNameId = 7, ReferenceId = Guid.Parse("cde17510-6c59-5bf6-e97c-9fedbeaf01fc"), Value = AttributeValueConsts.Gen_9,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 51, AttributeNameId = 7, ReferenceId = Guid.Parse("1e7819d1-9294-4362-a0fa-713d7d49864a"), Value = AttributeValueConsts.Gen_10,CreateDate=dateTime,UpdateDate=dateTime },
 
@@ -167,7 +167,7 @@ namespace Service.DataAccess.Seed
             new AttributeValue() { Id = 85, AttributeNameId = 17, ReferenceId = Guid.Parse("ffc94c7e-d6db-45f6-abb0-45ab1716c8fa"), Value = AttributeValueConsts.Resolution_4K,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 86, AttributeNameId = 17, ReferenceId = Guid.Parse("58950857-dacc-49bb-abe2-19d3c423fc85"), Value = AttributeValueConsts.Resolution_8K,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 87, AttributeNameId = 17, ReferenceId = Guid.Parse("00a91bea-54fe-4fe1-b75e-e7fa9de303f9"), Value = AttributeValueConsts.Resolution_FULLHD,CreateDate=dateTime,UpdateDate=dateTime },
-            new AttributeValue() { Id = 88, AttributeNameId = 17, ReferenceId = Guid.Parse("2b3646f7-833c-42ce-80f5-5d11c60c9be5"), Value = AttributeValueConsts.Resolution_HD,CreateDate=dateTime,UpdateDate=dateTime },
+            new AttributeValue() { Id = 88, AttributeNameId = 17, ReferenceId = Guid.Parse("3f4bb912-1de5-49fa-ab60-037c8e22f761"), Value = AttributeValueConsts.Resolution_HD,CreateDate=dateTime,UpdateDate=dateTime },
 
             new AttributeValue() { Id = 90, AttributeNameId = 19, ReferenceId = Guid.Parse("2b3646f7-833c-42ce-80f5-5d11c60c9be5"), Value = AttributeValueConsts.LaptopScreen_11GB,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 91, AttributeNameId = 19, ReferenceId = Guid.Parse("d2dd5d40-cc19-413f-b28b-970be9c05631"), Value = AttributeValueConsts.LaptopScreen_13GB,CreateDate=dateTime,UpdateDate=dateTime },
@@ -183,7 +183,7 @@ namespace Service.DataAccess.Seed
 
             new AttributeValue() { Id = 99, AttributeNameId = 22, ReferenceId = Guid.Parse("56bc3832-e759-4083-b0a3-39c77a8bb4ef"), Value = AttributeValueConsts.Smart_Smart,CreateDate=dateTime,UpdateDate=dateTime },
 
-            new AttributeValue() { Id = 100, AttributeNameId = 23, ReferenceId = Guid.Parse("91774407-46ce-4bc9-80aa-515b7c5b7740"), Value = AttributeValueConsts.TouchScreen_TouchScreen,CreateDate=dateTime,UpdateDate=dateTime },
+            new AttributeValue() { Id = 100, AttributeNameId = 23, ReferenceId = Guid.Parse("70f81946-7633-4d4a-bec6-b2e378aabceb"), Value = AttributeValueConsts.TouchScreen_TouchScreen,CreateDate=dateTime,UpdateDate=dateTime },
 
             new AttributeValue() { Id = 101, AttributeNameId = 24, ReferenceId = Guid.Parse("91774407-46ce-4bc9-80aa-515b7c5b7740"), Value = AttributeValueConsts.HDD_128GBSSD,CreateDate=dateTime,UpdateDate=dateTime },
             new AttributeValue() { Id = 102, AttributeNameId = 24, ReferenceId = Guid.Parse("1be6565b-e5b3-4a9f-9ded-4daaf3117b5c"), Value = AttributeValueConsts.HDD_1TBSATA,CreateDate=dateTime,UpdateDate=dateTime },
@@ -238,7 +238,7 @@ namespace Service.DataAccess.Seed
             ///Tablet
             new CategoryAttribute() {Id=6, CategoryId = 2,ReferenceId =  new Guid("15df3fae-2d75-42db-8375-82dd40cc52b9"),  AttributeNameId = 1, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=7, CategoryId = 2,ReferenceId =  new Guid("15df3fae-3d71-42db-8375-82dd40cc52b9"),  AttributeNameId = 14, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
-            new CategoryAttribute() {Id=8, CategoryId = 2,ReferenceId =  new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=8, CategoryId = 2,ReferenceId =  new Guid("4d16526a-f5bb-4c2a-af63-1b47b09e499e"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=9, CategoryId = 2,ReferenceId =  new Guid("15df3fae-5d73-42db-8375-82dd40cc52b9"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=10, CategoryId = 2,ReferenceId =  new Guid("25df3fae-5d76-42db-8375-82dd40cc52b9"),  AttributeNameId = 22, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             ///Smart Watch
@@ -258,11 +258,11 @@ namespace Service.DataAccess.Seed
             new CategoryAttribute() {Id=22, CategoryId = 5, ReferenceId =  new Guid("acce1287-d483-4950-83bf-a6abd5d25ec7"),  AttributeNameId = 7, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=23, CategoryId = 5, ReferenceId =  new Guid("0991b01f-b6d4-4d4b-be8b-c93be87717d7"),  AttributeNameId = 24, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=24, CategoryId = 5, ReferenceId =  new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),  AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
-            new CategoryAttribute() {Id=25, CategoryId = 5, ReferenceId =  new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=25, CategoryId = 5, ReferenceId =  new Guid("a071e656-bca3-4e1a-b662-f686362b127f"),  AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=26, CategoryId = 5, ReferenceId =  new Guid("e4ee507d-2e95-4128-82bc-8f1ef73d7e1f"),  AttributeNameId = 19, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=27, CategoryId = 5, ReferenceId =  new Guid("705c3868-61e0-4261-ab8f-73dcd8ca26c2"),  AttributeNameId = 12, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=28, CategoryId = 5, ReferenceId =  new Guid("49aeb52a-fb2c-4d1a-a9e4-556dca56afcf"),  AttributeNameId = 10, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
-            new CategoryAttribute() {Id=29, CategoryId = 5, ReferenceId =  new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),  AttributeNameId = 23, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
+            new CategoryAttribute() {Id=29, CategoryId = 5, ReferenceId =  new Guid("30975c13-70e8-4786-bc82-2b1021ba9442"),  AttributeNameId = 23, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=30, CategoryId = 5, ReferenceId =  new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),  AttributeNameId = 15, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             ///Television
             new CategoryAttribute() {Id=31, CategoryId = 6, ReferenceId =  new Guid("8e00afcf-0c00-4a14-839d-b1efbf57ec24"),  AttributeNameId = 21, IsEditionAttribute = true, CreateDate = dateTime, UpdateDate = dateTime },
