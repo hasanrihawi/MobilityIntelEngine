@@ -21,10 +21,14 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Brand>();
             if (searchCriteria?.BrandName != null)
-                spec.And(x => x.Name == searchCriteria.BrandName);
+                spec.AddCriteria(x => x.Name == searchCriteria.BrandName);
 
             var result = await unitOfWork.Repository<Brand>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
+
+
+
+
     }
 }

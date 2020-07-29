@@ -10,11 +10,9 @@ namespace Service.DataAccess.Specifications
 {
     public class SearchCriteriaSpec<T> : BaseSpecification<T> where T : BaseModel
     {
-        public SearchCriteriaSpec() : base() { }
+        public SearchCriteriaSpec(bool includeDeletedRows = false) : base(includeDeletedRows) { }
 
-        public SearchCriteriaSpec(Expression<Func<T, bool>> criteria) : base(criteria) { }
-
-        public void And(Expression<Func<T, bool>> newCriteria)
+        public void AddCriteria(Expression<Func<T, bool>> newCriteria)
         {
             if (Criteria == null)
                 Criteria = newCriteria;
@@ -22,7 +20,7 @@ namespace Service.DataAccess.Specifications
                 Criteria = Criteria.And(newCriteria);
         }
 
-        public void Or(Expression<Func<T, bool>> newCriteria)
+        public void OrCriteria(Expression<Func<T, bool>> newCriteria)
         {
             Criteria = Criteria.Or(newCriteria);
         }

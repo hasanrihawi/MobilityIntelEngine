@@ -11,5 +11,6 @@ namespace com.Service.Interfaces
         public Task<TReturn> Add<TReturn, TInput>(TInput obj);
         public Task<TReturn> Update<TReturn>(TReturn obj);
         public Task Delete(Guid id);
+        public Task MarkAsDeletedAsync(Guid referenceId);
     }
 }

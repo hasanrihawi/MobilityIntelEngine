@@ -12,6 +12,7 @@ namespace Service.DataAccess.Model
         public Provider Provider { get; set; }
         public int ProviderId { get; set; }
 
+        public bool IsActive { get; set; }
         public string URL { get; set; }
     }
 }

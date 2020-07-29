@@ -40,6 +40,8 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("ReferenceId");
+
                     b.ToTable("AttributeNames");
 
                     b.HasData(
@@ -295,6 +297,8 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
 
                     b.HasIndex("AttributeNameId");
 
@@ -777,7 +781,7 @@ namespace Service.DataAccess.Migrations
                             AttributeNameId = 7,
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
-                            ReferenceId = new Guid("fd30b229-4c85-24f0-3070-2085469c7b20"),
+                            ReferenceId = new Guid("519ff6e7-879d-4840-844b-9d128067cf22"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             Value = "6th"
                         },
@@ -787,7 +791,7 @@ namespace Service.DataAccess.Migrations
                             AttributeNameId = 7,
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
-                            ReferenceId = new Guid("3821e18f-9f26-3c7f-78bf-b36502ef3e48"),
+                            ReferenceId = new Guid("fd4b9258-6377-48f9-beb9-c687efb7760c"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             Value = "7th"
                         },
@@ -1177,7 +1181,7 @@ namespace Service.DataAccess.Migrations
                             AttributeNameId = 17,
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
-                            ReferenceId = new Guid("2b3646f7-833c-42ce-80f5-5d11c60c9be5"),
+                            ReferenceId = new Guid("3f4bb912-1de5-49fa-ab60-037c8e22f761"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             Value = "HD"
                         },
@@ -1287,7 +1291,7 @@ namespace Service.DataAccess.Migrations
                             AttributeNameId = 23,
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
-                            ReferenceId = new Guid("91774407-46ce-4bc9-80aa-515b7c5b7740"),
+                            ReferenceId = new Guid("70f81946-7633-4d4a-bec6-b2e378aabceb"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             Value = "TouchScreen"
                         },
@@ -1547,7 +1551,7 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
@@ -1556,6 +1560,12 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("ReferenceId")
+                        .IsUnique();
 
                     b.ToTable("Brands");
 
@@ -1684,7 +1694,7 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
@@ -1693,6 +1703,10 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Name");
+
+                    b.HasAlternateKey("ReferenceId");
 
                     b.ToTable("Categories");
 
@@ -1809,6 +1823,8 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("ReferenceId");
+
                     b.HasIndex("AttributeNameId");
 
                     b.HasIndex("CategoryId");
@@ -1901,7 +1917,7 @@ namespace Service.DataAccess.Migrations
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
-                            ReferenceId = new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"),
+                            ReferenceId = new Guid("4d16526a-f5bb-4c2a-af63-1b47b09e499e"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
@@ -2088,7 +2104,7 @@ namespace Service.DataAccess.Migrations
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
-                            ReferenceId = new Guid("7a136313-5ae1-4d60-872d-600fa7250045"),
+                            ReferenceId = new Guid("a071e656-bca3-4e1a-b662-f686362b127f"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
@@ -2132,7 +2148,7 @@ namespace Service.DataAccess.Migrations
                             CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
-                            ReferenceId = new Guid("26ea7463-5ec2-407f-abdb-c88fc21ff301"),
+                            ReferenceId = new Guid("30975c13-70e8-4786-bc82-2b1021ba9442"),
                             UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
@@ -2346,6 +2362,8 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("ReferenceId");
+
                     b.HasIndex("ProductId");
 
                     b.ToTable("Editions");
@@ -2380,6 +2398,8 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("ReferenceId");
+
                     b.HasIndex("AttributeNameId");
 
                     b.HasIndex("AttributeValueId");
@@ -2387,6 +2407,44 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("EditionId");
 
                     b.ToTable("EditionAttribute");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Link", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("ProviderId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SpecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("URL")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("ProviderId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.ToTable("Links");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
@@ -2412,7 +2470,7 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
@@ -2422,11 +2480,61 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("Name");
+
+                    b.HasAlternateKey("ReferenceId");
+
                     b.HasIndex("BrandId");
 
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Provider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("EndText")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsMixedIterations")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("IterationPeriodByMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
+                    b.Property<string>("PriceExpressions")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("StartText")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Name");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.ToTable("Providers");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
@@ -2473,6 +2581,8 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("ReferenceId");
+
                     b.HasIndex("EditionId");
 
                     b.ToTable("Specifications");
@@ -2506,6 +2616,8 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
 
                     b.HasIndex("AttributeNameId");
 
@@ -2566,6 +2678,21 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Edition", null)
                         .WithMany("Attribute")
                         .HasForeignKey("EditionId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Link", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Provider", "Provider")
+                        .WithMany()
+                        .HasForeignKey("ProviderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Specification", "Specification")
+                        .WithMany()
+                        .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>

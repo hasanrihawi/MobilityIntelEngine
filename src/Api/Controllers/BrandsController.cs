@@ -30,6 +30,8 @@ namespace com.API.Controllers
         [HttpGet("{referenceId}")]
         public async Task<ActionResult<BrandForReturn>> GetByReferenceId(Guid referenceId)
         {
+            
+            //await brandsService.MarkAsDeletedAsync<BrandForReturn>(referenceId);
             return await brandsService.GetByReferenceId<BrandForReturn>(referenceId);
         }
 

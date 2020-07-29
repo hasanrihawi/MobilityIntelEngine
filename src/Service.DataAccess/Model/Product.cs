@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Service.DataAccess.Model
@@ -15,6 +16,7 @@ namespace Service.DataAccess.Model
 
         public Brand Brand { get; set; }
 
+        [Index(IsUnique = true)]
         [Required]
         public string Name { get; set; }
 

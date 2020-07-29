@@ -10,11 +10,12 @@ namespace Service.DataAccess.Interfaces
     {
         Task<T> GetByIdAsync(int id);
         Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate);
-        Task<T> GetByReferenceIdAsync(Guid referenceId);
+        Task<T> GetByReferenceIdAsync(Guid referenceId, bool eager = true);
         Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null);
         Task<T> AddAsync(T entity);
         Task<T> UpdateAsync(T entity);
         Task DeleteAsync(T entity);
+        Task MarkAsDeletedAsync(Guid referenceId);
         Task DeleteByReferenceIdAsync(Guid referenceId);
     }
 }

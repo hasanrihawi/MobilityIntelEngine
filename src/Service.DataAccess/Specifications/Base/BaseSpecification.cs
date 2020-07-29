@@ -14,9 +14,10 @@ namespace Service.DataAccess.Specifications
             Criteria = criteria;
         }
 
-        protected BaseSpecification()
+        protected BaseSpecification(bool includeDeletedRows)
         {
-
+            if (!includeDeletedRows)
+                Criteria = c => c.IsDeleted == false;
         }
         public Expression<Func<T, bool>> Criteria { get; protected set; }
         public List<Expression<Func<T, object>>> Includes { get; } = new List<Expression<Func<T, object>>>();
