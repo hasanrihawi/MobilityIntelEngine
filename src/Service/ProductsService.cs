@@ -33,8 +33,14 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Product>();
-            if (searchCriteria?.AttributeCriteria != null)
+            spec.AddInclude("Brand");
+            spec.AddInclude("Category");
+            if (searchCriteria?.ProductName != null)
                 spec.And(x => x.Name == searchCriteria.ProductName);
+            if (searchCriteria?.BrandName != null)
+                spec.And(x => x.Brand.Name == searchCriteria.BrandName);
+            if (searchCriteria?.CategoryName != null)
+                spec.And(x => x.Category.Name == searchCriteria.CategoryName);
 
             var result = await unitOfWork.Repository<Product>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
