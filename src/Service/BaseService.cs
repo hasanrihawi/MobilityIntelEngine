@@ -56,5 +56,10 @@ namespace com.Service
             return mapper.Map<TReturn>(result);
         }
 
+        public async Task MarkAsDeletedAsync(Guid referenceId)
+        {
+            await unitOfWork.Repository<TEntity>().MarkAsDeletedAsync(referenceId);
+        }
+
     }
 }

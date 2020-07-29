@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 namespace Service.DataAccess.Repository
 {
     public class AppRepository<T> : IBaseRepository<T>
-                          where T : BaseModel
+                          where T : BaseModel, new()
     {
         protected readonly DbContext _context;
 
@@ -35,9 +35,17 @@ namespace Service.DataAccess.Repository
             //await _context.SaveChangesAsync();
         }
 
-        public Task<T> GetByReferenceIdAsync(Guid referenceId)
+        public Task<T> GetByReferenceIdAsync(Guid referenceId, bool eager = true)
         {
-            return _context.Set<T>().SingleOrDefaultAsync(e => e.ReferenceId == referenceId);
+            var query = _context.Set<T>().AsQueryable();
+
+            if (eager)
+            {
+                foreach (var property in _context.Model.FindEntityType(typeof(T)).GetNavigations())
+                    query = query.Include(property.Name);
+            }
+
+            return query.SingleOrDefaultAsync(e => e.ReferenceId == referenceId);
         }
 
         public Task<T> GetByIdAsync(int id)
@@ -60,7 +68,7 @@ namespace Service.DataAccess.Repository
             _context.Set<T>().Attach(entity);
             _context.Entry(entity).State = EntityState.Modified;
 
-            await _context.SaveChangesAsync();
+            //await _context.SaveChangesAsync();
             return entity;
         }
 
@@ -73,6 +81,14 @@ namespace Service.DataAccess.Repository
         {
             var itemToDelete = await GetByReferenceIdAsync(referenceId);
             await DeleteAsync(itemToDelete);
+        }
+
+        public async Task MarkAsDeletedAsync(Guid referenceId)
+        {
+            T entity = new T() { ReferenceId = referenceId, IsDeleted = true };
+            _context.Set<T>().Attach(entity);
+
+            _context.Entry(entity).Property(x => x.IsDeleted).IsModified = true;
         }
     }
 }

@@ -34,7 +34,7 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Product>();
             if (searchCriteria?.AttributeCriteria != null)
-                spec.And(x => x.Name == searchCriteria.ProductName);
+                spec.AddCriteria(x => x.Name == searchCriteria.ProductName);
 
             var result = await unitOfWork.Repository<Product>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
