@@ -27,9 +27,41 @@ namespace Service.DataAccess.Repository
 
         public virtual DbSet<Edition> Editions { get; set; }
         public virtual DbSet<Specification> Specifications { get; set; }
+
+        public virtual DbSet<Provider> Providers { get; set; }
+
+        public virtual DbSet<Link> Links { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Brand>().HasIndex(c => c.Name).IsUnique();
+            modelBuilder.Entity<Brand>().HasIndex(c => c.ReferenceId).IsUnique();
+
+            modelBuilder.Entity<Product>().HasAlternateKey(c => c.Name);
+            modelBuilder.Entity<Product>().HasAlternateKey(c => c.ReferenceId);
+
+            modelBuilder.Entity<Category>().HasAlternateKey(c => c.Name);
+            modelBuilder.Entity<Category>().HasAlternateKey(c => c.ReferenceId);
+
+            modelBuilder.Entity<Provider>().HasAlternateKey(c => c.Name);
+            modelBuilder.Entity<Provider>().HasAlternateKey(c => c.ReferenceId);
+
+            modelBuilder.Entity<AttributeName>().HasAlternateKey(c => c.ReferenceId);
+            
+            
+            modelBuilder.Entity<Edition>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<Specification>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<EditionAttribute>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<SpecificationAttribute>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<Link>().HasAlternateKey(c => c.ReferenceId);
+
+
+            //modelBuilder.Entity<AttributeValue>().HasAlternateKey(c => c.ReferenceId);
+            //modelBuilder.Entity<CategoryAttribute>().HasAlternateKey(c => c.ReferenceId);
+
+
+
             modelBuilder.Seed();
         }
 
