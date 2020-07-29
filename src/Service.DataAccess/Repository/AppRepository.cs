@@ -85,9 +85,9 @@ namespace Service.DataAccess.Repository
 
         public async Task MarkAsDeletedAsync(Guid referenceId)
         {
-            T entity = new T() { ReferenceId = referenceId, IsDeleted = true };
+            T entity = await GetByReferenceIdAsync(referenceId, false);
             _context.Set<T>().Attach(entity);
-
+            entity.IsDeleted = true;
             _context.Entry(entity).Property(x => x.IsDeleted).IsModified = true;
         }
     }

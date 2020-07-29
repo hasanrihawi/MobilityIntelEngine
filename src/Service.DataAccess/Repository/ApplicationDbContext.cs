@@ -11,7 +11,10 @@ namespace Service.DataAccess.Repository
     public class ApplicationDbContext : DbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-           : base(options) { }
+           : base(options) { 
+        
+            
+        }
 
         public virtual DbSet<Brand> Brands { get; set; }
 

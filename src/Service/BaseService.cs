@@ -59,6 +59,7 @@ namespace com.Service
         public async Task MarkAsDeletedAsync(Guid referenceId)
         {
             await unitOfWork.Repository<TEntity>().MarkAsDeletedAsync(referenceId);
+            await unitOfWork.CompleteAsync();
         }
 
     }
