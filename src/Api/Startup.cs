@@ -27,6 +27,8 @@ using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using AutoMapper;
 using com.Service.Mapping;
+using System.Collections.Generic;
+using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace com.API
 {
@@ -65,10 +67,20 @@ namespace com.API
                     options.AllowSynchronousIO = true;
                 });
 
-                services.AddSwaggerGen(c =>
+                services.AddSwaggerGen(options =>
                 {
-                    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Experience API", Version = "v1" });
-                    c.EnableAnnotations();
+                    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Experience API", Version = "v1" });
+                    options.EnableAnnotations();
+
+                    options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        BearerFormat = "JWT",
+                        In = ParameterLocation.Header,
+                        Scheme = "bearer"
+                    });
+                    options.OperationFilter<AuthenticationRequirementsOperationFilter>();
+
                 });
 
                 var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
@@ -153,6 +165,21 @@ namespace com.API
                 endpoints.MapControllers();
             });
 
+        }
+    }
+    public class AuthenticationRequirementsOperationFilter : IOperationFilter
+    {
+        public void Apply(OpenApiOperation operation, OperationFilterContext context)
+        {
+            if (operation.Security == null)
+                operation.Security = new List<OpenApiSecurityRequirement>();
+
+
+            var scheme = new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "bearer" } };
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [scheme] = new List<string>()
+            });
         }
     }
 }

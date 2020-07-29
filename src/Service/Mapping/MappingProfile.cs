@@ -22,6 +22,7 @@ namespace com.Service.Mapping
             CreateMap<Product, ProductForReturn>();
             CreateMap<ProductForAdd, Product>();
             CreateMap<ProductForReturn, Product>();
+            CreateMap<SearchResult<Product>, SearchResult<ProductForReturn>>();
 
 
         }
