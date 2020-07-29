@@ -24,7 +24,7 @@ namespace com.Service
             this.mapper = mapper;
         }
 
-        public async Task<TReturn> Add<TReturn, TInput>(TInput objFoAdd)
+        public virtual async Task<TReturn> Add<TReturn, TInput>(TInput objFoAdd)
         {
             var entity = mapper.Map<TEntity>(objFoAdd);
             var result = await unitOfWork.Repository<TEntity>().AddAsync(entity);

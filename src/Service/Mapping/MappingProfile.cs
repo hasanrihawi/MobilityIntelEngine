@@ -13,6 +13,17 @@ namespace com.Service.Mapping
             CreateMap<BrandForAdd, Brand>();
             CreateMap<BrandForReturn, Brand>();
             CreateMap<SearchResult<Brand>, SearchResult<BrandForReturn>>();
+
+            CreateMap<Category, CategoryForReturn>();
+            CreateMap<CategoryForAdd, Category>();
+            CreateMap<CategoryForReturn, Category>();
+            CreateMap<SearchResult<Category>, SearchResult<CategoryForReturn>>();
+
+            CreateMap<Product, ProductForReturn>();
+            CreateMap<ProductForAdd, Product>();
+            CreateMap<ProductForReturn, Product>();
+
+
         }
     }
 }
