@@ -7,7 +7,7 @@ namespace Service.DataAccess.Model
     public class User
     {
         public int Id { get; set; }
-        public string ReferenceId { get; set; };
+        public string ReferenceId { get; set; }
         public bool IsDeleted { get; set; }
         public DateTime CreateDate { get; set; }
         public int BusinessId { get; set; }

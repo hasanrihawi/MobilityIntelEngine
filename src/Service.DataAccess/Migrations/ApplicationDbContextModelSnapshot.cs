@@ -1680,6 +1680,97 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.BrandDaily", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("BrandId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("BrandId");
+
+                    b.ToTable("BrandDaily");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Business", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<int>("BusinessField")
+                        .HasColumnType("int");
+
+                    b.Property<string>("City")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<int>("OwnershipType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("State")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("SubscriptionExpire")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Website")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<int>("YearEstablish")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Zip")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.ToTable("Businesses");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -2409,6 +2500,129 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("EditionAttribute");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.EditionDaily", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("AveragePrice")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Close")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("EditionId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Highest")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<double>("Lowest")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Ratio")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("EditionId");
+
+                    b.ToTable("EditionDaily");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.EditionHourly", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("AveragePrice")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("EditionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("EditionId");
+
+                    b.ToTable("EditionHourly");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.EditionMonthly", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("AveragePrice")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("EditionId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("EditionId");
+
+                    b.ToTable("EditionMonthly");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Link", b =>
                 {
                     b.Property<int>("Id")
@@ -2417,6 +2631,9 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -2445,6 +2662,45 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("SpecificationId");
 
                     b.ToTable("Links");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.LinkActivity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("LinkId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("ResponseStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("LinkId");
+
+                    b.ToTable("LinkActivities");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
@@ -2537,6 +2793,47 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("Providers");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.RowPrice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("LinkId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SpecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("LinkId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.ToTable("RowPrices");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
                 {
                     b.Property<int>("Id")
@@ -2557,6 +2854,9 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<double>("Highest")
                         .HasColumnType("double");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -2628,11 +2928,195 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("SpecificationAttribute");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationDaily", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("AveragePrice")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Close")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("Highest")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<double>("Lowest")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SpecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.ToTable("SpecificationDaily");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationHourly", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("AveragePrice")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SpecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.ToTable("SpecificationHourly");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationMonthly", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<double>("AveragePrice")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SpecificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TimeFrame")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("SpecificationId");
+
+                    b.ToTable("SpecificationMonthly");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("BusinessId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<bool>("EmailVerified")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("ReferenceId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<bool>("phoneNumberVerified")
+                        .HasColumnType("tinyint(1)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("BusinessId");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.AttributeName", "AttributeName")
                         .WithMany("AttributeValues")
                         .HasForeignKey("AttributeNameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.BrandDaily", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Brand", "Brand")
+                        .WithMany()
+                        .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -2680,6 +3164,33 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("EditionId");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.EditionDaily", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Edition", "Edition")
+                        .WithMany()
+                        .HasForeignKey("EditionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.EditionHourly", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Edition", "Edition")
+                        .WithMany()
+                        .HasForeignKey("EditionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.EditionMonthly", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Edition", "Edition")
+                        .WithMany()
+                        .HasForeignKey("EditionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Link", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Provider", "Provider")
@@ -2691,6 +3202,15 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Specification", "Specification")
                         .WithMany()
                         .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.LinkActivity", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Link", "Link")
+                        .WithMany()
+                        .HasForeignKey("LinkId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -2708,6 +3228,19 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.RowPrice", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Link", "Link")
+                        .WithMany()
+                        .HasForeignKey("LinkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Specification", "Specification")
+                        .WithMany()
+                        .HasForeignKey("SpecificationId");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
@@ -2734,6 +3267,36 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Specification", null)
                         .WithMany("Attributes")
                         .HasForeignKey("SpecificationId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationDaily", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Specification", "Specification")
+                        .WithMany()
+                        .HasForeignKey("SpecificationId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationHourly", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Specification", "Specification")
+                        .WithMany()
+                        .HasForeignKey("SpecificationId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SpecificationMonthly", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Specification", "Specification")
+                        .WithMany()
+                        .HasForeignKey("SpecificationId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.User", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Business", "Business")
+                        .WithMany()
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
