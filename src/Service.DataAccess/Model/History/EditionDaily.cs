@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Service.DataAccess.Model
+{
+    public class EditionDaily : BaseModel
+    {
+        public int EditionId { get; set; }
+
+        public Edition Edition { get; set; }
+
+        public double AveragePrice { get; set; }
+
+        public double Open { get; set; }
+
+        public double Close { get; set; }
+
+        public double Highest { get; set; }
+
+        public double Lowest { get; set; }
+
+        public double Ratio { get; set; }
+
+        public DateTime TimeFrame { get; set; }
+    }
+}

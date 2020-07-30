@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Service.DataAccess.Model
+{
+    public class LinkActivity : BaseModel
+    {
+        public int LinkId { get; set; }
+        public Link Link { get; set; }
+
+        public LinkActivityStatus Status { get; set; }
+
+        public int ResponseStatus { get; set; }
+
+        public string Description { get; set; }
+    }
+
+
+    public enum LinkActivityStatus
+    {
+        Non = 0,
+        Success = 1,
+        Failed_PriceNotFound = 2,
+        Failed_PageNotFound = 3,
+        Failed_PriceNotMatchRule = 4,
+    }
+}

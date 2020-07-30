@@ -24,6 +24,7 @@ namespace Service.DataAccess.Model
 
         public List<Edition> Editions { get; set; }
 
+
         public override string ToString()
         {
             return this.Name;

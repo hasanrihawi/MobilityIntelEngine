@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Service.DataAccess.Model
+{
+    public class EditionMonthly : BaseModel
+    {
+        public int EditionId { get; set; }
+        public Edition Edition { get; set; }
+
+        public double AveragePrice { get; set; }
+
+        public DateTime TimeFrame { get; set; }
+    }
+}
