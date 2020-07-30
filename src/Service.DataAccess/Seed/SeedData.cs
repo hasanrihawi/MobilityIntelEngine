@@ -8,6 +8,17 @@ namespace Service.DataAccess.Seed
     {
         static DateTime dateTime = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532);
 
+        internal static readonly Business[] Businesses =
+        {
+            new Business() { Id = 1, ReferenceId = Guid.Parse("d4757a77-0127-4303-bab4-8f65141d915c"), Name = "SysBusiness", CreateDate=dateTime, UpdateDate=dateTime,SubscriptionExpire = dateTime.AddYears(10) },
+        };
+
+        internal static readonly User[] Users =
+        {
+            new User() { Id = 1, BusinessId = 1, ReferenceId = "LocalUser", FullName = "SysUser",UserName="SysUser", CreateDate=dateTime, UpdateDate=dateTime },
+        };
+
+
         internal static readonly Brand[] Brands =
         {
             new Brand() { Id = 1, ReferenceId = Guid.Parse("d4737a77-0127-4303-bab4-8f65141d910a"), Name = "Apple", CreateDate=dateTime, UpdateDate=dateTime },

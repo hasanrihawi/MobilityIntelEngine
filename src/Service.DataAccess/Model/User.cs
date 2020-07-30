@@ -10,6 +10,7 @@ namespace Service.DataAccess.Model
         public string ReferenceId { get; set; }
         public bool IsDeleted { get; set; }
         public DateTime CreateDate { get; set; }
+        public DateTime UpdateDate { get; set; }
         public int BusinessId { get; set; }
         public Business Business { get; set; }
         public string FullName { get; set; }

@@ -1738,6 +1738,7 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
                     b.Property<int>("OwnershipType")
@@ -1769,6 +1770,21 @@ namespace Service.DataAccess.Migrations
                     b.HasAlternateKey("ReferenceId");
 
                     b.ToTable("Businesses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BusinessField = 0,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "SysBusiness",
+                            OwnershipType = 0,
+                            ReferenceId = new Guid("d4757a77-0127-4303-bab4-8f65141d915c"),
+                            SubscriptionExpire = new DateTime(2030, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            YearEstablish = 0
+                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Category", b =>
@@ -3088,6 +3104,9 @@ namespace Service.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
+                    b.Property<DateTime>("UpdateDate")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("UserName")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
@@ -3101,6 +3120,21 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("BusinessId");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BusinessId = 1,
+                            CreateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EmailVerified = false,
+                            FullName = "SysUser",
+                            IsDeleted = false,
+                            ReferenceId = "LocalUser",
+                            UpdateDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            UserName = "SysUser",
+                            phoneNumberVerified = false
+                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>

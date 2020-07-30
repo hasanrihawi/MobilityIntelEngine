@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace Service.DataAccess.Model
 {
     public class Business : BaseModel
     {
+        [Required]
         public string Name { get; set; }
         public string Website { get; set; }
         public int YearEstablish { get; set; }
