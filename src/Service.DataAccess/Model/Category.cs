@@ -6,12 +6,13 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Category : BaseModel
+    public class Category : BaseModel, IBaseAudit
     {
         [Index(IsUnique = true)]
         [Required]
         public string Name { get; set; }
-
+        public int CreatedById { get; set; }
+        public User CreatedBy { get; set; }
         public List<CategoryAttribute> CategoryAttributes { get; set; }
         public override string ToString()
         {

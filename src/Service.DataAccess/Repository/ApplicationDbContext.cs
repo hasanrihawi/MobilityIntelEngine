@@ -45,6 +45,7 @@ namespace Service.DataAccess.Repository
         {
             base.OnModelCreating(modelBuilder);
 
+
             modelBuilder.AddinIndex();
             modelBuilder.Seed();
         }

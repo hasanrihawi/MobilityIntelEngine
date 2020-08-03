@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace Service.DataAccess.Seed
@@ -23,8 +24,10 @@ namespace Service.DataAccess.Seed
 
         public static void AddinIndex(this ModelBuilder modelBuilder)
         {
+
             modelBuilder.Entity<Brand>().HasIndex(c => c.Name).IsUnique();
             modelBuilder.Entity<Brand>().HasIndex(c => c.ReferenceId).IsUnique();
+            //modelBuilder.Entity<Brand>().HasOne(c=>c.CreatedBy)
 
             modelBuilder.Entity<Product>().HasAlternateKey(c => c.Name);
             modelBuilder.Entity<Product>().HasAlternateKey(c => c.ReferenceId);

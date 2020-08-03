@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Product : BaseModel
+    public class Product : BaseModel, IBaseAudit
     {
         public int CategoryId { get; set; }
 
@@ -21,6 +21,9 @@ namespace Service.DataAccess.Model
         public string Name { get; set; }
 
         public bool IsActive { get; set; }
+
+        public int CreatedById { get; set; }
+        public User CreatedBy { get; set; }
 
         public List<Edition> Editions { get; set; }
 

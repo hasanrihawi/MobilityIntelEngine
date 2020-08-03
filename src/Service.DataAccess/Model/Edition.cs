@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Edition : BaseModel
+    public class Edition : BaseModel, IBaseAudit
     {
         public Product Product { get; set; }
 
@@ -23,6 +23,9 @@ namespace Service.DataAccess.Model
         public double CurrentAverage { get; set; }
 
         public double Ratio { get; set; }
+
+        public int CreatedById { get; set; }
+        public User CreatedBy { get; set; }
 
         public List<EditionAttribute> Attribute { get; set; }
 

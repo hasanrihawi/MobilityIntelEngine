@@ -22,6 +22,7 @@ namespace Service.DataAccess.Model
         public string Address { get; set; }
         public DateTime SubscriptionExpire { get; set; }
 
+        public List<User> Users { get; set; }
     }
 
 
