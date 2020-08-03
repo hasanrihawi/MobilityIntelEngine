@@ -1,10 +1,17 @@
-﻿using com.Shared.Core.Consts.Attributes;
+﻿using com.Shared.Core;
+using com.Shared.Core.Consts.Attributes;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
 using Service.DataAccess.Seed;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.ModelConfiguration.Conventions;
+using System.Linq;
+using System.Security.Claims;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Service.DataAccess.Repository
 {
@@ -45,12 +52,43 @@ namespace Service.DataAccess.Repository
         {
             base.OnModelCreating(modelBuilder);
 
-
             modelBuilder.AddinIndex();
             modelBuilder.Seed();
         }
 
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
+        {
+            saveChanges();
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
 
-        //public virtual DbSet<Category> Categories { get; set; }
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            saveChanges();
+            return base.SaveChangesAsync(cancellationToken);
+        }
+
+        private void saveChanges()
+        {
+            this.ChangeTracker.DetectChanges();
+            var entities = ChangeTracker.Entries().Where(x => x.Entity is BaseModel && (x.State == EntityState.Added || x.State == EntityState.Modified));
+
+            foreach (var entity in entities)
+            {
+                if (entity.State == EntityState.Added)
+                {
+                    ((BaseModel)entity.Entity).CreateDate = DateTime.UtcNow;
+                    //((BaseModel)entity.Entity).UserCreated = currentUsername;
+                }
+
+                if (entity.State == EntityState.Modified)
+                {
+                    ((BaseModel)entity.Entity).UpdateDate = DateTime.UtcNow;
+                    entity.Property(nameof(BaseModel.CreateDate)).IsModified = false;
+                    //((BaseModel)entity.Entity).UserModified = currentUsername;
+                }
+            }
+        }
+
     }
 }

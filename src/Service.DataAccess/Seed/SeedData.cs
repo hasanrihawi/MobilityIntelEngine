@@ -17,8 +17,7 @@ namespace Service.DataAccess.Seed
         {
             new User() { Id = 1, BusinessId = 1, ReferenceId = Guid.Parse("c4757a78-9137-4303-bab4-8f65141d915c"), FullName = "SysUser", UserName="SysUser", CreateDate=dateTime, UpdateDate=dateTime },
         };
-
-
+        
         internal static readonly Brand[] Brands =
         {
             new Brand() { Id = 1, ReferenceId = Guid.Parse("d4737a77-0127-4303-bab4-8f65141d910a"), Name = "Apple", CreateDate=dateTime, UpdateDate=dateTime , CreatedById = 1},
@@ -237,7 +236,6 @@ namespace Service.DataAccess.Seed
             new Category() { Id = 9, ReferenceId = Guid.Parse("191f05b6-6b6c-4ee8-af0c-a8d4d6c2b6be"), CreatedById = 1, CreateDate = dateTime, UpdateDate = dateTime, Name = "Speaker" },
         };
 
-
         internal static readonly CategoryAttribute[] CategoryAttributes =
         {
             ///Phone
@@ -294,7 +292,6 @@ namespace Service.DataAccess.Seed
             new CategoryAttribute() {Id=44, CategoryId = 9, ReferenceId = new Guid("450ecadc-ba1e-4970-8ce4-265793b2dd8c"), AttributeNameId = 3, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
             new CategoryAttribute() {Id=45, CategoryId = 9, ReferenceId = new Guid("f71db21d-ae8f-4fe8-a905-6eb64da29e65"), AttributeNameId = 9, IsEditionAttribute = false, CreateDate = dateTime, UpdateDate = dateTime },
         };
-
     }
 
 }
