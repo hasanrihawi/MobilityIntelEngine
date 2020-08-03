@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class User
+    public class User : BaseModel
     {
         public int Id { get; set; }
         public string ReferenceId { get; set; }

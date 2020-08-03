@@ -12,7 +12,7 @@ namespace Service.DataAccess.Seed
         public static void Seed(this ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Business>().HasData(SeedData.Businesses);
-            modelBuilder.Entity<User>().HasData(SeedData.Users);
+            //modelBuilder.Entity<User>().HasData(SeedData.Users);
             modelBuilder.Entity<Brand>().HasData(SeedData.Brands);
             modelBuilder.Entity<AttributeName>().HasData(SeedData.AttributeNames);
             modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);

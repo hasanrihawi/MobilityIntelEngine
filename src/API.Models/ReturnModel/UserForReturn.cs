@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace com.API.Models
+{
+    public class UserForReturn
+    {
+        public string ReferenceId { get; set; }
+        public DateTime CreateDate { get; set; }
+        public DateTime UpdateDate { get; set; }
+        public string BusinessName { get; set; }
+        public string FullName { get; set; }
+        public string UserName { get; set; }
+        public string Email { get; set; }
+        public bool EmailVerified { get; set; }
+        public string PhoneNumber { get; set; }
+        public bool phoneNumberVerified { get; set; }
+    }
+}

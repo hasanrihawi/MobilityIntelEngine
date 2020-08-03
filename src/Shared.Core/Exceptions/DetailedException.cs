@@ -5,7 +5,7 @@ namespace com.Shared.Core
 {
     public class DetailedException : Exception
     {
-        public DetailedException(string location, int code, string jsonData, Exception originalException)
+        public DetailedException(string location, int code, string jsonData = null, Exception originalException = null)
         {
             LocationCodePairs = new KeyValuePair<string, int>(location, code);
             JsonData = jsonData;
