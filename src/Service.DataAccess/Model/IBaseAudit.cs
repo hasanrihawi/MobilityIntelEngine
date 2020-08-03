@@ -8,5 +8,8 @@ namespace Service.DataAccess.Model
     {
         public int CreatedById { get; set; }
         public User CreatedBy { get; set; }
+
+
+
     }
 }

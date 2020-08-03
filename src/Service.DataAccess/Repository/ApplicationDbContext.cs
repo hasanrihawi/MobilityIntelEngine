@@ -17,13 +17,24 @@ namespace Service.DataAccess.Repository
 {
     public class ApplicationDbContext : DbContext
     {
+        private readonly ICurrentRequestData currentRequestData;
+
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
            : base(options)
         {
-
+            //_context = context;
 
         }
 
+   //     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentRequestData currentRequestData)
+   //: base(options)
+   //     {
+   //         this.currentRequestData = currentRequestData;
+
+   //     }
+
+
+        #region DbSets
         public virtual DbSet<Brand> Brands { get; set; }
         public virtual DbSet<AttributeName> AttributeNames { get; set; }
         public virtual DbSet<AttributeValue> AttributeValues { get; set; }
@@ -47,7 +58,9 @@ namespace Service.DataAccess.Repository
 
         public virtual DbSet<Business> Businesses { get; set; }
 
-        public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<User> Users { get; set; } 
+        #endregion
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -72,6 +85,7 @@ namespace Service.DataAccess.Repository
         {
             this.ChangeTracker.DetectChanges();
             var entities = ChangeTracker.Entries().Where(x => x.Entity is BaseModel && (x.State == EntityState.Added || x.State == EntityState.Modified));
+            //var username = _context.HttpContext.User?.Identity?.Name;
 
             foreach (var entity in entities)
             {
@@ -88,6 +102,25 @@ namespace Service.DataAccess.Repository
                     //((BaseModel)entity.Entity).UserModified = currentUsername;
                 }
             }
+
+
+
+            entities = ChangeTracker.Entries().Where(x => x.Entity is IBaseAudit && (x.State == EntityState.Added || x.State == EntityState.Modified));
+
+            //foreach (var entity in entities)
+            //{
+            //    if (entity.State == EntityState.Added)
+            //    {
+            //        ((IBaseAudit)entity.Entity).CreatedById = 1;
+
+            //    }
+
+            //    if (entity.State == EntityState.Modified)
+            //    {
+            //        ((IBaseAudit)entity.Entity).UpdateDate = DateTime.UtcNow;
+
+            //    }
+            //}
         }
 
     }
