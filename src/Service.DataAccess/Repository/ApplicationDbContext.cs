@@ -73,20 +73,20 @@ namespace Service.DataAccess.Repository
         private void saveChanges()
         {
             this.ChangeTracker.DetectChanges();
-            var entities = ChangeTracker.Entries().Where(x => x.Entity is BaseModel && (x.State == EntityState.Added || x.State == EntityState.Modified));
+            var entities = ChangeTracker.Entries().Where(x => x.Entity is BaseEntity && (x.State == EntityState.Added || x.State == EntityState.Modified));
 
             foreach (var entity in entities)
             {
                 if (entity.State == EntityState.Added)
                 {
-                    ((BaseModel)entity.Entity).CreatedDate = DateTime.UtcNow;
+                    ((BaseEntity)entity.Entity).CreatedDate = DateTime.UtcNow;
                 }
 
                 if (entity.State == EntityState.Modified)
                 {
-                    ((BaseModel)entity.Entity).UpdatedDate = DateTime.UtcNow;
-                    entity.Property(nameof(BaseModel.CreatedDate)).IsModified = false;
-                    entity.Property(nameof(BaseModel.ReferenceId)).IsModified = false;
+                    ((BaseEntity)entity.Entity).UpdatedDate = DateTime.UtcNow;
+                    entity.Property(nameof(BaseEntity.CreatedDate)).IsModified = false;
+                    entity.Property(nameof(BaseEntity.ReferenceId)).IsModified = false;
                 }
             }
             

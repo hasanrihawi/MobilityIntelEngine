@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Product : BaseModel, IBaseAudit
+    public class Product : BaseEntity, IBaseAudit
     {
         public int CategoryId { get; set; }
 

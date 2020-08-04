@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Edition : BaseModel, IBaseAudit
+    public class Edition : BaseEntity, IBaseAudit
     {
         public Product Product { get; set; }
 

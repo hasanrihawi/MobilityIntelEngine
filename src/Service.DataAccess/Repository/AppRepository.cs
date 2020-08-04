@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 namespace Service.DataAccess.Repository
 {
     public class AppRepository<T> : IBaseRepository<T>
-                          where T : BaseModel, new()
+                          where T : BaseEntity, new()
     {
         protected readonly DbContext _context;
         protected readonly IHttpContextAccessor _accessor;
@@ -25,6 +25,7 @@ namespace Service.DataAccess.Repository
             _accessor = accessor;
             if (accessor.HttpContext.User.Identity.IsAuthenticated)
             {
+                ///we should fetch userid from accessor (token should have it first)
                 currentUser = 1;
             }
         }

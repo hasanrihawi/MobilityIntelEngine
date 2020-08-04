@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Business : BaseModel
+    public class Business : BaseEntity
     {
         [Required]
         public string Name { get; set; }

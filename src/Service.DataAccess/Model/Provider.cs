@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Provider : BaseModel
+    public class Provider : BaseEntity
     {
         [Index(IsUnique = true)]
         public string Name { get; set; }

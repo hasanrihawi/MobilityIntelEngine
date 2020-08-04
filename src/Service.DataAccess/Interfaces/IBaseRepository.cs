@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Service.DataAccess.Interfaces
 {
-    public interface IBaseRepository<T> where T : BaseModel
+    public interface IBaseRepository<T> where T : BaseEntity
     {
         Task<T> GetByIdAsync(int id);
         Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate);

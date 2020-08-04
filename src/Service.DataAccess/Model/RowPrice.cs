@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class RowPrice : BaseModel
+    public class RowPrice : BaseEntity
     {
         public int SecificationId { get; set; }
 

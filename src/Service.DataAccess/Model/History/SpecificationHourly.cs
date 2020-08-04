@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class SpecificationHourly : BaseModel
+    public class SpecificationHourly : BaseEntity
     {
         public int SecificationId { get; set; }
         public Specification Specification { get; set; }

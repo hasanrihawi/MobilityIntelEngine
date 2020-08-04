@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace Service.DataAccess.Specifications
 {
     public class SpecificationEvaluator<TEntity>
-        where TEntity : BaseModel
+        where TEntity : BaseEntity
     {
         public static IQueryable<TEntity> GetQuery(IQueryable<TEntity> inputQuery, ISpecification<TEntity> specification)
         {

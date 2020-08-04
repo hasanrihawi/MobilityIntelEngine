@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class AttributeName : BaseModel, IBaseAudit
+    public class AttributeName : BaseEntity, IBaseAudit
     {
         public string Name { get; set; }
 

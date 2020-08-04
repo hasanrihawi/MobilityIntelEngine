@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Brand : BaseModel, IBaseAudit
+    public class Brand : BaseEntity, IBaseAudit
     {
         [Index(IsUnique = true)]
         [Required]

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class CategoryAttribute : BaseModel
+    public class CategoryAttribute : BaseEntity
     {
         public int CategoryId { get; set; }
 

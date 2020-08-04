@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class User : BaseModel
+    public class User : BaseEntity
     {
         public int? BusinessId { get; set; }
         public Business Business { get; set; }

@@ -26,7 +26,7 @@ namespace Service.DataAccess.Repository
             return _context.SaveChangesAsync();
         }
 
-        public IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseModel
+        public IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseEntity
         {
             if (_repositories == null)
                 _repositories = new Hashtable();

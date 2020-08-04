@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Link : BaseModel, IBaseAudit
+    public class Link : BaseEntity, IBaseAudit
     {
         public Specification Specification { get; set; }
         public int SpecificationId { get; set; }

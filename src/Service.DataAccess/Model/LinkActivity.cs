@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class LinkActivity : BaseModel
+    public class LinkActivity : BaseEntity
     {
         public int LinkId { get; set; }
         public Link Link { get; set; }

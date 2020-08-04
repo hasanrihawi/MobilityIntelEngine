@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class EditionAttribute : BaseModel
+    public class EditionAttribute : BaseEntity
     {
         public AttributeName AttributeName { get; set; }
 
