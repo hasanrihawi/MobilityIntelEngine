@@ -1,4 +1,5 @@
-﻿using Service.DataAccess.Interfaces;
+﻿using Microsoft.AspNetCore.Http;
+using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using System;
 using System.Collections;
@@ -11,11 +12,13 @@ namespace Service.DataAccess.Repository
     public class UnitOfWork : IUnitOfWork
     {
         private readonly ApplicationDbContext _context;
+        private readonly IHttpContextAccessor _accessor;
         private Hashtable _repositories;
 
-        public UnitOfWork(ApplicationDbContext context)
+        public UnitOfWork(ApplicationDbContext context, IHttpContextAccessor accessor)
         {
             _context = context;
+            _accessor = accessor;
         }
 
         public Task<int> CompleteAsync()
@@ -36,7 +39,7 @@ namespace Service.DataAccess.Repository
 
                 var repositoryInstance =
                     Activator.CreateInstance(repositoryType
-                        .MakeGenericType(typeof(TEntity)), _context);
+                        .MakeGenericType(typeof(TEntity)), _context, _accessor);
 
                 _repositories.Add(type, repositoryInstance);
             }

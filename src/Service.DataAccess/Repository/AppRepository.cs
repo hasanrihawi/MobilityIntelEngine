@@ -1,4 +1,5 @@
 ﻿using com.API.Models;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
@@ -16,14 +17,24 @@ namespace Service.DataAccess.Repository
                           where T : BaseModel, new()
     {
         protected readonly DbContext _context;
-
-        public AppRepository(DbContext context)
+        protected readonly IHttpContextAccessor _accessor;
+        protected readonly int currentUser = 1;
+        public AppRepository(DbContext context, IHttpContextAccessor accessor)
         {
             _context = context;
+            _accessor = accessor;
+            if (accessor.HttpContext.User.Identity.IsAuthenticated)
+            {
+                currentUser = 1;
+            }
         }
 
         public async Task<T> AddAsync(T entity)
         {
+            if (entity is IBaseAudit baseAudit)
+            {
+                baseAudit.CreatedById = currentUser;
+            }
             await _context.Set<T>().AddAsync(entity);
             //await _context.SaveChangesAsync();
             return entity;

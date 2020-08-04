@@ -17,23 +17,12 @@ namespace Service.DataAccess.Repository
 {
     public class ApplicationDbContext : DbContext
     {
-        private readonly ICurrentRequestData currentRequestData;
-
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
            : base(options)
         {
-            //_context = context;
-
+           
         }
-
-        //     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentRequestData currentRequestData)
-        //: base(options)
-        //     {
-        //         this.currentRequestData = currentRequestData;
-
-        //     }
-
-
+                
         #region DbSets
         public virtual DbSet<Brand> Brands { get; set; }
         public virtual DbSet<AttributeName> AttributeNames { get; set; }
@@ -100,7 +89,7 @@ namespace Service.DataAccess.Repository
                     entity.Property(nameof(BaseModel.ReferenceId)).IsModified = false;
                 }
             }
-
+            
 
             entities = ChangeTracker.Entries().Where(x => x.Entity is IBaseAudit && (x.State == EntityState.Added || x.State == EntityState.Modified));
             var userId = 1;
