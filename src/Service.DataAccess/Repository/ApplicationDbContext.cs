@@ -48,6 +48,7 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Business> Businesses { get; set; }
 
         public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<Wishlist> Wishlists { get; set; }
         #endregion
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

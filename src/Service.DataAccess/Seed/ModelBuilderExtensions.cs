@@ -66,6 +66,10 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<Business>().HasAlternateKey(c => c.ReferenceId);
 
             modelBuilder.Entity<User>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<Wishlist>().HasAlternateKey(c => c.ReferenceId);
+
+            ///Manay-to-manay
+            modelBuilder.Entity<WishlistEditions>().HasKey(t => new { t.WishlistId, t.EditionId});
 
         }
     }

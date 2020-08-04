@@ -1870,6 +1870,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<double>("Ratio")
+                        .HasColumnType("double");
+
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
@@ -3340,6 +3343,51 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.Wishlist", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Wishlists");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.WishlistEditions", b =>
+                {
+                    b.Property<int>("WishlistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EditionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WishlistId", "EditionId");
+
+                    b.HasIndex("EditionId");
+
+                    b.ToTable("WishlistEditions");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.AttributeName", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.User", "CreatedBy")
@@ -3583,6 +3631,30 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Business", "Business")
                         .WithMany("Users")
                         .HasForeignKey("BusinessId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Wishlist", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.WishlistEditions", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Edition", "Edition")
+                        .WithMany()
+                        .HasForeignKey("EditionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Wishlist", "Wishlist")
+                        .WithMany("Editions")
+                        .HasForeignKey("WishlistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

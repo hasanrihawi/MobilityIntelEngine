@@ -166,6 +166,30 @@ namespace Service.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Wishlists",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    ReferenceId = table.Column<Guid>(nullable: false),
+                    IsDeleted = table.Column<bool>(nullable: false),
+                    CreatedDate = table.Column<DateTime>(nullable: false),
+                    UpdatedDate = table.Column<DateTime>(nullable: false),
+                    UserId = table.Column<int>(nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Wishlists", x => x.Id);
+                    table.UniqueConstraint("AK_Wishlists_ReferenceId", x => x.ReferenceId);
+                    table.ForeignKey(
+                        name: "FK_Wishlists_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "AttributeValues",
                 columns: table => new
                 {
@@ -208,7 +232,8 @@ namespace Service.DataAccess.Migrations
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
                     BrandId = table.Column<int>(nullable: false),
-                    TimeFrame = table.Column<DateTime>(nullable: false)
+                    TimeFrame = table.Column<DateTime>(nullable: false),
+                    Ratio = table.Column<double>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -484,6 +509,30 @@ namespace Service.DataAccess.Migrations
                         principalTable: "Editions",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "WishlistEditions",
+                columns: table => new
+                {
+                    WishlistId = table.Column<int>(nullable: false),
+                    EditionId = table.Column<int>(nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_WishlistEditions", x => new { x.WishlistId, x.EditionId });
+                    table.ForeignKey(
+                        name: "FK_WishlistEditions_Editions_EditionId",
+                        column: x => x.EditionId,
+                        principalTable: "Editions",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_WishlistEditions_Wishlists_WishlistId",
+                        column: x => x.WishlistId,
+                        principalTable: "Wishlists",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -1143,6 +1192,16 @@ namespace Service.DataAccess.Migrations
                 name: "IX_Users_BusinessId",
                 table: "Users",
                 column: "BusinessId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_WishlistEditions_EditionId",
+                table: "WishlistEditions",
+                column: "EditionId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Wishlists_UserId",
+                table: "Wishlists",
+                column: "UserId");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
@@ -1184,10 +1243,16 @@ namespace Service.DataAccess.Migrations
                 name: "SpecificationMonthly");
 
             migrationBuilder.DropTable(
+                name: "WishlistEditions");
+
+            migrationBuilder.DropTable(
                 name: "Links");
 
             migrationBuilder.DropTable(
                 name: "AttributeValues");
+
+            migrationBuilder.DropTable(
+                name: "Wishlists");
 
             migrationBuilder.DropTable(
                 name: "Providers");
