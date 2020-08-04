@@ -26,12 +26,12 @@ namespace Service.DataAccess.Repository
 
         }
 
-   //     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentRequestData currentRequestData)
-   //: base(options)
-   //     {
-   //         this.currentRequestData = currentRequestData;
+        //     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentRequestData currentRequestData)
+        //: base(options)
+        //     {
+        //         this.currentRequestData = currentRequestData;
 
-   //     }
+        //     }
 
 
         #region DbSets
@@ -58,7 +58,7 @@ namespace Service.DataAccess.Repository
 
         public virtual DbSet<Business> Businesses { get; set; }
 
-        public virtual DbSet<User> Users { get; set; } 
+        public virtual DbSet<User> Users { get; set; }
         #endregion
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -85,42 +85,38 @@ namespace Service.DataAccess.Repository
         {
             this.ChangeTracker.DetectChanges();
             var entities = ChangeTracker.Entries().Where(x => x.Entity is BaseModel && (x.State == EntityState.Added || x.State == EntityState.Modified));
-            //var username = _context.HttpContext.User?.Identity?.Name;
 
             foreach (var entity in entities)
             {
                 if (entity.State == EntityState.Added)
                 {
-                    ((BaseModel)entity.Entity).CreateDate = DateTime.UtcNow;
-                    //((BaseModel)entity.Entity).UserCreated = currentUsername;
+                    ((BaseModel)entity.Entity).CreatedDate = DateTime.UtcNow;
                 }
 
                 if (entity.State == EntityState.Modified)
                 {
-                    ((BaseModel)entity.Entity).UpdateDate = DateTime.UtcNow;
-                    entity.Property(nameof(BaseModel.CreateDate)).IsModified = false;
-                    //((BaseModel)entity.Entity).UserModified = currentUsername;
+                    ((BaseModel)entity.Entity).UpdatedDate = DateTime.UtcNow;
+                    entity.Property(nameof(BaseModel.CreatedDate)).IsModified = false;
+                    entity.Property(nameof(BaseModel.ReferenceId)).IsModified = false;
                 }
             }
 
 
-
             entities = ChangeTracker.Entries().Where(x => x.Entity is IBaseAudit && (x.State == EntityState.Added || x.State == EntityState.Modified));
+            var userId = 1;
+            //this.httpContextAccessor?.HttpContext?.User?.Identity?.Name
+            foreach (var entity in entities)
+            {
+                if (entity.State == EntityState.Added)
+                {
+                    ((IBaseAudit)entity.Entity).CreatedById = userId;
+                }
 
-            //foreach (var entity in entities)
-            //{
-            //    if (entity.State == EntityState.Added)
-            //    {
-            //        ((IBaseAudit)entity.Entity).CreatedById = 1;
-
-            //    }
-
-            //    if (entity.State == EntityState.Modified)
-            //    {
-            //        ((IBaseAudit)entity.Entity).UpdateDate = DateTime.UtcNow;
-
-            //    }
-            //}
+                if (entity.State == EntityState.Modified)
+                {
+                    entity.Property(nameof(IBaseAudit.CreatedById)).IsModified = false;
+                }
+            }
         }
 
     }
