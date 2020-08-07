@@ -15,7 +15,7 @@ namespace Service.DataAccess.Seed
 
         internal static readonly User[] Users =
         {
-            new User() { Id = 1, BusinessId = 1, ReferenceId = Guid.Parse("c4757a78-9137-4303-bab4-8f65141d915c"), FullName = "SysUser", UserName="SysUser", CreatedDate=dateTime, UpdatedDate=dateTime },
+            new User() { Id = 1, BusinessId = 1, ReferenceId = Guid.Parse("c4757a78-9137-4303-bab4-8f65141d915c"), ExternalReferenceId="SeedUser", FullName = "SysUser", UserName="SysUser", CreatedDate=dateTime, UpdatedDate=dateTime },
         };
         
         internal static readonly Brand[] Brands =
