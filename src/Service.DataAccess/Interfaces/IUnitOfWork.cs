@@ -8,7 +8,7 @@ namespace Service.DataAccess.Interfaces
 {
     public interface IUnitOfWork : IDisposable
     {
-        IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseModel;
+        IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseEntity;
         Task<int> CompleteAsync();
     }
 }

@@ -6,11 +6,13 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Brand : BaseModel
+    public class Brand : BaseEntity, IBaseAudit
     {
         [Index(IsUnique = true)]
         [Required]
         public string Name { get; set; }
+        public int CreatedById { get; set; }
+        public User CreatedBy { get; set; }
 
         public override string ToString()
         {

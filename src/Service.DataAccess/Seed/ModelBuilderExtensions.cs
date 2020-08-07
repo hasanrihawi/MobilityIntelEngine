@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace Service.DataAccess.Seed
@@ -12,7 +13,7 @@ namespace Service.DataAccess.Seed
         public static void Seed(this ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Business>().HasData(SeedData.Businesses);
-            //modelBuilder.Entity<User>().HasData(SeedData.Users);
+            modelBuilder.Entity<User>().HasData(SeedData.Users);
             modelBuilder.Entity<Brand>().HasData(SeedData.Brands);
             modelBuilder.Entity<AttributeName>().HasData(SeedData.AttributeNames);
             modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);
@@ -23,6 +24,7 @@ namespace Service.DataAccess.Seed
 
         public static void AddinIndex(this ModelBuilder modelBuilder)
         {
+
             modelBuilder.Entity<Brand>().HasIndex(c => c.Name).IsUnique();
             modelBuilder.Entity<Brand>().HasIndex(c => c.ReferenceId).IsUnique();
 
@@ -64,6 +66,10 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<Business>().HasAlternateKey(c => c.ReferenceId);
 
             modelBuilder.Entity<User>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<Wishlist>().HasAlternateKey(c => c.ReferenceId);
+
+            ///Manay-to-manay
+            modelBuilder.Entity<WishlistEditions>().HasKey(t => new { t.WishlistId, t.EditionId});
 
         }
     }

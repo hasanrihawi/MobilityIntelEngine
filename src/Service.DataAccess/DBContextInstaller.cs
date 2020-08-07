@@ -22,6 +22,8 @@ namespace Service.DataAccess
             services.AddDbContextPool<ApplicationDbContext>(options => options.UseMySql(appSettings.ConnectionStrings.DefaultConnection).UseLoggerFactory(_myLoggerFactory));
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            services.AddHttpContextAccessor();
         }
     }
 }

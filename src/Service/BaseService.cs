@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public abstract class BaseService<TEntity> : IBaseService where TEntity : BaseModel
+    public abstract class BaseService<TEntity> : IBaseService where TEntity : BaseEntity
     {
         protected readonly ICurrentRequestData currentRequestData;
 

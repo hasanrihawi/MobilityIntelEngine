@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Business : BaseModel
+    public class Business : BaseEntity
     {
         [Required]
         public string Name { get; set; }
@@ -22,6 +22,7 @@ namespace Service.DataAccess.Model
         public string Address { get; set; }
         public DateTime SubscriptionExpire { get; set; }
 
+        public List<User> Users { get; set; }
     }
 
 

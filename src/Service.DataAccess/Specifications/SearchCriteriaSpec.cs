@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Service.DataAccess.Specifications
 {
-    public class SearchCriteriaSpec<T> : BaseSpecification<T> where T : BaseModel
+    public class SearchCriteriaSpec<T> : BaseSpecification<T> where T : BaseEntity
     {
         public SearchCriteriaSpec(bool includeDeletedRows = false) : base(includeDeletedRows) { }
 

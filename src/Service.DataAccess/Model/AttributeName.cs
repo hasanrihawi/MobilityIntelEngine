@@ -4,12 +4,13 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class AttributeName : BaseModel
+    public class AttributeName : BaseEntity, IBaseAudit
     {
         public string Name { get; set; }
 
         public List<AttributeValue> AttributeValues { get; set; }
-
+        public int CreatedById { get; set; }
+        public User CreatedBy { get; set; }
         public override string ToString()
         {
             return this.Name;

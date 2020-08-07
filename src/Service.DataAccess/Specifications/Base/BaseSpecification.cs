@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Service.DataAccess.Specifications
 {
-    public abstract class BaseSpecification<T> : ISpecification<T> where T : BaseModel
+    public abstract class BaseSpecification<T> : ISpecification<T> where T : BaseEntity
     {
         protected BaseSpecification(Expression<Func<T, bool>> criteria)
         {

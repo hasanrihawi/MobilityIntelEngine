@@ -1,10 +1,17 @@
-﻿using com.Shared.Core.Consts.Attributes;
+﻿using com.Shared.Core;
+using com.Shared.Core.Consts.Attributes;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
 using Service.DataAccess.Seed;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.ModelConfiguration.Conventions;
+using System.Linq;
+using System.Security.Claims;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Service.DataAccess.Repository
 {
@@ -13,10 +20,10 @@ namespace Service.DataAccess.Repository
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
            : base(options)
         {
-
-
+           
         }
-
+                
+        #region DbSets
         public virtual DbSet<Brand> Brands { get; set; }
         public virtual DbSet<AttributeName> AttributeNames { get; set; }
         public virtual DbSet<AttributeValue> AttributeValues { get; set; }
@@ -41,6 +48,9 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Business> Businesses { get; set; }
 
         public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<Wishlist> Wishlists { get; set; }
+        #endregion
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -49,7 +59,55 @@ namespace Service.DataAccess.Repository
             modelBuilder.Seed();
         }
 
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
+        {
+            saveChanges();
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
 
-        //public virtual DbSet<Category> Categories { get; set; }
+        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            saveChanges();
+            return base.SaveChangesAsync(cancellationToken);
+        }
+
+        private void saveChanges()
+        {
+            this.ChangeTracker.DetectChanges();
+            var entities = ChangeTracker.Entries().Where(x => x.Entity is BaseEntity && (x.State == EntityState.Added || x.State == EntityState.Modified));
+
+            foreach (var entity in entities)
+            {
+                if (entity.State == EntityState.Added)
+                {
+                    ((BaseEntity)entity.Entity).CreatedDate = DateTime.UtcNow;
+                }
+
+                if (entity.State == EntityState.Modified)
+                {
+                    ((BaseEntity)entity.Entity).UpdatedDate = DateTime.UtcNow;
+                    entity.Property(nameof(BaseEntity.CreatedDate)).IsModified = false;
+                    entity.Property(nameof(BaseEntity.ReferenceId)).IsModified = false;
+                }
+            }
+            
+
+            entities = ChangeTracker.Entries().Where(x => x.Entity is IBaseAudit && (x.State == EntityState.Added || x.State == EntityState.Modified));
+            var userId = 1;
+            //this.httpContextAccessor?.HttpContext?.User?.Identity?.Name
+            foreach (var entity in entities)
+            {
+                if (entity.State == EntityState.Added)
+                {
+                    ((IBaseAudit)entity.Entity).CreatedById = userId;
+                }
+
+                if (entity.State == EntityState.Modified)
+                {
+                    entity.Property(nameof(IBaseAudit.CreatedById)).IsModified = false;
+                }
+            }
+        }
+
     }
 }

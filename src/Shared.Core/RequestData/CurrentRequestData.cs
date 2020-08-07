@@ -16,6 +16,8 @@ namespace com.Shared.Core
         public Guid CorrelationId { get; private set; }
         public string Authorization { get; set; }
         public DateTime RequestStartDate { get; set; }
+        public int UserId { get; set; }
+
         public void Set(string authorization, string correlationId)
         {
             Authorization = authorization.Split(",").First();

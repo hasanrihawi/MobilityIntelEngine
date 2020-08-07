@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class BaseModel
+    public class BaseEntity
     {
         public int Id { get; set; }
 
@@ -14,8 +14,8 @@ namespace Service.DataAccess.Model
 
         public bool IsDeleted { get; set; }
 
-        public DateTime CreateDate { get; set; }
+        public DateTime CreatedDate { get; set; }
 
-        public DateTime UpdateDate { get; set; }
+        public DateTime UpdatedDate { get; set; }
     }
 }
