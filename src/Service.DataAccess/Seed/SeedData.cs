@@ -15,7 +15,7 @@ namespace Service.DataAccess.Seed
 
         internal static readonly User[] Users =
         {
-            new User() { Id = 1, BusinessId = 1, ReferenceId = "LocalUser", FullName = "SysUser",UserName="SysUser", CreateDate=dateTime, UpdateDate=dateTime },
+            new User() { Id = 1, BusinessId = 1, ExternalReferenceId = "LocalUser", FullName = "SysUser",UserName="SysUser", CreateDate=dateTime, UpdateDate=dateTime },
         };
 
 

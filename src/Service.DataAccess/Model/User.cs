@@ -1,16 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Service.DataAccess.Model
 {
     public class User : BaseModel
     {
-        public int Id { get; set; }
-        public string ReferenceId { get; set; }
-        public bool IsDeleted { get; set; }
-        public DateTime CreateDate { get; set; }
-        public DateTime UpdateDate { get; set; }
+        [Index(IsUnique = true)]
+        public string ExternalReferenceId { get; set; }
         public int BusinessId { get; set; }
         public Business Business { get; set; }
         public string FullName { get; set; }
