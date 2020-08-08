@@ -9,8 +9,8 @@ namespace com.Shared.Core
         DateTime RequestStartDate { get; }
         string Authorization { get; set; }
     
-        int UserId { get; set; }
-        Guid UserReferenceId { get; set; }
+        int? UserId { get; set; }
+        Guid? UserReferenceId { get; set; }
         string UserExternalReferenceId { get; set; }
 
         void Set(string authorization, string correlationId);
