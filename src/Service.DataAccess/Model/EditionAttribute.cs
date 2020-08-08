@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace Service.DataAccess.Model
 {
     public class EditionAttribute : BaseEntity
     {
+        public int EditionId { get; set; }
+        public Edition Edition { get; set; }
+
         public AttributeName AttributeName { get; set; }
 
         public int AttributeNameId { get; set; }

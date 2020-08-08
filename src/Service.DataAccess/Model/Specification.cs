@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,6 +7,8 @@ namespace Service.DataAccess.Model
 {
     public class Specification : BaseEntity
     {
+        public int EditionId { get; set; }
+        public Edition Edition { get; set; }
         public string Name { get; set; }
 
         public double Open { get; set; }

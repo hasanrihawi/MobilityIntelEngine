@@ -19,6 +19,36 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);
             modelBuilder.Entity<Category>().HasData(SeedData.Categories);
             modelBuilder.Entity<CategoryAttribute>().HasData(SeedData.CategoryAttributes);
+
+            modelBuilder.Entity<Provider>().HasData(SeedData.Providers);
+            modelBuilder.Entity<Product>().HasData(SeedData.Products);
+
+
+
+            //modelBuilder.Entity<Edition>().OwnsOne(p => p.Attributes, od =>
+            //{
+            //    od.WithOwner(d => d.Edition);
+            //    od.Navigation(d => d.Order).UsePropertyAccessMode(PropertyAccessMode.Property);
+            //    od.OwnsOne(c => c.);
+            //    od.OwnsOne(c => c.ShippingAddress);
+            //});
+
+            //modelBuilder.Entity<Edition>(entity =>
+            //{
+            //    entity.OwnsOne(x => x.Attributes);
+            //    entity.OwnsOne(x => x.Specifications);
+
+            //});
+
+            //modelBuilder.Entity<Edition>().OwnsOne(c => c.Specifications);
+            //modelBuilder.Entity<Edition>().OwnsOne(c => c.Attributes);
+            modelBuilder.Entity<Edition>().HasData(SeedData.Editions);
+
+            modelBuilder.Entity<EditionAttribute>().HasData(SeedData.EditionAttributes);
+            modelBuilder.Entity<Specification>().HasData(SeedData.Specifications);
+            modelBuilder.Entity<SpecificationAttribute>().HasData(SeedData.SpecificationAttributes);
+
+            modelBuilder.Entity<Link>().HasData(SeedData.Links);
         }
 
 

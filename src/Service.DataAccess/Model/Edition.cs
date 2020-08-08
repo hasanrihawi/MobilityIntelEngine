@@ -25,9 +25,12 @@ namespace Service.DataAccess.Model
         public double Ratio { get; set; }
 
         public int CreatedById { get; set; }
+
         public User CreatedBy { get; set; }
 
-        public List<EditionAttribute> Attribute { get; set; }
+        public bool IsActive { get; set; }
+
+        public List<EditionAttribute> Attributes { get; set; }
 
         public List<Specification> Specifications { get; set; }
     }

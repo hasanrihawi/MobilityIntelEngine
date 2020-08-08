@@ -1,11 +1,17 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Service.DataAccess.Model
 {
+    //[Owned]
     public class SpecificationAttribute : BaseEntity
     {
+        public int SpecificationId { get; set; }
+
+        public Specification Specification { get; set; }
+
         public AttributeName AttributeName { get; set; }
 
         public int AttributeNameId { get; set; }

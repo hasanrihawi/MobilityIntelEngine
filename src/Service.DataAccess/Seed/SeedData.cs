@@ -1,6 +1,7 @@
 ﻿using com.Shared.Core.Consts.Attributes;
 using Service.DataAccess.Model;
 using System;
+using System.Collections.Generic;
 
 namespace Service.DataAccess.Seed
 {
@@ -17,7 +18,7 @@ namespace Service.DataAccess.Seed
         {
             new User() { Id = 1, BusinessId = 1, ReferenceId = Guid.Parse("c4757a78-9137-4303-bab4-8f65141d915c"), ExternalReferenceId="SeedUser", FullName = "SysUser", UserName="SysUser", CreatedDate=dateTime, UpdatedDate=dateTime },
         };
-        
+
         internal static readonly Brand[] Brands =
         {
             new Brand() { Id = 1, ReferenceId = Guid.Parse("d4737a77-0127-4303-bab4-8f65141d910a"), Name = "Apple", CreatedDate=dateTime, UpdatedDate=dateTime , CreatedById = 1},
@@ -292,6 +293,48 @@ namespace Service.DataAccess.Seed
             new CategoryAttribute() {Id=44, CategoryId = 9, ReferenceId = new Guid("450ecadc-ba1e-4970-8ce4-265793b2dd8c"), AttributeNameId = 3, IsEditionAttribute = false, CreatedDate = dateTime, UpdatedDate = dateTime },
             new CategoryAttribute() {Id=45, CategoryId = 9, ReferenceId = new Guid("f71db21d-ae8f-4fe8-a905-6eb64da29e65"), AttributeNameId = 9, IsEditionAttribute = false, CreatedDate = dateTime, UpdatedDate = dateTime },
         };
-    }
 
+        internal static readonly Provider[] Providers =
+        {
+            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime,ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon",     },
+        };
+
+        internal static readonly Product[] Products =
+        {
+            new Product() {Id  = 1, BrandId = 1, CategoryId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d8-b5cb-acdf55bcd5f0"), Name = "iPhone XS", CreatedById = 1, IsActive = true,   },
+        };
+
+        internal static readonly Edition[] Editions =
+        {
+            new Edition() {Id = 1, ProductId = 1, Name = "128 GB", ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"), CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,
+                            //Attributes = new List<EditionAttribute>(){
+                                                
+                            //                },
+                            //Specifications = new List<Specification>() {
+                            //        new Specification() { Id = 1, Name = "", ReferenceId = new Guid("2a782814-1403-442b-b121-b0fd4bc56bbf"), IsActive = true, CreatedDate = dateTime, UpdatedDate = dateTime, Attributes= new List<SpecificationAttribute>(){
+                            //                   new SpecificationAttribute() { AttributeNameId  = 9 , Id = 1, ReferenceId = new Guid("d317093e-4475-488d-93c9-3f11376ae4c6") , CreatedDate = dateTime, UpdatedDate = dateTime, AttributeValueId = 53 }
+                            //                    }}}
+                          },
+        };
+
+        internal static readonly EditionAttribute[] EditionAttributes =
+        {
+            new EditionAttribute() {Id = 1, EditionId = 1, AttributeNameId  = 1 , ReferenceId = new Guid("8516feb7-7a33-45af-92c0-fd693ec2b3fa"), CreatedDate = dateTime, UpdatedDate = dateTime, AttributeValueId = 1,}
+        };
+
+        internal static readonly Specification[] Specifications =
+        {
+            new Specification() {Id = 1, EditionId = 1, Name = "", ReferenceId = new Guid("2a782814-1403-442b-b121-b0fd4bc56bbf"), IsActive = true, CreatedDate = dateTime, UpdatedDate = dateTime}
+        };
+
+        internal static readonly SpecificationAttribute[] SpecificationAttributes =
+        {
+            new SpecificationAttribute() { AttributeNameId  = 9,SpecificationId=1 ,Id = 1, ReferenceId = new Guid("d317093e-4475-488d-93c9-3f11376ae4c6") , CreatedDate = dateTime, UpdatedDate = dateTime, AttributeValueId = 53 }
+        };
+
+        internal static readonly Link[] Links =
+        {
+            new Link() {Id = 1, SpecificationId = 1, ProviderId = 1, URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,   },
+        };
+    }
 }

@@ -70,7 +70,7 @@ namespace Service.DataAccess.Specifications
             result.TotalCount = await resultTotalCount;
 
             var query = GetQuery(inputQuery, specification);
-
+            
             result.Result = await query.ToListAsync();
             return result;
         }
