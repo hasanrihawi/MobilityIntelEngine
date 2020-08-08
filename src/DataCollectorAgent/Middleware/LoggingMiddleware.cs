@@ -1,0 +1,79 @@
+﻿using com.Shared.Core;
+using com.Shared.Core.AppSettings;
+using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Primitives;
+using Newtonsoft.Json;
+
+namespace com.API.Middleware
+{
+    public class LoggingMiddleware
+    {
+        private readonly RequestDelegate next;
+        public LoggingMiddleware(RequestDelegate next)
+        {
+            this.next = next;
+        }
+        public class LogOperation
+        {
+            public string Path;
+            public string Verb;
+        }
+        public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
+        {
+            httpContext.Request.EnableBuffering();
+            var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
+            //Set log level on each request to support run time config update
+            LogHelper.SetLogLevel(minLogLevel);
+            this.Log().LogDebug("Setting Logs Configs");
+            this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
+            DateTime start = DateTime.UtcNow;
+
+            registerContextValue(httpContext, start, logSettings, currentRequestData);
+
+
+            try
+            {
+                await next(httpContext);
+            }
+            finally
+            {
+                DateTime end = DateTime.UtcNow;
+                var timeTaken = (end - start).Milliseconds;
+                LogHelper.SetContextValue(LogAdditionalKeys.TimeTaken, timeTaken);
+                this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
+            }
+        }
+
+
+        private void registerContextValue(HttpContext httpContext, DateTime start, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
+        {
+            var operation = new LogOperation() { Path = httpContext.Request.Path, Verb = httpContext.Request.Method };
+            LogHelper.SetContextValue(LogAdditionalKeys.Operation, JsonConvert.SerializeObject(operation));
+
+            // inject correlation id in the log context if exist
+            var requestHeaders = httpContext.Request.Headers;
+            // correlation-id
+            requestHeaders.TryGetValue("correlation-id", out StringValues correlationIdValues);
+            if (correlationIdValues.Count > 0)
+            {
+                var valueString = correlationIdValues[0]?.Trim();
+                if (!string.IsNullOrEmpty(valueString) && Guid.TryParse(valueString, out var correlationId))
+                {
+                    LogHelper.SetContextValue(LogAdditionalKeys.CorrelationId, correlationId);
+                }
+            }
+            else
+            {
+                LogHelper.SetContextValue(LogAdditionalKeys.CorrelationId, currentRequestData.CorrelationId);
+            }
+         
+         
+
+        }
+    }
+
+}

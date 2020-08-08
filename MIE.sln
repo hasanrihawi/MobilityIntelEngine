@@ -42,6 +42,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdminApi", "src\AdminApi\Ad
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Service.DataAccess", "src\Service.DataAccess\Service.DataAccess.csproj", "{9E9639B4-20B9-4126-8797-396D44E68EFE}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Agents", "Agents", "{C004954A-9701-4897-ADBE-81F100A7806E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataCollectorAgentApi", "src\DataCollectorAgent\DataCollectorAgentApi.csproj", "{72A8808D-7918-4691-BA81-93D2F6D382C9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -80,6 +84,10 @@ Global
 		{9E9639B4-20B9-4126-8797-396D44E68EFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9E9639B4-20B9-4126-8797-396D44E68EFE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9E9639B4-20B9-4126-8797-396D44E68EFE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72A8808D-7918-4691-BA81-93D2F6D382C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72A8808D-7918-4691-BA81-93D2F6D382C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72A8808D-7918-4691-BA81-93D2F6D382C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72A8808D-7918-4691-BA81-93D2F6D382C9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -101,6 +109,8 @@ Global
 		{FD00CEF6-41E1-4AF9-B77A-1AAFA5013A09} = {5EC21C95-CFD8-4AED-83E9-1D5DC7859A5B}
 		{53446740-50B1-4D31-9376-25A150AA6E66} = {E2C3AE5F-164E-4EB4-86BA-7FA697074C98}
 		{9E9639B4-20B9-4126-8797-396D44E68EFE} = {93DCD768-27FA-4B87-A5AF-B410F3D7E322}
+		{C004954A-9701-4897-ADBE-81F100A7806E} = {5EC21C95-CFD8-4AED-83E9-1D5DC7859A5B}
+		{72A8808D-7918-4691-BA81-93D2F6D382C9} = {C004954A-9701-4897-ADBE-81F100A7806E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {76C9F8C8-4980-4C73-A763-B48E81159238}
