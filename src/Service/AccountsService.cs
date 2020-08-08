@@ -2,7 +2,6 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using com.Shared.Core.Consts;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -20,17 +19,16 @@ namespace com.Service
 
         public async Task<UserForReturn> Add(UserForAdd objFoAdd)
         {
-            var existbusiness = await unitOfWork.Repository<Business>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.BusinessName.ToLower());
-            if (existbusiness != null)
-                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.OrganizationAlreadyExists);
+            //var existbusiness = await unitOfWork.Repository<Business>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.BusinessName.ToLower());
+            //if (existbusiness != null)
+            //    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.OrganizationAlreadyExists);
 
-
-            var businessForAdd = await unitOfWork.Repository<Business>().AddAsync(new Business()
-            {
-                Name = objFoAdd.BusinessName,
-            });
+            //var businessForAdd = await unitOfWork.Repository<Business>().AddAsync(new Business()
+            //{
+            //    Name = objFoAdd.BusinessName,
+            //});
             var entity = mapper.Map<User>(objFoAdd);
-            entity.Business = businessForAdd;
+            //entity.Business = businessForAdd;
             var result = await unitOfWork.Repository<User>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
             return mapper.Map<UserForReturn>(result);

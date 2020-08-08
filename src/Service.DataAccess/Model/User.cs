@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Service.DataAccess.Model
 {
     public class User : BaseEntity
     {
+        [Index(IsUnique = true)]
+        public string ExternalReferenceId { get; set; }
         public int? BusinessId { get; set; }
         public Business Business { get; set; }
         public string FullName { get; set; }

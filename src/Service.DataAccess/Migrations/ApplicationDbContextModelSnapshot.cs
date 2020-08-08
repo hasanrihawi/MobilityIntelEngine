@@ -3298,6 +3298,10 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("EmailVerified")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("ExternalReferenceId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
                     b.Property<string>("FullName")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
@@ -3321,6 +3325,8 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasAlternateKey("ExternalReferenceId");
+
                     b.HasAlternateKey("ReferenceId");
 
                     b.HasIndex("BusinessId");
@@ -3334,6 +3340,7 @@ namespace Service.DataAccess.Migrations
                             BusinessId = 1,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EmailVerified = false,
+                            ExternalReferenceId = "SeedUser",
                             FullName = "SysUser",
                             IsDeleted = false,
                             PhoneNumberVerified = false,
