@@ -2899,6 +2899,11 @@ namespace Service.DataAccess.Migrations
                     b.Property<int>("SpecificationId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("Timestamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("timestamp(6)");
+
                     b.Property<string>("URL")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
@@ -2926,7 +2931,7 @@ namespace Service.DataAccess.Migrations
                             IsActive = true,
                             IsDeleted = false,
                             ProviderId = 1,
-                            ReferenceId = new Guid("e9af7738-195a-4b54-920e-8ae7189d94cf"),
+                            ReferenceId = new Guid("584f66b2-3f20-48ef-9302-7495b7dec5eb"),
                             SpecificationId = 1,
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)

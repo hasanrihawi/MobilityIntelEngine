@@ -30,14 +30,6 @@ namespace com.API.Controllers
         [HttpGet("{referenceId}")]
         public async Task<ActionResult<BrandForReturn>> GetByReferenceId(Guid referenceId)
         {
-            #region should be delete
-            var brand = await brandsService.GetByReferenceId<BrandForReturn>(referenceId);
-            brand.Name += "+"; 
-            await brandsService.Update(brand); 
-
-            #endregion
-
-
             return await brandsService.GetByReferenceId<BrandForReturn>(referenceId);
         }
 

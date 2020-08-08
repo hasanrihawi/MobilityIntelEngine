@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace Service.DataAccess.Model
@@ -19,5 +20,7 @@ namespace Service.DataAccess.Model
         public int CreatedById { get; set; }
         public User CreatedBy { get; set; }
 
+        [Timestamp]
+        public byte[] Timestamp { get; set; }
     }
 }
