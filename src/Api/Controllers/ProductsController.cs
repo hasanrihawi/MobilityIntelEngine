@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
+using com.Shared.Core;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,22 +17,25 @@ namespace com.API.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly IProductsService productsService;
+        private readonly ICurrentRequestData currentRequestData;
 
-        public ProductsController(IProductsService productsService)
+        public ProductsController(IProductsService productsService, ICurrentRequestData currentRequestData)
         {
             this.productsService = productsService;
+            this.currentRequestData = currentRequestData;
         }
 
         // GET: api/Products
         [HttpPost]
-        public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria)
+        public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
+            currentRequestData.Set(authorization, null);
             return await productsService.Find<ProductForReturn>(searchCriteria);
         }
 
         // GET api/Products/5
         [HttpGet("{referenceId}")]
-        public async Task<ActionResult<ProductForReturn>> GetByReferenceId(Guid referenceId)
+        public async Task<ActionResult<ProductForReturn>> GetByReferenceId(Guid referenceId, [FromHeader] string authorization)
         {
             return await productsService.GetByReferenceId<ProductForReturn>(referenceId);
         }

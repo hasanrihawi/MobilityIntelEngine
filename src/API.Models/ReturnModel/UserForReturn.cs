@@ -6,6 +6,7 @@ namespace com.API.Models
 {
     public class UserForReturn
     {
+        public int Id { get; set; }
         public string ReferenceId { get; set; }
         public string ExternalReferenceId { get; set; }
         public DateTime CreateDate { get; set; }
