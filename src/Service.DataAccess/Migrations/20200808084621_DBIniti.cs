@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Service.DataAccess.Migrations
 {
-    public partial class DBInitial : Migration
+    public partial class DBIniti : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -70,6 +70,7 @@ namespace Service.DataAccess.Migrations
                     IsDeleted = table.Column<bool>(nullable: false),
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
+                    ExternalReferenceId = table.Column<string>(nullable: false),
                     BusinessId = table.Column<int>(nullable: true),
                     FullName = table.Column<string>(nullable: true),
                     UserName = table.Column<string>(nullable: true),
@@ -81,6 +82,7 @@ namespace Service.DataAccess.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.Id);
+                    table.UniqueConstraint("AK_Users_ExternalReferenceId", x => x.ExternalReferenceId);
                     table.UniqueConstraint("AK_Users_ReferenceId", x => x.ReferenceId);
                     table.ForeignKey(
                         name: "FK_Users_Businesses_BusinessId",
@@ -338,7 +340,8 @@ namespace Service.DataAccess.Migrations
                     Lowest = table.Column<double>(nullable: false),
                     CurrentAverage = table.Column<double>(nullable: false),
                     Ratio = table.Column<double>(nullable: false),
-                    CreatedById = table.Column<int>(nullable: false)
+                    CreatedById = table.Column<int>(nullable: false),
+                    IsActive = table.Column<bool>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -368,9 +371,9 @@ namespace Service.DataAccess.Migrations
                     IsDeleted = table.Column<bool>(nullable: false),
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
+                    EditionId = table.Column<int>(nullable: false),
                     AttributeNameId = table.Column<int>(nullable: false),
-                    AttributeValueId = table.Column<int>(nullable: false),
-                    EditionId = table.Column<int>(nullable: true)
+                    AttributeValueId = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -393,7 +396,7 @@ namespace Service.DataAccess.Migrations
                         column: x => x.EditionId,
                         principalTable: "Editions",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -489,6 +492,7 @@ namespace Service.DataAccess.Migrations
                     IsDeleted = table.Column<bool>(nullable: false),
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
+                    EditionId = table.Column<int>(nullable: false),
                     Name = table.Column<string>(nullable: true),
                     Open = table.Column<double>(nullable: false),
                     Close = table.Column<double>(nullable: false),
@@ -496,8 +500,7 @@ namespace Service.DataAccess.Migrations
                     Lowest = table.Column<double>(nullable: false),
                     CurrentAverage = table.Column<double>(nullable: false),
                     Ratio = table.Column<double>(nullable: false),
-                    IsActive = table.Column<bool>(nullable: false),
-                    EditionId = table.Column<int>(nullable: true)
+                    IsActive = table.Column<bool>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -508,7 +511,7 @@ namespace Service.DataAccess.Migrations
                         column: x => x.EditionId,
                         principalTable: "Editions",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -585,9 +588,9 @@ namespace Service.DataAccess.Migrations
                     IsDeleted = table.Column<bool>(nullable: false),
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
+                    SpecificationId = table.Column<int>(nullable: false),
                     AttributeNameId = table.Column<int>(nullable: false),
-                    AttributeValueId = table.Column<int>(nullable: false),
-                    SpecificationId = table.Column<int>(nullable: true)
+                    AttributeValueId = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -610,7 +613,7 @@ namespace Service.DataAccess.Migrations
                         column: x => x.SpecificationId,
                         principalTable: "Specifications",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -764,9 +767,14 @@ namespace Service.DataAccess.Migrations
                 values: new object[] { 1, null, 0, null, null, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, "MobilityIntel", 0, new Guid("d4757a78-0127-4303-bab4-8f65141d915c"), null, new DateTime(2030, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, 0, null });
 
             migrationBuilder.InsertData(
+                table: "Providers",
+                columns: new[] { "Id", "CreatedDate", "EndText", "IsDeleted", "IsMixedIterations", "IterationPeriodByMinutes", "Name", "PriceExpressions", "ReferenceId", "StartText", "UpdatedDate" },
+                values: new object[] { 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, false, false, 0, "Amazon", null, new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), null, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
                 table: "Users",
-                columns: new[] { "Id", "BusinessId", "CreatedDate", "Email", "EmailVerified", "FullName", "IsDeleted", "PhoneNumber", "PhoneNumberVerified", "ReferenceId", "UpdatedDate", "UserName" },
-                values: new object[] { 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, false, "SysUser", false, null, false, new Guid("c4757a78-9137-4303-bab4-8f65141d915c"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "SysUser" });
+                columns: new[] { "Id", "BusinessId", "CreatedDate", "Email", "EmailVerified", "ExternalReferenceId", "FullName", "IsDeleted", "PhoneNumber", "PhoneNumberVerified", "ReferenceId", "UpdatedDate", "UserName" },
+                values: new object[] { 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, false, "SeedUser", "SysUser", false, null, false, new Guid("c4757a78-9137-4303-bab4-8f65141d915c"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "SysUser" });
 
             migrationBuilder.InsertData(
                 table: "AttributeNames",
@@ -991,7 +999,7 @@ namespace Service.DataAccess.Migrations
                     { 39, 9, 8, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("871105a0-d0b0-4d3e-9b2c-102a804ed33a"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 34, 9, 6, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("c3b72b43-a084-4c2c-9be2-df87b7709247"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 22, 7, 5, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("acce1287-d483-4950-83bf-a6abd5d25ec7"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
-                    { 8, 3, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("4d16526a-f5bb-4c2a-af63-1b47b09e499e"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 7, 14, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("15df3fae-3d71-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 20, 9, 4, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("b34c97d3-905b-4bfb-a5be-9391b64d8b8c"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 44, 3, 9, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("450ecadc-ba1e-4970-8ce4-265793b2dd8c"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 1, 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("032604df-0556-4a54-83e2-cdbd3e70abea"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
@@ -1000,9 +1008,9 @@ namespace Service.DataAccess.Migrations
                     { 4, 9, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("b2a434ad-7746-4413-bffe-3e816064befa"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 5, 22, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("15df3fae-6d70-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 6, 1, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("15df3fae-2d75-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
-                    { 7, 14, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("15df3fae-3d71-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 8, 3, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("4d16526a-f5bb-4c2a-af63-1b47b09e499e"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 21, 5, 5, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("c728d940-a93b-492c-915e-d3e45b95365f"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 9, 9, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("15df3fae-5d73-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
-                    { 10, 22, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("25df3fae-5d76-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 11, 1, 3, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("7592d657-6c30-4c84-968e-d4cf35d3e9f9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 12, 14, 3, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("46b9e41b-0fb1-4f3a-a5e2-c6c8cd975043"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 13, 3, 3, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("15df3fae-9d72-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
@@ -1012,9 +1020,39 @@ namespace Service.DataAccess.Migrations
                     { 17, 1, 4, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("caa3b4f6-322b-4019-a2f8-03498be48342"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 18, 3, 4, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("23af5bed-82fb-497a-9df4-817547e7e4a5"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 19, 6, 4, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("353b86a1-7d37-4571-905a-0e3ea0ba44ef"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
-                    { 21, 5, 5, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, true, new Guid("c728d940-a93b-492c-915e-d3e45b95365f"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 10, 22, 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("25df3fae-5d76-42db-8375-82dd40cc52b9"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
                     { 45, 9, 9, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new Guid("f71db21d-ae8f-4fe8-a905-6eb64da29e65"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) }
                 });
+
+            migrationBuilder.InsertData(
+                table: "Products",
+                columns: new[] { "Id", "BrandId", "CategoryId", "CreatedById", "CreatedDate", "IsActive", "IsDeleted", "Name", "ReferenceId", "UpdatedDate" },
+                values: new object[] { 1, 1, 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), true, false, "iPhone XS", new Guid("7282f9f0-9aff-41d8-b5cb-acdf55bcd5f0"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "Editions",
+                columns: new[] { "Id", "Close", "CreatedById", "CreatedDate", "CurrentAverage", "Highest", "IsActive", "IsDeleted", "Lowest", "Name", "Open", "ProductId", "Ratio", "ReferenceId", "UpdatedDate" },
+                values: new object[] { 1, 0.0, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), 0.0, 0.0, true, false, 0.0, "128 GB", 0.0, 1, 0.0, new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "EditionAttribute",
+                columns: new[] { "Id", "AttributeNameId", "AttributeValueId", "CreatedDate", "EditionId", "IsDeleted", "ReferenceId", "UpdatedDate" },
+                values: new object[] { 1, 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), 1, false, new Guid("8516feb7-7a33-45af-92c0-fd693ec2b3fa"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "Specifications",
+                columns: new[] { "Id", "Close", "CreatedDate", "CurrentAverage", "EditionId", "Highest", "IsActive", "IsDeleted", "Lowest", "Name", "Open", "Ratio", "ReferenceId", "UpdatedDate" },
+                values: new object[] { 1, 0.0, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), 0.0, 1, 0.0, true, false, 0.0, "", 0.0, 0.0, new Guid("2a782814-1403-442b-b121-b0fd4bc56bbf"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "Links",
+                columns: new[] { "Id", "CreatedById", "CreatedDate", "IsActive", "IsDeleted", "ProviderId", "ReferenceId", "SpecificationId", "URL", "UpdatedDate" },
+                values: new object[] { 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), true, false, 1, new Guid("e9af7738-195a-4b54-920e-8ae7189d94cf"), 1, "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "SpecificationAttribute",
+                columns: new[] { "Id", "AttributeNameId", "AttributeValueId", "CreatedDate", "IsDeleted", "ReferenceId", "SpecificationId", "UpdatedDate" },
+                values: new object[] { 1, 9, 53, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, new Guid("d317093e-4475-488d-93c9-3f11376ae4c6"), 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AttributeNames_CreatedById",

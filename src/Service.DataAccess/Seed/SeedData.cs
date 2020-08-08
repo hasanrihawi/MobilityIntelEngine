@@ -336,7 +336,5 @@ namespace Service.DataAccess.Seed
         {
             new Link() {Id = 1, SpecificationId = 1, ProviderId = 1, URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,   },
         };
-
     }
-
 }
