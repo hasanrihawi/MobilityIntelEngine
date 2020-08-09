@@ -20,7 +20,7 @@ namespace com.Shared.Core
         public Guid? UserReferenceId { get; set; }
         public string UserExternalReferenceId { get; set; }
 
-        public void Set(string authorization, string correlationId)
+        public void Set(string authorization, string correlationId = null)
         {
             Authorization = authorization.Split(",").First();
             if (!string.IsNullOrEmpty(correlationId?.Trim()))

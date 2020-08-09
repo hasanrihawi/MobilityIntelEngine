@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using com.Shared.Core.Consts;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -9,9 +10,9 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class AccountsService : BaseService<User>, IAccountsService
+    public class UsersService : BaseService<User>, IUsersService
     {
-        public AccountsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        public UsersService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
             : base(currentRequestData, unitOfWork, mapper)
         {
 
@@ -19,16 +20,14 @@ namespace com.Service
 
         public async Task<UserForReturn> Add(UserForAdd objFoAdd)
         {
-            //var existbusiness = await unitOfWork.Repository<Business>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.BusinessName.ToLower());
-            //if (existbusiness != null)
-            //    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.OrganizationAlreadyExists);
-
-            //var businessForAdd = await unitOfWork.Repository<Business>().AddAsync(new Business()
-            //{
-            //    Name = objFoAdd.BusinessName,
-            //});
             var entity = mapper.Map<User>(objFoAdd);
-            //entity.Business = businessForAdd;
+
+            var spec = new SearchCriteriaSpec<User>();
+            spec.AddCriteria(x => x.ExternalReferenceId == objFoAdd.ExternalReferenceId);
+            var existUser = await unitOfWork.Repository<User>().SearchAsync(spec);
+            if (existUser.TotalCount > 0)
+                return mapper.Map<UserForReturn>(existUser.Result[0]);
+
             var result = await unitOfWork.Repository<User>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
             return mapper.Map<UserForReturn>(result);
@@ -44,11 +43,19 @@ namespace com.Service
                 spec.AddCriteria(x => x.Email == searchCriteria.Email);
             if (searchCriteria?.BusinessName != null)
                 spec.AddCriteria(x => x.Business.Name == searchCriteria.BusinessName);
+            if (searchCriteria?.ExternalReferenceId != null)
+                spec.AddCriteria(x => x.ExternalReferenceId == searchCriteria.ExternalReferenceId);
 
             var result = await unitOfWork.Repository<User>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        public async Task<UserForReturn> Get()
+        {
+            var existUser = await unitOfWork.Repository<User>().SingleOrDefaultAsync(x => x.Id == currentRequestData.UserId.Value);
+            if (existUser == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+            return mapper.Map<UserForReturn>(existUser);
+        }
     }
-
 }

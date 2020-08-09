@@ -8,8 +8,8 @@ namespace Service.DataAccess.Interfaces
 {
     public interface IBaseRepository<T> where T : BaseEntity
     {
-        Task<T> GetByIdAsync(int id);
-        Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate);
+        Task<T> GetByIdAsync(int id, bool eager = true);
+        Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate, bool eager = true);
         Task<T> GetByReferenceIdAsync(Guid referenceId, bool eager = true);
         Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null);
         Task<T> AddAsync(T entity);

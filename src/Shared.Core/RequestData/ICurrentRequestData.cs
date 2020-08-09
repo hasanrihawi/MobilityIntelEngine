@@ -13,7 +13,7 @@ namespace com.Shared.Core
         Guid? UserReferenceId { get; set; }
         string UserExternalReferenceId { get; set; }
 
-        void Set(string authorization, string correlationId);
+        void Set(string authorization, string correlationId = null);
 
     }
 }
