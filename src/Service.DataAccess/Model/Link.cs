@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class Link : BaseEntity, IBaseAudit
+    public class Link : BaseEntity, IBaseAudit, IConcurrency
     {
         public Specification Specification { get; set; }
         public int SpecificationId { get; set; }
@@ -18,7 +18,10 @@ namespace Service.DataAccess.Model
         public string URL { get; set; }
 
         public int CreatedById { get; set; }
+
         public User CreatedBy { get; set; }
+
+        public DateTime NextTime { get; set; }
 
         [Timestamp]
         public byte[] Timestamp { get; set; }

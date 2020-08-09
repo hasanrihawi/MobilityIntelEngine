@@ -1,4 +1,5 @@
 ﻿using com.API.Models;
+using com.Shared.Core;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Interfaces;
@@ -17,17 +18,17 @@ namespace Service.DataAccess.Repository
                           where T : BaseEntity, new()
     {
         protected readonly DbContext _context;
-        protected readonly IHttpContextAccessor _accessor;
+        protected readonly ICurrentRequestData currentRequestData;
         protected readonly int currentUser = 1;
-        public AppRepository(DbContext context, IHttpContextAccessor accessor)
+        public AppRepository(DbContext context, IHttpContextAccessor accessor/*, ICurrentRequestData currentRequestData*/)
         {
             _context = context;
-            _accessor = accessor;
-            if (accessor.HttpContext.User.Identity.IsAuthenticated)
-            {
-                ///we should fetch userid from accessor (token should have it first)
-                currentUser = 1;
-            }
+            //this.currentRequestData = currentRequestData;
+            //if (currentRequestData.UserId)
+            //{
+            //    ///we should fetch userid from accessor (token should have it first)
+            //    currentUser = 1;
+            //}
         }
 
         public async Task<T> AddAsync(T entity)
