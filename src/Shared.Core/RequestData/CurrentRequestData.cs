@@ -16,8 +16,8 @@ namespace com.Shared.Core
         public Guid CorrelationId { get; private set; }
         public string Authorization { get; set; }
         public DateTime RequestStartDate { get; set; }
-        public int UserId { get; set; }
-        public Guid UserReferenceId { get; set; }
+        public int? UserId { get; set; }
+        public Guid? UserReferenceId { get; set; }
         public string UserExternalReferenceId { get; set; }
 
         public void Set(string authorization, string correlationId)
@@ -35,13 +35,13 @@ namespace com.Shared.Core
             var tokenInfo = new TokenExtractor(Authorization);
             if (!tokenInfo.TokenExtracted)
                 return;
-            int.TryParse(tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/id").Value, out var _userId);
-            UserId = _userId;
+            if (int.TryParse(tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/id").Value, out var _userId))
+                UserId = _userId;
 
-            Guid.TryParse(tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/referenceId").Value, out var _userReferenceId);
-            UserReferenceId = _userReferenceId;
+            if (Guid.TryParse(tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/referenceId").Value, out var _userReferenceId))
+                UserReferenceId = _userReferenceId;
 
-            UserExternalReferenceId= tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/externalReferenceId").Value;
+            UserExternalReferenceId = tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/externalReferenceId").Value;
 
         }
 
