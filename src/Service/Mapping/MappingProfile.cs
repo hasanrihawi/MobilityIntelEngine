@@ -27,6 +27,11 @@ namespace com.Service.Mapping
             CreateMap<User, UserForReturn>();
             CreateMap<UserForAdd, User>();
             CreateMap<UserForReturn, User>();
+
+            CreateMap<Link, LinkForAgent>();
+            CreateMap<LinkForAgent, Link>();
+            CreateMap<SearchResult<Link>, SearchResult<LinkForAgent>>();
+
         }
     }
 }

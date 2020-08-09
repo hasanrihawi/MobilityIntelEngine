@@ -95,22 +95,29 @@ namespace Service.DataAccess.Repository
                     entity.Property(nameof(BaseEntity.CreatedDate)).IsModified = false;
                     entity.Property(nameof(BaseEntity.ReferenceId)).IsModified = false;
                 }
+
             }
             
 
             entities = ChangeTracker.Entries().Where(x => x.Entity is IBaseAudit && (x.State == EntityState.Added || x.State == EntityState.Modified));
-            var userId = 1;
-            //this.httpContextAccessor?.HttpContext?.User?.Identity?.Name
             foreach (var entity in entities)
             {
-                if (entity.State == EntityState.Added)
-                {
-                    ((IBaseAudit)entity.Entity).CreatedById = userId;
-                }
-
                 if (entity.State == EntityState.Modified)
                 {
                     entity.Property(nameof(IBaseAudit.CreatedById)).IsModified = false;
+                }
+            }
+
+
+
+            entities = ChangeTracker.Entries().Where(x => x.Entity is IConcurrency && (x.State == EntityState.Added || x.State == EntityState.Modified));
+            
+            foreach (var entity in entities)
+            {
+                if (entity.State == EntityState.Modified)
+                {
+                    var timestamp = entity.Property(nameof(IConcurrency.Timestamp));
+                    timestamp.OriginalValue = timestamp.CurrentValue;
                 }
             }
         }

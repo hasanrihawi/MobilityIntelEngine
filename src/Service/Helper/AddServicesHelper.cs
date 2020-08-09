@@ -13,6 +13,7 @@ namespace com.Service
             services.AddScoped<IProductsOverviewService, ProductsOverviewService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<IAccountsService, AccountsService>();
+            services.AddScoped<ILinksService, LinksService>();
         }
 
         public static void AddDbContext(this IServiceCollection services)

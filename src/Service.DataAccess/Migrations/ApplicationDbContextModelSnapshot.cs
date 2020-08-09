@@ -2890,6 +2890,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<DateTime>("NextTime")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<int>("ProviderId")
                         .HasColumnType("int");
 
@@ -2930,8 +2933,9 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsActive = true,
                             IsDeleted = false,
+                            NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProviderId = 1,
-                            ReferenceId = new Guid("584f66b2-3f20-48ef-9302-7495b7dec5eb"),
+                            ReferenceId = new Guid("fbda169d-191f-4793-8722-cf1f6dd4bee9"),
                             SpecificationId = 1,
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
