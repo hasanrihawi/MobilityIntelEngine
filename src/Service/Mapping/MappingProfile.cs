@@ -32,6 +32,12 @@ namespace com.Service.Mapping
             CreateMap<LinkForAgent, Link>();
             CreateMap<SearchResult<Link>, SearchResult<LinkForAgent>>();
 
+
+            CreateMap<RowPrice, RowPriceForReturn>();
+            CreateMap<RowPriceForAdd, RowPrice>();
+            CreateMap<RowPriceForReturn, RowPrice>();
+            CreateMap<SearchResult<RowPrice>, SearchResult<RowPriceForReturn>>();
+
         }
     }
 }

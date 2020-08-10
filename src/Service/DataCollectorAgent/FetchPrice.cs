@@ -14,8 +14,6 @@ namespace com.Service.DataCollectorAgent
         public static async Task<FetchPriceResult> Process(LinkForAgent link)
         {
             using HttpClient client = new HttpClient();
-            //client.DefaultRequestHeaders.Add("Accept", "text/html,application/xhtml+xml");
-            //client.DefaultRequestHeaders.Add("*Accept-Encoding*", "gzip, deflate, br");
             using HttpResponseMessage response = await client.GetAsync(link.URL);
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
@@ -36,7 +34,7 @@ namespace com.Service.DataCollectorAgent
                 if (match.Success)
                 {
                     FetchPriceResult finalResult = new FetchPriceResult();
-                    finalResult.Price = Convert.ToDecimal(match.Value);
+                    finalResult.Price = Convert.ToDouble(match.Value);
                     finalResult.Status = LinkActivityStatus.Success;
                     return finalResult;
                 }
@@ -63,7 +61,7 @@ namespace com.Service.DataCollectorAgent
 
     public class FetchPriceResult
     {
-        public decimal Price { get; set; }
+        public double Price { get; set; }
         public LinkActivityStatus Status { get; set; }
     }
 }

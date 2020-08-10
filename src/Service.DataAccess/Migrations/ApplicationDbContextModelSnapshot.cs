@@ -2935,7 +2935,7 @@ namespace Service.DataAccess.Migrations
                             IsDeleted = false,
                             NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProviderId = 1,
-                            ReferenceId = new Guid("e61f4bbf-e6b9-4bcb-944d-785d731fa4ce"),
+                            ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"),
                             SpecificationId = 1,
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3128,10 +3128,7 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SecificationId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SpecificationId")
+                    b.Property<int>("SpecificationId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedDate")
@@ -3708,7 +3705,9 @@ namespace Service.DataAccess.Migrations
 
                     b.HasOne("Service.DataAccess.Model.Specification", "Specification")
                         .WithMany()
-                        .HasForeignKey("SpecificationId");
+                        .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>

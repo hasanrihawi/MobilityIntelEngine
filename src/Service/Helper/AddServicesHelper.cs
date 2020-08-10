@@ -16,6 +16,7 @@ namespace com.Service
             services.AddScoped<IAccountsService, AccountsService>();
             services.AddScoped<ILinksService, LinksService>();
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
+            services.AddScoped<IRowPricesService, RowPricesService>();
         }
 
         public static void AddDbContext(this IServiceCollection services)

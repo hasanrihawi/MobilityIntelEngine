@@ -15,11 +15,14 @@ namespace com.Service.DataCollectorAgent
     {
         public readonly AppSettings appSettings;
         public readonly ILinksService linksService;
+        public readonly IRowPricesService rowPricesService;
 
-        public DataCollectorAgentService(IOptions<AppSettings> options, ILinksService linksService)
+        public DataCollectorAgentService(IOptions<AppSettings> options, IRowPricesService rowPricesService, ILinksService linksService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
+            this.rowPricesService = rowPricesService;
+
         }
 
         public async Task<Dictionary<string, int>> Process()
@@ -30,24 +33,22 @@ namespace com.Service.DataCollectorAgent
             foreach (var link in links)
             {
                 var linkResult = await FetchPrice.Process(link);
-                if (linkResult.Status== LinkActivityStatus.Failed_LinkBlocked)
+
+                if (linkResult.Status == LinkActivityStatus.Failed_LinkBlocked)
                 {
                     addError(errors, link);
+                    continue;
                 }
-
-
+                var modelForAdd = new RowPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
+                var modelForReturn = await rowPricesService.Add<RowPriceForReturn, RowPriceForAdd>(modelForAdd);
             }
-
-
-
-
 
             return errors;
         }
 
         private void addError(Dictionary<string, int> errors, LinkForAgent link)
         {
-            if(errors.ContainsKey(link.ProviderName))
+            if (errors.ContainsKey(link.ProviderName))
             {
                 errors[link.ProviderName] += 1;
             }

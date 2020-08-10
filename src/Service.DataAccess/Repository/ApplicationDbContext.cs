@@ -87,6 +87,7 @@ namespace Service.DataAccess.Repository
                 if (entity.State == EntityState.Added)
                 {
                     ((BaseEntity)entity.Entity).CreatedDate = DateTime.UtcNow;
+                    ((BaseEntity)entity.Entity).UpdatedDate = DateTime.UtcNow;
                 }
 
                 if (entity.State == EntityState.Modified)
