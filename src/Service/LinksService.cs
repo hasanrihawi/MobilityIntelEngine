@@ -38,7 +38,7 @@ namespace com.Service
                 var originalEntity = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(updatedEntity.ReferenceId);
                 var finalEntity = mapper.Map(objForUpdate, originalEntity);
                 var result = await unitOfWork.Repository<Link>().UpdateAsync(finalEntity);
-                int rowEffected = await unitOfWork.CompleteAsync();
+                await unitOfWork.CompleteAsync();
                 return true;
             }
             catch (DbUpdateConcurrencyException ex)
@@ -54,6 +54,8 @@ namespace com.Service
             //spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
             spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page);
             spec.ApplyOrderBy(o => o.NextTime);
+            spec.AddInclude(c => c.Provider);
+
 
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
 

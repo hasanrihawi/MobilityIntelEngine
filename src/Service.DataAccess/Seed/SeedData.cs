@@ -296,7 +296,7 @@ namespace Service.DataAccess.Seed
 
         internal static readonly Provider[] Providers =
         {
-            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime,ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon",     },
+            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime,ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon", StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="ourprice_shippingmessage", PriceExpressions = "\\d+.\\d\\d" },
         };
 
         internal static readonly Product[] Products =

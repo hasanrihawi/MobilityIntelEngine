@@ -1,4 +1,5 @@
-﻿using com.Service.Interfaces;
+﻿using com.Service.DataCollectorAgent;
+using com.Service.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using Service.DataAccess;
 
@@ -14,6 +15,7 @@ namespace com.Service
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<IAccountsService, AccountsService>();
             services.AddScoped<ILinksService, LinksService>();
+            services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
         }
 
         public static void AddDbContext(this IServiceCollection services)
