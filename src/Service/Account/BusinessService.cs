@@ -20,6 +20,10 @@ namespace com.Service
         public async Task<BusinessForReturn> Add(BusinessForAdd objFoAdd)
         {
             var entity = mapper.Map<Business>(objFoAdd);
+            var user = await unitOfWork.Repository<User>().SingleOrDefaultAsync(x => x.ExternalReferenceId == currentRequestData.UserExternalReferenceId);
+            if (user.Business != null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
+            user.Business = entity;
             var result = await unitOfWork.Repository<Business>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
             return mapper.Map<BusinessForReturn>(result);
@@ -38,7 +42,7 @@ namespace com.Service
             return mapper.Map<BusinessForReturn>(existUser);
         }
 
-        
+
     }
 
 }

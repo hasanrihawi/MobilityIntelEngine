@@ -16,6 +16,7 @@ namespace com.Shared.Core
         public const int NotAuthorized = 1109;
 
         public const int ResourceNotFound = 2006;
+        public const int DuplicatedEntry = 2100;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -65,6 +66,14 @@ namespace com.Shared.Core
                     Code = ErrorCodes.ResourceNotFound,
                     Problem = "A resource with specified id was not found",
                     Action = "Please be sure that the provided id is valid"
+                },
+
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.DuplicatedEntry,
+                    Problem = "You are trying to add Duplicated Entry",
+                    Action = "Please try to use update action if you are trying to update the object",
+                    HttpResponseCode = (int)HttpStatusCode.Conflict
                 },
 
                 new ErrorCatalog()

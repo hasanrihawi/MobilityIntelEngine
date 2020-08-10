@@ -25,7 +25,7 @@ namespace com.API.Controllers
         }
 
         // GET: api/Users
-        [HttpPost]
+        [HttpPut]
         public async Task<ActionResult<UserForReturn>> AddUser(UserForAdd userForAdd)
         {
             if (string.IsNullOrWhiteSpace(userForAdd.Code) || userForAdd.Code != "nTSuKsKuj45n8jGHBeMUMn8v")

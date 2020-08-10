@@ -1,5 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
@@ -16,21 +15,21 @@ namespace com.API.Controllers
     [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class BusinessController : ControllerBase
     {
-        private readonly IBusinessService accountsService;
+        private readonly IBusinessService businessService;
         private readonly ICurrentRequestData currentRequestData;
 
-        public BusinessController(IBusinessService accountsService, ICurrentRequestData currentRequestData)
+        public BusinessController(IBusinessService businessService, ICurrentRequestData currentRequestData)
         {
-            this.accountsService = accountsService;
+            this.businessService = businessService;
             this.currentRequestData = currentRequestData;
         }
 
         // GET: api/Business
-        [HttpPost]
+        [HttpPut]
         public async Task<ActionResult<BusinessForReturn>> Add(BusinessForAdd BusinessForAdd, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await accountsService.Add(BusinessForAdd);
+            return await businessService.Add(BusinessForAdd);
         }
 
         // GET: api/Business
@@ -38,7 +37,7 @@ namespace com.API.Controllers
         public async Task<ActionResult<BusinessForReturn>> GetBusinessStatus([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await accountsService.Get();
+            return await businessService.Get();
         }
 
 

@@ -22,11 +22,9 @@ namespace com.Service
         {
             var entity = mapper.Map<User>(objFoAdd);
 
-            var spec = new SearchCriteriaSpec<User>();
-            spec.AddCriteria(x => x.ExternalReferenceId == objFoAdd.ExternalReferenceId);
-            var existUser = await unitOfWork.Repository<User>().SearchAsync(spec);
-            if (existUser.TotalCount > 0)
-                return mapper.Map<UserForReturn>(existUser.Result[0]);
+            var existUser = await unitOfWork.Repository<User>().SingleOrDefaultAsync(x => x.ExternalReferenceId == objFoAdd.ExternalReferenceId);
+            if (existUser != null)
+                return mapper.Map<UserForReturn>(existUser);
 
             var result = await unitOfWork.Repository<User>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
