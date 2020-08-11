@@ -98,10 +98,10 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<User>().HasAlternateKey(c => c.ReferenceId);
             modelBuilder.Entity<User>().HasAlternateKey(c => c.ExternalReferenceId);
 
-            modelBuilder.Entity<Wishlist>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<WatchList>().HasAlternateKey(c => c.ReferenceId);
 
             ///Manay-to-manay
-            modelBuilder.Entity<WishlistEditions>().HasKey(t => new { t.WishlistId, t.EditionId});
+            modelBuilder.Entity<WatchListEditions>().HasKey(t => new { t.WatchListId, t.EditionId});
 
         }
     }

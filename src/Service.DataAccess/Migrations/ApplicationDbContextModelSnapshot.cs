@@ -2935,7 +2935,7 @@ namespace Service.DataAccess.Migrations
                             IsDeleted = false,
                             NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProviderId = 1,
-                            ReferenceId = new Guid("fbda169d-191f-4793-8722-cf1f6dd4bee9"),
+                            ReferenceId = new Guid("75f2b646-2acd-4b2a-bd41-27a092ea8b16"),
                             SpecificationId = 1,
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3470,7 +3470,7 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.Wishlist", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -3497,22 +3497,22 @@ namespace Service.DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Wishlists");
+                    b.ToTable("WatchLists");
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.WishlistEditions", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchListEditions", b =>
                 {
-                    b.Property<int>("WishlistId")
+                    b.Property<int>("WatchListId")
                         .HasColumnType("int");
 
                     b.Property<int>("EditionId")
                         .HasColumnType("int");
 
-                    b.HasKey("WishlistId", "EditionId");
+                    b.HasKey("WatchListId", "EditionId");
 
                     b.HasIndex("EditionId");
 
-                    b.ToTable("WishlistEditions");
+                    b.ToTable("WatchListEditions");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeName", b =>
@@ -3766,7 +3766,7 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("BusinessId");
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.Wishlist", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.User", "User")
                         .WithMany()
@@ -3775,7 +3775,7 @@ namespace Service.DataAccess.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.WishlistEditions", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchListEditions", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Edition", "Edition")
                         .WithMany()
@@ -3783,9 +3783,9 @@ namespace Service.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Service.DataAccess.Model.Wishlist", "Wishlist")
+                    b.HasOne("Service.DataAccess.Model.WatchList", "WatchList")
                         .WithMany("Editions")
-                        .HasForeignKey("WishlistId")
+                        .HasForeignKey("WatchListId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
