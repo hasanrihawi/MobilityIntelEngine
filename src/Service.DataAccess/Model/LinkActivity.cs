@@ -25,5 +25,6 @@ namespace Service.DataAccess.Model
         Failed_PageNotFound = 3,
         Failed_PriceNotMatchRule = 4,
         Failed_LinkBlocked = 5,
+        Failed_UnexpectedError = 6,
     }
 }

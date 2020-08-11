@@ -2,6 +2,7 @@
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -13,55 +14,69 @@ namespace com.Service.DataCollectorAgent
     {
         public static async Task<FetchPriceResult> Process(LinkForAgent link)
         {
-            using HttpClient client = new HttpClient();
-            using HttpResponseMessage response = await client.GetAsync(link.URL);
-
-            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
-                return pageNotFound();
-
-            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+            try
             {
-                var contentPage = await response.Content.ReadAsStringAsync();
-                var strtIndex = contentPage.IndexOf(link.ProviderStartText) + link.ProviderStartText.Length;
-                var endIndex = contentPage.IndexOf(link.ProviderEndText, strtIndex);
+                using HttpClient client = new HttpClient();
+                using HttpResponseMessage response = await client.GetAsync(link.URL);
 
-                if (strtIndex <= 0 || endIndex <= 0)
-                    return priceNotFound();
+                if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    return pageNotFound();
 
-                var pricePlace = contentPage.Substring(strtIndex, endIndex - strtIndex);
-                var match = Regex.Match(pricePlace, link.ProviderPriceExpressions);
-
-                if (match.Success)
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
-                    FetchPriceResult finalResult = new FetchPriceResult();
-                    finalResult.Price = Convert.ToDouble(match.Value);
-                    finalResult.Status = LinkActivityStatus.Success;
-                    return finalResult;
+                    var contentPage = await response.Content.ReadAsStringAsync();
+                    var strtIndex = contentPage.IndexOf(link.ProviderStartText) + link.ProviderStartText.Length;
+                    var endIndex = contentPage.IndexOf(link.ProviderEndText, strtIndex);
+
+                    if (strtIndex <= 0 || endIndex <= 0)
+                        return priceNotFound(response.StatusCode);
+
+                    var pricePlace = contentPage.Substring(strtIndex, endIndex - strtIndex);
+                    var match = Regex.Match(pricePlace, link.ProviderPriceExpressions);
+
+                    if (match.Success)
+                    {
+                        FetchPriceResult finalResult = new FetchPriceResult();
+                        finalResult.Price = Convert.ToDouble(match.Value);
+                        finalResult.Status = LinkActivityStatus.Success;
+                        finalResult.ResponseStatusCode = response.StatusCode;
+                        return finalResult;
+                    }
+                    else
+                    {
+                        return priceNotFound(response.StatusCode);
+                    }
                 }
-                else
-                {
-                    return priceNotFound();
-                }
+
+                return priceNotFound(response.StatusCode);
             }
-
-            return priceNotFound();
+            catch (Exception)
+            {
+                return unexpectedError();
+            }
         }
 
 
         private static FetchPriceResult pageNotFound()
         {
-            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PageNotFound };
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PageNotFound, ResponseStatusCode = HttpStatusCode.NotFound };
         }
 
-        private static FetchPriceResult priceNotFound()
+        private static FetchPriceResult unexpectedError()
         {
-            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotFound };
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_UnexpectedError };
+        }
+
+        private static FetchPriceResult priceNotFound(HttpStatusCode responseStatusCode)
+        {
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotFound, ResponseStatusCode = responseStatusCode };
         }
     }
 
     public class FetchPriceResult
     {
         public double Price { get; set; }
+        public HttpStatusCode ResponseStatusCode { get; set; }
         public LinkActivityStatus Status { get; set; }
     }
 }

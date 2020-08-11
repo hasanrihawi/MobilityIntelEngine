@@ -16,13 +16,17 @@ namespace com.Service.DataCollectorAgent
         public readonly AppSettings appSettings;
         public readonly ILinksService linksService;
         public readonly IRowPricesService rowPricesService;
+        public readonly ILinkActivitiesService linkActivitiesService;
 
-        public DataCollectorAgentService(IOptions<AppSettings> options, IRowPricesService rowPricesService, ILinksService linksService)
+        public DataCollectorAgentService(IOptions<AppSettings> options,
+            IRowPricesService rowPricesService,
+            ILinksService linksService,
+            ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
             this.rowPricesService = rowPricesService;
-
+            this.linkActivitiesService = linkActivitiesService;
         }
 
         public async Task<Dictionary<string, int>> Process()
@@ -34,13 +38,19 @@ namespace com.Service.DataCollectorAgent
             {
                 var linkResult = await FetchPrice.Process(link);
 
+                var activityForAdd = new LinkActivityForAdd() { LinkId = link.Id, Status = Convert.ToInt32(linkResult.Status), ResponseStatus = Convert.ToInt32(linkResult.ResponseStatusCode) };
+                var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+
+
                 if (linkResult.Status == LinkActivityStatus.Failed_LinkBlocked)
                 {
                     addError(errors, link);
                     continue;
                 }
-                var modelForAdd = new RowPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
-                var modelForReturn = await rowPricesService.Add<RowPriceForReturn, RowPriceForAdd>(modelForAdd);
+
+
+                var priceForAdd = new RowPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
+                var priceForReturn = await rowPricesService.Add<RowPriceForReturn, RowPriceForAdd>(priceForAdd);
             }
 
             return errors;
