@@ -2935,7 +2935,7 @@ namespace Service.DataAccess.Migrations
                             IsDeleted = false,
                             NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProviderId = 1,
-                            ReferenceId = new Guid("75f2b646-2acd-4b2a-bd41-27a092ea8b16"),
+                            ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"),
                             SpecificationId = 1,
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3095,11 +3095,14 @@ namespace Service.DataAccess.Migrations
                         {
                             Id = 1,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "ourprice_shippingmessage",
                             IsDeleted = false,
                             IsMixedIterations = false,
                             IterationPeriodByMinutes = 0,
                             Name = "Amazon",
+                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"),
+                            StartText = "a-size-medium a-color-price priceBlockBuyingPriceString",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
@@ -3125,10 +3128,7 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SecificationId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SpecificationId")
+                    b.Property<int>("SpecificationId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedDate")
@@ -3705,7 +3705,9 @@ namespace Service.DataAccess.Migrations
 
                     b.HasOne("Service.DataAccess.Model.Specification", "Specification")
                         .WithMany()
-                        .HasForeignKey("SpecificationId");
+                        .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>

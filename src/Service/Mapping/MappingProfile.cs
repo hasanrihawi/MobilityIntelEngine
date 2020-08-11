@@ -39,6 +39,18 @@ namespace com.Service.Mapping
             CreateMap<BusinessForReturn, Business>();
 
 
+
+            CreateMap<RowPrice, RowPriceForReturn>();
+            CreateMap<RowPriceForAdd, RowPrice>();
+            CreateMap<RowPriceForReturn, RowPrice>();
+            CreateMap<SearchResult<RowPrice>, SearchResult<RowPriceForReturn>>();
+
+
+            CreateMap<LinkActivity, LinkActivityForReturn>();
+            CreateMap<LinkActivityForAdd, LinkActivity>();
+            CreateMap<LinkActivityForReturn, LinkActivity>();
+            CreateMap<SearchResult<LinkActivity>, SearchResult<LinkActivityForReturn>>();
+
         }
     }
 }

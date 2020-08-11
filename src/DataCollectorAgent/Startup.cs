@@ -50,7 +50,7 @@ namespace com.API
                 services.AddJsonSettings();
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
-
+                services.AddHttpClient();
                 services.AddCorsPolicy();
 
                 // If using Kestrel:

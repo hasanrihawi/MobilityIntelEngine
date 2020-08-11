@@ -19,13 +19,6 @@ namespace Service.DataAccess
         {
             var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
 
-            //services.AddLogging(loggingBuilder => {
-            //    loggingBuilder.AddConsole()
-            //        .AddFilter(DbLoggerCategory.Database.Command.Name, LogLevel.Information);
-            //    loggingBuilder.AddDebug();
-            //});
-
-
             services.AddDbContextPool<ApplicationDbContext>((serviceProvider, optionsBuilder) => {
                 optionsBuilder.UseMySql(appSettings.ConnectionStrings.DefaultConnection)/*.UseLoggerFactory(_myLoggerFactory)*/;
                 optionsBuilder.EnableSensitiveDataLogging(true);
