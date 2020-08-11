@@ -24,8 +24,8 @@ namespace com.API.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        // GET: api/Business
-        [HttpPut]
+        // Post: api/Business
+        [HttpPost]
         public async Task<ActionResult<BusinessForReturn>> Add(BusinessForAdd BusinessForAdd, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);

@@ -24,8 +24,8 @@ namespace com.API.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        // Put: api/Users
-        [HttpPut]
+        // Post: api/Users
+        [HttpPost]
         public async Task<ActionResult<UserForReturn>> AddUser(UserForAdd userForAdd)
         {
             if (string.IsNullOrWhiteSpace(userForAdd.Code) || userForAdd.Code != "nTSuKsKuj45n8jGHBeMUMn8v")
@@ -34,8 +34,8 @@ namespace com.API.Controllers
             return await usersService.Add(userForAdd);
         }
 
-        // Patch: api/Users
-        [HttpPatch]
+        // Put: api/Users
+        [HttpPut]
         public async Task<ActionResult<UserForUpdate>> UpdateUser(UserForUpdate userForUpdate, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);

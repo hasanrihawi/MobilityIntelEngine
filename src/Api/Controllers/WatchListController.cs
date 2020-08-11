@@ -25,8 +25,8 @@ namespace com.API.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        // Put: api/WatchList
-        [HttpPut]
+        // Post: api/WatchList
+        [HttpPost]
         public async Task<ActionResult<WatchListForReturn>> Add(WatchListForAdd watchListForAdd)
         {
             return await watchListService.Add<WatchListForReturn, WatchListForAdd>(watchListForAdd);
