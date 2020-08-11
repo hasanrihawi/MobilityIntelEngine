@@ -27,6 +27,8 @@ namespace com.Service.Mapping
             CreateMap<User, UserForReturn>();
             CreateMap<UserForAdd, User>();
             CreateMap<UserForReturn, User>();
+            CreateMap<UserForUpdate, User>();
+            CreateMap<User, UserForUpdate>();
 
             CreateMap<Link, LinkForAgent>();
             CreateMap<LinkForAgent, Link>();
@@ -35,6 +37,7 @@ namespace com.Service.Mapping
             CreateMap<Business, BusinessForReturn>();
             CreateMap<BusinessForAdd, Business>();
             CreateMap<BusinessForReturn, Business>();
+
 
         }
     }

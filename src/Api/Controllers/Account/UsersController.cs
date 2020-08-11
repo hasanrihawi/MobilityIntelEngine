@@ -24,7 +24,7 @@ namespace com.API.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        // GET: api/Users
+        // Put: api/Users
         [HttpPut]
         public async Task<ActionResult<UserForReturn>> AddUser(UserForAdd userForAdd)
         {
@@ -32,6 +32,13 @@ namespace com.API.Controllers
                 return BadRequest();
 
             return await usersService.Add(userForAdd);
+        }
+
+        // Patch: api/Users
+        [HttpPatch]
+        public async Task<ActionResult<UserForUpdate>> UpdateUser(UserForUpdate userForUpdate)
+        {
+            return await usersService.Update(userForUpdate);
         }
 
         // GET: api/Users
