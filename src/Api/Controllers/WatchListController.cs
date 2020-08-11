@@ -1,0 +1,53 @@
+﻿using System;
+using System.Threading.Tasks;
+using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace com.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+    public class WatchListController : ControllerBase
+    {
+        private readonly IWatchListService watchListService;
+        private readonly ICurrentRequestData currentRequestData;
+
+        public WatchListController(IWatchListService watchListService, ICurrentRequestData currentRequestData)
+        {
+            this.watchListService = watchListService;
+            this.currentRequestData = currentRequestData;
+        }
+
+        // Put: api/WatchList
+        [HttpPut]
+        public async Task<ActionResult<WatchListForReturn>> Add(WatchListForAdd watchListForAdd)
+        {
+            return await watchListService.Add<WatchListForReturn, WatchListForAdd>(watchListForAdd);
+        }
+
+        // GET: api/WatchList
+        [HttpGet]
+        public async Task<ActionResult<WatchListForReturn>> GetByReferenceId(Guid referenceId, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await watchListService.GetByReferenceId<WatchListForReturn>(referenceId);
+        }
+
+        // Delete: api/WatchList
+        [HttpDelete]
+        public async Task Delete(Guid referenceId, [FromHeader] string authorization)
+        {
+            //TODO: validate the user is deleting his own record!!
+            currentRequestData.Set(authorization);
+            await watchListService.Delete(referenceId);
+        }
+
+    }
+}

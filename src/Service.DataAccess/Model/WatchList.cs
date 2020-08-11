@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace Service.DataAccess.Model
 {
@@ -11,7 +9,6 @@ namespace Service.DataAccess.Model
 
         public List<WatchListEditions> Editions { get; set; }
     }
-
 
     public class WatchListEditions
     {

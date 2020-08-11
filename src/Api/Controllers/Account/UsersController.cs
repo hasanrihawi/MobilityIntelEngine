@@ -39,7 +39,6 @@ namespace com.API.Controllers
         public async Task<ActionResult<UserForUpdate>> UpdateUser(UserForUpdate userForUpdate, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            userForUpdate.ReferenceId = currentRequestData.UserReferenceId?.ToString();
             return await usersService.Update(userForUpdate);
         }
 

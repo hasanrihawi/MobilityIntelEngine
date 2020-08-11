@@ -48,8 +48,7 @@ namespace com.Service
 
         public async Task<TReturn> Update<TReturn>(TReturn objForUpdate)
         {
-            var updatedEntity = mapper.Map<TEntity>(objForUpdate);
-            var originalEntity = await unitOfWork.Repository<TEntity>().GetByReferenceIdAsync(updatedEntity.ReferenceId);
+            var originalEntity = await unitOfWork.Repository<TEntity>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
             var finalEntity = mapper.Map(objForUpdate, originalEntity);
             var result = await unitOfWork.Repository<TEntity>().UpdateAsync(finalEntity);
             await unitOfWork.CompleteAsync();
