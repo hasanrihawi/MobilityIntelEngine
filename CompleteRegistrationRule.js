@@ -5,24 +5,26 @@ function CompleteRegistrationRule(user, context, callback) {
     user.app_metadata = user.app_metadata || {};
     if (user.app_metadata.id) {
         if (user.app_metadata.referenceId) {
-            context.accessToken['https://mobilityintel.com/id'] = user.app_metadata.id;
-            context.accessToken['https://mobilityintel.com/referenceId'] = user.app_metadata.referenceId;
-            context.accessToken['https://mobilityintel.com/externalReferenceId'] = user.app_metadata.externalReferenceId;
-            return callback(null, user, context);
+            if (user.app_metadata.businessName && user.app_metadata.businessName.length > 0) {
+                context.accessToken['https://mobilityintel.com/id'] = user.app_metadata.id;
+                context.accessToken['https://mobilityintel.com/referenceId'] = user.app_metadata.referenceId;
+                context.accessToken['https://mobilityintel.com/externalReferenceId'] = user.app_metadata.externalReferenceId;
+                context.accessToken['https://mobilityintel.com/businessName'] = user.app_metadata.businessName;
+                return callback(null, user, context);
+            }
         }
     }
 
     // You should make your requests over SSL to protect your app secrets.
-    request.post({
-        url: 'https://94dcb2924fde.ngrok.io/api/Accounts',
+    request.put({
+        url: 'https://0968a5da8dd8.ngrok.io/api/Users',
         json: {
             code: 'nTSuKsKuj45n8jGHBeMUMn8v',
-            businessName: '',
             fullName: user.name,
             userName: user.nickname,
             email: user.email,
             externalReferenceId: user.user_id,
-            phoneNumber: ''
+            //phoneNumber: ''
         },
         timeout: 15000
     }, (err, response, body) => {
@@ -31,10 +33,12 @@ function CompleteRegistrationRule(user, context, callback) {
         user.app_metadata.id = user.app_metadata.id || body.id;
         user.app_metadata.referenceId = user.app_metadata.referenceId || body.referenceId;
         user.app_metadata.externalReferenceId = user.app_metadata.externalReferenceId || body.externalReferenceId;
+        user.app_metadata.businessName = user.app_metadata.businessName || body.businessName;
 
         context.accessToken['https://mobilityintel.com/id'] = user.app_metadata.id || body.id;
         context.accessToken['https://mobilityintel.com/referenceId'] = user.app_metadata.referenceId || body.referenceId;
         context.accessToken['https://mobilityintel.com/externalReferenceId'] = user.app_metadata.externalReferenceId || body.externalReferenceId;
+        context.accessToken['https://mobilityintel.com/businessName'] = user.app_metadata.businessName || body.businessName;
 
         auth0.users.updateAppMetadata(user.user_id, user.app_metadata)
             .then(function () {

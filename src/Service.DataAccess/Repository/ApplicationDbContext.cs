@@ -1,15 +1,8 @@
-﻿using com.Shared.Core;
-using com.Shared.Core.Consts.Attributes;
-using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
 using Service.DataAccess.Seed;
 using System;
-using System.Collections.Generic;
-using System.Data.Entity.ModelConfiguration.Conventions;
 using System.Linq;
-using System.Security.Claims;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -48,7 +41,7 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Business> Businesses { get; set; }
 
         public virtual DbSet<User> Users { get; set; }
-        public virtual DbSet<Wishlist> Wishlists { get; set; }
+        public virtual DbSet<WatchList> WatchLists { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

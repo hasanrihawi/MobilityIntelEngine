@@ -3,15 +3,12 @@ using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Security.Authentication;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace com.Service.Authentication
 {
-	public class AuthorizationHandler : IAuthorizationHandler
+    public class AuthorizationHandler : IAuthorizationHandler
 	{
 		public Task HandleAsync(AuthorizationHandlerContext context)
 		{

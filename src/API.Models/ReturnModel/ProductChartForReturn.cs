@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace com.API.Models
 {
@@ -11,7 +10,7 @@ namespace com.API.Models
         public string FullName { get; set; }
         public List<ChartValue> Values { get; set; }
     }
-
+    
     public class ChartValue
     {
         public DateTime DateTime { get; set; }

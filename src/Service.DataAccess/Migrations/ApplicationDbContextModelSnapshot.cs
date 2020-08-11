@@ -3470,7 +3470,7 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.Wishlist", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -3497,22 +3497,22 @@ namespace Service.DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Wishlists");
+                    b.ToTable("WatchLists");
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.WishlistEditions", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchListEditions", b =>
                 {
-                    b.Property<int>("WishlistId")
+                    b.Property<int>("WatchListId")
                         .HasColumnType("int");
 
                     b.Property<int>("EditionId")
                         .HasColumnType("int");
 
-                    b.HasKey("WishlistId", "EditionId");
+                    b.HasKey("WatchListId", "EditionId");
 
                     b.HasIndex("EditionId");
 
-                    b.ToTable("WishlistEditions");
+                    b.ToTable("WatchListEditions");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeName", b =>
@@ -3768,7 +3768,7 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("BusinessId");
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.Wishlist", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.User", "User")
                         .WithMany()
@@ -3777,7 +3777,7 @@ namespace Service.DataAccess.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.WishlistEditions", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.WatchListEditions", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Edition", "Edition")
                         .WithMany()
@@ -3785,9 +3785,9 @@ namespace Service.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Service.DataAccess.Model.Wishlist", "Wishlist")
+                    b.HasOne("Service.DataAccess.Model.WatchList", "WatchList")
                         .WithMany("Editions")
-                        .HasForeignKey("WishlistId")
+                        .HasForeignKey("WatchListId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

@@ -1,4 +1,5 @@
 ﻿using com.API.Models;
+using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -6,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IAccountsService : IBaseService
+    public interface IUsersService : IBaseService
     {
-        public Task<UserForReturn> Add(UserForAdd objFoAdd);
-
+        Task<UserForReturn> Add(UserForAdd objFoAdd);
+        Task<UserForReturn> Get();
     }
 }

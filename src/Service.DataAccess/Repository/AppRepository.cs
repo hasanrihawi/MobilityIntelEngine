@@ -61,14 +61,26 @@ namespace Service.DataAccess.Repository
             return query.SingleOrDefaultAsync(e => e.ReferenceId == referenceId);
         }
 
-        public Task<T> GetByIdAsync(int id)
+        public Task<T> GetByIdAsync(int id, bool eager = true)
         {
-            return _context.Set<T>().SingleOrDefaultAsync(e => e.Id == id);
+            var query= _context.Set<T>().AsQueryable();
+            if (eager)
+            {
+                foreach (var property in _context.Model.FindEntityType(typeof(T)).GetNavigations())
+                    query = query.Include(property.Name);
+            }
+            return query.SingleOrDefaultAsync(e => e.Id == id);
         }
 
-        public Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate)
+        public Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate, bool eager = true)
         {
-            return _context.Set<T>().SingleOrDefaultAsync(predicate);
+            var query = _context.Set<T>().AsQueryable();
+            if (eager)
+            {
+                foreach (var property in _context.Model.FindEntityType(typeof(T)).GetNavigations())
+                    query = query.Include(property.Name);
+            }
+            return query.SingleOrDefaultAsync(predicate);
         }
 
         public Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)

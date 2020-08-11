@@ -21,6 +21,7 @@ namespace com.API.Models
         public string UserName { get; set; }
         public string Email { get; set; }
         public string BusinessName { get; set; }
+        public string ExternalReferenceId { get; set; }
     }
 
     public class AttributeCriteria
