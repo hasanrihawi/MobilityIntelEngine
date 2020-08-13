@@ -27,17 +27,18 @@ namespace com.API.Controllers
 
         // Post: api/WatchList
         [HttpPost]
-        public async Task<ActionResult<WatchListForReturn>> Add(WatchListForAdd watchListForAdd)
+        public async Task<ActionResult<WatchListForReturn>> Add(WatchListForAdd watchListForAdd, [FromHeader] string authorization)
         {
-            return await watchListService.Add<WatchListForReturn, WatchListForAdd>(watchListForAdd);
+            currentRequestData.Set(authorization);
+            return await watchListService.Add(watchListForAdd);
         }
 
         // GET: api/WatchList
         [HttpGet]
-        public async Task<ActionResult<WatchListForReturn>> GetByReferenceId(Guid referenceId, [FromHeader] string authorization)
+        public async Task<ActionResult<SearchResult<WatchListForReturn>>> GetAll([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await watchListService.GetByReferenceId<WatchListForReturn>(referenceId);
+            return await watchListService.Find<WatchListForReturn>();
         }
 
         // Delete: api/WatchList
@@ -48,6 +49,5 @@ namespace com.API.Controllers
             currentRequestData.Set(authorization);
             await watchListService.Delete(referenceId);
         }
-
     }
 }

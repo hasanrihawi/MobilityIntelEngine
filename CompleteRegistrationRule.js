@@ -16,7 +16,7 @@ function CompleteRegistrationRule(user, context, callback) {
     }
 
     // You should make your requests over SSL to protect your app secrets.
-    request.put({
+    request.post({
         url: 'https://0968a5da8dd8.ngrok.io/api/Users',
         json: {
             code: 'nTSuKsKuj45n8jGHBeMUMn8v',

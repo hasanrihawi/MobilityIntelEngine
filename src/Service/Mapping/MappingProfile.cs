@@ -51,6 +51,25 @@ namespace com.Service.Mapping
             CreateMap<LinkActivityForReturn, LinkActivity>();
             CreateMap<SearchResult<LinkActivity>, SearchResult<LinkActivityForReturn>>();
 
+            CreateMap<WatchList, WatchListForReturn>()
+            .ForMember(q => q.Editions, option => option.MapFrom(q => q.Editions));
+            CreateMap<WatchListEditions, EditionForReturn>()
+                .ForMember(q => q.ReferenceId, option => option.MapFrom(q => q.Edition.ReferenceId))
+                .ForMember(q => q.Name, option => option.MapFrom(q => q.Edition.Name))
+                .ForMember(q => q.Open, option => option.MapFrom(q => q.Edition.Open))
+                .ForMember(q => q.Close, option => option.MapFrom(q => q.Edition.Close))
+                .ForMember(q => q.Highest, option => option.MapFrom(q => q.Edition.Highest))
+                .ForMember(q => q.Lowest, option => option.MapFrom(q => q.Edition.Lowest))
+                .ForMember(q => q.CurrentAverage, option => option.MapFrom(q => q.Edition.CurrentAverage))
+                .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio));
+
+
+            CreateMap<WatchListForAdd, WatchList>();
+            CreateMap<WatchListForReturn, WatchList>();
+            CreateMap<SearchResult<WatchList>, SearchResult<WatchListForReturn>>();
+
+            CreateMap<Edition, EditionForReturn>();
+
         }
     }
 }
