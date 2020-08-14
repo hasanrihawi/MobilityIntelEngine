@@ -102,10 +102,8 @@ namespace Service.DataAccess.Repository
                 }
             }
 
-
-
             entities = ChangeTracker.Entries().Where(x => x.Entity is IConcurrency && (x.State == EntityState.Added || x.State == EntityState.Modified));
-            
+
             foreach (var entity in entities)
             {
                 if (entity.State == EntityState.Modified)

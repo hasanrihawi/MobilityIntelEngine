@@ -296,7 +296,8 @@ namespace Service.DataAccess.Seed
 
         internal static readonly Provider[] Providers =
         {
-            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime,ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon", StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="ourprice_shippingmessage", PriceExpressions = "\\d+.\\d\\d" },
+            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime,ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon", StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="ourprice_shippingmessage", PriceExpressions = "\\d+.\\d\\d" , IsMixedIterations =true, IterationPeriodByMinutes = 15},
+            new Provider() {Id = 2, CreatedDate = dateTime, UpdatedDate = dateTime,ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), Name="ebay", StartText="prcIsum_bidPrice" ,EndText ="isum-shipCostDiv", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
         };
 
         internal static readonly Product[] Products =
@@ -306,15 +307,7 @@ namespace Service.DataAccess.Seed
 
         internal static readonly Edition[] Editions =
         {
-            new Edition() {Id = 1, ProductId = 1, Name = "128 GB", ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"), CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,
-                            //Attributes = new List<EditionAttribute>(){
-                                                
-                            //                },
-                            //Specifications = new List<Specification>() {
-                            //        new Specification() { Id = 1, Name = "", ReferenceId = new Guid("2a782814-1403-442b-b121-b0fd4bc56bbf"), IsActive = true, CreatedDate = dateTime, UpdatedDate = dateTime, Attributes= new List<SpecificationAttribute>(){
-                            //                   new SpecificationAttribute() { AttributeNameId  = 9 , Id = 1, ReferenceId = new Guid("d317093e-4475-488d-93c9-3f11376ae4c6") , CreatedDate = dateTime, UpdatedDate = dateTime, AttributeValueId = 53 }
-                            //                    }}}
-                          },
+            new Edition() {Id = 1, ProductId = 1, Name = "128 GB", ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"), CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,},
         };
 
         internal static readonly EditionAttribute[] EditionAttributes =
@@ -334,7 +327,8 @@ namespace Service.DataAccess.Seed
 
         internal static readonly Link[] Links =
         {
-            new Link() {Id = 1, SpecificationId = 1,ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"), ProviderId = 1, URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,  },
+            new Link() {Id = 1, SpecificationId = 1,ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"), ProviderId = 1, URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = false,  },
+            new Link() {Id = 2, SpecificationId = 1,ReferenceId = new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"), ProviderId = 2, URL = "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,  },
         };
     }
 }

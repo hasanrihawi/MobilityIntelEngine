@@ -4,8 +4,10 @@ using Service.DataAccess.Model;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace Service.DataAccess.Repository
 {
@@ -21,9 +23,17 @@ namespace Service.DataAccess.Repository
             _accessor = accessor;
         }
 
-        public Task<int> CompleteAsync()
+        public async Task<int> CompleteAsync()
         {
-            return _context.SaveChangesAsync();
+            try
+            {
+                return await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+                ex.Entries.ToList().ForEach(x => x.State = EntityState.Detached);
+                throw;
+            }
         }
 
         public IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseEntity

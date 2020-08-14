@@ -48,12 +48,39 @@ namespace com.Service.DataCollectorAgent
                     continue;
                 }
 
+                if (linkResult.Status == LinkActivityStatus.Success)
+                {
+                    await addingRowPrice(link, linkResult);
 
-                var priceForAdd = new RowPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
-                var priceForReturn = await rowPricesService.Add<RowPriceForReturn, RowPriceForAdd>(priceForAdd);
+                    await setNextTime(link);
+                }
             }
 
             return errors;
+        }
+
+        private async Task setNextTime(LinkForAgent link)
+        {
+            if (link.ProviderIsMixedIterations)
+            {
+                var min = link.ProviderIterationPeriodByMinutes / 2;
+                var max = link.ProviderIterationPeriodByMinutes;
+                var iterationPeriodByMinutes = new Random().Next(min, max);
+
+                link.NextTime = DateTime.UtcNow.AddMinutes(iterationPeriodByMinutes);
+            }
+            else
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
+            }
+
+            var isBooked = await linksService.BookingLink<LinkForAgent>(link);
+        }
+
+        private async Task addingRowPrice(LinkForAgent link, FetchPriceResult linkResult)
+        {
+            var priceForAdd = new RowPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
+            var priceForReturn = await rowPricesService.Add<RowPriceForReturn, RowPriceForAdd>(priceForAdd);
         }
 
         private void addError(Dictionary<string, int> errors, LinkForAgent link)
@@ -72,21 +99,19 @@ namespace com.Service.DataCollectorAgent
         private async Task<List<LinkForAgent>> getLinkToProcess()
         {
             List<LinkForAgent> links = new List<LinkForAgent>();
-            var LinkBag = await linksService.GetActiveLinks<LinkForAgent>(appSettings);
 
-            do
+            var LinkBag = await linksService.GetActiveLinks<LinkForAgent>(appSettings);
+            foreach (var link in LinkBag.Result)
             {
-                foreach (var link in LinkBag.Result)
+                link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
+                var isBooked = await linksService.BookingLink<LinkForAgent>(link);
+                if (isBooked)
                 {
-                    link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
-                    var isBooked = await linksService.BookingLink<LinkForAgent>(link);
-                    if (isBooked)
-                    {
-                        links.Add(link);
-                    }
+                    links.Add(link);
                 }
+                isBooked = await linksService.BookingLink<LinkForAgent>(link);
             }
-            while (LinkBag.Result.Any() && links.Count() == 0);///database has links but we didn't book
+
 
 
             return links;

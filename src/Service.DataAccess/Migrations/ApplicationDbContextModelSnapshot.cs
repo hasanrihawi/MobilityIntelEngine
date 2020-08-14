@@ -2931,13 +2931,27 @@ namespace Service.DataAccess.Migrations
                             Id = 1,
                             CreatedById = 1,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            IsActive = true,
+                            IsActive = false,
                             IsDeleted = false,
                             NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ProviderId = 1,
                             ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"),
                             SpecificationId = 1,
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedById = 1,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsActive = true,
+                            IsDeleted = false,
+                            NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ProviderId = 2,
+                            ReferenceId = new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"),
+                            SpecificationId = 1,
+                            URL = "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
@@ -3103,6 +3117,20 @@ namespace Service.DataAccess.Migrations
                             PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"),
                             StartText = "a-size-medium a-color-price priceBlockBuyingPriceString",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "isum-shipCostDiv",
+                            IsDeleted = false,
+                            IsMixedIterations = false,
+                            IterationPeriodByMinutes = 0,
+                            Name = "ebay",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"),
+                            StartText = "prcIsum_bidPrice",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
