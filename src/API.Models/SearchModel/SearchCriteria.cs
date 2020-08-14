@@ -20,6 +20,7 @@ namespace com.API.Models
         public string CategoryName { get; set; }
         public List<AttributeCriteria> AttributeCriteria { get; set; }
         public string ProductName { get; set; }
+        public string EditionName { get; set; }
         public string UserName { get; set; }
         public string Email { get; set; }
         public string BusinessName { get; set; }

@@ -69,6 +69,11 @@ namespace com.Service.Mapping
 
             CreateMap<Edition, EditionForReturn>();
 
+            CreateMap<Edition, EditionForReturn>();
+            CreateMap<EditionForAdd, Edition>();
+            CreateMap<EditionForReturn, Edition>();
+            CreateMap<SearchResult<Edition>, SearchResult<EditionForReturn>>();
+
         }
     }
 }

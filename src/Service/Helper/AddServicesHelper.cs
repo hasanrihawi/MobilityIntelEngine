@@ -20,6 +20,8 @@ namespace com.Service
             services.AddScoped<IUsersService, UsersService>();
             services.AddScoped<IBusinessService, BusinessService>();
             services.AddScoped<IWatchListService, WatchListService>();
+            services.AddScoped<IEditionsService, EditionsService>();
+
         }
 
         public static void AddDbContext(this IServiceCollection services)
