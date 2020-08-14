@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Collections.Generic;
 
 namespace com.API.Models
@@ -15,6 +16,7 @@ namespace com.API.Models
         public int Take { get; set; }
         public int Skip { get; set; }
         public string BrandName { get; set; }
+        public Guid ReferenceId { get; set; }
         public string CategoryName { get; set; }
         public List<AttributeCriteria> AttributeCriteria { get; set; }
         public string ProductName { get; set; }

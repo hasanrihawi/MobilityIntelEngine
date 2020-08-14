@@ -15,7 +15,7 @@
             public static string InternalDependency = "Internal Dependency";
 
             public static string Authorization = "authorization";
-            public static string AuthenticationService = "Authentication Service";
+            public static string Authentication = "Authentication";
         }
     }
 }

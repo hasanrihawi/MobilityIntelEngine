@@ -7,7 +7,7 @@ namespace com.Service.Interfaces
 {
     public interface IWatchListService : IBaseService
     {
-        //public Task<WatchListForReturn> GetByIds(string[] ids);
-        
+        Task<WatchListForReturn> Add(WatchListForAdd objFoAdd);
+
     }
 }

@@ -7,7 +7,7 @@ namespace Service.DataAccess.Model
         public int UserId { get; set; }
         public User User { get; set; }
 
-        public List<WatchListEditions> Editions { get; set; }
+        public List<WatchListEditions> Editions { get; set; } = new List<WatchListEditions>();
     }
 
     public class WatchListEditions

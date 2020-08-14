@@ -14,6 +14,7 @@ namespace com.Shared.Core
 
         public const int HeaderNotProvided = 1101;
         public const int NotAuthorized = 1109;
+        public const int NoUserIdFound = 1110;
 
         public const int ResourceNotFound = 2006;
         public const int DuplicatedEntry = 2100;
@@ -105,6 +106,13 @@ namespace com.Shared.Core
                     Problem = "Not Authorized",
                     Action = "Please be sure that you have correct permissions",
                     HttpResponseCode = (int)HttpStatusCode.Forbidden
+                },
+
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.NoUserIdFound,
+                    Problem = "Unable to extract UserId from the token!",
+                    Action = "Please try to logout then loging and try again",
                 },
 
                 new ErrorCatalog()

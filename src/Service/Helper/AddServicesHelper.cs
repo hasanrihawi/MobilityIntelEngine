@@ -19,6 +19,7 @@ namespace com.Service
             services.AddScoped<ILinkActivitiesService, LinkActivitiesService>();
             services.AddScoped<IUsersService, UsersService>();
             services.AddScoped<IBusinessService, BusinessService>();
+            services.AddScoped<IWatchListService, WatchListService>();
         }
 
         public static void AddDbContext(this IServiceCollection services)

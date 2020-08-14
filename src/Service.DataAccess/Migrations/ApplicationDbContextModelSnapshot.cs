@@ -3519,11 +3519,16 @@ namespace Service.DataAccess.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
+                    b.Property<int>("UserId1")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasAlternateKey("ReferenceId");
 
-                    b.HasIndex("UserId");
+                    b.HasAlternateKey("UserId");
+
+                    b.HasIndex("UserId1");
 
                     b.ToTable("WatchLists");
                 });
@@ -3800,7 +3805,7 @@ namespace Service.DataAccess.Migrations
                 {
                     b.HasOne("Service.DataAccess.Model.User", "User")
                         .WithMany()
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("UserId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

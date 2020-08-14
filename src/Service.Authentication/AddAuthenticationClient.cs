@@ -75,7 +75,7 @@ namespace com.Service.Authentication
             switch (arg.Exception)
             {
                 case InvalidOperationException _:
-                    throw new ServiceNotAvailableException(StringsConsts.Locations.AuthenticationService, ErrorCodes.RecoverableTechnicalIssue, "", arg.Exception);
+                    throw new ServiceNotAvailableException(StringsConsts.Locations.Authentication, ErrorCodes.RecoverableTechnicalIssue, "", arg.Exception);
             }
             return Task.CompletedTask;
         }
