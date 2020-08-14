@@ -1,13 +1,14 @@
 ﻿
 using com.API.Models;
-using System.Collections.Generic;
+using System;
 using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
     public interface IWatchListService : IBaseService
     {
-        Task<WatchListForReturn> Add(WatchListForAdd objFoAdd);
+        Task<WatchListForReturn> Add(Guid editionReferenceId);
+        Task<bool> RemoveEdition(Guid editionReferenceId);
 
     }
 }

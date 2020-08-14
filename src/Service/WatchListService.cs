@@ -22,30 +22,67 @@ namespace com.Service
 
         }
 
-        public async Task<WatchListForReturn> Add(WatchListForAdd objFoAdd)
+        public async Task<WatchListForReturn> Add(Guid editionReferenceId)
         {
             var spec = new SearchCriteriaSpec<WatchList>();
-            //spec.AddInclude(x => x.Editions);
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
-            spec.AddCriteria(x => x.Editions.Any(x => x.Edition.ReferenceId == objFoAdd.EditionReferenceId));
-
-            var watchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
-            if (watchList.TotalCount > 0)
-                // edition already added to watchlist
-                return mapper.Map<WatchListForReturn>(watchList.Result[0]);
-
-            var entity = mapper.Map<WatchList>(objFoAdd);
-            if (!currentRequestData.UserId.HasValue)
-                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
-            entity.UserId = currentRequestData.UserId.Value;
-            var edition = await unitOfWork.Repository<Edition>().SingleOrDefaultAsync(x => x.ReferenceId == objFoAdd.EditionReferenceId);
-            entity.Editions.Add(new WatchListEditions()
+            spec.AddInclude("Editions.Edition");
+            var existWatchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
+            if (existWatchList.TotalCount > 0)
             {
-                EditionId = edition.Id,
-            });
-            var result = await unitOfWork.Repository<WatchList>().AddAsync(entity);
-            await unitOfWork.CompleteAsync();
-            return mapper.Map<WatchListForReturn>(result);
+                // edition already added to watchlist
+                if (existWatchList.Result[0].Editions.Any(e => e.Edition.ReferenceId == editionReferenceId))
+                    return mapper.Map<WatchListForReturn>(existWatchList.Result[0]);
+                var entityToUpdate = existWatchList.Result[0];
+                var edition = await unitOfWork.Repository<Edition>().SingleOrDefaultAsync(x => x.ReferenceId == editionReferenceId);
+                entityToUpdate.Editions.Add(new WatchListEditions()
+                {
+                    EditionId = edition.Id,
+                });
+                var result = await unitOfWork.Repository<WatchList>().UpdateAsync(entityToUpdate);
+                await unitOfWork.CompleteAsync();
+                return mapper.Map<WatchListForReturn>(result);
+            }
+            else
+            {
+                var entityToAdd = new WatchList();
+
+                if (!currentRequestData.UserId.HasValue)
+                    throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+                entityToAdd.UserId = currentRequestData.UserId.Value;
+
+                var edition = await unitOfWork.Repository<Edition>().SingleOrDefaultAsync(x => x.ReferenceId == editionReferenceId);
+                entityToAdd.Editions.Add(new WatchListEditions()
+                {
+                    EditionId = edition.Id,
+                });
+                var result = await unitOfWork.Repository<WatchList>().AddAsync(entityToAdd);
+                await unitOfWork.CompleteAsync();
+                return mapper.Map<WatchListForReturn>(result);
+            }
+
+        }
+
+        public async Task<bool> RemoveEdition(Guid editionReferenceId)
+        {
+            var spec = new SearchCriteriaSpec<WatchList>();
+            spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
+            spec.AddInclude("Editions.Edition");
+            var existWatchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
+            if (existWatchList.TotalCount > 0)
+            {
+                // edition founded in watchlist, will be removed
+                if (existWatchList.Result[0].Editions.Any(e => e.Edition.ReferenceId == editionReferenceId))
+                {
+                    var entityToUpdate = existWatchList.Result[0];
+                    var edition = await unitOfWork.Repository<Edition>().SingleOrDefaultAsync(x => x.ReferenceId == editionReferenceId);
+                    entityToUpdate.Editions.Remove(entityToUpdate.Editions.Single(x => x.EditionId == edition.Id));
+                    var result = await unitOfWork.Repository<WatchList>().UpdateAsync(entityToUpdate);
+                    await unitOfWork.CompleteAsync();
+                    return await Task.FromResult(true);
+                }
+            }
+            return await Task.FromResult(false);
         }
 
         public async override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)

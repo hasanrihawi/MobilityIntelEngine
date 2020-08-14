@@ -27,10 +27,10 @@ namespace com.API.Controllers
 
         // Post: api/WatchList
         [HttpPost]
-        public async Task<ActionResult<WatchListForReturn>> Add(WatchListForAdd watchListForAdd, [FromHeader] string authorization)
+        public async Task<ActionResult<WatchListForReturn>> Add(Guid editionReferenceId, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await watchListService.Add(watchListForAdd);
+            return await watchListService.Add(editionReferenceId);
         }
 
         // GET: api/WatchList
@@ -43,11 +43,11 @@ namespace com.API.Controllers
 
         // Delete: api/WatchList
         [HttpDelete]
-        public async Task Delete(Guid referenceId, [FromHeader] string authorization)
+        public async Task<bool> Delete(Guid editionReferenceId, [FromHeader] string authorization)
         {
             //TODO: validate the user is deleting his own record!!
             currentRequestData.Set(authorization);
-            await watchListService.Delete(referenceId);
+            return await watchListService.RemoveEdition(editionReferenceId);
         }
     }
 }
