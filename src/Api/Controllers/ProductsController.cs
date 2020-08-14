@@ -29,7 +29,7 @@ namespace com.API.Controllers
         [HttpPost]
         public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
-            currentRequestData.Set(authorization, null);
+            currentRequestData.Set(authorization);
             return await productsService.Find<ProductForReturn>(searchCriteria);
         }
 
