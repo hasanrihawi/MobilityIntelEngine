@@ -99,7 +99,7 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<User>().HasAlternateKey(c => c.ExternalReferenceId);
 
             modelBuilder.Entity<WatchList>().HasAlternateKey(c => c.ReferenceId);
-            modelBuilder.Entity<WatchList>().HasAlternateKey(c => c.UserId);
+            modelBuilder.Entity<WatchList>().HasIndex(c => c.UserId).IsUnique();
 
             ///Manay-to-manay
             modelBuilder.Entity<WatchListEditions>().HasKey(t => new { t.WatchListId, t.EditionId});

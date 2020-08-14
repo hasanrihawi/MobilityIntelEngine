@@ -3111,8 +3111,8 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "ourprice_shippingmessage",
                             IsDeleted = false,
-                            IsMixedIterations = false,
-                            IterationPeriodByMinutes = 0,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
                             Name = "Amazon",
                             PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"),
@@ -3125,8 +3125,8 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "isum-shipCostDiv",
                             IsDeleted = false,
-                            IsMixedIterations = false,
-                            IterationPeriodByMinutes = 0,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
                             Name = "ebay",
                             PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"),
@@ -3519,16 +3519,12 @@ namespace Service.DataAccess.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
-                    b.Property<int>("UserId1")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasAlternateKey("ReferenceId");
 
-                    b.HasAlternateKey("UserId");
-
-                    b.HasIndex("UserId1");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("WatchLists");
                 });
@@ -3805,7 +3801,7 @@ namespace Service.DataAccess.Migrations
                 {
                     b.HasOne("Service.DataAccess.Model.User", "User")
                         .WithMany()
-                        .HasForeignKey("UserId1")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

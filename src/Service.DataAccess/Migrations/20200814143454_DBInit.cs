@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Service.DataAccess.Migrations
 {
-    public partial class DBIniti : Migration
+    public partial class DBInit : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -168,7 +168,7 @@ namespace Service.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Wishlists",
+                name: "WatchLists",
                 columns: table => new
                 {
                     Id = table.Column<int>(nullable: false)
@@ -181,10 +181,10 @@ namespace Service.DataAccess.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Wishlists", x => x.Id);
-                    table.UniqueConstraint("AK_Wishlists_ReferenceId", x => x.ReferenceId);
+                    table.PrimaryKey("PK_WatchLists", x => x.Id);
+                    table.UniqueConstraint("AK_WatchLists_ReferenceId", x => x.ReferenceId);
                     table.ForeignKey(
-                        name: "FK_Wishlists_Users_UserId",
+                        name: "FK_WatchLists_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -515,25 +515,25 @@ namespace Service.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "WishlistEditions",
+                name: "WatchListEditions",
                 columns: table => new
                 {
-                    WishlistId = table.Column<int>(nullable: false),
+                    WatchListId = table.Column<int>(nullable: false),
                     EditionId = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_WishlistEditions", x => new { x.WishlistId, x.EditionId });
+                    table.PrimaryKey("PK_WatchListEditions", x => new { x.WatchListId, x.EditionId });
                     table.ForeignKey(
-                        name: "FK_WishlistEditions_Editions_EditionId",
+                        name: "FK_WatchListEditions_Editions_EditionId",
                         column: x => x.EditionId,
                         principalTable: "Editions",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_WishlistEditions_Wishlists_WishlistId",
-                        column: x => x.WishlistId,
-                        principalTable: "Wishlists",
+                        name: "FK_WatchListEditions_WatchLists_WatchListId",
+                        column: x => x.WatchListId,
+                        principalTable: "WatchLists",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -552,7 +552,10 @@ namespace Service.DataAccess.Migrations
                     ProviderId = table.Column<int>(nullable: false),
                     IsActive = table.Column<bool>(nullable: false),
                     URL = table.Column<string>(nullable: true),
-                    CreatedById = table.Column<int>(nullable: false)
+                    CreatedById = table.Column<int>(nullable: false),
+                    NextTime = table.Column<DateTime>(nullable: false),
+                    Timestamp = table.Column<DateTime>(rowVersion: true, nullable: true)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.ComputedColumn)
                 },
                 constraints: table =>
                 {
@@ -738,8 +741,7 @@ namespace Service.DataAccess.Migrations
                     IsDeleted = table.Column<bool>(nullable: false),
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
-                    SecificationId = table.Column<int>(nullable: false),
-                    SpecificationId = table.Column<int>(nullable: true),
+                    SpecificationId = table.Column<int>(nullable: false),
                     LinkId = table.Column<int>(nullable: false),
                     Price = table.Column<double>(nullable: false)
                 },
@@ -758,7 +760,7 @@ namespace Service.DataAccess.Migrations
                         column: x => x.SpecificationId,
                         principalTable: "Specifications",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.InsertData(
@@ -769,7 +771,12 @@ namespace Service.DataAccess.Migrations
             migrationBuilder.InsertData(
                 table: "Providers",
                 columns: new[] { "Id", "CreatedDate", "EndText", "IsDeleted", "IsMixedIterations", "IterationPeriodByMinutes", "Name", "PriceExpressions", "ReferenceId", "StartText", "UpdatedDate" },
-                values: new object[] { 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, false, false, 0, "Amazon", null, new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), null, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+                values: new object[] { 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "ourprice_shippingmessage", false, true, 15, "Amazon", "\\d+.\\d\\d", new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), "a-size-medium a-color-price priceBlockBuyingPriceString", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "Providers",
+                columns: new[] { "Id", "CreatedDate", "EndText", "IsDeleted", "IsMixedIterations", "IterationPeriodByMinutes", "Name", "PriceExpressions", "ReferenceId", "StartText", "UpdatedDate" },
+                values: new object[] { 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "isum-shipCostDiv", false, true, 15, "ebay", "\\d+.\\d\\d", new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), "prcIsum_bidPrice", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
 
             migrationBuilder.InsertData(
                 table: "Users",
@@ -1046,8 +1053,13 @@ namespace Service.DataAccess.Migrations
 
             migrationBuilder.InsertData(
                 table: "Links",
-                columns: new[] { "Id", "CreatedById", "CreatedDate", "IsActive", "IsDeleted", "ProviderId", "ReferenceId", "SpecificationId", "URL", "UpdatedDate" },
-                values: new object[] { 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), true, false, 1, new Guid("e9af7738-195a-4b54-920e-8ae7189d94cf"), 1, "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+                columns: new[] { "Id", "CreatedById", "CreatedDate", "IsActive", "IsDeleted", "NextTime", "ProviderId", "ReferenceId", "SpecificationId", "URL", "UpdatedDate" },
+                values: new object[] { 1, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"), 1, "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+
+            migrationBuilder.InsertData(
+                table: "Links",
+                columns: new[] { "Id", "CreatedById", "CreatedDate", "IsActive", "IsDeleted", "NextTime", "ProviderId", "ReferenceId", "SpecificationId", "URL", "UpdatedDate" },
+                values: new object[] { 2, 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), true, false, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), 2, new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"), 1, "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
 
             migrationBuilder.InsertData(
                 table: "SpecificationAttribute",
@@ -1232,14 +1244,15 @@ namespace Service.DataAccess.Migrations
                 column: "BusinessId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_WishlistEditions_EditionId",
-                table: "WishlistEditions",
+                name: "IX_WatchListEditions_EditionId",
+                table: "WatchListEditions",
                 column: "EditionId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Wishlists_UserId",
-                table: "Wishlists",
-                column: "UserId");
+                name: "IX_WatchLists_UserId",
+                table: "WatchLists",
+                column: "UserId",
+                unique: true);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
@@ -1281,7 +1294,7 @@ namespace Service.DataAccess.Migrations
                 name: "SpecificationMonthly");
 
             migrationBuilder.DropTable(
-                name: "WishlistEditions");
+                name: "WatchListEditions");
 
             migrationBuilder.DropTable(
                 name: "Links");
@@ -1290,7 +1303,7 @@ namespace Service.DataAccess.Migrations
                 name: "AttributeValues");
 
             migrationBuilder.DropTable(
-                name: "Wishlists");
+                name: "WatchLists");
 
             migrationBuilder.DropTable(
                 name: "Providers");
