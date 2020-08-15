@@ -1,6 +1,8 @@
 ﻿using com.API.Models;
 using com.Service.Interfaces;
+using com.Shared.Core;
 using com.Shared.Core.AppSettings;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Service.DataAccess.Model;
 using System;
@@ -31,12 +33,17 @@ namespace com.Service.DataCollectorAgent
 
         public async Task<Dictionary<string, int>> Process()
         {
+            this.Log().LogInformation($"Start processing");
             Dictionary<string, int> errors = new Dictionary<string, int>();
-            List<LinkForAgent> links = await getLinkToProcess();
 
+            List<LinkForAgent> links = await getLinkToProcess();
             foreach (var link in links)
             {
+                this.Log().LogDebug($"Start Fetch Price for LinkId {link.Id}, linkUrl: {link.URL}");
+
                 var linkResult = await FetchPrice.Process(link);
+
+                this.Log().LogDebug($"End Fetch Price, LinkId {link.Id}, Status: {linkResult.Status}, Price: {linkResult.Price}, ResponseStatusCode: {linkResult.ResponseStatusCode}");
 
                 var activityForAdd = new LinkActivityForAdd() { LinkId = link.Id, Status = Convert.ToInt32(linkResult.Status), ResponseStatus = Convert.ToInt32(linkResult.ResponseStatusCode) };
                 var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
@@ -51,7 +58,6 @@ namespace com.Service.DataCollectorAgent
                 if (linkResult.Status == LinkActivityStatus.Success)
                 {
                     await addingRowPrice(link, linkResult);
-
                     await setNextTime(link);
                 }
             }
@@ -75,6 +81,8 @@ namespace com.Service.DataCollectorAgent
             }
 
             var isBooked = await linksService.BookingLink<LinkForAgent>(link);
+
+            this.Log().LogDebug($"Set New NextTime : {link.NextTime}, LinkId: {link.Id} ");
         }
 
         private async Task addingRowPrice(LinkForAgent link, FetchPriceResult linkResult)
@@ -93,7 +101,6 @@ namespace com.Service.DataCollectorAgent
             {
                 errors.Add(link.ProviderName, 1);
             }
-
         }
 
         private async Task<List<LinkForAgent>> getLinkToProcess()
@@ -109,11 +116,14 @@ namespace com.Service.DataCollectorAgent
                 {
                     links.Add(link);
                 }
-                isBooked = await linksService.BookingLink<LinkForAgent>(link);
+                else
+                {
+                    this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
+                }
+                //isBooked = await linksService.BookingLink<LinkForAgent>(link);
             }
 
-
-
+            this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");
             return links;
         }
     }

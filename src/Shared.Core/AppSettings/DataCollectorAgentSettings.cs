@@ -9,5 +9,7 @@ namespace com.Shared.Core.AppSettings
         public int Page { get; set; }
 
         public int TimeOutByMinutes { get; set; }
+
+        public int MaxErrorsByProvider { get; set; }
     }
 }

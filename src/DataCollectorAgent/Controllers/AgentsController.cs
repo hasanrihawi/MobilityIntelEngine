@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models;
+using com.API.Utilities;
 using com.Service.Interfaces;
 using com.Shared.Core.AppSettings;
 using Microsoft.AspNetCore.Mvc;
@@ -27,9 +28,13 @@ namespace com.API.Controllers
         }
 
         [HttpPost]
-        public async Task Run()
+        public async Task<ActionResult> Run()
         {
             Dictionary<string, int> errors = await agentService.Process();
+
+            Statistics.SetNewBlocks(errors);
+            Statistics.IncrementHitDataAgent();
+            return Ok();
         }
     }
 }
