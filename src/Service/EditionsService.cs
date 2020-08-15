@@ -50,6 +50,10 @@ namespace com.Service
                 spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
                 attcriteria.AttributeValues.Any(av => av == a.AttributeValue.Value)));
             }
+            if (searchCriteria?.MinPrice != null)
+                spec.AddCriteria(x => x.CurrentAverage >= searchCriteria.MinPrice.Value);
+            if (searchCriteria?.MaxPrice != null)
+                spec.AddCriteria(x => x.CurrentAverage <= searchCriteria.MaxPrice.Value);
 
             var result = await unitOfWork.Repository<Edition>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
