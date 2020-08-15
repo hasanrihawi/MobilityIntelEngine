@@ -20,8 +20,8 @@ namespace com.API.Models
         public double CurrentAverage { get; set; }
 
         public double Ratio { get; set; }
-        public string Brand { get; set; }
-        public string Category { get; set; }
+        public string BrandName { get; set; }
+        public string CategoryName { get; set; }
 
         public List<EditionAttributeForReturn> Attributes { get; set; }
 

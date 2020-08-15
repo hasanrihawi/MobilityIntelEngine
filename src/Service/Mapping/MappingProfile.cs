@@ -61,7 +61,11 @@ namespace com.Service.Mapping
                 .ForMember(q => q.Highest, option => option.MapFrom(q => q.Edition.Highest))
                 .ForMember(q => q.Lowest, option => option.MapFrom(q => q.Edition.Lowest))
                 .ForMember(q => q.CurrentAverage, option => option.MapFrom(q => q.Edition.CurrentAverage))
-                .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio));
+                .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio))
+                .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Edition.Product.Brand.Name))
+                .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Edition.Product.Category.Name))
+                .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Edition.Attributes))
+                ;
 
 
             CreateMap<WatchListForReturn, WatchList>();
@@ -70,8 +74,8 @@ namespace com.Service.Mapping
             CreateMap<Edition, EditionForReturn>();
 
             CreateMap<Edition, EditionForReturn>()
-                .ForMember(q => q.Brand, option => option.MapFrom(q => q.Product.Brand.Name))
-                .ForMember(q => q.Category, option => option.MapFrom(q => q.Product.Category.Name))
+                .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Product.Brand.Name))
+                .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Product.Category.Name))
                 .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Attributes))
                 ;
             CreateMap<EditionAttribute, EditionAttributeForReturn>()
