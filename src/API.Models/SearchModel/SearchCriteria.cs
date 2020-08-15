@@ -12,8 +12,14 @@ namespace com.API.Models
             AttributeCriteria = new List<AttributeCriteria>();
         }
 
-        public int? Take { get; set; }
-        public int? Skip { get; set; }
+        private int _take;
+        public int Take
+        {
+            set => _take = value > 100 ? 100 : value;
+            get { return _take; }
+        }
+        public int Skip { get; set; }
+
         public string BrandName { get; set; }
         public Guid ReferenceId { get; set; }
         public string CategoryName { get; set; }

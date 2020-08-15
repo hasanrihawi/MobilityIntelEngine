@@ -54,6 +54,7 @@ namespace com.Service
                 spec.AddCriteria(x => x.CurrentAverage >= searchCriteria.MinPrice.Value);
             if (searchCriteria?.MaxPrice != null)
                 spec.AddCriteria(x => x.CurrentAverage <= searchCriteria.MaxPrice.Value);
+            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
             var result = await unitOfWork.Repository<Edition>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
