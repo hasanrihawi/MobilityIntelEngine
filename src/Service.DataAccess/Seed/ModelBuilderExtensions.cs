@@ -22,8 +22,7 @@ namespace Service.DataAccess.Seed
 
             modelBuilder.Entity<Provider>().HasData(SeedData.Providers);
             modelBuilder.Entity<Product>().HasData(SeedData.Products);
-
-
+            modelBuilder.Entity<Market>().HasData(SeedData.Markets);
 
             //modelBuilder.Entity<Edition>().OwnsOne(p => p.Attributes, od =>
             //{

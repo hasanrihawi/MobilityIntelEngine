@@ -305,6 +305,11 @@ namespace Service.DataAccess.Seed
             new Product() {Id  = 1, BrandId = 1, CategoryId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d8-b5cb-acdf55bcd5f0"), Name = "iPhone XS", CreatedById = 1, IsActive = true,   },
         };
 
+        internal static readonly Market[] Markets =
+        {
+            new Market() {Id  = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"), Name = "US", OpenAT = new TimeSpan(8,0,0), CloseAt = new TimeSpan(17,0,0)   },
+        };
+
         internal static readonly Edition[] Editions =
         {
             new Edition() {Id = 1, ProductId = 1, Name = "128 GB", ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"), CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,},
