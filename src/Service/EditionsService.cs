@@ -2,10 +2,12 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Microsoft.EntityFrameworkCore.Internal;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -33,8 +35,21 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Edition>();
+            spec.AddInclude(x => x.Product.Brand);
+            spec.AddInclude(x => x.Product.Category);
+            spec.AddInclude("Attributes.AttributeName");
+            spec.AddInclude("Attributes.AttributeValue");
             if (searchCriteria?.EditionName != null)
-                spec.AddCriteria(x => x.Name.Contains(searchCriteria.EditionName));
+                spec.AddCriteria(x => x.Name.ToLower().Contains(searchCriteria.EditionName.ToLower()));
+            if (searchCriteria?.BrandName != null)
+                spec.AddCriteria(x => x.Product.Brand.Name.ToLower().Contains(searchCriteria.BrandName.ToLower()));
+            if (searchCriteria?.CategoryName != null)
+                spec.AddCriteria(x => x.Product.Category.Name.ToLower().Contains(searchCriteria.CategoryName.ToLower()));
+            foreach (var attcriteria in searchCriteria?.AttributeCriteria)
+            {
+                spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
+                attcriteria.AttributeValues.Any(av => av == a.AttributeValue.Value)));
+            }
 
             var result = await unitOfWork.Repository<Edition>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);

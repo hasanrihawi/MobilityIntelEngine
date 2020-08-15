@@ -13,11 +13,11 @@ namespace com.API.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(ConfigurationConsts.AuthorizationPolicy)]
-    public class ProductsOverviewController : ControllerBase
+    public class EditionsOverviewController : ControllerBase
     {
         private readonly IProductsOverviewService productsOverviewService;
 
-        public ProductsOverviewController(IProductsOverviewService productsOverviewService)
+        public EditionsOverviewController(IProductsOverviewService productsOverviewService)
         {
             this.productsOverviewService = productsOverviewService;
         }

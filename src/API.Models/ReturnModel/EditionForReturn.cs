@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace com.API.Models
 {
@@ -19,6 +20,10 @@ namespace com.API.Models
         public double CurrentAverage { get; set; }
 
         public double Ratio { get; set; }
+        public string Brand { get; set; }
+        public string Category { get; set; }
+
+        public List<EditionAttributeForReturn> Attributes { get; set; }
 
     }
 }

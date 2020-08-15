@@ -69,7 +69,15 @@ namespace com.Service.Mapping
 
             CreateMap<Edition, EditionForReturn>();
 
-            CreateMap<Edition, EditionForReturn>();
+            CreateMap<Edition, EditionForReturn>()
+                .ForMember(q => q.Brand, option => option.MapFrom(q => q.Product.Brand.Name))
+                .ForMember(q => q.Category, option => option.MapFrom(q => q.Product.Category.Name))
+                .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Attributes))
+                ;
+            CreateMap<EditionAttribute, EditionAttributeForReturn>()
+                .ForMember(q => q.AttributeName, option => option.MapFrom(q => q.AttributeName.Name))
+                .ForMember(q => q.AttributeValue, option => option.MapFrom(q => q.AttributeValue.Value))
+                ;
             CreateMap<EditionForAdd, Edition>();
             CreateMap<EditionForReturn, Edition>();
             CreateMap<SearchResult<Edition>, SearchResult<EditionForReturn>>();
