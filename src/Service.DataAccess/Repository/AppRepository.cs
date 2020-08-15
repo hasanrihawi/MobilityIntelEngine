@@ -104,7 +104,7 @@ namespace Service.DataAccess.Repository
 
         public async Task DeleteByReferenceIdAsync(Guid referenceId)
         {
-            var itemToDelete = await GetByReferenceIdAsync(referenceId);
+            var itemToDelete = await GetByReferenceIdAsync(referenceId, false);
             await DeleteAsync(itemToDelete);
         }
 

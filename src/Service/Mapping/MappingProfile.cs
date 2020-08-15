@@ -64,11 +64,15 @@ namespace com.Service.Mapping
                 .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio));
 
 
-            CreateMap<WatchListForAdd, WatchList>();
             CreateMap<WatchListForReturn, WatchList>();
             CreateMap<SearchResult<WatchList>, SearchResult<WatchListForReturn>>();
 
             CreateMap<Edition, EditionForReturn>();
+
+            CreateMap<Edition, EditionForReturn>();
+            CreateMap<EditionForAdd, Edition>();
+            CreateMap<EditionForReturn, Edition>();
+            CreateMap<SearchResult<Edition>, SearchResult<EditionForReturn>>();
 
         }
     }
