@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace com.API.Utilities
+{
+    public static class Statistics
+    {
+        public static Dictionary<string, int> OverviewBlocks = new Dictionary<string, int>();
+        public static int HitDataAgentCounts = 0;
+
+        public static void SetNewBlocks(Dictionary<string, int> newDic)
+        {
+            foreach (var item in newDic)
+            {
+                if (OverviewBlocks.ContainsKey(item.Key))
+                {
+                    OverviewBlocks[item.Key] += item.Value;
+                }
+                else
+                {
+                    OverviewBlocks.Add(item.Key, item.Value);
+                }
+            }
+        }
+
+        public static void IncrementHitDataAgent()
+        {
+            HitDataAgentCounts += 1;
+        }
+    }
+}
