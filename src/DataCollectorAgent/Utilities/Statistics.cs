@@ -9,6 +9,12 @@ namespace com.API.Utilities
     {
         public static Dictionary<string, int> OverviewBlocks = new Dictionary<string, int>();
         public static int HitDataAgentCounts = 0;
+        public static DateTime StartedAt;
+
+        public static void StartedNow()
+        {
+            StartedAt = DateTime.UtcNow;
+        }
 
         public static void SetNewBlocks(Dictionary<string, int> newDic)
         {

@@ -35,32 +35,43 @@ namespace com.Service.DataCollectorAgent
         {
             this.Log().LogInformation($"Start processing");
             Dictionary<string, int> errors = new Dictionary<string, int>();
+            List<LinkForAgent> links = new List<LinkForAgent>();
 
-            List<LinkForAgent> links = await getLinkToProcess();
-            foreach (var link in links)
+            do
             {
-                this.Log().LogDebug($"Start Fetch Price for LinkId {link.Id}, linkUrl: {link.URL}");
-
-                var linkResult = await FetchPrice.Process(link);
-
-                this.Log().LogDebug($"End Fetch Price, LinkId {link.Id}, Status: {linkResult.Status}, Price: {linkResult.Price}, ResponseStatusCode: {linkResult.ResponseStatusCode}");
-
-                var activityForAdd = new LinkActivityForAdd() { LinkId = link.Id, Status = Convert.ToInt32(linkResult.Status), ResponseStatus = Convert.ToInt32(linkResult.ResponseStatusCode) };
-                var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
-
-
-                if (linkResult.Status == LinkActivityStatus.Failed_LinkBlocked)
+                links = await getLinkToProcess();
+                foreach (var link in links)
                 {
-                    addError(errors, link);
-                    continue;
-                }
+                    try
+                    {
+                        this.Log().LogDebug($"Start Fetch Price for LinkId {link.Id}, linkUrl: {link.URL}");
 
-                if (linkResult.Status == LinkActivityStatus.Success)
-                {
-                    await addingRowPrice(link, linkResult);
-                    await setNextTime(link);
+                        var linkResult = await FetchPrice.Process(link);
+
+                        this.Log().LogDebug($"End Fetch Price, LinkId {link.Id}, Status: {linkResult.Status}, Price: {linkResult.Price}, ResponseStatusCode: {linkResult.ResponseStatusCode}");
+
+                        var activityForAdd = new LinkActivityForAdd() { LinkId = link.Id, Status = Convert.ToInt32(linkResult.Status), ResponseStatus = Convert.ToInt32(linkResult.ResponseStatusCode) };
+                        var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+
+
+                        if (linkResult.Status == LinkActivityStatus.Failed_LinkBlocked)
+                        {
+                            addError(errors, link);
+                            continue;
+                        }
+
+                        if (linkResult.Status == LinkActivityStatus.Success)
+                        {
+                            await addingRowPrice(link, linkResult);
+                            await setNextTime(link);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        this.Log().LogError($"Error linkId: {link.Id}, linkUrl: {link.URL}", ex);
+                    }
                 }
-            }
+            } while (links.Any());
 
             return errors;
         }

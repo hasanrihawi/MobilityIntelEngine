@@ -51,7 +51,7 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Link>();
 
-            //spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
+            spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
             spec.AddCriteria(o => o.IsActive);
             spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page);
             spec.ApplyOrderBy(o => o.NextTime);
