@@ -21,6 +21,7 @@ namespace com.Service
             services.AddScoped<IBusinessService, BusinessService>();
             services.AddScoped<IWatchListService, WatchListService>();
             services.AddScoped<IEditionsService, EditionsService>();
+            services.AddScoped<IMarketService, MarketService>();
 
         }
 

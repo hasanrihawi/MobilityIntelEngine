@@ -2995,6 +2995,56 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("LinkActivities");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.Market", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("CloseAt")
+                        .HasColumnType("time(6)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
+                    b.Property<TimeSpan>("OpenAT")
+                        .HasColumnType("time(6)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Name");
+
+                    b.HasAlternateKey("ReferenceId");
+
+                    b.ToTable("Markets");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CloseAt = new TimeSpan(0, 17, 0, 0, 0),
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            Name = "US",
+                            OpenAT = new TimeSpan(0, 8, 0, 0, 0),
+                            ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"),
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        });
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
                 {
                     b.Property<int>("Id")

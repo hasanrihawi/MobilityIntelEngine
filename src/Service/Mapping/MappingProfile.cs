@@ -45,6 +45,9 @@ namespace com.Service.Mapping
             CreateMap<RowPriceForReturn, RowPrice>();
             CreateMap<SearchResult<RowPrice>, SearchResult<RowPriceForReturn>>();
 
+            CreateMap<Market, MarketForReturn>();
+            CreateMap<SearchResult<Market>, SearchResult<MarketForReturn>>();
+
 
             CreateMap<LinkActivity, LinkActivityForReturn>();
             CreateMap<LinkActivityForAdd, LinkActivity>();
@@ -61,7 +64,11 @@ namespace com.Service.Mapping
                 .ForMember(q => q.Highest, option => option.MapFrom(q => q.Edition.Highest))
                 .ForMember(q => q.Lowest, option => option.MapFrom(q => q.Edition.Lowest))
                 .ForMember(q => q.CurrentAverage, option => option.MapFrom(q => q.Edition.CurrentAverage))
-                .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio));
+                .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio))
+                .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Edition.Product.Brand.Name))
+                .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Edition.Product.Category.Name))
+                .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Edition.Attributes))
+                ;
 
 
             CreateMap<WatchListForReturn, WatchList>();
@@ -69,7 +76,15 @@ namespace com.Service.Mapping
 
             CreateMap<Edition, EditionForReturn>();
 
-            CreateMap<Edition, EditionForReturn>();
+            CreateMap<Edition, EditionForReturn>()
+                .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Product.Brand.Name))
+                .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Product.Category.Name))
+                .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Attributes))
+                ;
+            CreateMap<EditionAttribute, EditionAttributeForReturn>()
+                .ForMember(q => q.AttributeName, option => option.MapFrom(q => q.AttributeName.Name))
+                .ForMember(q => q.AttributeValue, option => option.MapFrom(q => q.AttributeValue.Value))
+                ;
             CreateMap<EditionForAdd, Edition>();
             CreateMap<EditionForReturn, Edition>();
             CreateMap<SearchResult<Edition>, SearchResult<EditionForReturn>>();

@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace com.API.Models
@@ -13,8 +12,14 @@ namespace com.API.Models
             AttributeCriteria = new List<AttributeCriteria>();
         }
 
-        public int Take { get; set; }
+        private int _take;
+        public int Take
+        {
+            set => _take = value > 100 ? 100 : value;
+            get { return _take; }
+        }
         public int Skip { get; set; }
+
         public string BrandName { get; set; }
         public Guid ReferenceId { get; set; }
         public string CategoryName { get; set; }
@@ -25,6 +30,8 @@ namespace com.API.Models
         public string Email { get; set; }
         public string BusinessName { get; set; }
         public string ExternalReferenceId { get; set; }
+        public int? MinPrice { get; set; }
+        public int? MaxPrice { get; set; }
     }
 
     public class AttributeCriteria
