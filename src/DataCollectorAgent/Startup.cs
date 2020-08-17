@@ -27,6 +27,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Service.DataAccess;
 using AutoMapper;
 using com.Service.Mapping;
+using com.API.Utilities;
 
 namespace com.API
 {
@@ -35,6 +36,7 @@ namespace com.API
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
+            Statistics.StartedNow();
         }
 
         public IConfiguration Configuration { get; }

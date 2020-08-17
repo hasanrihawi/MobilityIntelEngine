@@ -15,7 +15,10 @@ namespace DataCollectorAgentApi.Controllers
         [HttpGet]
         public async Task<ActionResult> Get()
         {
-            return Ok(new { HitDataAgentCounts = Statistics.HitDataAgentCounts, OverviewBlocks = Statistics.OverviewBlocks });
+            return Ok(new {
+                            StartedAt = Statistics.StartedAt,
+                            HitDataAgentCounts = Statistics.HitDataAgentCounts, 
+                            OverviewBlocks = Statistics.OverviewBlocks });
         }
     }
 }
