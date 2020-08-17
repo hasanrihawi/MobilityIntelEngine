@@ -53,18 +53,6 @@ namespace com.API
                 services.AddHttpClient();
                 services.AddCorsPolicy();
 
-                // If using Kestrel:
-                services.Configure<KestrelServerOptions>(options =>
-                {
-                    options.AllowSynchronousIO = true;
-                });
-
-                // If using IIS:
-                services.Configure<IISServerOptions>(options =>
-                {
-                    options.AllowSynchronousIO = true;
-                });
-
                 services.AddSwaggerGen(c =>
                 {
                     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Data Collector Agent API", Version = "v1" });

@@ -55,18 +55,6 @@ namespace com.API
 
                 services.AddCorsPolicy();
 
-                //// If using Kestrel:
-                //services.Configure<KestrelServerOptions>(options =>
-                //{
-                //    options.AllowSynchronousIO = true;
-                //});
-
-                //// If using IIS:
-                //services.Configure<IISServerOptions>(options =>
-                //{
-                //    options.AllowSynchronousIO = true;
-                //});
-
                 services.AddSwaggerGen(options =>
                 {
                     options.SwaggerDoc("v1", new OpenApiInfo { Title = "Experience API", Version = "v1" });

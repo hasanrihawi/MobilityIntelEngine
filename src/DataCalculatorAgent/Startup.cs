@@ -1,0 +1,145 @@
+using System;
+using System.Linq;
+using com.API.Controllers;
+using com.API.Extensions;
+using com.API.Middleware;
+using com.Service.Authentication;
+using com.Shared.Core;
+using com.Shared.Core.AppSettings;
+using com.Shared.Core.Consts;
+using com.Shared.Core.DomainEvent;
+using com.Shared.Core.IOC;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+using Microsoft.IdentityModel.Logging;
+using com.Service;
+using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Service.DataAccess;
+using AutoMapper;
+using com.Service.Mapping;
+
+namespace com.API
+{
+    public class Startup
+    {
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        public IConfiguration Configuration { get; }
+
+        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            this.Log().LogInformation("STARTED", "Call to Configure()...");
+
+            try
+            {
+                services.AddDomainEvents();
+                services.AddJsonSettings();
+                services.AddAppSettings(Configuration);
+                services.RegisterAppComponents();
+                services.AddHttpClient();
+                services.AddCorsPolicy();
+
+                services.AddSwaggerGen(c =>
+                {
+                    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Data Calculator Agent API", Version = "v1" });
+                    c.EnableAnnotations();
+                });
+
+                var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
+                services.AddAuthorization(options =>
+                {
+                    options.AddPolicy(ConfigurationConsts.AuthorizationPolicy,
+                        policy =>
+                        {
+                            policy.RequireClaim(ConfigurationConsts.RequiredPermissionsConst, appSettings.AuthenticationSettings.RequiredPermissions);
+                        });
+                });
+                services.AddAuthentication(appSettings.AuthenticationSettings);
+                services.AddDbContext();
+                services.AddServices();
+                services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
+                services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
+                services.AddFilters();
+
+                // Auto Mapper Configurations
+                var mappingConfig = new MapperConfiguration(mc =>
+                {
+                    mc.AddProfile(new MappingProfile());
+                });
+                IMapper mapper = mappingConfig.CreateMapper();
+                services.AddSingleton(mapper);
+
+                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
+            }
+            catch (Exception exceptionDuringConfigure)
+            {
+                this.Log().LogInformation("APPLICATION_FAILED_TO_START",
+                    exceptionDuringConfigure, "Application failed to start");
+                throw;
+            }
+        }
+
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IHostApplicationLifetime applicationLifetime)
+        {
+            app.UseApplicationForwardedHeaders();
+
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+                IdentityModelEventSource.ShowPII = true;
+            }
+            applicationLifetime.RegisterApplicationLifetimeEvents();
+
+            app.UseMiddleware<LoggingMiddleware>();
+            app.UseMiddleware<ExceptionMiddleware>();
+
+            // Enable middleware to serve generated Swagger as a JSON endpoint.
+            app.UseSwagger();
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Data Calculator Agent API V1"));
+
+            app.UseHttpsRedirection();
+
+            app.UseRouting();
+            app.UseAuthentication();
+            app.UseAuthorization();
+            app.UseCors(PoliciesConsts.AllowAll);
+            var options = new HealthCheckOptions
+            {
+                ResponseWriter = async (c, r) =>
+                {
+                    c.Response.ContentType = "application/json";
+                    var result = JsonConvert.SerializeObject(new
+                    {
+                        status = r.Status.ToString(),
+                        data = r.Entries.Select(e => new { key = e.Key, value = e.Value.Status.ToString() })
+                    });
+                    await c.Response.WriteAsync(result);
+                }
+            };
+            app.UseHealthChecks("/health", options);
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+            });
+
+        }
+    }
+}
