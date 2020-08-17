@@ -100,6 +100,9 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<WatchList>().HasAlternateKey(c => c.ReferenceId);
             modelBuilder.Entity<WatchList>().HasIndex(c => c.UserId).IsUnique();
 
+            modelBuilder.Entity<Market>().HasAlternateKey(c => c.Name);
+            modelBuilder.Entity<Market>().HasAlternateKey(c => c.ReferenceId);
+
             ///Manay-to-manay
             modelBuilder.Entity<WatchListEditions>().HasKey(t => new { t.WatchListId, t.EditionId});
 
