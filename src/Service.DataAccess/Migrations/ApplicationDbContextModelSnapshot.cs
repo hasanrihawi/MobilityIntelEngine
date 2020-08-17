@@ -3012,7 +3012,7 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<TimeSpan>("OpenAT")
                         .HasColumnType("time(6)");
@@ -3024,6 +3024,10 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Name");
+
+                    b.HasAlternateKey("ReferenceId");
 
                     b.ToTable("Markets");
 
