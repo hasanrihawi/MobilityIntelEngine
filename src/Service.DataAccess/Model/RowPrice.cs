@@ -6,6 +6,7 @@ namespace Service.DataAccess.Model
 {
     public class RowPrice : BaseEntity
     {
+        public int Id { get; set; }
 
         public int SpecificationId { get; set; }
 
