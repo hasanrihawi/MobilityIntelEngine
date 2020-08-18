@@ -4,7 +4,7 @@ using System.Text;
 
 namespace com.API.Models
 {
-    public class ProductOverviewForReturn
+    public class EditionOverviewForReturn
     {
         public string ReferenceId { get; set; }
         public double AveragePrice { get; set; }

@@ -1,28 +1,25 @@
 ﻿using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class ProductsOverviewService : IProductsOverviewService
+    public class EditionsOverviewService : IEditionsOverviewService
     {
         public ICurrentRequestData currentRequestData { get; }
 
-        public ProductsOverviewService(ICurrentRequestData currentRequestData)
+        public EditionsOverviewService(ICurrentRequestData currentRequestData)
         {
             this.currentRequestData = currentRequestData;
         }
 
-        public async Task<List<ProductOverviewForReturn>> GetByIds(string[] ids)
+        public async Task<List<EditionOverviewForReturn>> GetByIds(string[] ids)
         {
-            return await Task.FromResult(new List<ProductOverviewForReturn> {
-            new ProductOverviewForReturn()
+            return await Task.FromResult(new List<EditionOverviewForReturn> {
+            new EditionOverviewForReturn()
             {
                 ReferenceId=Guid.NewGuid().ToString(),
                 Name="Samsung",

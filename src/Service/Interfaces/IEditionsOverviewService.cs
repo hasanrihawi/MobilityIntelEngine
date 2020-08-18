@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IProductsOverviewService
+    public interface IEditionsOverviewService
     {
-        public Task<List<ProductOverviewForReturn>> GetByIds(string[] ids);
+        public Task<List<EditionOverviewForReturn>> GetByIds(string[] ids);
       
     }
 }
