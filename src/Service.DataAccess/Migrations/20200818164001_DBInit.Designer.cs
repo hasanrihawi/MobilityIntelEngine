@@ -9,8 +9,8 @@ using Service.DataAccess.Repository;
 namespace Service.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20200815130757_AddingMarketEntity")]
-    partial class AddingMarketEntity
+    [Migration("20200818164001_DBInit")]
+    partial class DBInit
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -3014,7 +3014,7 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<TimeSpan>("OpenAT")
                         .HasColumnType("time(6)");
@@ -3026,6 +3026,10 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasAlternateKey("Name");
+
+                    b.HasAlternateKey("ReferenceId");
 
                     b.ToTable("Markets");
 
@@ -3180,10 +3184,108 @@ namespace Service.DataAccess.Migrations
                             ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"),
                             StartText = "prcIsum_bidPrice",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</div>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "Backmarket",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"),
+                            StartText = "data-test=\"price",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "FusionElectronix",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"),
+                            StartText = "data-product-price-without-tax",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "n1wireless",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"),
+                            StartText = "product-price-386_clone",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "smarter-phone",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"),
+                            StartText = "class=\"price\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "BuybackWorld",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"),
+                            StartText = "VariationProductPrice",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "Becextech",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"),
+                            StartText = "itemprop=\"price\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            IsMixedIterations = true,
+                            IterationPeriodByMinutes = 15,
+                            Name = "Ecrater",
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"),
+                            StartText = "class=\"btn btn-inverse\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.RowPrice", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.RawPrice", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -3218,7 +3320,7 @@ namespace Service.DataAccess.Migrations
 
                     b.HasIndex("SpecificationId");
 
-                    b.ToTable("RowPrices");
+                    b.ToTable("RawPrices");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
@@ -3772,7 +3874,7 @@ namespace Service.DataAccess.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.RowPrice", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.RawPrice", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Link", "Link")
                         .WithMany()

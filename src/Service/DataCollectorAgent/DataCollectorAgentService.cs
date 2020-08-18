@@ -18,17 +18,17 @@ namespace com.Service.DataCollectorAgent
     {
         public readonly AppSettings appSettings;
         public readonly ILinksService linksService;
-        public readonly IRawPricesService rowPricesService;
+        public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
         public DataCollectorAgentService(IOptions<AppSettings> options,
-            IRawPricesService rowPricesService,
+            IRawPricesService rawPricesService,
             ILinksService linksService,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
-            this.rowPricesService = rowPricesService;
+            this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
         }
 
@@ -62,7 +62,7 @@ namespace com.Service.DataCollectorAgent
 
                         if (linkResult.Status == LinkActivityStatus.Success)
                         {
-                            await addingRowPrice(link, linkResult);
+                            await addingRawPrice(link, linkResult);
                             await setNextTime(link);
                         }
                     }
@@ -96,10 +96,10 @@ namespace com.Service.DataCollectorAgent
             this.Log().LogDebug($"Set New NextTime : {link.NextTime}, LinkId: {link.Id} ");
         }
 
-        private async Task addingRowPrice(LinkForAgent link, FetchPriceResult linkResult)
+        private async Task addingRawPrice(LinkForAgent link, FetchPriceResult linkResult)
         {
             var priceForAdd = new RawPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
-            var priceForReturn = await rowPricesService.Add<RawPriceForReturn, RawPriceForAdd>(priceForAdd);
+            var priceForReturn = await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(priceForAdd);
         }
 
         private void addError(Dictionary<string, int> errors, LinkForAgent link)

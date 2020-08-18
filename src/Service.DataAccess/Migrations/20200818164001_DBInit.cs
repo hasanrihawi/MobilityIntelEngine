@@ -37,6 +37,27 @@ namespace Service.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Markets",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    ReferenceId = table.Column<Guid>(nullable: false),
+                    IsDeleted = table.Column<bool>(nullable: false),
+                    CreatedDate = table.Column<DateTime>(nullable: false),
+                    UpdatedDate = table.Column<DateTime>(nullable: false),
+                    Name = table.Column<string>(nullable: false),
+                    OpenAT = table.Column<TimeSpan>(nullable: false),
+                    CloseAt = table.Column<TimeSpan>(nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Markets", x => x.Id);
+                    table.UniqueConstraint("AK_Markets_Name", x => x.Name);
+                    table.UniqueConstraint("AK_Markets_ReferenceId", x => x.ReferenceId);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Providers",
                 columns: table => new
                 {
@@ -732,7 +753,7 @@ namespace Service.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "RowPrices",
+                name: "RawPrices",
                 columns: table => new
                 {
                     Id = table.Column<int>(nullable: false)
@@ -747,16 +768,16 @@ namespace Service.DataAccess.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RowPrices", x => x.Id);
-                    table.UniqueConstraint("AK_RowPrices_ReferenceId", x => x.ReferenceId);
+                    table.PrimaryKey("PK_RawPrices", x => x.Id);
+                    table.UniqueConstraint("AK_RawPrices_ReferenceId", x => x.ReferenceId);
                     table.ForeignKey(
-                        name: "FK_RowPrices_Links_LinkId",
+                        name: "FK_RawPrices_Links_LinkId",
                         column: x => x.LinkId,
                         principalTable: "Links",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_RowPrices_Specifications_SpecificationId",
+                        name: "FK_RawPrices_Specifications_SpecificationId",
                         column: x => x.SpecificationId,
                         principalTable: "Specifications",
                         principalColumn: "Id",
@@ -769,14 +790,25 @@ namespace Service.DataAccess.Migrations
                 values: new object[] { 1, null, 0, null, null, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, "MobilityIntel", 0, new Guid("d4757a78-0127-4303-bab4-8f65141d915c"), null, new DateTime(2030, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, 0, null });
 
             migrationBuilder.InsertData(
-                table: "Providers",
-                columns: new[] { "Id", "CreatedDate", "EndText", "IsDeleted", "IsMixedIterations", "IterationPeriodByMinutes", "Name", "PriceExpressions", "ReferenceId", "StartText", "UpdatedDate" },
-                values: new object[] { 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "ourprice_shippingmessage", false, true, 15, "Amazon", "\\d+.\\d\\d", new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), "a-size-medium a-color-price priceBlockBuyingPriceString", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+                table: "Markets",
+                columns: new[] { "Id", "CloseAt", "CreatedDate", "IsDeleted", "Name", "OpenAT", "ReferenceId", "UpdatedDate" },
+                values: new object[] { 1, new TimeSpan(0, 17, 0, 0, 0), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, "US", new TimeSpan(0, 8, 0, 0, 0), new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
 
             migrationBuilder.InsertData(
                 table: "Providers",
                 columns: new[] { "Id", "CreatedDate", "EndText", "IsDeleted", "IsMixedIterations", "IterationPeriodByMinutes", "Name", "PriceExpressions", "ReferenceId", "StartText", "UpdatedDate" },
-                values: new object[] { 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "isum-shipCostDiv", false, true, 15, "ebay", "\\d+.\\d\\d", new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), "prcIsum_bidPrice", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) });
+                values: new object[,]
+                {
+                    { 1, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "ourprice_shippingmessage", false, true, 15, "Amazon", "\\d+.\\d\\d", new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), "a-size-medium a-color-price priceBlockBuyingPriceString", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 2, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "isum-shipCostDiv", false, true, 15, "ebay", "\\d+.\\d\\d", new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), "prcIsum_bidPrice", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 3, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</div>", false, true, 15, "Backmarket", "\\d+.\\d\\d", new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"), "data-test=\"price", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 4, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</span>", false, true, 15, "FusionElectronix", "\\d+.\\d\\d", new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"), "data-product-price-without-tax", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 5, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</span>", false, true, 15, "n1wireless", "\\d+.\\d\\d", new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"), "product-price-386_clone", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 6, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</span>", false, true, 15, "smarter-phone", "\\d+.\\d\\d", new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"), "class=\"price\"", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 7, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</span>", false, true, 15, "BuybackWorld", "\\d+.\\d\\d", new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), "VariationProductPrice", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 8, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</span>", false, true, 15, "Becextech", "\\d+.\\d\\d", new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), "itemprop=\"price\"", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) },
+                    { 9, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), "</span>", false, true, 15, "Ecrater", "\\d+.\\d\\d", new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), "class=\"btn btn-inverse\"", new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532) }
+                });
 
             migrationBuilder.InsertData(
                 table: "Users",
@@ -1194,13 +1226,13 @@ namespace Service.DataAccess.Migrations
                 column: "CreatedById");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RowPrices_LinkId",
-                table: "RowPrices",
+                name: "IX_RawPrices_LinkId",
+                table: "RawPrices",
                 column: "LinkId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RowPrices_SpecificationId",
-                table: "RowPrices",
+                name: "IX_RawPrices_SpecificationId",
+                table: "RawPrices",
                 column: "SpecificationId");
 
             migrationBuilder.CreateIndex(
@@ -1279,7 +1311,10 @@ namespace Service.DataAccess.Migrations
                 name: "LinkActivities");
 
             migrationBuilder.DropTable(
-                name: "RowPrices");
+                name: "Markets");
+
+            migrationBuilder.DropTable(
+                name: "RawPrices");
 
             migrationBuilder.DropTable(
                 name: "SpecificationAttribute");
