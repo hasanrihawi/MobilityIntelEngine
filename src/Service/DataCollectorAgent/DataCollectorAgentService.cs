@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,11 +18,11 @@ namespace com.Service.DataCollectorAgent
     {
         public readonly AppSettings appSettings;
         public readonly ILinksService linksService;
-        public readonly IRowPricesService rowPricesService;
+        public readonly IRawPricesService rowPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
         public DataCollectorAgentService(IOptions<AppSettings> options,
-            IRowPricesService rowPricesService,
+            IRawPricesService rowPricesService,
             ILinksService linksService,
             ILinkActivitiesService linkActivitiesService)
         {
@@ -45,8 +46,7 @@ namespace com.Service.DataCollectorAgent
                     try
                     {
                         this.Log().LogDebug($"Start Fetch Price for LinkId {link.Id}, linkUrl: {link.URL}");
-
-                        var linkResult = await FetchPrice.Process(link);
+                        var linkResult = await FetchRawPrice.Process(link);
 
                         this.Log().LogDebug($"End Fetch Price, LinkId {link.Id}, Status: {linkResult.Status}, Price: {linkResult.Price}, ResponseStatusCode: {linkResult.ResponseStatusCode}");
 
@@ -98,8 +98,8 @@ namespace com.Service.DataCollectorAgent
 
         private async Task addingRowPrice(LinkForAgent link, FetchPriceResult linkResult)
         {
-            var priceForAdd = new RowPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
-            var priceForReturn = await rowPricesService.Add<RowPriceForReturn, RowPriceForAdd>(priceForAdd);
+            var priceForAdd = new RawPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
+            var priceForReturn = await rowPricesService.Add<RawPriceForReturn, RawPriceForAdd>(priceForAdd);
         }
 
         private void addError(Dictionary<string, int> errors, LinkForAgent link)

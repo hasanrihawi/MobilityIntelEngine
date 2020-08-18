@@ -2,10 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace com.API.Models
+namespace com.Service.Interfaces
 {
-    public class RowPriceForReturn
+    public interface IRawPricesService : IBaseService
     {
-
     }
 }

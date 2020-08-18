@@ -15,7 +15,7 @@ namespace com.Service
             services.AddScoped<IProductsOverviewService, ProductsOverviewService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<ILinksService, LinksService>();
-            services.AddScoped<IRowPricesService, RowPricesService>();
+            services.AddScoped<IRawPricesService, RawPricesService>();
             services.AddScoped<ILinkActivitiesService, LinkActivitiesService>();
             services.AddScoped<IUsersService, UsersService>();
             services.AddScoped<IBusinessService, BusinessService>();

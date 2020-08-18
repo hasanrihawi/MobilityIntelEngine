@@ -40,10 +40,10 @@ namespace com.Service.Mapping
 
 
 
-            CreateMap<RowPrice, RowPriceForReturn>();
-            CreateMap<RowPriceForAdd, RowPrice>();
-            CreateMap<RowPriceForReturn, RowPrice>();
-            CreateMap<SearchResult<RowPrice>, SearchResult<RowPriceForReturn>>();
+            CreateMap<RawPrice, RawPriceForReturn>();
+            CreateMap<RawPriceForAdd, RawPrice>();
+            CreateMap<RawPriceForReturn, RawPrice>();
+            CreateMap<SearchResult<RawPrice>, SearchResult<RawPriceForReturn>>();
 
             CreateMap<Market, MarketForReturn>();
             CreateMap<SearchResult<Market>, SearchResult<MarketForReturn>>();

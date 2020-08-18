@@ -77,7 +77,7 @@ namespace Service.DataAccess.Seed
 
             modelBuilder.Entity<AttributeValue>().HasAlternateKey(c => c.ReferenceId);
             modelBuilder.Entity<CategoryAttribute>().HasAlternateKey(c => c.ReferenceId);
-            modelBuilder.Entity<RowPrice>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<RawPrice>().HasAlternateKey(c => c.ReferenceId);
 
             modelBuilder.Entity<LinkActivity>().HasAlternateKey(c => c.ReferenceId);
 

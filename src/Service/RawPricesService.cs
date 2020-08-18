@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class RowPricesService : BaseService<RowPrice>, IRowPricesService
+    public class RawPricesService : BaseService<RawPrice>, IRawPricesService
     {
-        public RowPricesService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        public RawPricesService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
                  : base(currentRequestData, unitOfWork, mapper)
         {
 
@@ -22,10 +22,10 @@ namespace com.Service
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
-            var spec = new SearchCriteriaSpec<RowPrice>();
+            var spec = new SearchCriteriaSpec<RawPrice>();
 
 
-            var result = await unitOfWork.Repository<RowPrice>().SearchAsync(spec);
+            var result = await unitOfWork.Repository<RawPrice>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
     }

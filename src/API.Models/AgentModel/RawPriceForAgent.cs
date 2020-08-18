@@ -4,7 +4,7 @@ using System.Text;
 
 namespace com.API.Models
 {
-    public class RowPriceForAgent
+    public class RawPriceForAgent
     {
         public int Id { get; set; }
 

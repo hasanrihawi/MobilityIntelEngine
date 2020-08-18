@@ -12,17 +12,17 @@ namespace com.Service.DataCalculatorAgent
     {
         public readonly AppSettings appSettings;
         public readonly ILinksService linksService;
-        public readonly IRowPricesService rowPricesService;
+        public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
-            IRowPricesService rowPricesService,
+            IRawPricesService rawPricesService,
             ILinksService linksService,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
-            this.rowPricesService = rowPricesService;
+            this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
         }
 

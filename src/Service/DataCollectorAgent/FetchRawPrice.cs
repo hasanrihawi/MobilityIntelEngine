@@ -14,7 +14,7 @@ using System.Xml.Linq;
 
 namespace com.Service.DataCollectorAgent
 {
-    internal class FetchPrice
+    internal class FetchRawPrice
     {
         public static async Task<FetchPriceResult> Process(LinkForAgent link)
         {
@@ -56,7 +56,13 @@ namespace com.Service.DataCollectorAgent
                     var endIndex = contentPage.IndexOf(link.ProviderEndText, strtIndex);
 
                     if (strtIndex <= 0 || endIndex <= 0)
-                        return priceNotFound(response.StatusCode);
+                    {
+                        if (isBlocked(contentPage))
+                            return blockedError(response.StatusCode);
+                        else
+                            return priceNotFound(response.StatusCode);
+                    }
+                        
 
                     var pricePlace = contentPage.Substring(strtIndex, endIndex - strtIndex);
                     var match = Regex.Match(pricePlace, link.ProviderPriceExpressions);
@@ -71,7 +77,10 @@ namespace com.Service.DataCollectorAgent
                     }
                     else
                     {
-                        return priceNotFound(response.StatusCode);
+                        if (isBlocked(contentPage))
+                            return blockedError(response.StatusCode);
+                        else
+                            return priceNotFound(response.StatusCode);
                     }
                 }
 
@@ -79,11 +88,15 @@ namespace com.Service.DataCollectorAgent
             }
             catch (Exception ex)
             {
-                typeof(FetchPrice).Log().LogError(ex, ex.Message);
+                typeof(FetchRawPrice).Log().LogError(ex, ex.Message);
                 return unexpectedError();
             }
         }
 
+        private static bool isBlocked(string contentPage)
+        {
+            return contentPage.Contains("captcha");
+        }
 
         private static FetchPriceResult pageNotFound()
         {
@@ -98,6 +111,11 @@ namespace com.Service.DataCollectorAgent
         private static FetchPriceResult priceNotFound(HttpStatusCode responseStatusCode)
         {
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotFound, ResponseStatusCode = responseStatusCode };
+        }
+
+        private static FetchPriceResult blockedError(HttpStatusCode responseStatusCode)
+        {
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_LinkBlocked, ResponseStatusCode = responseStatusCode };
         }
     }
 

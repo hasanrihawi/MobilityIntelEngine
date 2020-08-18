@@ -27,7 +27,7 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Specification> Specifications { get; set; }
         public virtual DbSet<Provider> Providers { get; set; }
         public virtual DbSet<Link> Links { get; set; }
-        public virtual DbSet<RowPrice> RowPrices { get; set; }
+        public virtual DbSet<RawPrice> RawPrices { get; set; }
         public virtual DbSet<LinkActivity> LinkActivities { get; set; }
 
         public virtual DbSet<BrandDaily> BrandDaily { get; set; }
