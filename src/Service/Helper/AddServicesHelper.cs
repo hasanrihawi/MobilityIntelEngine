@@ -1,4 +1,5 @@
-﻿using com.Service.DataCollectorAgent;
+﻿using com.Service.DataCalculatorAgent;
+using com.Service.DataCollectorAgent;
 using com.Service.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using Service.DataAccess;
@@ -14,7 +15,6 @@ namespace com.Service
             services.AddScoped<IProductsOverviewService, ProductsOverviewService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<ILinksService, LinksService>();
-            services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IRowPricesService, RowPricesService>();
             services.AddScoped<ILinkActivitiesService, LinkActivitiesService>();
             services.AddScoped<IUsersService, UsersService>();
@@ -23,6 +23,8 @@ namespace com.Service
             services.AddScoped<IEditionsService, EditionsService>();
             services.AddScoped<IMarketService, MarketService>();
 
+            services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
+            services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
         }
 
         public static void AddDbContext(this IServiceCollection services)
