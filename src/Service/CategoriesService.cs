@@ -22,6 +22,7 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<Category>();
             if (searchCriteria?.CategoryName != null)
                 spec.AddCriteria(x => x.Name == searchCriteria.CategoryName);
+            spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
 
             var result = await unitOfWork.Repository<Category>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
