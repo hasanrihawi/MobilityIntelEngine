@@ -14,7 +14,17 @@ namespace com.Service.Mapping
             CreateMap<BrandForReturn, Brand>();
             CreateMap<SearchResult<Brand>, SearchResult<BrandForReturn>>();
 
-            CreateMap<Category, CategoryForReturn>();
+            CreateMap<Category, CategoryForReturn>()
+                .ForMember(q => q.Attributes, option => option.MapFrom(q => q.CategoryAttributes))
+                ;
+            CreateMap<CategoryAttribute, CategoryAttributeForReturn>()
+                .ForMember(q => q.Name, option => option.MapFrom(q => q.AttributeName.Name))
+                .ForMember(q => q.Values, option => option.MapFrom(q => q.AttributeName.AttributeValues))
+                ;
+            CreateMap<AttributeValue, string>().ConvertUsing(r => r.Value);
+            //CreateMap<AttributeValue, AttributeValueForReturn>()
+            //    //.ForMember(q => q.Value, option => option.MapFrom(q => q.Value))
+            //    ;
             CreateMap<CategoryForAdd, Category>();
             CreateMap<CategoryForReturn, Category>();
             CreateMap<SearchResult<Category>, SearchResult<CategoryForReturn>>();
