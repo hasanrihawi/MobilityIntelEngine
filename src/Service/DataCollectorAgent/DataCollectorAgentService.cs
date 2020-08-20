@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace com.Service.DataCollectorAgent
@@ -47,6 +48,18 @@ namespace com.Service.DataCollectorAgent
                     {
                         this.Log().LogDebug($"Start Fetch Price for LinkId {link.Id}, linkUrl: {link.URL}");
                         var linkResult = await FetchRawPrice.Process(link);
+
+                        //for (int i = 0; i < 100000; i++)
+                        //{
+                        //    var temp = await FetchRawPrice.Process(link);
+                        //    if (temp.Price == 0)
+                        //    {
+                        //        this.Log().LogInformation($"Price is 0");
+                        //    }
+
+                        //    var mi = new Random(0).Next(0, 2000);
+                        //    Thread.Sleep(TimeSpan.FromMilliseconds(mi));
+                        //}
 
                         this.Log().LogDebug($"End Fetch Price, LinkId {link.Id}, Status: {linkResult.Status}, Price: {linkResult.Price}, ResponseStatusCode: {linkResult.ResponseStatusCode}");
 

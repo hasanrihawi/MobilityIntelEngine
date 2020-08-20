@@ -28,6 +28,7 @@ using Service.DataAccess;
 using AutoMapper;
 using com.Service.Mapping;
 using com.API.Utilities;
+using com.API.BackgroundTasks;
 
 namespace com.API
 {
@@ -76,7 +77,7 @@ namespace com.API
                 services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
-
+                services.AddHostedService<BackgroundHostedService>();
                 // Auto Mapper Configurations
                 var mappingConfig = new MapperConfiguration(mc =>
                 {

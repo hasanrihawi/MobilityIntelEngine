@@ -11,5 +11,7 @@ namespace com.Shared.Core.AppSettings
         public int TimeOutByMinutes { get; set; }
 
         public int MaxErrorsByProvider { get; set; }
+
+        public int SchedulerByMinutes { get; set; }
     }
 }
