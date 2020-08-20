@@ -32,6 +32,8 @@ namespace com.API.Models
         public string ExternalReferenceId { get; set; }
         public int? MinPrice { get; set; }
         public int? MaxPrice { get; set; }
+        public OrderByCriteria OrderByCriteria { get; set; }
+
     }
 
     public class AttributeCriteria
