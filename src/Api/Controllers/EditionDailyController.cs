@@ -23,11 +23,11 @@ namespace com.API.Controllers
             this.editionsOverviewService = editionsOverviewService;
         }
 
-        // GET: api/editionsOverview
+        // GET: api/editionDaily
         [HttpGet]
-        public async Task<ActionResult<EditionDailyForReturn>> Get([FromQuery]Guid[] editionReferenceIds)
+        public async Task<ActionResult<List<EditionDailyForReturn>>> GetByEditionReferenceIds([FromQuery]Guid[] editionReferenceIds, TimeFrameEnum timeFrameCriteria)
         {
-            return await editionsOverviewService.GetByIds(editionReferenceIds);
+            return await editionsOverviewService.GetByIds(editionReferenceIds, timeFrameCriteria);
         }
 
     }

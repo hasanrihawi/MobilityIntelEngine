@@ -7,6 +7,7 @@ using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -19,21 +20,40 @@ namespace com.Service
 
         }
 
-        public async Task<EditionDailyForReturn> GetByIds(Guid[] editionReferenceIds)
+        public async Task<List<EditionDailyForReturn>> GetByIds(Guid[] editionReferenceIds, TimeFrameEnum timeFrameCriteria)
         {
+            var finalResults = new List<EditionDailyForReturn>();
             var spec = new SearchCriteriaSpec<EditionDaily>();
             spec.AddInclude(x => x.Edition);
             foreach (var id in editionReferenceIds)
                 spec.OrCriteria(x => x.Edition.ReferenceId == id);
 
-            var result = await unitOfWork.Repository<EditionDaily>().SearchAsync(spec);
-            var efr = new EditionDailyForReturn
+            var queryResult = await unitOfWork.Repository<EditionDaily>().SearchAsync(spec);
+            var groupedResults =
+                queryResult.Result
+                    .GroupBy(c => new
+                    {
+                        c.Edition.ReferenceId,
+                        c.Edition.Name,
+                    })
+                    .Select(gd => new
+                    {
+                        gd.Key.ReferenceId,
+                        EditionName = gd.Key.Name,
+                        Values = gd.ToList(),
+                    });
+
+            foreach (var res in groupedResults)
             {
-                EditionReferenceId = result.Result[0].Edition.ReferenceId,
-                EditionName = result.Result[0].Edition.Name,
-                Values = mapper.Map<List<EditionDailyItem>>(result.Result)
-            };
-            return efr;
+                finalResults.Add(new EditionDailyForReturn
+                {
+                    EditionReferenceId = res.ReferenceId,
+                    EditionName = res.EditionName,
+                    Values = mapper.Map<List<EditionDailyItem>>(res.Values)
+                });
+            }
+
+            return finalResults;
         }
 
         public override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
