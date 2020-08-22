@@ -1,13 +1,14 @@
 ﻿
 using com.API.Models;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IEditionsOverviewService
+    public interface IEditionDailyService
     {
-        public Task<List<EditionOverviewForReturn>> GetByIds(string[] ids);
-      
+        public Task<EditionDailyForReturn> GetByIds(Guid[] ids);
+        
     }
 }

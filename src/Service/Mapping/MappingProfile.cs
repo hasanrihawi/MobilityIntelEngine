@@ -25,6 +25,9 @@ namespace com.Service.Mapping
             //CreateMap<AttributeValue, AttributeValueForReturn>()
             //    //.ForMember(q => q.Value, option => option.MapFrom(q => q.Value))
             //    ;
+
+            CreateMap<EditionDaily, EditionDailyItem>();
+
             CreateMap<CategoryForAdd, Category>();
             CreateMap<CategoryForReturn, Category>();
             CreateMap<SearchResult<Category>, SearchResult<CategoryForReturn>>();

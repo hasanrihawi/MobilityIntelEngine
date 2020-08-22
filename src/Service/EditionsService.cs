@@ -64,7 +64,7 @@ namespace com.Service
 
         private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Edition> spec)
         {
-            switch (searchCriteria.OrderByCriteria.Keyword)
+            switch (searchCriteria.OrderByCriteria?.Keyword)
             {
                 case KeywordEnum.CurrentAverage:
                     switch (searchCriteria.OrderByCriteria.SortType)

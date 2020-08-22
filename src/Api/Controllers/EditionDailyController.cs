@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
@@ -12,21 +13,21 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
-    public class EditionsOverviewController : ControllerBase
+    //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
+    public class EditionDailyController : ControllerBase
     {
-        private readonly IEditionsOverviewService editionsOverviewService;
+        private readonly IEditionDailyService editionsOverviewService;
 
-        public EditionsOverviewController(IEditionsOverviewService editionsOverviewService)
+        public EditionDailyController(IEditionDailyService editionsOverviewService)
         {
             this.editionsOverviewService = editionsOverviewService;
         }
 
         // GET: api/editionsOverview
         [HttpGet]
-        public async Task<ActionResult<List<EditionOverviewForReturn>>> Get([FromQuery]string[] ids)
+        public async Task<ActionResult<EditionDailyForReturn>> Get([FromQuery]Guid[] editionReferenceIds)
         {
-            return await editionsOverviewService.GetByIds(ids);
+            return await editionsOverviewService.GetByIds(editionReferenceIds);
         }
 
     }

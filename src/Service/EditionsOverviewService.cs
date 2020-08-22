@@ -1,33 +1,44 @@
-﻿using com.API.Models;
+﻿using AutoMapper;
+using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class EditionsOverviewService : IEditionsOverviewService
+    public class EditionDailyService : BaseService<EditionDaily>, IEditionDailyService
     {
-        public ICurrentRequestData currentRequestData { get; }
-
-        public EditionsOverviewService(ICurrentRequestData currentRequestData)
+        public EditionDailyService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+            : base(currentRequestData, unitOfWork, mapper)
         {
-            this.currentRequestData = currentRequestData;
+
         }
 
-        public async Task<List<EditionOverviewForReturn>> GetByIds(string[] ids)
+        public async Task<EditionDailyForReturn> GetByIds(Guid[] editionReferenceIds)
         {
-            return await Task.FromResult(new List<EditionOverviewForReturn> {
-            new EditionOverviewForReturn()
+            var spec = new SearchCriteriaSpec<EditionDaily>();
+            spec.AddInclude(x => x.Edition);
+            foreach (var id in editionReferenceIds)
+                spec.OrCriteria(x => x.Edition.ReferenceId == id);
+
+            var result = await unitOfWork.Repository<EditionDaily>().SearchAsync(spec);
+            var efr = new EditionDailyForReturn
             {
-                ReferenceId=Guid.NewGuid().ToString(),
-                Name="Samsung",
-                FullName="Samsung S6 32 GB",
-                AveragePrice= 520,
-            }});
+                EditionReferenceId = result.Result[0].Edition.ReferenceId,
+                EditionName = result.Result[0].Edition.Name,
+                Values = mapper.Map<List<EditionDailyItem>>(result.Result)
+            };
+            return efr;
         }
 
- 
+        public override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
