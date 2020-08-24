@@ -25,8 +25,39 @@ namespace com.Service
             var finalResults = new List<EditionDailyForReturn>();
             var spec = new SearchCriteriaSpec<EditionDaily>();
             spec.AddInclude(x => x.Edition);
+            spec.ApplyOrderBy(x => x.TimeFrame);
             foreach (var id in editionReferenceIds)
                 spec.OrCriteria(x => x.Edition.ReferenceId == id);
+            var utcNow = DateTime.UtcNow;
+            switch (timeFrameCriteria)
+            {
+                case TimeFrameEnum.Day:
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case TimeFrameEnum.FiveDays:
+                    utcNow = utcNow.AddDays(-5);
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case TimeFrameEnum.OneMonth:
+                    utcNow = utcNow.AddMonths(-1);
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case TimeFrameEnum.SixMonths:
+                    utcNow = utcNow.AddMonths(-6);
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case TimeFrameEnum.OneYear:
+                    utcNow = utcNow.AddYears(-1);
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case TimeFrameEnum.FiveYears:
+                    utcNow = utcNow.AddYears(-5);
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case TimeFrameEnum.Max:
+                default:
+                    break;
+            }
 
             var queryResult = await unitOfWork.Repository<EditionDaily>().SearchAsync(spec);
             var groupedResults =
