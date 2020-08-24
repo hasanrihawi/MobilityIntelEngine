@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using com.Shared.Core;
 
 namespace Service.DataAccess.Repository
 {
@@ -15,12 +16,14 @@ namespace Service.DataAccess.Repository
     {
         private readonly ApplicationDbContext _context;
         private readonly IHttpContextAccessor _accessor;
+        private readonly ICurrentRequestData _currentRequestData;
         private Hashtable _repositories;
 
-        public UnitOfWork(ApplicationDbContext context, IHttpContextAccessor accessor)
+        public UnitOfWork(ApplicationDbContext context, IHttpContextAccessor accessor, ICurrentRequestData currentRequestData)
         {
             _context = context;
             _accessor = accessor;
+            _currentRequestData = currentRequestData;
         }
 
         public async Task<int> CompleteAsync()
@@ -49,7 +52,7 @@ namespace Service.DataAccess.Repository
 
                 var repositoryInstance =
                     Activator.CreateInstance(repositoryType
-                        .MakeGenericType(typeof(TEntity)), _context, _accessor);
+                        .MakeGenericType(typeof(TEntity)), _context, _accessor, _currentRequestData);
 
                 _repositories.Add(type, repositoryInstance);
             }
