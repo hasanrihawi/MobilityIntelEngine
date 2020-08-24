@@ -28,7 +28,7 @@ namespace com.Service.DataCalculatorAgent
 
         public Task<DataCalculatorAgentResult> Process()
         {
-            throw new NotImplementedException();
+            throw new Exception();
         }
     }
 }

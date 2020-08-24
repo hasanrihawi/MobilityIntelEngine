@@ -20,15 +20,15 @@ namespace Service.DataAccess.Repository
         protected readonly DbContext _context;
         protected readonly ICurrentRequestData currentRequestData;
         protected readonly int currentUser = 1;
-        public AppRepository(DbContext context, IHttpContextAccessor accessor/*, ICurrentRequestData currentRequestData*/)
+
+        public AppRepository(DbContext context, IHttpContextAccessor accessor, ICurrentRequestData currentRequestData)
         {
             _context = context;
-            //this.currentRequestData = currentRequestData;
-            //if (currentRequestData.UserId)
-            //{
-            //    ///we should fetch userid from accessor (token should have it first)
-            //    currentUser = 1;
-            //}
+
+            if (currentRequestData != null && currentRequestData.UserId != null)
+            {
+                currentUser = currentRequestData.UserId.Value;
+            }
         }
 
         public async Task<T> AddAsync(T entity)
@@ -63,7 +63,7 @@ namespace Service.DataAccess.Repository
 
         public Task<T> GetByIdAsync(int id, bool eager = true)
         {
-            var query= _context.Set<T>().AsQueryable();
+            var query = _context.Set<T>().AsQueryable();
             if (eager)
             {
                 foreach (var property in _context.Model.FindEntityType(typeof(T)).GetNavigations())
@@ -114,6 +114,11 @@ namespace Service.DataAccess.Repository
             _context.Set<T>().Attach(entity);
             entity.IsDeleted = true;
             _context.Entry(entity).Property(x => x.IsDeleted).IsModified = true;
+        }
+
+        public async Task<List<T>> RawSql<TResult>(string sql)
+        {
+            return _context.Set<T>().FromSqlRaw(sql).ToList();
         }
     }
 }

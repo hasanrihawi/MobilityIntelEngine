@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
-using Service.DataAccess.Seed;
+using Service.DataAccess.Extensions;
 using System;
 using System.Linq;
 using System.Threading;
@@ -43,6 +43,8 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<User> Users { get; set; }
         public virtual DbSet<WatchList> WatchLists { get; set; }
         public virtual DbSet<Market> Markets { get; set; }
+
+        public virtual DbSet<RawPriceSummary> RawPriceSummaries { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -55,7 +57,8 @@ namespace Service.DataAccess.Repository
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.AddinIndex();
+            modelBuilder.AddView();
+            modelBuilder.AddIndex();
             modelBuilder.Seed();
         }
 
