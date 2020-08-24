@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace com.Service.DataCollectorAgent
@@ -41,34 +42,46 @@ namespace com.Service.DataCollectorAgent
             do
             {
                 links = await getLinkToProcess();
-                foreach (var link in links)
+
+                Dictionary<LinkForAgent, FetchPriceResult> linkResults = new Dictionary<LinkForAgent, FetchPriceResult>();
+                Stopwatch sw = Stopwatch.StartNew();
+
+                Parallel.ForEach(links, async link =>
                 {
+                    this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}, linkUrl: {link.URL}");
+                    var linkResult = await FetchRawPrice.Process(link);
+                    linkResults.Add(link, linkResult);
+                });
+
+                sw.Stop();
+
+                foreach (var result in linkResults)
+                {
+                    Stopwatch sw1 = Stopwatch.StartNew();
                     try
                     {
-                        this.Log().LogDebug($"Start Fetch Price for LinkId {link.Id}, linkUrl: {link.URL}");
-                        var linkResult = await FetchRawPrice.Process(link);
+                        this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
 
-                        this.Log().LogDebug($"End Fetch Price, LinkId {link.Id}, Status: {linkResult.Status}, Price: {linkResult.Price}, ResponseStatusCode: {linkResult.ResponseStatusCode}");
-
-                        var activityForAdd = new LinkActivityForAdd() { LinkId = link.Id, Status = Convert.ToInt32(linkResult.Status), ResponseStatus = Convert.ToInt32(linkResult.ResponseStatusCode) };
+                        var activityForAdd = new LinkActivityForAdd() { LinkId = result.Key.Id, Status = Convert.ToInt32(result.Value.Status), ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode) };
                         var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
 
 
-                        if (linkResult.Status == LinkActivityStatus.Failed_LinkBlocked)
+                        if (result.Value.Status == LinkActivityStatus.Failed_LinkBlocked)
                         {
-                            addError(errors, link);
+                            addError(errors, result.Key);
                             continue;
                         }
 
-                        if (linkResult.Status == LinkActivityStatus.Success)
+                        if (result.Value.Status == LinkActivityStatus.Success)
                         {
-                            await addingRawPrice(link, linkResult);
-                            await setNextTime(link);
+                            await addingRawPrice(result.Key, result.Value);
+                            await setNextTime(result.Key);
                         }
+                        sw1.Stop();
                     }
                     catch (Exception ex)
                     {
-                        this.Log().LogError($"Error linkId: {link.Id}, linkUrl: {link.URL}", ex);
+                        this.Log().LogError($"Error linkId: {result.Key.Id}, linkUrl: {result.Key.URL}", ex);
                     }
                 }
             } while (links.Any());
@@ -125,7 +138,9 @@ namespace com.Service.DataCollectorAgent
                 var isBooked = await linksService.BookingLink<LinkForAgent>(link);
                 if (isBooked)
                 {
+
                     links.Add(link);
+
                 }
                 else
                 {
