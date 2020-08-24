@@ -4,14 +4,9 @@ using System.Text;
 
 namespace com.API.Models
 {
-    public enum TimeFrameEnum
+    public enum HourlyTimeFrameEnum
     {
         Day,
         FiveDays,
-        OneMonth,
-        SixMonths,
-        OneYear,
-        FiveYears,
-        Max,
     }
 }

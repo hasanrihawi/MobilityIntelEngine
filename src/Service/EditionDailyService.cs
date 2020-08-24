@@ -20,7 +20,7 @@ namespace com.Service
 
         }
 
-        public async Task<List<EditionDailyForReturn>> GetByIds(Guid[] editionReferenceIds, TimeFrameEnum timeFrameCriteria)
+        public async Task<List<EditionDailyForReturn>> GetByIds(Guid[] editionReferenceIds, DailyTimeFrameEnum timeFrameCriteria)
         {
             var finalResults = new List<EditionDailyForReturn>();
             var spec = new SearchCriteriaSpec<EditionDaily>();
@@ -31,30 +31,23 @@ namespace com.Service
             var utcNow = DateTime.UtcNow;
             switch (timeFrameCriteria)
             {
-                case TimeFrameEnum.Day:
-                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
-                    break;
-                case TimeFrameEnum.FiveDays:
-                    utcNow = utcNow.AddDays(-5);
-                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
-                    break;
-                case TimeFrameEnum.OneMonth:
+                case DailyTimeFrameEnum.OneMonth:
                     utcNow = utcNow.AddMonths(-1);
                     spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
                     break;
-                case TimeFrameEnum.SixMonths:
+                case DailyTimeFrameEnum.SixMonths:
                     utcNow = utcNow.AddMonths(-6);
                     spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
                     break;
-                case TimeFrameEnum.OneYear:
+                case DailyTimeFrameEnum.OneYear:
                     utcNow = utcNow.AddYears(-1);
                     spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
                     break;
-                case TimeFrameEnum.FiveYears:
+                case DailyTimeFrameEnum.FiveYears:
                     utcNow = utcNow.AddYears(-5);
                     spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
                     break;
-                case TimeFrameEnum.Max:
+                case DailyTimeFrameEnum.Max:
                 default:
                     break;
             }

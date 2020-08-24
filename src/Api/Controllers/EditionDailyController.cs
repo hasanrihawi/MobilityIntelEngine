@@ -25,7 +25,7 @@ namespace com.API.Controllers
 
         // GET: api/editionDaily
         [HttpGet]
-        public async Task<ActionResult<List<EditionDailyForReturn>>> GetByEditionReferenceIds([FromQuery]Guid[] editionReferenceIds, TimeFrameEnum timeFrameCriteria)
+        public async Task<ActionResult<List<EditionDailyForReturn>>> GetByEditionReferenceIds([FromQuery]Guid[] editionReferenceIds, DailyTimeFrameEnum timeFrameCriteria)
         {
             return await editionsOverviewService.GetByIds(editionReferenceIds, timeFrameCriteria);
         }

@@ -8,7 +8,7 @@ namespace com.Service.Interfaces
 {
     public interface IEditionDailyService : IBaseService
     {
-        public Task<List<EditionDailyForReturn>> GetByIds(Guid[] editionReferenceIds, TimeFrameEnum timeFrameCriteria);
+        public Task<List<EditionDailyForReturn>> GetByIds(Guid[] editionReferenceIds, DailyTimeFrameEnum timeFrameCriteria);
         
     }
 }
