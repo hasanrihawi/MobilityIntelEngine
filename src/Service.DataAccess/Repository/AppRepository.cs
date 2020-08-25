@@ -115,10 +115,5 @@ namespace Service.DataAccess.Repository
             entity.IsDeleted = true;
             _context.Entry(entity).Property(x => x.IsDeleted).IsModified = true;
         }
-
-        public async Task<List<T>> RawSql<TResult>(string sql)
-        {
-            return _context.Set<T>().FromSqlRaw(sql).ToList();
-        }
     }
 }

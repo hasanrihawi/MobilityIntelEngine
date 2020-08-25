@@ -16,6 +16,11 @@ namespace Service.DataAccess.Model
 
         public int Hour { get; set; }
 
-        public decimal Avg { get; set; }
+        public double Avg { get; set; }
+
+        public override string ToString()
+        {
+            return $"{SpecificationId} {Year}-{Month}-{Day} {Hour} : {Avg}";
+        }
     }
 }

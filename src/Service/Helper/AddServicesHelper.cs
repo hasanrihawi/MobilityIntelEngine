@@ -23,6 +23,9 @@ namespace com.Service
             services.AddScoped<IEditionsService, EditionsService>();
             services.AddScoped<IMarketService, MarketService>();
 
+            services.AddScoped<IRawPriceSummaryService, RawPriceSummaryService>();
+
+            ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
         }

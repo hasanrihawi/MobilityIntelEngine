@@ -7,6 +7,7 @@ namespace Service.DataAccess.Model
 {
     public class BaseEntity
     {
+
         public int Id { get; set; }
 
         [Index(IsUnique = true)]

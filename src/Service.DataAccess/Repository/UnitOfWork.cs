@@ -18,6 +18,7 @@ namespace Service.DataAccess.Repository
         private readonly IHttpContextAccessor _accessor;
         private readonly ICurrentRequestData _currentRequestData;
         private Hashtable _repositories;
+        private Hashtable _readRepositories;
 
         public UnitOfWork(ApplicationDbContext context, IHttpContextAccessor accessor, ICurrentRequestData currentRequestData)
         {
@@ -58,6 +59,27 @@ namespace Service.DataAccess.Repository
             }
 
             return (IBaseRepository<TEntity>)_repositories[type];
+        }
+
+
+        public IBaseReadRepository ReadRepository()
+        {
+            if (_readRepositories == null)
+                _readRepositories = new Hashtable();
+
+            var type = typeof(ReadRepository).Name;
+
+            if (!_readRepositories.ContainsKey(type))
+            {
+                var repositoryType = typeof(ReadRepository);
+
+                var repositoryInstance =
+                    Activator.CreateInstance(repositoryType, _context);
+
+                _readRepositories.Add(type, repositoryInstance);
+            }
+
+            return (IBaseReadRepository)_readRepositories[type];
         }
 
         public void Dispose()

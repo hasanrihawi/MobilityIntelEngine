@@ -1,0 +1,33 @@
+﻿using com.API.Models;
+using com.Shared.Core;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Properties;
+using Service.DataAccess.Specifications;
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.DataAccess.Repository
+{
+    public class ReadRepository : IBaseReadRepository
+    {
+        protected readonly DbContext _context;
+
+        public ReadRepository(DbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<RawPriceSummary>> RawPriceSummary(DateTime from, DateTime to)
+        {
+            return await _context.Set<RawPriceSummary>().FromSqlRaw(Resources.RawPriceSummary, from, to).ToListAsync();
+        }
+    }
+}
