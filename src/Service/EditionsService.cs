@@ -45,6 +45,8 @@ namespace com.Service
                 spec.AddCriteria(x => x.Product.Brand.Name.ToLower().Contains(searchCriteria.BrandName.ToLower()));
             if (searchCriteria?.CategoryName != null)
                 spec.AddCriteria(x => x.Product.Category.Name.ToLower().Contains(searchCriteria.CategoryName.ToLower()));
+            applySorting(searchCriteria, spec);
+
             foreach (var attcriteria in searchCriteria?.AttributeCriteria)
             {
                 spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
@@ -60,6 +62,50 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Edition> spec)
+        {
+            switch (searchCriteria.OrderByCriteria?.Keyword)
+            {
+                case KeywordEnum.CurrentAverage:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.CurrentAverage);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.CurrentAverage);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.Ratio:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Ratio);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Ratio);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.Name:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.None:
+                default:
+                    break;
+            }
+        }
     }
-
 }

@@ -12,7 +12,8 @@ namespace com.Service
         {
             services.AddScoped<IBrandsService, BrandsService>();
             services.AddScoped<ICategoriesService, CategoriesService>();
-            services.AddScoped<IEditionsOverviewService, EditionsOverviewService>();
+            services.AddScoped<IEditionDailyService, EditionDailyService>();
+            services.AddScoped<IEditionHourlyService, EditionHourlyService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<ILinksService, LinksService>();
             services.AddScoped<IRawPricesService, RawPricesService>();
@@ -22,6 +23,8 @@ namespace com.Service
             services.AddScoped<IWatchListService, WatchListService>();
             services.AddScoped<IEditionsService, EditionsService>();
             services.AddScoped<IMarketService, MarketService>();
+
+            services.AddScoped<IBrandsDailyService, BrandsDailyService>();
 
             services.AddScoped<IRawPriceSummaryService, RawPriceSummaryService>();
 
@@ -34,6 +37,5 @@ namespace com.Service
         {
             services.AddApplicationDbContext();
         }
-
     }
 }

@@ -22,9 +22,11 @@ namespace com.Service.Mapping
                 .ForMember(q => q.Values, option => option.MapFrom(q => q.AttributeName.AttributeValues))
                 ;
             CreateMap<AttributeValue, string>().ConvertUsing(r => r.Value);
-            //CreateMap<AttributeValue, AttributeValueForReturn>()
-            //    //.ForMember(q => q.Value, option => option.MapFrom(q => q.Value))
-            //    ;
+
+            CreateMap<EditionDaily, EditionDailyItem>();
+
+            CreateMap<EditionHourly, EditionHourlyItem>();
+
             CreateMap<CategoryForAdd, Category>();
             CreateMap<CategoryForReturn, Category>();
             CreateMap<SearchResult<Category>, SearchResult<CategoryForReturn>>();
@@ -47,7 +49,6 @@ namespace com.Service.Mapping
             CreateMap<Business, BusinessForReturn>();
             CreateMap<BusinessForAdd, Business>();
             CreateMap<BusinessForReturn, Business>();
-
 
 
             CreateMap<RawPrice, RawPriceForReturn>();

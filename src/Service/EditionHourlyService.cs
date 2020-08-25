@@ -1,0 +1,77 @@
+﻿using AutoMapper;
+using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace com.Service
+{
+    public class EditionHourlyService : BaseService<EditionHourly>, IEditionHourlyService
+    {
+        public EditionHourlyService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+            : base(currentRequestData, unitOfWork, mapper)
+        {
+
+        }
+
+        public async Task<List<EditionHourlyForReturn>> GetByIds(Guid[] editionReferenceIds, HourlyTimeFrameEnum timeFrameCriteria)
+        {
+            var finalResults = new List<EditionHourlyForReturn>();
+            var spec = new SearchCriteriaSpec<EditionHourly>();
+            spec.AddInclude(x => x.Edition);
+            spec.ApplyOrderBy(x => x.TimeFrame);
+            foreach (var id in editionReferenceIds)
+                spec.OrCriteria(x => x.Edition.ReferenceId == id);
+            var utcNow = DateTime.UtcNow;
+            switch (timeFrameCriteria)
+            {
+                case HourlyTimeFrameEnum.FiveDays:
+                    utcNow = utcNow.AddDays(-5);
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+                case HourlyTimeFrameEnum.Day:
+                default:
+                    spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
+                    break;
+            }
+
+            var queryResult = await unitOfWork.Repository<EditionHourly>().SearchAsync(spec);
+            var groupedResults =
+                queryResult.Result
+                    .GroupBy(c => new
+                    {
+                        c.Edition.ReferenceId,
+                        c.Edition.Name,
+                    })
+                    .Select(gd => new
+                    {
+                        gd.Key.ReferenceId,
+                        EditionName = gd.Key.Name,
+                        Values = gd.ToList(),
+                    });
+
+            foreach (var res in groupedResults)
+            {
+                finalResults.Add(new EditionHourlyForReturn
+                {
+                    EditionReferenceId = res.ReferenceId,
+                    EditionName = res.EditionName,
+                    Values = mapper.Map<List<EditionHourlyItem>>(res.Values)
+                });
+            }
+
+            return finalResults;
+        }
+
+        public override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
