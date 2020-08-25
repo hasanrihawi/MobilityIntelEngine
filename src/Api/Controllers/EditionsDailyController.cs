@@ -14,11 +14,11 @@ namespace com.API.Controllers
     [Route("api/[controller]")]
     [ApiController]
     //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
-    public class EditionDailyController : ControllerBase
+    public class EditionsDailyController : ControllerBase
     {
         private readonly IEditionDailyService editionsOverviewService;
 
-        public EditionDailyController(IEditionDailyService editionsOverviewService)
+        public EditionsDailyController(IEditionDailyService editionsOverviewService)
         {
             this.editionsOverviewService = editionsOverviewService;
         }

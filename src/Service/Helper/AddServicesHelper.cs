@@ -24,6 +24,8 @@ namespace com.Service
             services.AddScoped<IEditionsService, EditionsService>();
             services.AddScoped<IMarketService, MarketService>();
 
+            services.AddScoped<IBrandsDailyService, BrandsDailyService>();
+
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
         }
@@ -32,6 +34,5 @@ namespace com.Service
         {
             services.AddApplicationDbContext();
         }
-
     }
 }

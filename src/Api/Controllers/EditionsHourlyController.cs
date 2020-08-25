@@ -12,11 +12,11 @@ namespace com.API.Controllers
     [Route("api/[controller]")]
     [ApiController]
     //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
-    public class EditionHourlyController : ControllerBase
+    public class EditionsHourlyController : ControllerBase
     {
         private readonly IEditionHourlyService editionHourlyService;
 
-        public EditionHourlyController(IEditionHourlyService editionHourlyService)
+        public EditionsHourlyController(IEditionHourlyService editionHourlyService)
         {
             this.editionHourlyService = editionHourlyService;
         }
