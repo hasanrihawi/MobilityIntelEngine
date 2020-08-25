@@ -1,8 +1,12 @@
 ﻿using com.Service.Interfaces;
+using com.Shared.Core;
 using com.Shared.Core.AppSettings;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,6 +19,7 @@ namespace com.Service.DataCalculatorAgent
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
+        public readonly SpecificationCalculator specificationCalculator;
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
@@ -27,18 +32,28 @@ namespace com.Service.DataCalculatorAgent
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
             this.rawPriceSummaryService = rawPriceSummaryService;
+            specificationCalculator = new SpecificationCalculator(rawPriceSummaryService);
         }
 
         public async Task<DataCalculatorAgentResult> Process()
         {
-            var from = new DateTime(2020, 8, 18, 0, 0, 0);
-            var end = new DateTime(2020, 8, 23, 23, 0, 0);
+            DataCalculatorAgentResult result = new DataCalculatorAgentResult();
+            
+            this.Log().LogInformation($"Calculator agent just started!!");
 
-            var summary = await rawPriceSummaryService.RawPriceSummariesByHours(from, end);
+            try
+            {
+                await specificationCalculator.Process();
+            }
+            catch (Exception ex)
+            {
+                result.Errors.Add(ex.Message);
+                this.Log().LogError("HourlyPrices", ex);
+            }
 
-
-
-            throw new Exception();
+            return result;
         }
+
+        
     }
 }
