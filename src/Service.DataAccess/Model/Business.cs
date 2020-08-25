@@ -11,7 +11,7 @@ namespace Service.DataAccess.Model
         public string Name { get; set; }
         public string Website { get; set; }
         public int YearEstablish { get; set; }
-
+        public string EinOrVatNumber { get; set; }
         public BusinessField BusinessField { get; set; }
         public OwnershipType OwnershipType { get; set; }
 

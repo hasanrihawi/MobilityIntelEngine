@@ -29,6 +29,7 @@ using AutoMapper;
 using com.Service.Mapping;
 using System.Collections.Generic;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using FluentValidation.AspNetCore;
 
 namespace com.API
 {
@@ -96,7 +97,7 @@ namespace com.API
                 services.AddSingleton(mapper);
 
 
-                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
+                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest).AddFluentValidation();
             }
             catch (Exception exceptionDuringConfigure)
             {

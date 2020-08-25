@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using FluentValidation;
 
 namespace com.API.Models
 {
@@ -8,4 +6,11 @@ namespace com.API.Models
     {
         public string Name { get; set; }
     }
+	public class BrandValidator : AbstractValidator<BrandForAdd>
+	{
+		public BrandValidator()
+		{
+			RuleFor(x => x.Name).Length(0, 6);
+		}
+	}
 }
