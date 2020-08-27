@@ -20,9 +20,9 @@ namespace com.API.Models
         }
         public int Skip { get; set; }
 
-        public string BrandName { get; set; }
+        public string[] BrandNames { get; set; }
         public Guid ReferenceId { get; set; }
-        public string CategoryName { get; set; }
+        public string[] CategoryNames { get; set; }
         public List<AttributeCriteria> AttributeCriteria { get; set; }
         public string ProductName { get; set; }
         public string EditionName { get; set; }

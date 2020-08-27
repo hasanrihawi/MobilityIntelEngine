@@ -2,10 +2,13 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -37,10 +40,22 @@ namespace com.Service
             spec.AddInclude(x => x.Category);
             if (searchCriteria?.ProductName != null)
                 spec.AddCriteria(x => x.Name == searchCriteria.ProductName);
-            if (searchCriteria?.BrandName != null)
-                spec.AddCriteria(x => x.Brand.Name == searchCriteria.BrandName);
-            if (searchCriteria?.CategoryName != null)
-                spec.AddCriteria(x => x.Category.Name == searchCriteria.CategoryName);
+
+            if (searchCriteria?.BrandNames != null && searchCriteria?.BrandNames.Count() > 0)
+            {
+                Expression<Func<Product, bool>> brandsCondition = c => false;
+                foreach (var brandName in searchCriteria?.BrandNames)
+                    brandsCondition= brandsCondition.Or(c => c.Brand.Name.ToLower().Contains(brandName.ToLower()));
+                spec.AddCriteria(brandsCondition);
+            }
+
+            if (searchCriteria?.CategoryNames != null && searchCriteria?.CategoryNames.Count() > 0)
+            {
+                Expression<Func<Product, bool>> categoriesCondition = c => false;
+                foreach (var categoryName in searchCriteria?.CategoryNames)
+                    categoriesCondition= categoriesCondition.Or(c => c.Category.Name.ToLower().Contains(categoryName.ToLower()));
+                spec.AddCriteria(categoriesCondition);
+            }
 
             var result = await unitOfWork.Repository<Product>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);

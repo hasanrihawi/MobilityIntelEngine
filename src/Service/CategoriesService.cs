@@ -2,9 +2,13 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
+using System;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -20,8 +24,14 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Category>();
-            if (searchCriteria?.CategoryName != null)
-                spec.AddCriteria(x => x.Name == searchCriteria.CategoryName);
+            if (searchCriteria?.CategoryNames != null && searchCriteria?.CategoryNames.Count() > 0)
+            {
+                Expression<Func<Category, bool>> categoriesCondition = c => false;
+                foreach (var categoryName in searchCriteria?.CategoryNames)
+                    categoriesCondition= categoriesCondition.Or(c => c.Name.ToLower().Contains(categoryName.ToLower()));
+                spec.AddCriteria(categoriesCondition);
+            }
+
             spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
 
             var result = await unitOfWork.Repository<Category>().SearchAsync(spec);

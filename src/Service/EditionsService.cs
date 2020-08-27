@@ -2,12 +2,14 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using LinqKit;
 using Microsoft.EntityFrameworkCore.Internal;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -34,6 +36,9 @@ namespace com.Service
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
+            Expression<Func<Edition, bool>> brands = c => c.Product.Brand.Name.ToLower().Contains("brand name 1")
+            || c.Product.Brand.Name.ToLower().Contains("brand name 2");
+
             var spec = new SearchCriteriaSpec<Edition>();
             spec.AddInclude(x => x.Product.Brand);
             spec.AddInclude(x => x.Product.Category);
@@ -41,10 +46,23 @@ namespace com.Service
             spec.AddInclude("Attributes.AttributeValue");
             if (searchCriteria?.EditionName != null)
                 spec.AddCriteria(x => x.Name.ToLower().Contains(searchCriteria.EditionName.ToLower()));
-            if (searchCriteria?.BrandName != null)
-                spec.AddCriteria(x => x.Product.Brand.Name.ToLower().Contains(searchCriteria.BrandName.ToLower()));
-            if (searchCriteria?.CategoryName != null)
-                spec.AddCriteria(x => x.Product.Category.Name.ToLower().Contains(searchCriteria.CategoryName.ToLower()));
+
+            if (searchCriteria?.BrandNames != null && searchCriteria?.BrandNames.Count() > 0)
+            {
+                Expression<Func<Edition, bool>> brandsCondition = c => false;
+                foreach (var brandName in searchCriteria?.BrandNames)
+                    brandsCondition = brandsCondition.Or(c => c.Product.Brand.Name.ToLower().Contains(brandName.ToLower()));
+                spec.AddCriteria(brandsCondition);
+            }
+
+            if (searchCriteria?.CategoryNames != null && searchCriteria?.CategoryNames.Count() > 0)
+            {
+                Expression<Func<Edition, bool>> categoriesCondition = c => false;
+                foreach (var categoryName in searchCriteria?.CategoryNames)
+                    categoriesCondition= categoriesCondition.Or(c => c.Product.Category.Name.ToLower().Contains(categoryName.ToLower()));
+                spec.AddCriteria(categoriesCondition);
+            }
+
             applySorting(searchCriteria, spec);
 
             foreach (var attcriteria in searchCriteria?.AttributeCriteria)
