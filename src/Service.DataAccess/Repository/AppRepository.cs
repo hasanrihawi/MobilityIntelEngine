@@ -11,6 +11,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Transactions;
 
 namespace Service.DataAccess.Repository
 {
@@ -115,5 +116,15 @@ namespace Service.DataAccess.Repository
             entity.IsDeleted = true;
             _context.Entry(entity).Property(x => x.IsDeleted).IsModified = true;
         }
+
+        public async Task BulkInsert(List<T> entities)
+        {
+            _context.ChangeTracker.AutoDetectChangesEnabled = false;
+
+            await _context.Set<T>().AddRangeAsync(entities);
+
+            _context.ChangeTracker.AutoDetectChangesEnabled = true;
+        }
+
     }
 }

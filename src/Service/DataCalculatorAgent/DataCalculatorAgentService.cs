@@ -20,11 +20,13 @@ namespace com.Service.DataCalculatorAgent
         public readonly ILinkActivitiesService linkActivitiesService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
         public readonly SpecificationCalculator specificationCalculator;
+        private readonly ISpecificationHourlyService specificationHourlyService;
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
             ILinksService linksService,
             ILinkActivitiesService linkActivitiesService,
+            ISpecificationHourlyService specificationHourlyService,
             IRawPriceSummaryService rawPriceSummaryService)
         {
             this.appSettings = options.Value;
@@ -32,13 +34,14 @@ namespace com.Service.DataCalculatorAgent
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
             this.rawPriceSummaryService = rawPriceSummaryService;
-            specificationCalculator = new SpecificationCalculator(rawPriceSummaryService);
+            this.specificationHourlyService = specificationHourlyService;
+            specificationCalculator = new SpecificationCalculator(rawPriceSummaryService, specificationHourlyService);
         }
 
         public async Task<DataCalculatorAgentResult> Process()
         {
             DataCalculatorAgentResult result = new DataCalculatorAgentResult();
-            
+
             this.Log().LogInformation($"Calculator agent just started!!");
 
             try
@@ -54,6 +57,6 @@ namespace com.Service.DataCalculatorAgent
             return result;
         }
 
-        
+
     }
 }

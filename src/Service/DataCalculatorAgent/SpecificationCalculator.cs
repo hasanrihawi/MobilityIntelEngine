@@ -12,16 +12,21 @@ namespace com.Service.DataCalculatorAgent
 {
     public class SpecificationCalculator
     {
-        public readonly IRawPriceSummaryService rawPriceSummaryService;
-        public SpecificationCalculator(IRawPriceSummaryService rawPriceSummaryService)
+        private readonly IRawPriceSummaryService rawPriceSummaryService;
+        private readonly ISpecificationHourlyService specificationHourlyService;
+
+        public SpecificationCalculator(IRawPriceSummaryService rawPriceSummaryService, ISpecificationHourlyService specificationHourlyService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
+            this.specificationHourlyService = specificationHourlyService;
         }
 
 
         public async Task Process()
         {
             await HourlyPrices();
+
+
         }
 
         private async Task HourlyPrices()
@@ -39,7 +44,19 @@ namespace com.Service.DataCalculatorAgent
 
             checkPrice(rows);
 
+            List<SpecificationHourly> finalResult = new List<SpecificationHourly>();
 
+            foreach (var item in rows)
+            {
+                finalResult.Add(new SpecificationHourly()
+                {
+                    SpecificationId = item.SpecificationId,
+                    TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
+                    AveragePrice = item.Avg,
+                });
+            }
+
+            await specificationHourlyService.AddRang(finalResult);
         }
 
         private void refillPrices(List<RawPriceSummary> rows, List<RawPriceSummary> backupPrices)

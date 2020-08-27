@@ -1,6 +1,7 @@
 ﻿using com.API.Models;
 using Service.DataAccess.Model;
 using System;
+using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 
@@ -17,5 +18,7 @@ namespace Service.DataAccess.Interfaces
         Task DeleteAsync(T entity);
         Task MarkAsDeletedAsync(Guid referenceId);
         Task DeleteByReferenceIdAsync(Guid referenceId);
+
+        Task BulkInsert(List<T> entities);
     }
 }
