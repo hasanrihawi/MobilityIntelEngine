@@ -8,13 +8,13 @@ namespace com.Shared.Core
 {
     public class ValidationFilterAttribute : IAsyncActionFilter
     {
-        public Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
+        public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
             if (!context.ModelState.IsValid)
             {
                 context.Result = new ValidationFailedResult(context.ModelState);
             }
-            return Task.CompletedTask;
+            await next();
         }
     }
 

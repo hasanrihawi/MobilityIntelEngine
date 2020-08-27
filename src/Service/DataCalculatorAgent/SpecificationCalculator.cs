@@ -1,7 +1,10 @@
 ﻿using com.Service.Interfaces;
+using com.Shared.Core;
+using Microsoft.Extensions.Logging;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
