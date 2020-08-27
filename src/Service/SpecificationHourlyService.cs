@@ -1,0 +1,34 @@
+﻿using AutoMapper;
+using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+namespace com.Service
+{
+    public class SpecificationHourlyService : BaseService<SpecificationHourly>, ISpecificationHourlyService
+    {
+
+        public SpecificationHourlyService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+            : base(currentRequestData, unitOfWork, mapper)
+        {
+
+        }
+
+        public override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task AddRang(List<SpecificationHourly> objs)
+        {
+            await unitOfWork.Repository<SpecificationHourly>().BulkInsert(objs);
+            await unitOfWork.CompleteAsync();
+        }
+    }
+}
