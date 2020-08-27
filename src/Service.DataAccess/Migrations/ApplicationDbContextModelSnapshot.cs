@@ -3519,10 +3519,7 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SecificationId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SpecificationId")
+                    b.Property<int>("SpecificationId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("TimeFrame")
@@ -3931,7 +3928,9 @@ namespace Service.DataAccess.Migrations
                 {
                     b.HasOne("Service.DataAccess.Model.Specification", "Specification")
                         .WithMany()
-                        .HasForeignKey("SpecificationId");
+                        .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationMonthly", b =>
