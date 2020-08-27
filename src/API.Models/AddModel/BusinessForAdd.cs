@@ -6,8 +6,8 @@ namespace com.API.Models
     {
         public string Name { get; set; }
         public string Website { get; set; }
-        public int YearEstablish { get; set; }
-
+        public int? YearEstablish { get; set; }
+        public string EinOrVatNumber { get; set; }
         public BusinessField? BusinessField { get; set; }
         public OwnershipType? OwnershipType { get; set; }
 
@@ -24,6 +24,8 @@ namespace com.API.Models
         {
             RuleFor(x => x.Name).Length(0, 6);
             RuleFor(x => x.Website).Length(0, 6);
+            RuleFor(x => x.YearEstablish).NotNull();
+            RuleFor(x => x.EinOrVatNumber).Length(0, 6);
             RuleFor(x => x.BusinessField).NotNull();
             RuleFor(x => x.OwnershipType).NotNull();
         }

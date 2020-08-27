@@ -2,6 +2,7 @@
 using com.Service.DataCalculatorAgent;
 using com.Service.DataCollectorAgent;
 using com.Service.Interfaces;
+using com.Shared.Core;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Service.DataAccess;
@@ -32,6 +33,9 @@ namespace com.Service
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
 
             services.AddTransient<IValidator<BrandForAdd>, BrandValidator>();
+            services.AddTransient<IValidator<BusinessForAdd>, BusinessValidator>();
+
+            services.AddScoped<ValidationFilterAttribute>();
 
         }
 

@@ -9,7 +9,6 @@ using com.Shared.Core.AppSettings;
 using com.Shared.Core.Consts;
 using com.Shared.Core.DomainEvent;
 using com.Shared.Core.IOC;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
@@ -24,7 +23,6 @@ using Newtonsoft.Json;
 using Microsoft.IdentityModel.Logging;
 using com.Service;
 using Microsoft.OpenApi.Models;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
 using AutoMapper;
 using com.Service.Mapping;
 using System.Collections.Generic;
@@ -84,9 +82,16 @@ namespace com.API
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();
                 services.AddServices();
-                services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
+                services.AddControllers(op =>
+                {
+                    op.Filters.Add(typeof(ValidationFilterAttribute));
+                }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
+                services.Configure<ApiBehaviorOptions>(options =>
+                {
+                    options.SuppressModelStateInvalidFilter = true;
+                });
 
                 // Auto Mapper Configurations
                 var mappingConfig = new MapperConfiguration(mc =>
@@ -96,8 +101,11 @@ namespace com.API
                 IMapper mapper = mappingConfig.CreateMapper();
                 services.AddSingleton(mapper);
 
-
-                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest).AddFluentValidation();
+                services.AddMvcCore().AddFluentValidation(fvc =>
+                {
+                    fvc.RunDefaultMvcValidationAfterFluentValidationExecutes = false;
+                });
+                
             }
             catch (Exception exceptionDuringConfigure)
             {
