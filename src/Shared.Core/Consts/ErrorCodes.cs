@@ -7,6 +7,8 @@ namespace com.Shared.Core
 {
     public static class ErrorCodes
     {
+        public const int ContractValidation = 1000;
+
         public const int FieldNotProvided = 1001;
 
         public const int OrganizationAlreadyExists = 1002;
@@ -33,6 +35,12 @@ namespace com.Shared.Core
         {
             Catalogs = new List<ErrorCatalog>
             {
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.ContractValidation,
+                    Problem = "Missing fields or not right format request",
+                    Action = "Please make sure with entire fields for your request"
+                },
                 new ErrorCatalog()
                 {
                     Code = ErrorCodes.RecoverableTechnicalIssue,

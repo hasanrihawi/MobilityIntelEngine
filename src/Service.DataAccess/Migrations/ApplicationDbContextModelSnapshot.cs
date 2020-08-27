@@ -1912,6 +1912,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("EinOrVatNumber")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
