@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Service.DataAccess.Seed
+namespace Service.DataAccess.Extensions
 {
     public static class ModelBuilderExtensions
     {
@@ -24,23 +24,6 @@ namespace Service.DataAccess.Seed
             modelBuilder.Entity<Product>().HasData(SeedData.Products);
             modelBuilder.Entity<Market>().HasData(SeedData.Markets);
 
-            //modelBuilder.Entity<Edition>().OwnsOne(p => p.Attributes, od =>
-            //{
-            //    od.WithOwner(d => d.Edition);
-            //    od.Navigation(d => d.Order).UsePropertyAccessMode(PropertyAccessMode.Property);
-            //    od.OwnsOne(c => c.);
-            //    od.OwnsOne(c => c.ShippingAddress);
-            //});
-
-            //modelBuilder.Entity<Edition>(entity =>
-            //{
-            //    entity.OwnsOne(x => x.Attributes);
-            //    entity.OwnsOne(x => x.Specifications);
-
-            //});
-
-            //modelBuilder.Entity<Edition>().OwnsOne(c => c.Specifications);
-            //modelBuilder.Entity<Edition>().OwnsOne(c => c.Attributes);
             modelBuilder.Entity<Edition>().HasData(SeedData.Editions);
 
             modelBuilder.Entity<EditionAttribute>().HasData(SeedData.EditionAttributes);
@@ -51,7 +34,7 @@ namespace Service.DataAccess.Seed
         }
 
 
-        public static void AddinIndex(this ModelBuilder modelBuilder)
+        public static void AddIndex(this ModelBuilder modelBuilder)
         {
 
             modelBuilder.Entity<Brand>().HasIndex(c => c.Name).IsUnique();
@@ -106,6 +89,12 @@ namespace Service.DataAccess.Seed
             ///Manay-to-manay
             modelBuilder.Entity<WatchListEditions>().HasKey(t => new { t.WatchListId, t.EditionId});
 
+        }
+
+
+        public static void AddView(this ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<RawPriceSummary>().HasNoKey().ToView("RawPriceSummary");
         }
     }
 }

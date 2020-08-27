@@ -29,6 +29,9 @@ namespace com.Service
 
             services.AddScoped<IBrandsDailyService, BrandsDailyService>();
 
+            services.AddScoped<IRawPriceSummaryService, RawPriceSummaryService>();
+
+            ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
 

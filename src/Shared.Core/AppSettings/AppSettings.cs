@@ -17,5 +17,7 @@ namespace com.Shared.Core.AppSettings
         public ConnectionStrings ConnectionStrings { get; set; }
 
         public DataCollectorAgentSettings DataCollectorAgentSettings { get; set; }
+
+        public DataCalculatorAgentSettings DataCalculatorAgentSettings { get; set; }
     }
 }

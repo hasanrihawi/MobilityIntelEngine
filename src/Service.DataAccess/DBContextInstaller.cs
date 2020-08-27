@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
 using Service.DataAccess.Repository;
 using System;
 using System.Collections.Generic;
@@ -13,16 +14,15 @@ namespace Service.DataAccess
 {
     public static class DBContextInstaller
     {
-        public static readonly Microsoft.Extensions.Logging.LoggerFactory _myLoggerFactory = new LoggerFactory(new[] { new Microsoft.Extensions.Logging.Debug.DebugLoggerProvider() });
 
         public static void AddApplicationDbContext(this IServiceCollection services)
         {
             var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
 
-            services.AddDbContextPool<ApplicationDbContext>((serviceProvider, optionsBuilder) => {
+            services.AddDbContextPool<ApplicationDbContext>((serviceProvider, optionsBuilder) =>
+            {
                 optionsBuilder.UseMySql(appSettings.ConnectionStrings.DefaultConnection)/*.UseLoggerFactory(_myLoggerFactory)*/;
                 optionsBuilder.EnableSensitiveDataLogging(true);
-                //optionsBuilder.UseInternalServiceProvider(serviceProvider);
             });
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();

@@ -3,7 +3,7 @@ using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
 
-namespace Service.DataAccess.Seed
+namespace Service.DataAccess.Extensions
 {
     internal class SeedData
     {
