@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Service.DataAccess.Model
@@ -29,6 +30,9 @@ namespace Service.DataAccess.Model
         public User CreatedBy { get; set; }
 
         public bool IsActive { get; set; }
+
+        [NotMapped]
+        public bool IsExistInWatchList { get; set; }
 
         public List<EditionAttribute> Attributes { get; set; }
 

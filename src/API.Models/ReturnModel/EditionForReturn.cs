@@ -23,6 +23,7 @@ namespace com.API.Models
         public string BrandName { get; set; }
         public string CategoryName { get; set; }
         public string ProductName { get; set; }
+        public bool IsExistInWatchList { get; set; }
 
         public List<EditionAttributeForReturn> Attributes { get; set; }
 

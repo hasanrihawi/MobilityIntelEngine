@@ -22,22 +22,8 @@ namespace com.Service
 
         }
 
-        //public async Task<EditionForReturn> Add(EditionForAdd objFoAdd)
-        //{
-        //    var entity = mapper.Map<Edition>(objFoAdd);
-        //    var brand = await unitOfWork.Repository<Brand>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.BrandName.ToLower());
-        //    entity.Brand = brand;
-        //    var category = await unitOfWork.Repository<Category>().SingleOrDefaultAsync(x => x.Name.ToLower() == objFoAdd.CategoryName.ToLower());
-        //    entity.Category = category;
-        //    var result = await unitOfWork.Repository<Edition>().AddAsync(entity);
-        //    await unitOfWork.CompleteAsync();
-        //    return mapper.Map<EditionForReturn>(result);
-        //}
-
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
-            Expression<Func<Edition, bool>> brands = c => c.Product.Brand.Name.ToLower().Contains("brand name 1")
-            || c.Product.Brand.Name.ToLower().Contains("brand name 2");
 
             var spec = new SearchCriteriaSpec<Edition>();
             spec.AddInclude(x => x.Product.Brand);
@@ -59,7 +45,7 @@ namespace com.Service
             {
                 Expression<Func<Edition, bool>> categoriesCondition = c => false;
                 foreach (var categoryName in searchCriteria?.CategoryNames)
-                    categoriesCondition= categoriesCondition.Or(c => c.Product.Category.Name.ToLower().Contains(categoryName.ToLower()));
+                    categoriesCondition = categoriesCondition.Or(c => c.Product.Category.Name.ToLower().Contains(categoryName.ToLower()));
                 spec.AddCriteria(categoriesCondition);
             }
 
@@ -77,6 +63,18 @@ namespace com.Service
             spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
             var result = await unitOfWork.Repository<Edition>().SearchAsync(spec);
+
+            var specw = new SearchCriteriaSpec<WatchList>();
+            specw.AddInclude("Editions.Edition");
+            specw.AddCriteria(x => x.UserId == currentRequestData.UserId);
+            foreach (var edition in result.Result)
+                specw.OrCriteria(x => x.Editions.Any(x => x.EditionId == edition.Id));
+            var watchList = await unitOfWork.Repository<WatchList>().SearchAsync(specw);
+            var wL = watchList.Result?.FirstOrDefault();
+            if (wL != null)
+                foreach (var ed in result.Result)
+                    ed.IsExistInWatchList = wL.Editions.Any(x => x.EditionId == ed.Id);
+
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
