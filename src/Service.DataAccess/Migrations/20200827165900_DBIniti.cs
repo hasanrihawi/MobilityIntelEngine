@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Service.DataAccess.Migrations
 {
-    public partial class DBInit : Migration
+    public partial class DBIniti : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -21,6 +21,7 @@ namespace Service.DataAccess.Migrations
                     Name = table.Column<string>(nullable: false),
                     Website = table.Column<string>(nullable: true),
                     YearEstablish = table.Column<int>(nullable: false),
+                    EinOrVatNumber = table.Column<string>(nullable: true),
                     BusinessField = table.Column<int>(nullable: false),
                     OwnershipType = table.Column<int>(nullable: false),
                     Country = table.Column<string>(nullable: true),
@@ -681,8 +682,7 @@ namespace Service.DataAccess.Migrations
                     IsDeleted = table.Column<bool>(nullable: false),
                     CreatedDate = table.Column<DateTime>(nullable: false),
                     UpdatedDate = table.Column<DateTime>(nullable: false),
-                    SecificationId = table.Column<int>(nullable: false),
-                    SpecificationId = table.Column<int>(nullable: true),
+                    SpecificationId = table.Column<int>(nullable: false),
                     AveragePrice = table.Column<double>(nullable: false),
                     TimeFrame = table.Column<DateTime>(nullable: false)
                 },
@@ -695,7 +695,7 @@ namespace Service.DataAccess.Migrations
                         column: x => x.SpecificationId,
                         principalTable: "Specifications",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -786,8 +786,8 @@ namespace Service.DataAccess.Migrations
 
             migrationBuilder.InsertData(
                 table: "Businesses",
-                columns: new[] { "Id", "Address", "BusinessField", "City", "Country", "CreatedDate", "IsDeleted", "Name", "OwnershipType", "ReferenceId", "State", "SubscriptionExpire", "UpdatedDate", "Website", "YearEstablish", "Zip" },
-                values: new object[] { 1, null, 0, null, null, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), false, "MobilityIntel", 0, new Guid("d4757a78-0127-4303-bab4-8f65141d915c"), null, new DateTime(2030, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, 0, null });
+                columns: new[] { "Id", "Address", "BusinessField", "City", "Country", "CreatedDate", "EinOrVatNumber", "IsDeleted", "Name", "OwnershipType", "ReferenceId", "State", "SubscriptionExpire", "UpdatedDate", "Website", "YearEstablish", "Zip" },
+                values: new object[] { 1, null, 0, null, null, new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, false, "MobilityIntel", 0, new Guid("d4757a78-0127-4303-bab4-8f65141d915c"), null, new DateTime(2030, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532), null, 0, null });
 
             migrationBuilder.InsertData(
                 table: "Markets",

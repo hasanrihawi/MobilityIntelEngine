@@ -51,18 +51,18 @@ namespace com.Service.DataCollectorAgent
                     string contentPage = readStream.ReadToEnd();
 
                     readStream.Close();
-
-                    var strtIndex = contentPage.IndexOf(link.ProviderStartText) + link.ProviderStartText.Length;
+                    var findStrtIndex = contentPage.IndexOf(link.ProviderStartText);
+                    var strtIndex = findStrtIndex + link.ProviderStartText.Length;
                     var endIndex = contentPage.IndexOf(link.ProviderEndText, strtIndex);
 
-                    if (strtIndex <= 0 || endIndex <= 0)
+                    if (findStrtIndex <= 0 || endIndex <= 0)
                     {
                         if (isBlocked(contentPage))
                             return blockedError(response.StatusCode);
                         else
                             return priceNotFound(response.StatusCode);
                     }
-                        
+
 
                     var pricePlace = contentPage.Substring(strtIndex, endIndex - strtIndex);
                     var match = Regex.Match(pricePlace, link.ProviderPriceExpressions);

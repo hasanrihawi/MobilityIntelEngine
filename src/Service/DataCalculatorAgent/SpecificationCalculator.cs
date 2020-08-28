@@ -31,8 +31,8 @@ namespace com.Service.DataCalculatorAgent
 
         private async Task HourlyPrices()
         {
-            var from = new DateTime(2020, 8, 18, 0, 0, 0);
-            var end = new DateTime(2020, 8, 23, 23, 0, 0);
+            var from = new DateTime(2020, 8, 26, 0, 0, 0);
+            var end = new DateTime(2020, 8, 27, 23, 0, 0);
 
             ///soft refill zero values
             var rows = await rawPriceSummaryService.RawPriceSummariesByHours(from, end);
