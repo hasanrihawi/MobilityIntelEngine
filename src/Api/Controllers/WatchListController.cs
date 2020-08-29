@@ -42,7 +42,7 @@ namespace com.API.Controllers
         }
 
         // Delete: api/WatchList
-        [HttpDelete]
+        [HttpDelete("{editionReferenceId}")]
         public async Task<bool> Delete(Guid editionReferenceId, [FromHeader] string authorization)
         {
             //TODO: validate the user is deleting his own record!!

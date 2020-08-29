@@ -14,7 +14,8 @@ namespace com.Shared.Core
             {
                 context.Result = new ValidationFailedResult(context.ModelState);
             }
-            await next();
+            else
+                await next();
         }
     }
 

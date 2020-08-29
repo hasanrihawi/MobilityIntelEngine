@@ -67,8 +67,15 @@ namespace com.Service
             var specw = new SearchCriteriaSpec<WatchList>();
             specw.AddInclude("Editions.Edition");
             specw.AddCriteria(x => x.UserId == currentRequestData.UserId);
-            foreach (var edition in result.Result)
-                specw.OrCriteria(x => x.Editions.Any(x => x.EditionId == edition.Id));
+
+            if (result.Result != null && result.Result.Count() > 0)
+            {
+                Expression<Func<WatchList, bool>> editionIdsCondition = c => false;
+                foreach (var edition in result.Result)
+                    editionIdsCondition = editionIdsCondition.Or(x => x.Editions.Any(x => x.EditionId == edition.Id));
+                specw.AddCriteria(editionIdsCondition);
+            }
+
             var watchList = await unitOfWork.Repository<WatchList>().SearchAsync(specw);
             var wL = watchList.Result?.FirstOrDefault();
             if (wL != null)
