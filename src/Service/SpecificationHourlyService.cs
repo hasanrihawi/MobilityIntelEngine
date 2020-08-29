@@ -30,5 +30,21 @@ namespace com.Service
             await unitOfWork.Repository<SpecificationHourly>().BulkInsert(objs);
             await unitOfWork.CompleteAsync();
         }
+
+        public DateTime? GetLastDate()
+        {
+            var spec = new SearchCriteriaSpec<SpecificationHourly>();
+            spec.ApplyOrderByDescending(c => c.TimeFrame);
+            spec.ApplyPaging(0, 1);
+
+
+            var result = unitOfWork.Repository<SpecificationHourly>().SearchAsync(spec).Result;
+
+            if (result.Result.Any())
+                return result.Result.First().TimeFrame;
+            else
+                return null;
+
+        }
     }
 }

@@ -9,6 +9,10 @@ namespace Service.DataAccess.Interfaces
 {
     public interface IBaseReadRepository
     {
-        Task<List<RawPriceSummary>> RawPriceSummary(DateTime from, DateTime to);
+        Task<List<RawPriceSpecHourly>> RawPriceSummaryByHour(DateTime from, DateTime to);
+
+        Task<List<RawPriceSpecDaily>> RawPriceSummaryByDay(DateTime from, DateTime to);
+        
+        Task<List<RawPriceSpecHourly>> RawPriceSummaryByMonth(DateTime from, DateTime to);
     }
 }

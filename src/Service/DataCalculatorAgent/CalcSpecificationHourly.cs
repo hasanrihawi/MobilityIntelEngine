@@ -10,37 +10,38 @@ using System.Threading.Tasks;
 
 namespace com.Service.DataCalculatorAgent
 {
-    public class SpecificationCalculator
+    public class CalcSpecificationHourly
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly ISpecificationHourlyService specificationHourlyService;
 
-        public SpecificationCalculator(IRawPriceSummaryService rawPriceSummaryService, ISpecificationHourlyService specificationHourlyService)
+        public CalcSpecificationHourly(
+                        IRawPriceSummaryService rawPriceSummaryService,
+                        ISpecificationHourlyService specificationHourlyService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.specificationHourlyService = specificationHourlyService;
         }
 
-
-        public async Task Process()
+        public async Task Run()
         {
             await HourlyPrices();
-
-
         }
 
-        private async Task HourlyPrices()
+        public async Task HourlyPrices()
         {
-            var from = new DateTime(2020, 8, 26, 0, 0, 0);
-            var end = new DateTime(2020, 8, 27, 23, 0, 0);
+            var from = getFromDate();
+            var end = DateTime.UtcNow;
 
-            ///soft refill zero values
             var rows = await rawPriceSummaryService.RawPriceSummariesByHours(from, end);
-            refillPrices(rows, rows);
+
+            if (!rows.Any())
+                return;
+
 
             ///hard refill zero values
-            var oldPrices = await rawPriceSummaryService.RawPriceSummariesByHours(from.AddDays(-1), from);
-            refillPrices(rows, oldPrices);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(from.AddDays(-1), end);
+            refillPrices(rows, priorPrices);
 
             checkPrice(rows);
 
@@ -59,7 +60,16 @@ namespace com.Service.DataCalculatorAgent
             await specificationHourlyService.AddRang(finalResult);
         }
 
-        private void refillPrices(List<RawPriceSummary> rows, List<RawPriceSummary> backupPrices)
+        private DateTime getFromDate()
+        {
+            DateTime? lastProcess = specificationHourlyService.GetLastDate();
+            if (lastProcess.HasValue)
+                return lastProcess.Value;
+            else
+                return DateTime.UtcNow.AddDays(-6);
+        }
+
+        private void refillPrices(List<RawPriceSpecHourly> rows, List<RawPriceSpecHourly> backupPrices)
         {
             foreach (var item in rows)
             {
@@ -71,13 +81,13 @@ namespace com.Service.DataCalculatorAgent
                     if (lastItemHasPrice != null)
                     {
                         item.Avg = lastItemHasPrice.Avg;
-                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}   the new price {item.Avg}");
+                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour} the new price {item.Avg}");
                     }
                 }
             }
         }
 
-        private void checkPrice(List<RawPriceSummary> rows)
+        private void checkPrice(List<RawPriceSpecHourly> rows)
         {
             foreach (var item in rows)
             {

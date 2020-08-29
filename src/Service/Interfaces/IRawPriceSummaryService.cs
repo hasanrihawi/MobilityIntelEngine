@@ -8,6 +8,10 @@ namespace com.Service.Interfaces
 {
     public interface IRawPriceSummaryService
     {
-        Task<List<RawPriceSummary>> RawPriceSummariesByHours(DateTime from, DateTime to);
+        Task<List<RawPriceSpecHourly>> RawPriceSummariesByHours(DateTime from, DateTime to);
+
+        Task<List<RawPriceSpecDaily>> RawPriceSummariesByDays(DateTime from, DateTime to);
+
+        Task<List<RawPriceSpecHourly>> RawPriceSummariesByMonths(DateTime from, DateTime to);
     }
 }

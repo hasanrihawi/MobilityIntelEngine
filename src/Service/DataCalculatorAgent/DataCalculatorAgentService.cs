@@ -19,14 +19,19 @@ namespace com.Service.DataCalculatorAgent
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
-        public readonly SpecificationCalculator specificationCalculator;
+
+        public readonly CalcSpecificationHourly calcSpecificationHourly;
+        public readonly CalcSpecificationDaily calcSpecificationDaily;
+
         private readonly ISpecificationHourlyService specificationHourlyService;
+        private readonly ISpecificationDailyService specificationDailyService;
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
             ILinksService linksService,
             ILinkActivitiesService linkActivitiesService,
             ISpecificationHourlyService specificationHourlyService,
+            ISpecificationDailyService specificationDailyService,
             IRawPriceSummaryService rawPriceSummaryService)
         {
             this.appSettings = options.Value;
@@ -35,7 +40,10 @@ namespace com.Service.DataCalculatorAgent
             this.linkActivitiesService = linkActivitiesService;
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.specificationHourlyService = specificationHourlyService;
-            specificationCalculator = new SpecificationCalculator(rawPriceSummaryService, specificationHourlyService);
+            this.specificationDailyService = specificationDailyService;
+
+            calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, specificationHourlyService);
+            calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, specificationDailyService);
         }
 
         public async Task<DataCalculatorAgentResult> Process()
@@ -46,17 +54,33 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                await specificationCalculator.Process();
+                await calcSpecificationHourly.Run();
             }
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("HourlyPrices", ex);
+                this.Log().LogError("specificationHourly", ex);
             }
+
+
+            try
+            {
+                await calcSpecificationDaily.Run();
+            }
+            catch (Exception ex)
+            {
+                result.Errors.Add(ex.Message);
+                this.Log().LogError("calcSpecificationDaily", ex);
+            }
+
+
+
+
+
+
+
 
             return result;
         }
-
-
     }
 }

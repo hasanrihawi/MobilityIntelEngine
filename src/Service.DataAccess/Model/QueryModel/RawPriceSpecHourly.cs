@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class RawPriceSummary
+    public class RawPriceSpecHourly
     {
         public int SpecificationId { get; set; }
 
@@ -18,8 +18,7 @@ namespace Service.DataAccess.Model
 
         public double Avg { get; set; }
 
-
-
+     
         public DateTime Date { get { return new DateTime(Year, Month, Day, Hour, 0, 0); } }
 
 

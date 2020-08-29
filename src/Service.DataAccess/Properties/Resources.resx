@@ -117,8 +117,55 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="RawPriceSummary" xml:space="preserve">
-    <value>Set @num = -1;
+  <data name="RawPriceSummaryDaily" xml:space="preserve">
+    <value>Set @num =0;
+Set @From = {0};
+Set @To = {1};
+
+SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
+ifnull((
+    SELECT Price From rawprices rp 
+    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") And m.Id = rp.SpecificationId
+    order by CreatedDate 
+    LIMIT 1
+),0) as Open,
+ifnull((
+    SELECT Price From rawprices rp 
+    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") And m.Id = rp.SpecificationId
+    order by CreatedDate Desc
+    LIMIT 1
+),0) as Close
+
+FROM 
+(
+	with digit as (
+		select 0 as d union all 
+		select 1 union all select 2 union all select 3 union all
+		select 4 union all select 5 union all select 6 union all
+		select 7 union all select 8 union all select 9 
+		),
+		calendar as (
+			select DATE_ADD(@From,INTERVAL  @num:=@num + 1 hour) date
+			from digit a
+				cross join
+				digit b
+				cross join
+				digit c
+				cross join
+				digit d
+				WHERE DATE_ADD(@From, INTERVAL  @num + 1 hour) &lt; DATE_ADD(@To, INTERVAL 1 second)
+                 
+			order by 1
+		)
+		SELECT s.id, Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date
+		From calendar 
+		cross join specifications s
+		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date, s.id
+) as  m left join rawprices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") and m.id = r.SpecificationId
+GROUP BY Year(m.date), Month(m.date), Day(m.date), m.id;</value>
+  </data>
+  <data name="RawPriceSummaryHourly" xml:space="preserve">
+    <value>Set @num = 0;
 Set @From = {0};
 Set @To = {1};
 
@@ -151,8 +198,8 @@ SELECT  m.id SpecificationId,Year(m.date) Year, Month(m.date) Month, Day(m.date)
 		From calendar 
 		cross join specifications s
 		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date),calendar.date, s.id
-) as  m left join testdb.rawprices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  DATE_FORMAT(m.date,"%Y-%m-%d %H") and m.id = r.SpecificationId
-Where Hour(m.date) &gt;= @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt
+) as  m left join rawprices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  DATE_FORMAT(m.date,"%Y-%m-%d %H") and m.id = r.SpecificationId
+Where Hour(m.date) &gt; @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt
 GROUP BY Year(m.date), Month(m.date), Day(m.date), Hour(m.date), m.id;</value>
   </data>
 </root>

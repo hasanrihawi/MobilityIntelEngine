@@ -13,6 +13,7 @@ namespace com.Service
     {
         public static void AddServices(this IServiceCollection services)
         {
+            ///Services
             services.AddScoped<IBrandsService, BrandsService>();
             services.AddScoped<ICategoriesService, CategoriesService>();
             services.AddScoped<IEditionDailyService, EditionDailyService>();
@@ -29,11 +30,13 @@ namespace com.Service
             services.AddScoped<IBrandsDailyService, BrandsDailyService>();
             services.AddScoped<IRawPriceSummaryService, RawPriceSummaryService>();
             services.AddScoped<ISpecificationHourlyService, SpecificationHourlyService>();
+            services.AddScoped<ISpecificationDailyService, SpecificationDailyService>();
 
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
 
+            ///Validation
             services.AddTransient<IValidator<BrandForAdd>, BrandValidator>();
             services.AddTransient<IValidator<BusinessForAdd>, BusinessValidator>();
 

@@ -25,9 +25,20 @@ namespace Service.DataAccess.Repository
             _context = context;
         }
 
-        public async Task<List<RawPriceSummary>> RawPriceSummary(DateTime from, DateTime to)
+        public async Task<List<RawPriceSpecHourly>> RawPriceSummaryByHour(DateTime from, DateTime to)
         {
-            return await _context.Set<RawPriceSummary>().FromSqlRaw(Resources.RawPriceSummary, from, to).ToListAsync();
+            return await _context.Set<RawPriceSpecHourly>().FromSqlRaw(Resources.RawPriceSummaryHourly, from, to).ToListAsync();
         }
+
+        public async Task<List<RawPriceSpecDaily>> RawPriceSummaryByDay(DateTime from, DateTime to)
+        {
+            return await _context.Set<RawPriceSpecDaily>().FromSqlRaw(Resources.RawPriceSummaryDaily, from, to).ToListAsync();
+        }
+
+        public async Task<List<RawPriceSpecHourly>> RawPriceSummaryByMonth(DateTime from, DateTime to)
+        {
+            throw new NotImplementedException();
+        }
+
     }
 }
