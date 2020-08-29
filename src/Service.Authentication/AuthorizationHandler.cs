@@ -21,9 +21,9 @@ namespace com.Service.Authentication
 
 			foreach (var ap in allowedPermissions.AllowedValues)
 			{
-				if (!userPermissions.Select(s => s.Value).Contains(ap))
-					throw new Shared.Core.AuthenticationException(StringsConsts.Locations.Authorization, ErrorCodes.NotAuthorized, "", null);
-			}
+                if (!userPermissions.Select(s => s.Value).Contains(ap))
+                    throw new AuthenticationException(StringsConsts.Locations.Authorization, ErrorCodes.NotAuthorized, "", null);
+            }
 			return Task.CompletedTask;
 		}
 	}

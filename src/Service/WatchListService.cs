@@ -35,6 +35,8 @@ namespace com.Service
                     return mapper.Map<WatchListForReturn>(existWatchList.Result[0]);
                 var entityToUpdate = existWatchList.Result[0];
                 var edition = await unitOfWork.Repository<Edition>().SingleOrDefaultAsync(x => x.ReferenceId == editionReferenceId);
+                if (edition == null)
+                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
                 entityToUpdate.Editions.Add(new WatchListEditions()
                 {
                     EditionId = edition.Id,

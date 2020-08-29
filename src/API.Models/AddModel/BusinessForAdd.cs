@@ -22,10 +22,10 @@ namespace com.API.Models
     {
         public BusinessValidator()
         {
-            RuleFor(x => x.Name).Length(0, 6);
-            RuleFor(x => x.Website).Length(0, 6);
+            RuleFor(x => x.Name).MinimumLength(6);
+            RuleFor(x => x.Website).MinimumLength(6);
             RuleFor(x => x.YearEstablish).NotNull();
-            RuleFor(x => x.EinOrVatNumber).Length(0, 6);
+            RuleFor(x => x.EinOrVatNumber).MinimumLength(6);
             RuleFor(x => x.BusinessField).NotNull();
             RuleFor(x => x.OwnershipType).NotNull();
         }

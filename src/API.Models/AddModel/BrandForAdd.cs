@@ -10,7 +10,7 @@ namespace com.API.Models
 	{
 		public BrandValidator()
 		{
-			RuleFor(x => x.Name).Length(0, 6);
+			RuleFor(x => x.Name).MinimumLength(6);
 		}
 	}
 }

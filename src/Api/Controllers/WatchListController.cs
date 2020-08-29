@@ -26,7 +26,7 @@ namespace com.API.Controllers
         }
 
         // Post: api/WatchList
-        [HttpPost]
+        [HttpPost("{editionReferenceId}")]
         public async Task<ActionResult<WatchListForReturn>> Add(Guid editionReferenceId, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
@@ -42,7 +42,7 @@ namespace com.API.Controllers
         }
 
         // Delete: api/WatchList
-        [HttpDelete]
+        [HttpDelete("{editionReferenceId}")]
         public async Task<bool> Delete(Guid editionReferenceId, [FromHeader] string authorization)
         {
             //TODO: validate the user is deleting his own record!!
