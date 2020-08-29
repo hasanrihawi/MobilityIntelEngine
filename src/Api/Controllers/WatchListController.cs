@@ -26,7 +26,7 @@ namespace com.API.Controllers
         }
 
         // Post: api/WatchList
-        [HttpPost]
+        [HttpPost("{editionReferenceId}")]
         public async Task<ActionResult<WatchListForReturn>> Add(Guid editionReferenceId, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
