@@ -6,7 +6,7 @@ namespace Service.DataAccess.Model
 {
     public class SpecificationDaily : BaseEntity
     {
-        public int SecificationId { get; set; }
+        public int SpecificationId { get; set; }
 
         public Specification Specification { get; set; }
 
@@ -19,6 +19,8 @@ namespace Service.DataAccess.Model
         public double Highest { get; set; }
 
         public double Lowest { get; set; }
+
+        public double Ratio { get; set; }
 
         public DateTime TimeFrame { get; set; }
     }

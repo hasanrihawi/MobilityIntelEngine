@@ -61,7 +61,29 @@ namespace Service.DataAccess.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Set @num = -1;
+        ///   Looks up a localized string similar to Set @num =0;
+        ///Set @From = {0};
+        ///Set @To = {1};
+        ///
+        ///SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
+        ///ifnull((
+        ///    SELECT Price From rawprices rp 
+        ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId
+        ///    order by CreatedDate 
+        ///    LIMIT 1
+        ///),0) as Open,
+        ///ifnull((
+        ///    SELECT Price From rawprices rp 
+        ///    where DATE_FORMAT(rp.CreatedD [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string RawPriceSummaryDaily {
+            get {
+                return ResourceManager.GetString("RawPriceSummaryDaily", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set @num = 0;
         ///Set @From = {0};
         ///Set @To = {1};
         ///
@@ -75,11 +97,11 @@ namespace Service.DataAccess.Properties {
         ///		select 0 as d union all 
         ///		select 1 union all select 2 union all select 3 union all
         ///		select 4 union all select 5 union all select 6 union all
-        ///		select 7 union  [rest of string was truncated]&quot;;.
+        ///		se [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string RawPriceSummary {
+        internal static string RawPriceSummaryHourly {
             get {
-                return ResourceManager.GetString("RawPriceSummary", resourceCulture);
+                return ResourceManager.GetString("RawPriceSummaryHourly", resourceCulture);
             }
         }
     }

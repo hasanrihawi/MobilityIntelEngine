@@ -44,7 +44,7 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<WatchList> WatchLists { get; set; }
         public virtual DbSet<Market> Markets { get; set; }
 
-        public virtual DbSet<RawPriceSummary> RawPriceSummaries { get; set; }
+        public virtual DbSet<RawPriceSpecHourly> RawPriceSummaries { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

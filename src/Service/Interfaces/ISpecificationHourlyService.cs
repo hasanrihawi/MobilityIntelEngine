@@ -9,5 +9,6 @@ namespace com.Service.Interfaces
     public interface ISpecificationHourlyService : IBaseService
     {
         Task AddRang(List<SpecificationHourly> objs);
+        DateTime? GetLastDate();
     }
 }

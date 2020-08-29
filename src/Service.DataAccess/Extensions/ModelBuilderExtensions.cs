@@ -94,7 +94,8 @@ namespace Service.DataAccess.Extensions
 
         public static void AddView(this ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<RawPriceSummary>().HasNoKey().ToView("RawPriceSummary");
+            modelBuilder.Entity<RawPriceSpecHourly>().HasNoKey().ToView(nameof(RawPriceSpecHourly));
+            modelBuilder.Entity<RawPriceSpecDaily>().HasNoKey().ToView(nameof(RawPriceSpecDaily));
         }
     }
 }
