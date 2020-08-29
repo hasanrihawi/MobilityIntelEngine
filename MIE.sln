@@ -25,6 +25,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentations", "Documentations", "{6BD96D79-1EE9-489C-8C77-2F336BF62668}"
 	ProjectSection(SolutionItems) = preProject
 		CompleteRegistrationRule.js = CompleteRegistrationRule.js
+		SetDefaultRoleToUser.js = SetDefaultRoleToUser.js
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataAccess", "DataAccess", "{93DCD768-27FA-4B87-A5AF-B410F3D7E322}"

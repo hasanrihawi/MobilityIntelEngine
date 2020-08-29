@@ -31,10 +31,11 @@ namespace com.Service
                     categoriesCondition= categoriesCondition.Or(c => c.Name.ToLower().Contains(categoryName.ToLower()));
                 spec.AddCriteria(categoriesCondition);
             }
-
             spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
 
             var result = await unitOfWork.Repository<Category>().SearchAsync(spec);
+            foreach (var cat in result.Result)
+                cat.CategoryAttributes = cat.CategoryAttributes.Where(x => x.IsEditionAttribute == true).ToList();
             return mapper.Map<SearchResult<TReturn>>(result);
         }
     }

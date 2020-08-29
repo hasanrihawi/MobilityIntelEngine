@@ -53,6 +53,8 @@ namespace com.Service
 
             foreach (var attcriteria in searchCriteria?.AttributeCriteria)
             {
+                if (attcriteria.AttributeValues.Count() == 0)
+                    continue;
                 spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
                 attcriteria.AttributeValues.Any(av => av == a.AttributeValue.Value)));
             }
