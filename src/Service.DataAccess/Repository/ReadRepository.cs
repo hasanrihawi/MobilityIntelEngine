@@ -35,9 +35,9 @@ namespace Service.DataAccess.Repository
             return await _context.Set<RawPriceSpecDaily>().FromSqlRaw(Resources.RawPriceSummaryDaily, from, to).ToListAsync();
         }
 
-        public async Task<List<RawPriceSpecHourly>> RawPriceSummaryByMonth(DateTime from, DateTime to)
+        public async Task<List<RawPriceSpecMonthly>> RawPriceSummaryByMonthly(DateTime from, DateTime to)
         {
-            throw new NotImplementedException();
+            return await _context.Set<RawPriceSpecMonthly>().FromSqlRaw(Resources.RawPriceSummaryMontly, from, to).ToListAsync();
         }
 
     }

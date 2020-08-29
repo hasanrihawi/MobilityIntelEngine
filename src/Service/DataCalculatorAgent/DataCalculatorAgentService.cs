@@ -22,9 +22,9 @@ namespace com.Service.DataCalculatorAgent
 
         public readonly CalcSpecificationHourly calcSpecificationHourly;
         public readonly CalcSpecificationDaily calcSpecificationDaily;
+        public readonly CalcSpecificationMonthly calcSpecificationMonthly;
 
-        private readonly ISpecificationHourlyService specificationHourlyService;
-        private readonly ISpecificationDailyService specificationDailyService;
+
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
@@ -32,6 +32,8 @@ namespace com.Service.DataCalculatorAgent
             ILinkActivitiesService linkActivitiesService,
             ISpecificationHourlyService specificationHourlyService,
             ISpecificationDailyService specificationDailyService,
+            ISpecificationMonthlyService specificationMonthlyService,
+
             IRawPriceSummaryService rawPriceSummaryService)
         {
             this.appSettings = options.Value;
@@ -39,11 +41,10 @@ namespace com.Service.DataCalculatorAgent
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
             this.rawPriceSummaryService = rawPriceSummaryService;
-            this.specificationHourlyService = specificationHourlyService;
-            this.specificationDailyService = specificationDailyService;
 
             calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, specificationHourlyService);
             calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, specificationDailyService);
+            calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, specificationMonthlyService);
         }
 
         public async Task<DataCalculatorAgentResult> Process()
@@ -74,7 +75,15 @@ namespace com.Service.DataCalculatorAgent
             }
 
 
-
+            try
+            {
+                await calcSpecificationMonthly.Run();
+            }
+            catch (Exception ex)
+            {
+                result.Errors.Add(ex.Message);
+                this.Log().LogError("calcSpecificationMonthly", ex);
+            }
 
 
 

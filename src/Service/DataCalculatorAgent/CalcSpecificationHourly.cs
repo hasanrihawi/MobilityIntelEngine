@@ -31,7 +31,10 @@ namespace com.Service.DataCalculatorAgent
         public async Task HourlyPrices()
         {
             var from = getFromDate();
-            var end = DateTime.UtcNow;
+            var end = getEndDate();
+
+            if (end.Subtract(from).Hours == 0)
+                return;
 
             var rows = await rawPriceSummaryService.RawPriceSummariesByHours(from, end);
 
@@ -66,7 +69,16 @@ namespace com.Service.DataCalculatorAgent
             if (lastProcess.HasValue)
                 return lastProcess.Value;
             else
-                return DateTime.UtcNow.AddDays(-6);
+            {
+                var date = DateTime.UtcNow.AddDays(-3);
+                return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
+            }
+        }
+
+        private DateTime getEndDate()
+        {
+            var date = DateTime.UtcNow.AddHours(-1);
+            return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
         }
 
         private void refillPrices(List<RawPriceSpecHourly> rows, List<RawPriceSpecHourly> backupPrices)
@@ -75,13 +87,13 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
+                    this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour}");
                     var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).OrderByDescending(c => c.Date).FirstOrDefault();
 
                     if (lastItemHasPrice != null)
                     {
                         item.Avg = lastItemHasPrice.Avg;
-                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour} the new price {item.Avg}");
+                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
                     }
                 }
             }

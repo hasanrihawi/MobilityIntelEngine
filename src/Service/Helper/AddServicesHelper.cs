@@ -31,6 +31,7 @@ namespace com.Service
             services.AddScoped<IRawPriceSummaryService, RawPriceSummaryService>();
             services.AddScoped<ISpecificationHourlyService, SpecificationHourlyService>();
             services.AddScoped<ISpecificationDailyService, SpecificationDailyService>();
+            services.AddScoped<ISpecificationMonthlyService, SpecificationMonthlyService>();
 
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
