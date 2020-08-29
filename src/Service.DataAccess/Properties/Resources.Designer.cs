@@ -104,5 +104,33 @@ namespace Service.DataAccess.Properties {
                 return ResourceManager.GetString("RawPriceSummaryHourly", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set @num = 0;
+        ///Set @From = {0};
+        ///Set @To = {1};
+        ///
+        ///SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month,  ifnull(Avg(Price),0) Avg, Count(*) count
+        ///FROM 
+        ///(
+        ///	with digit as (
+        ///		select 0 as d union all 
+        ///		select 1 union all select 2 union all select 3 union all
+        ///		select 4 union all select 5 union all select 6 
+        ///		),
+        ///		calendar as (
+        ///			select DATE_ADD(@From,INTERVAL  @num:=@num + 1 Month) date
+        ///			from digit a
+        ///				cross join
+        ///				digit b
+        ///				cross join
+        ///				digit c
+        ///				WHERE DATE_ADD(@ [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string RawPriceSummaryMontly {
+            get {
+                return ResourceManager.GetString("RawPriceSummaryMontly", resourceCulture);
+            }
+        }
     }
 }

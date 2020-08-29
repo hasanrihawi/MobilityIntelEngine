@@ -35,9 +35,10 @@ namespace com.Service
             return await unitOfWork.ReadRepository().RawPriceSummaryByDay(from, to);
         }
 
-        public async Task<List<RawPriceSpecHourly>> RawPriceSummariesByMonths(DateTime from, DateTime to)
+        public async Task<List<RawPriceSpecMonthly>> RawPriceSummariesByMonths(DateTime from, DateTime to)
         {
-            throw new NotImplementedException();
+            return await unitOfWork.ReadRepository().RawPriceSummaryByMonthly(from, to);
+
         }
 
     }

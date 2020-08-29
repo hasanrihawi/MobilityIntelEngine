@@ -12,7 +12,7 @@ namespace Service.DataAccess.Interfaces
         Task<List<RawPriceSpecHourly>> RawPriceSummaryByHour(DateTime from, DateTime to);
 
         Task<List<RawPriceSpecDaily>> RawPriceSummaryByDay(DateTime from, DateTime to);
-        
-        Task<List<RawPriceSpecHourly>> RawPriceSummaryByMonth(DateTime from, DateTime to);
+
+        Task<List<RawPriceSpecMonthly>> RawPriceSummaryByMonthly(DateTime from, DateTime to);
     }
 }
