@@ -34,6 +34,9 @@ namespace com.Service.DataCalculatorAgent
             ISpecificationDailyService specificationDailyService,
             ISpecificationMonthlyService specificationMonthlyService,
 
+            IEditionHourlyService editionHourlyService,
+
+
             IRawPriceSummaryService rawPriceSummaryService)
         {
             this.appSettings = options.Value;
@@ -42,7 +45,7 @@ namespace com.Service.DataCalculatorAgent
             this.linkActivitiesService = linkActivitiesService;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
-            calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, specificationHourlyService);
+            calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService);
             calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, specificationDailyService);
             calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, specificationMonthlyService);
         }
@@ -60,7 +63,7 @@ namespace com.Service.DataCalculatorAgent
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("specificationHourly", ex);
+                this.Log().LogError("calcSpecificationHourly", ex);
             }
 
 
@@ -84,10 +87,6 @@ namespace com.Service.DataCalculatorAgent
                 result.Errors.Add(ex.Message);
                 this.Log().LogError("calcSpecificationMonthly", ex);
             }
-
-
-
-
 
             return result;
         }

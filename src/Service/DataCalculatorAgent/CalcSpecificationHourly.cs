@@ -14,13 +14,15 @@ namespace com.Service.DataCalculatorAgent
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly ISpecificationHourlyService specificationHourlyService;
-
+        private readonly IEditionHourlyService editionHourlyService;
         public CalcSpecificationHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
+                        IEditionHourlyService editionHourlyService,
                         ISpecificationHourlyService specificationHourlyService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.specificationHourlyService = specificationHourlyService;
+            this.editionHourlyService = editionHourlyService;
         }
 
         public async Task Run()
@@ -48,19 +50,49 @@ namespace com.Service.DataCalculatorAgent
 
             checkPrice(rows);
 
-            List<SpecificationHourly> finalResult = new List<SpecificationHourly>();
-
-            foreach (var item in rows)
+            try
             {
-                finalResult.Add(new SpecificationHourly()
+                List<SpecificationHourly> finalSpecResult = new List<SpecificationHourly>();
+
+                foreach (var item in rows)
                 {
-                    SpecificationId = item.SpecificationId,
-                    TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
-                    AveragePrice = item.Avg,
-                });
+                    finalSpecResult.Add(new SpecificationHourly()
+                    {
+                        SpecificationId = item.SpecificationId,
+                        TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
+                        AveragePrice = item.Avg,
+                    });
+                }
+
+                await specificationHourlyService.AddRang(finalSpecResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("SpecificationHourly", ex);
             }
 
-            await specificationHourlyService.AddRang(finalResult);
+
+
+            try
+            {
+                List<EditionHourly> finalEditionResult = new List<EditionHourly>();
+                var editins = rows.GroupBy(c => new { c.EditionId, c.Date });
+                foreach (var item in editins)
+                {
+                    finalEditionResult.Add(new EditionHourly()
+                    {
+                        EditionId = item.Key.EditionId,
+                        TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, item.Key.Date.Day, item.Key.Date.Hour, 0, 0),
+                        AveragePrice = item.Average(c => c.Avg),
+                    });
+                }
+
+                await editionHourlyService.AddRang(finalEditionResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("editionHourlyService", ex);
+            }
         }
 
         private DateTime getFromDate()
