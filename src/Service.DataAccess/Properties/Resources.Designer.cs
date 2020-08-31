@@ -65,7 +65,7 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
+        ///SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
         ///ifnull((
         ///    SELECT Price From rawprices rp 
         ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId
@@ -74,7 +74,7 @@ namespace Service.DataAccess.Properties {
         ///),0) as Open,
         ///ifnull((
         ///    SELECT Price From rawprices rp 
-        ///    where DATE_FORMAT(rp.CreatedD [rest of string was truncated]&quot;;.
+        ///    where  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryDaily {
             get {

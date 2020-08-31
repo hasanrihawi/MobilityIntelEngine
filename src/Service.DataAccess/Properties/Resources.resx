@@ -122,7 +122,7 @@
 Set @From = {0};
 Set @To = {1};
 
-SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
+SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
 ifnull((
     SELECT Price From rawprices rp 
     where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") And m.Id = rp.SpecificationId
@@ -157,12 +157,12 @@ FROM
                  
 			order by 1
 		)
-		SELECT s.id, Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date
+		SELECT s.id,s.EditionId, Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date
 		From calendar 
 		cross join specifications s
-		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date, s.id
+		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date, s.id , s.EditionId
 ) as  m left join rawprices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") and m.id = r.SpecificationId
-GROUP BY Year(m.date), Month(m.date), Day(m.date), m.id;</value>
+GROUP BY Year(m.date), Month(m.date), Day(m.date), m.id, m.EditionId;</value>
   </data>
   <data name="RawPriceSummaryHourly" xml:space="preserve">
     <value>Set @num = 0;

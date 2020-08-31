@@ -41,7 +41,7 @@ namespace com.Service.DataCalculatorAgent
             var specificationStart = getSpecificationFromDate();
             var specificationEnd = getEndDate();
 
-            if (specificationEnd.Subtract(specificationStart).Hours == 0)
+            if (specificationEnd.Subtract(specificationStart).TotalHours == 0)
                 return;
 
             rows = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart, specificationEnd);

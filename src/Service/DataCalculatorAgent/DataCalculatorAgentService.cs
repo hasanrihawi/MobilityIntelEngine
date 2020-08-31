@@ -30,12 +30,13 @@ namespace com.Service.DataCalculatorAgent
             IRawPricesService rawPricesService,
             ILinksService linksService,
             ILinkActivitiesService linkActivitiesService,
+
             ISpecificationHourlyService specificationHourlyService,
             ISpecificationDailyService specificationDailyService,
             ISpecificationMonthlyService specificationMonthlyService,
 
             IEditionHourlyService editionHourlyService,
-
+            IEditionDailyService editionDailyService,
 
             IRawPriceSummaryService rawPriceSummaryService)
         {
@@ -46,7 +47,7 @@ namespace com.Service.DataCalculatorAgent
             this.rawPriceSummaryService = rawPriceSummaryService;
 
             calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService);
-            calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, specificationDailyService);
+            calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, specificationMonthlyService);
         }
 
