@@ -18,6 +18,7 @@ namespace com.Service.DataCalculatorAgent
         public readonly ILinksService linksService;
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
+        private readonly IEditionMonthlyService editionMonthlyService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
 
         public readonly CalcSpecificationHourly calcSpecificationHourly;
@@ -37,6 +38,7 @@ namespace com.Service.DataCalculatorAgent
 
             IEditionHourlyService editionHourlyService,
             IEditionDailyService editionDailyService,
+            IEditionMonthlyService editionMonthlyService,
 
             IRawPriceSummaryService rawPriceSummaryService)
         {
@@ -44,11 +46,12 @@ namespace com.Service.DataCalculatorAgent
             this.linksService = linksService;
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
+            this.editionMonthlyService = editionMonthlyService;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
             calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService);
             calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
-            calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, specificationMonthlyService);
+            calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
         }
 
         public async Task<DataCalculatorAgentResult> Process()

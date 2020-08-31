@@ -124,7 +124,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("HourlyEditionPrices", ex);
+                this.Log().LogError("DailyEditionPrices", ex);
             }
 
         }

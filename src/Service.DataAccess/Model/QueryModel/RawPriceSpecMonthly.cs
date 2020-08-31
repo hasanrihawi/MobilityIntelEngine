@@ -8,6 +8,8 @@ namespace Service.DataAccess.Model
     {
         public int SpecificationId { get; set; }
 
+        public int EditionId { get; set; }
+
         public int Year { get; set; }
 
         public int Month { get; set; }

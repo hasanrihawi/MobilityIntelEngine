@@ -13,49 +13,100 @@ namespace com.Service.DataCalculatorAgent
     public class CalcSpecificationMonthly
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
+        private readonly IEditionMonthlyService editionMonthlyService;
         private readonly ISpecificationMonthlyService specificationMonthlyService;
+        private List<RawPriceSpecMonthly> rows = new List<RawPriceSpecMonthly>();
 
+        private DateTime specificationStart;
         public CalcSpecificationMonthly(
                         IRawPriceSummaryService rawPriceSummaryService,
+                        IEditionMonthlyService editionMonthlyService,
                         ISpecificationMonthlyService specificationMonthlyService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
+            this.editionMonthlyService = editionMonthlyService;
             this.specificationMonthlyService = specificationMonthlyService;
         }
 
         public async Task Run()
         {
-            await MonthlyPrices();
+            await MonthlySpecificationPrices();
+            await MonthlyEditionPrices();
         }
 
-        public async Task MonthlyPrices()
+        public async Task MonthlySpecificationPrices()
         {
-            var from = getFromDate();
-            var end = DateTime.UtcNow.AddMonths(-1);
+            specificationStart = getSpecificationFromDate();
+            var specificationEnd = getEndDate();
 
-            if (end.Month <= from.Month)
+            if (specificationEnd.Month <= specificationStart.Month)
                 return;
 
-            var rows = await rawPriceSummaryService.RawPriceSummariesByMonths(from, end);
+            rows = await rawPriceSummaryService.RawPriceSummariesByMonths(specificationStart, specificationEnd);
 
             checkPrice(rows);
 
-            List<SpecificationMonthly> finalResult = new List<SpecificationMonthly>();
-
-            foreach (var item in rows)
+            try
             {
-                finalResult.Add(new SpecificationMonthly()
-                {
-                    SpecificationId = item.SpecificationId,
-                    TimeFrame = new DateTime(item.Year, item.Month, 1, 0, 0, 0),
-                    AveragePrice = item.Avg,
-                });
-            }
+                List<SpecificationMonthly> finalResult = new List<SpecificationMonthly>();
 
-            await specificationMonthlyService.AddRang(finalResult);
+                foreach (var item in rows)
+                {
+                    finalResult.Add(new SpecificationMonthly()
+                    {
+                        SpecificationId = item.SpecificationId,
+                        TimeFrame = new DateTime(item.Year, item.Month, 1, 0, 0, 0),
+                        AveragePrice = item.Avg,
+                    });
+                }
+
+                await specificationMonthlyService.AddRang(finalResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("MonthlySpecificationPrices", ex);
+            }
         }
 
-        private DateTime getFromDate()
+        public async Task MonthlyEditionPrices()
+        {
+            var editionStart = getEditionFromDate();
+            var editionEnd = getEndDate();
+
+            if (editionEnd.Subtract(editionStart).TotalHours == 0)
+                return;
+
+            if (specificationStart.Subtract(editionStart).TotalHours != 0)
+                rows = await rawPriceSummaryService.RawPriceSummariesByMonths(editionStart, editionEnd);
+
+            if (!rows.Any())
+                return;
+
+            checkPrice(rows);
+
+            try
+            {
+                List<EditionMonthly> finalEditionResult = new List<EditionMonthly>();
+                var editins = rows.Where(c => c.Avg > 0).GroupBy(c => new { c.EditionId, c.Date });
+                foreach (var item in editins)
+                {
+                    finalEditionResult.Add(new EditionMonthly()
+                    {
+                        EditionId = item.Key.EditionId,
+                        TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, 1, 0, 0, 0),
+                        AveragePrice = item.Average(c => c.Avg),
+                    });
+                }
+
+                await editionMonthlyService.AddRang(finalEditionResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("MonthlyEditionPrices", ex);
+            }
+        }
+
+        private DateTime getSpecificationFromDate()
         {
             DateTime? lastProcess = specificationMonthlyService.GetLastDate();
             if (lastProcess.HasValue)
@@ -66,6 +117,25 @@ namespace com.Service.DataCalculatorAgent
                 return new DateTime(strtPoint.Year, strtPoint.Month, 1);
             }
 
+        }
+
+        private DateTime getEditionFromDate()
+        {
+            DateTime? lastProcess = editionMonthlyService.GetLastDate();
+            if (lastProcess.HasValue)
+                return lastProcess.Value;
+            else
+            {
+                var strtPoint = DateTime.UtcNow.AddMonths(-2);
+                return new DateTime(strtPoint.Year, strtPoint.Month, 1);
+            }
+
+        }
+
+        private DateTime getEndDate()
+        {
+            var date = DateTime.UtcNow.AddMonths(-1);
+            return new DateTime(date.Year, date.Month, 1, 0, 0, 0);
         }
 
         private void checkPrice(List<RawPriceSpecMonthly> rows)

@@ -110,7 +110,7 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month,  ifnull(Avg(Price),0) Avg, Count(*) count
+        ///SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month,  ifnull(Avg(Price),0) Avg, Count(*) count
         ///FROM 
         ///(
         ///	with digit as (
@@ -124,8 +124,7 @@ namespace Service.DataAccess.Properties {
         ///				cross join
         ///				digit b
         ///				cross join
-        ///				digit c
-        ///				WHERE DATE_ADD(@ [rest of string was truncated]&quot;;.
+        ///				digit  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryMontly {
             get {
