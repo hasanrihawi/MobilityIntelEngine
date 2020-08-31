@@ -15,6 +15,11 @@ namespace com.Service.DataCalculatorAgent
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly ISpecificationHourlyService specificationHourlyService;
         private readonly IEditionHourlyService editionHourlyService;
+        private List<RawPriceSpecHourly> rows = new List<RawPriceSpecHourly>();
+
+
+        private DateTime specificationStart;
+
         public CalcSpecificationHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionHourlyService editionHourlyService,
@@ -27,25 +32,26 @@ namespace com.Service.DataCalculatorAgent
 
         public async Task Run()
         {
-            await HourlyPrices();
+            await HourlySpecificationPrices();
+            await HourlyEditionPrices();
         }
 
-        public async Task HourlyPrices()
+        public async Task HourlySpecificationPrices()
         {
-            var from = getFromDate();
-            var end = getEndDate();
+            var specificationStart = getSpecificationFromDate();
+            var specificationEnd = getEndDate();
 
-            if (end.Subtract(from).Hours == 0)
+            if (specificationEnd.Subtract(specificationStart).Hours == 0)
                 return;
 
-            var rows = await rawPriceSummaryService.RawPriceSummariesByHours(from, end);
+            rows = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart, specificationEnd);
 
             if (!rows.Any())
                 return;
 
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(from.AddDays(-1), end);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart.AddDays(-1), specificationEnd);
             refillPrices(rows, priorPrices);
 
             checkPrice(rows);
@@ -68,15 +74,34 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("SpecificationHourly", ex);
+                this.Log().LogError("HourlySpecificationPrices", ex);
             }
+        }
 
+        public async Task HourlyEditionPrices()
+        {
+            var editionStart = getEditionFromDate();
+            var editionEnd = getEndDate();
 
+            if (editionEnd.Subtract(editionStart).Hours == 0)
+                return;
+
+            if (specificationStart.Subtract(editionStart).Hours != 0)
+                rows = await rawPriceSummaryService.RawPriceSummariesByHours(editionStart, editionEnd);
+
+            if (!rows.Any())
+                return;
+
+            ///hard refill zero values
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(editionStart.AddDays(-1), editionEnd);
+            refillPrices(rows, priorPrices);
+
+            checkPrice(rows);
 
             try
             {
                 List<EditionHourly> finalEditionResult = new List<EditionHourly>();
-                var editins = rows.GroupBy(c => new { c.EditionId, c.Date });
+                var editins = rows.Where(c => c.Avg > 0).GroupBy(c => new { c.EditionId, c.Date });
                 foreach (var item in editins)
                 {
                     finalEditionResult.Add(new EditionHourly()
@@ -91,13 +116,25 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("editionHourlyService", ex);
+                this.Log().LogError("HourlyEditionPrices", ex);
             }
         }
 
-        private DateTime getFromDate()
+        private DateTime getSpecificationFromDate()
         {
             DateTime? lastProcess = specificationHourlyService.GetLastDate();
+            if (lastProcess.HasValue)
+                return lastProcess.Value;
+            else
+            {
+                var date = DateTime.UtcNow.AddDays(-3);
+                return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
+            }
+        }
+
+        private DateTime getEditionFromDate()
+        {
+            DateTime? lastProcess = editionHourlyService.GetLastDate();
             if (lastProcess.HasValue)
                 return lastProcess.Value;
             else
