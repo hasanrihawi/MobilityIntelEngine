@@ -86,6 +86,18 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        public async Task<TReturn> GetById<TReturn>(int id)
+        {
+            var result = await unitOfWork.Repository<Edition>().GetByIdAsync(id);
+            return mapper.Map<TReturn>(result);
+        }
+
+        public async Task UpdatePrice(Edition entity)
+        {
+            await unitOfWork.Repository<Edition>().PatchAsync(entity, p => p.CurrentAverage, p => p.Ratio);
+            await unitOfWork.CompleteAsync();
+        }
+
         private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Edition> spec)
         {
             switch (searchCriteria.OrderByCriteria?.Keyword)

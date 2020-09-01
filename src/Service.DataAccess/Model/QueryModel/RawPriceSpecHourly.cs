@@ -20,9 +20,15 @@ namespace Service.DataAccess.Model
 
         public double Avg { get; set; }
 
-     
+        public double Open { get; set; }
+
         public DateTime Date { get { return new DateTime(Year, Month, Day, Hour, 0, 0); } }
 
+        public double CalcRatio()
+        {
+            double ratio = ((Avg - Open) / Open) * 100;
+            return double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
+        }
 
         public override string ToString()
         {

@@ -94,9 +94,10 @@ namespace Service.DataAccess.Repository
             _context.Set<T>().Attach(entity);
             _context.Entry(entity).State = EntityState.Modified;
 
-            //await _context.SaveChangesAsync();
             return entity;
         }
+
+
 
         private Task<SearchResult<T>> ApplySpecification(ISpecification<T> spec)
         {
@@ -126,5 +127,20 @@ namespace Service.DataAccess.Repository
             _context.ChangeTracker.AutoDetectChangesEnabled = true;
         }
 
+        public async Task<T> PatchAsync(T entity, params Expression<Func<T, object>>[] updatedProperties)
+        {
+            _context.Set<T>().Attach(entity);
+
+            var dbEntityEntry = _context.Entry(entity);
+            if (updatedProperties.Any())
+            {
+                foreach (var property in updatedProperties)
+                {
+                    dbEntityEntry.Property(property).IsModified = true;
+                }
+            }
+
+            return entity;
+        }
     }
 }

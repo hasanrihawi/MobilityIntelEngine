@@ -91,13 +91,10 @@ namespace Service.DataAccess.Properties {
         ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
         ///
         ///
-        ///SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg 
-        ///FROM 
-        ///(
-        ///	with digit as (
-        ///		select 0 as d union all 
-        ///		select 1 union all select 2 union all select 3 union all
-        ///		select 4 union all select 5 union all select  [rest of string was truncated]&quot;;.
+        ///SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,
+        ///ifnull((
+        ///    SELECT Price From rawprices rp 
+        ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId And [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryHourly {
             get {

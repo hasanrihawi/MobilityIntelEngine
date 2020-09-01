@@ -19,6 +19,7 @@ namespace com.Service.DataCalculatorAgent
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
         private readonly IEditionMonthlyService editionMonthlyService;
+        private readonly IEditionsService editionsService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
 
         public readonly CalcSpecificationHourly calcSpecificationHourly;
@@ -40,6 +41,7 @@ namespace com.Service.DataCalculatorAgent
             IEditionDailyService editionDailyService,
             IEditionMonthlyService editionMonthlyService,
 
+            IEditionsService editionsService,
             IRawPriceSummaryService rawPriceSummaryService)
         {
             this.appSettings = options.Value;
@@ -47,9 +49,10 @@ namespace com.Service.DataCalculatorAgent
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
             this.editionMonthlyService = editionMonthlyService;
+            this.editionsService = editionsService;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
-            calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService);
+            calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, editionsService);
             calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
         }

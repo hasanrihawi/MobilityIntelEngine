@@ -15,6 +15,7 @@ namespace Service.DataAccess.Interfaces
         Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null);
         Task<T> AddAsync(T entity);
         Task<T> UpdateAsync(T entity);
+        Task<T> PatchAsync(T entity, params Expression<Func<T, object>>[] updatedProperties);
         Task DeleteAsync(T entity);
         Task MarkAsDeletedAsync(Guid referenceId);
         Task DeleteByReferenceIdAsync(Guid referenceId);
