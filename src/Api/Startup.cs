@@ -28,6 +28,8 @@ using com.Service.Mapping;
 using System.Collections.Generic;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using FluentValidation.AspNetCore;
+using Service.DataAccess.Repository;
+using Microsoft.EntityFrameworkCore;
 
 namespace com.API
 {
@@ -105,7 +107,7 @@ namespace com.API
                 {
                     fvc.RunDefaultMvcValidationAfterFluentValidationExecutes = false;
                 });
-                
+
             }
             catch (Exception exceptionDuringConfigure)
             {
@@ -161,9 +163,20 @@ namespace com.API
             {
                 endpoints.MapControllers();
             });
+            UpdateDatabase(app);
 
         }
+
+        private void UpdateDatabase(IApplicationBuilder app)
+        {
+            using var serviceScope = app.ApplicationServices.GetRequiredService<IServiceScopeFactory>().CreateScope();
+            using var context = serviceScope.ServiceProvider.GetService<ApplicationDbContext>();
+            context.Database.Migrate();
+        }
     }
+
+
+
     public class AuthenticationRequirementsOperationFilter : IOperationFilter
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)
