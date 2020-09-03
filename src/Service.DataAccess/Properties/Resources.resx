@@ -117,6 +117,24 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="RawPriceSummaryBrandHourly" xml:space="preserve">
+    <value>Set @Date = {0};
+
+Set @MarketStartAt = (SELECT Hour(OpenAt) FROM testdb.markets limit 1);
+Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
+
+SELECT  p.id BrandId, Year(r.CreatedDate) Year, Month(r.CreatedDate) Month, Day(r.CreatedDate) Day, avg(Price) AVG,Hour(r.CreatedDate), Count(*) Count
+
+From rawprices as  r 
+inner JOIN specifications AS spc on r.SpecificationId = spc.id
+Inner Join editions e on e.Id = spc.EditionId
+Inner Join products p on p.Id = e.ProductId
+
+WHERE DATE_FORMAT(r.CreatedDate,"%Y-%m-%d") &gt;  DATE_FORMAT(@Date,"%Y-%m-%d") 
+		AND Hour(r.CreatedDate) &gt;= @MarketStartAt And Hour(r.CreatedDate) &lt;= @MarketCloseAt 
+        
+Group By Year(r.CreatedDate), Month(r.CreatedDate), Day(r.CreatedDate), Hour(r.CreatedDate),  p.id;</value>
+  </data>
   <data name="RawPriceSummaryDaily" xml:space="preserve">
     <value>Set @num =0;
 Set @From = {0};
