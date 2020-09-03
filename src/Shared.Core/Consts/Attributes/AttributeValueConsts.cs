@@ -49,7 +49,7 @@ namespace com.Shared.Core.Consts.Attributes
 
         public const string WatchSize_38 = "38mm";
         public const string WatchSize_40 = "40mm";
-        public const string WatchSize_42 = "38mm";
+        public const string WatchSize_42 = "42mm";
         public const string WatchSize_44 = "44mm";
 
         public const string GPS_GPS = "GPS";
@@ -138,10 +138,10 @@ namespace com.Shared.Core.Consts.Attributes
         public const string Graphic_16GB = "16 GB";
 
 
-        public const string LaptopScreen_11GB = "11.6-In";
-        public const string LaptopScreen_13GB = "13.4-In";
-        public const string LaptopScreen_15GB = "15.6-In";
-        public const string LaptopScreen_17GB = "17.3-In";
+        public const string LaptopScreen_11In = "11.6-In";
+        public const string LaptopScreen_13In = "13.4-In";
+        public const string LaptopScreen_15In = "15.6-In";
+        public const string LaptopScreen_17In = "17.3-In";
 
 
         public const string HeadphonesType_InEar = "In-Ear";
