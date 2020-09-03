@@ -15,7 +15,7 @@ namespace com.API.Models
                                                 
     public class EditionHourlyItem
     {
-        public DateTime TimeFrame { get; set; }
+        public long TimeFrame { get; set; }
 
         public double AveragePrice { get; set; }
     }

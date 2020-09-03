@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using com.API.Models;
 using Service.DataAccess.Model;
+using System;
 
 namespace com.Service.Mapping
 {
@@ -23,9 +24,13 @@ namespace com.Service.Mapping
                 ;
             CreateMap<AttributeValue, string>().ConvertUsing(r => r.Value);
 
-            CreateMap<EditionDaily, EditionDailyItem>();
+            CreateMap<EditionDaily, EditionDailyItem>()
+                .ForMember(q => q.TimeFrame, option => option.MapFrom(q => new DateTimeOffset(q.TimeFrame).ToUniversalTime().ToUnixTimeSeconds()))
+                ;
 
-            CreateMap<EditionHourly, EditionHourlyItem>();
+            CreateMap<EditionHourly, EditionHourlyItem>()
+                .ForMember(q => q.TimeFrame, option => option.MapFrom(q => new DateTimeOffset(q.TimeFrame).ToUniversalTime().ToUnixTimeSeconds()))
+                ;
 
             CreateMap<CategoryForAdd, Category>();
             CreateMap<CategoryForReturn, Category>();
