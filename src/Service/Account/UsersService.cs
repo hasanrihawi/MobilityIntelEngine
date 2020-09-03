@@ -28,6 +28,14 @@ namespace com.Service
 
             var result = await unitOfWork.Repository<User>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
+
+            var entityToAdd = new WatchList
+            {
+                UserId = result.Id
+            };
+            await unitOfWork.Repository<WatchList>().AddAsync(entityToAdd);
+
+            await unitOfWork.CompleteAsync();
             return mapper.Map<UserForReturn>(result);
         }
 

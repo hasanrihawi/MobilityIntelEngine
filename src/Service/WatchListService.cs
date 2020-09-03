@@ -45,6 +45,7 @@ namespace com.Service
                 await unitOfWork.CompleteAsync();
                 return mapper.Map<WatchListForReturn>(result);
             }
+            // deprecated: now we are adding watch list when the user is added
             else
             {
                 var entityToAdd = new WatchList();
