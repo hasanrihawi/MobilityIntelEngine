@@ -61,6 +61,27 @@ namespace Service.DataAccess.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Set @Date = {0};
+        ///
+        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM testdb.markets limit 1);
+        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
+        ///
+        ///SELECT  p.id BrandId, Year(r.CreatedDate) Year, Month(r.CreatedDate) Month, Day(r.CreatedDate) Day, avg(Price) AVG,Hour(r.CreatedDate), Count(*) Count
+        ///
+        ///From rawprices as  r 
+        ///inner JOIN specifications AS spc on r.SpecificationId = spc.id
+        ///Inner Join editions e on e.Id = spc.EditionId
+        ///Inner Join products p on p.Id = e.ProductId
+        ///
+        ///WHERE DA [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string RawPriceSummaryBrandHourly {
+            get {
+                return ResourceManager.GetString("RawPriceSummaryBrandHourly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set @num =0;
         ///Set @From = {0};
         ///Set @To = {1};

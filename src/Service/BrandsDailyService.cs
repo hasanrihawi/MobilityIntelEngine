@@ -43,7 +43,7 @@ namespace com.Service
                         BrandReferenceId = gd.Key.ReferenceId,
                         BrandName= gd.Key.Name,
                         //TimeFrame = gd.FirstOrDefault().TimeFrame,
-                        Ratio = gd.Sum(c => c.Ratio),
+                        Ratio = gd.Average(c => c.Ratio),
                     });
 
             foreach (var res in groupedResults)
