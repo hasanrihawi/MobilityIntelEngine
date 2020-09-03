@@ -18,7 +18,7 @@ namespace com.Service
         public CategoriesService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
             : base(currentRequestData, unitOfWork, mapper)
         {
-            
+
         }
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
@@ -28,14 +28,18 @@ namespace com.Service
             {
                 Expression<Func<Category, bool>> categoriesCondition = c => false;
                 foreach (var categoryName in searchCriteria?.CategoryNames)
-                    categoriesCondition= categoriesCondition.Or(c => c.Name.ToLower().Contains(categoryName.ToLower()));
+                    categoriesCondition = categoriesCondition.Or(c => c.Name.ToLower().Contains(categoryName.ToLower()));
                 spec.AddCriteria(categoriesCondition);
             }
             spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
 
             var result = await unitOfWork.Repository<Category>().SearchAsync(spec);
             foreach (var cat in result.Result)
+            {
                 cat.CategoryAttributes = cat.CategoryAttributes.Where(x => x.IsEditionAttribute == true).ToList();
+                foreach (var catt in cat.CategoryAttributes)
+                    catt.AttributeName.AttributeValues = catt.AttributeName.AttributeValues.OrderBy(x => x.Sort).ToList();
+            }
             return mapper.Map<SearchResult<TReturn>>(result);
         }
     }

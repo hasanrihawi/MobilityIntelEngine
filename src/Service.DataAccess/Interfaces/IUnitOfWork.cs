@@ -10,6 +10,7 @@ namespace Service.DataAccess.Interfaces
     {
         IBaseRepository<TEntity> Repository<TEntity>() where TEntity : BaseEntity;
         IBaseReadRepository  ReadRepository();
+        ISqlCommandRepository SqlCommandRepository();
         Task<int> CompleteAsync();
     }
 }
