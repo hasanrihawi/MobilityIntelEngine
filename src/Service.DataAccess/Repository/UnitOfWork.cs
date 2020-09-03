@@ -3,9 +3,7 @@ using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using com.Shared.Core;
@@ -19,6 +17,7 @@ namespace Service.DataAccess.Repository
         private readonly ICurrentRequestData _currentRequestData;
         private Hashtable _repositories;
         private Hashtable _readRepositories;
+        private Hashtable _sqlCommandRepositories;
 
         public UnitOfWork(ApplicationDbContext context, IHttpContextAccessor accessor, ICurrentRequestData currentRequestData)
         {
@@ -85,6 +84,26 @@ namespace Service.DataAccess.Repository
         public void Dispose()
         {
             _context.Dispose();
+        }
+
+        public ISqlCommandRepository SqlCommandRepository()
+        {
+            if (_sqlCommandRepositories == null)
+                _sqlCommandRepositories = new Hashtable();
+
+            var type = typeof(SqlCommandRepository).Name;
+
+            if (!_sqlCommandRepositories.ContainsKey(type))
+            {
+                var repositoryType = typeof(SqlCommandRepository);
+
+                var repositoryInstance =
+                    Activator.CreateInstance(repositoryType, _context);
+
+                _sqlCommandRepositories.Add(type, repositoryInstance);
+            }
+
+            return (ISqlCommandRepository)_sqlCommandRepositories[type];
         }
     }
 }
