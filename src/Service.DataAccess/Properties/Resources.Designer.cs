@@ -65,7 +65,7 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
+        ///SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
         ///ifnull((
         ///    SELECT Price From rawprices rp 
         ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId
@@ -74,7 +74,7 @@ namespace Service.DataAccess.Properties {
         ///),0) as Open,
         ///ifnull((
         ///    SELECT Price From rawprices rp 
-        ///    where DATE_FORMAT(rp.CreatedD [rest of string was truncated]&quot;;.
+        ///    where  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryDaily {
             get {
@@ -91,13 +91,10 @@ namespace Service.DataAccess.Properties {
         ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
         ///
         ///
-        ///SELECT  m.id SpecificationId,Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg FROM 
-        ///(
-        ///	with digit as (
-        ///		select 0 as d union all 
-        ///		select 1 union all select 2 union all select 3 union all
-        ///		select 4 union all select 5 union all select 6 union all
-        ///		se [rest of string was truncated]&quot;;.
+        ///SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,
+        ///ifnull((
+        ///    SELECT Price From rawprices rp 
+        ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId And [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryHourly {
             get {
@@ -110,7 +107,7 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///SELECT  m.id SpecificationId, Year(m.date) Year, Month(m.date) Month,  ifnull(Avg(Price),0) Avg, Count(*) count
+        ///SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month,  ifnull(Avg(Price),0) Avg, Count(*) count
         ///FROM 
         ///(
         ///	with digit as (
@@ -124,8 +121,7 @@ namespace Service.DataAccess.Properties {
         ///				cross join
         ///				digit b
         ///				cross join
-        ///				digit c
-        ///				WHERE DATE_ADD(@ [rest of string was truncated]&quot;;.
+        ///				digit  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryMontly {
             get {

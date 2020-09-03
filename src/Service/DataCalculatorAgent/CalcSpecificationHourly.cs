@@ -14,58 +14,162 @@ namespace com.Service.DataCalculatorAgent
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly ISpecificationHourlyService specificationHourlyService;
+        private readonly IEditionHourlyService editionHourlyService;
+        private readonly IEditionsService editionsService;
+        private List<RawPriceSpecHourly> rows = new List<RawPriceSpecHourly>();
+
+
+        private DateTime specificationStart;
 
         public CalcSpecificationHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
-                        ISpecificationHourlyService specificationHourlyService)
+                        IEditionHourlyService editionHourlyService,
+                        ISpecificationHourlyService specificationHourlyService,
+                        IEditionsService editionsService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.specificationHourlyService = specificationHourlyService;
+            this.editionHourlyService = editionHourlyService;
+            this.editionsService = editionsService;
         }
 
         public async Task Run()
         {
-            await HourlyPrices();
+            await HourlySpecificationPrices();
+            await HourlyEditionPrices();
+            await UpdateCurrentPrice();
         }
 
-        public async Task HourlyPrices()
+        public async Task HourlySpecificationPrices()
         {
-            var from = getFromDate();
-            var end = getEndDate();
+            var specificationStart = getSpecificationFromDate();
+            var specificationEnd = getEndDate();
 
-            if (end.Subtract(from).Hours == 0)
+            if (specificationEnd.Subtract(specificationStart).TotalHours == 0)
                 return;
 
-            var rows = await rawPriceSummaryService.RawPriceSummariesByHours(from, end);
+            rows = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart, specificationEnd);
 
             if (!rows.Any())
                 return;
 
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(from.AddDays(-1), end);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart.AddDays(-1), specificationEnd);
             refillPrices(rows, priorPrices);
 
             checkPrice(rows);
 
-            List<SpecificationHourly> finalResult = new List<SpecificationHourly>();
-
-            foreach (var item in rows)
+            try
             {
-                finalResult.Add(new SpecificationHourly()
-                {
-                    SpecificationId = item.SpecificationId,
-                    TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
-                    AveragePrice = item.Avg,
-                });
-            }
+                List<SpecificationHourly> finalSpecResult = new List<SpecificationHourly>();
 
-            await specificationHourlyService.AddRang(finalResult);
+                foreach (var item in rows)
+                {
+                    finalSpecResult.Add(new SpecificationHourly()
+                    {
+                        SpecificationId = item.SpecificationId,
+                        TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
+                        AveragePrice = item.Avg,
+                    });
+                }
+
+                await specificationHourlyService.AddRang(finalSpecResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("HourlySpecificationPrices", ex);
+            }
         }
 
-        private DateTime getFromDate()
+        public async Task HourlyEditionPrices()
+        {
+            var editionStart = getEditionFromDate();
+            var editionEnd = getEndDate();
+
+            if (editionEnd.Subtract(editionStart).Hours == 0)
+                return;
+
+            if (specificationStart.Subtract(editionStart).Hours != 0)
+                rows = await rawPriceSummaryService.RawPriceSummariesByHours(editionStart, editionEnd);
+
+            if (!rows.Any())
+                return;
+
+            ///hard refill zero values
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(editionStart.AddDays(-1), editionEnd);
+            refillPrices(rows, priorPrices);
+
+            checkPrice(rows);
+
+            try
+            {
+                List<EditionHourly> finalEditionResult = new List<EditionHourly>();
+                var editins = rows.Where(c => c.Avg > 0).GroupBy(c => new { c.EditionId, c.Date });
+                foreach (var item in editins)
+                {
+                    finalEditionResult.Add(new EditionHourly()
+                    {
+                        EditionId = item.Key.EditionId,
+                        TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, item.Key.Date.Day, item.Key.Date.Hour, 0, 0),
+                        AveragePrice = item.Average(c => c.Avg),
+                    });
+                }
+
+                await editionHourlyService.AddRang(finalEditionResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("HourlyEditionPrices", ex);
+            }
+        }
+
+
+        public async Task UpdateCurrentPrice()
+        {
+
+            if (!rows.Any())
+                return;
+
+            var lastDate = rows.OrderByDescending(c => c.Date).First().Date;
+
+            var editins = rows.Where(c => c.Avg > 0 && c.Date == lastDate)
+                              .GroupBy(c => new { c.EditionId, c.Date });
+
+            foreach (var editin in editins.Where(c => c.Average(c => c.Avg) > 0))
+            {
+                try
+                {
+                    Edition entity = new Edition();
+                    entity.Id = editin.Key.EditionId;
+
+                    entity.CurrentAverage = editin.Average(c => c.Avg);
+                    entity.Ratio = editin.Average(c => c.CalcRatio());
+
+                    await editionsService.UpdatePrice(entity);
+                }
+                catch (Exception ex)
+                {
+                    this.Log().LogError($"UpdateCurrentPrice - Edition {editin.Key.EditionId}", ex);
+                }
+            }
+        }
+
+        private DateTime getSpecificationFromDate()
         {
             DateTime? lastProcess = specificationHourlyService.GetLastDate();
+            if (lastProcess.HasValue)
+                return lastProcess.Value;
+            else
+            {
+                var date = DateTime.UtcNow.AddDays(-3);
+                return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
+            }
+        }
+
+        private DateTime getEditionFromDate()
+        {
+            DateTime? lastProcess = editionHourlyService.GetLastDate();
             if (lastProcess.HasValue)
                 return lastProcess.Value;
             else
@@ -93,6 +197,8 @@ namespace com.Service.DataCalculatorAgent
                     if (lastItemHasPrice != null)
                     {
                         item.Avg = lastItemHasPrice.Avg;
+                        item.Open = lastItemHasPrice.Open;
+
                         this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
                     }
                 }

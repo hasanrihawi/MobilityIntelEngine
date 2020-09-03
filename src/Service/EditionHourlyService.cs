@@ -73,5 +73,25 @@ namespace com.Service
         {
             throw new NotImplementedException();
         }
+
+        public async Task AddRang(List<EditionHourly> objs)
+        {
+            await unitOfWork.Repository<EditionHourly>().BulkInsert(objs);
+            await unitOfWork.CompleteAsync();
+        }
+
+        public DateTime? GetLastDate()
+        {
+            var spec = new SearchCriteriaSpec<EditionHourly>();
+            spec.ApplyOrderByDescending(c => c.TimeFrame);
+            spec.ApplyPaging(0, 1);
+
+            var result = unitOfWork.Repository<EditionHourly>().SearchAsync(spec).Result;
+
+            if (result.Result.Any())
+                return result.Result.First().TimeFrame;
+            else
+                return null;
+        }
     }
 }

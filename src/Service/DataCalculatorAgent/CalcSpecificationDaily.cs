@@ -13,58 +13,123 @@ namespace com.Service.DataCalculatorAgent
     public class CalcSpecificationDaily
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
+        private readonly IEditionDailyService editionDailyService;
         private readonly ISpecificationDailyService specificationDailyService;
+
+        private List<RawPriceSpecDaily> rows = new List<RawPriceSpecDaily>();
+
+
+        private DateTime specificationStart;
 
         public CalcSpecificationDaily(
                         IRawPriceSummaryService rawPriceSummaryService,
+                        IEditionDailyService editionDailyService,
                         ISpecificationDailyService specificationDailyService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
+            this.editionDailyService = editionDailyService;
             this.specificationDailyService = specificationDailyService;
         }
 
         public async Task Run()
         {
-            await DailyPrices();
+            await DailySpecificationPrices();
+            await DailyEditionPrices();
         }
 
-        public async Task DailyPrices()
+        public async Task DailySpecificationPrices()
         {
-            var from = getFromDate();
+            specificationStart = getSpecificationFromDate();
             var end = DateTime.UtcNow.AddDays(-1);
 
-            if (end.Subtract(from).Days == 0)
+            if (end.Subtract(specificationStart).Days == 0)
                 return;
 
-            var rows = await rawPriceSummaryService.RawPriceSummariesByDays(from, end);
+            rows = await rawPriceSummaryService.RawPriceSummariesByDays(specificationStart, end);
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByDays(from.AddDays(-2), end);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByDays(specificationStart.AddDays(-2), end);
             refillPrices(rows, priorPrices);
 
             checkPrice(rows);
 
             List<SpecificationDaily> finalResult = new List<SpecificationDaily>();
 
-            foreach (var item in rows)
+            try
             {
-                finalResult.Add(new SpecificationDaily()
+                foreach (var item in rows)
                 {
-                    SpecificationId = item.SpecificationId,
-                    TimeFrame = new DateTime(item.Year, item.Month, item.Day, 0, 0, 0),
-                    AveragePrice = item.Avg,
-                    Lowest = item.Min,
-                    Highest = item.Max,
-                    Open = item.Open,
-                    Close = item.Close,
-                    Ratio = item.CalcRatio()
-                });
-            }
+                    finalResult.Add(new SpecificationDaily()
+                    {
+                        SpecificationId = item.SpecificationId,
+                        TimeFrame = new DateTime(item.Year, item.Month, item.Day, 0, 0, 0),
+                        AveragePrice = item.Avg,
+                        Lowest = item.Min,
+                        Highest = item.Max,
+                        Open = item.Open,
+                        Close = item.Close,
+                        Ratio = item.CalcRatio()
+                    });
+                }
 
-            await specificationDailyService.AddRang(finalResult);
+                await specificationDailyService.AddRang(finalResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("DailySpecificationPrices", ex);
+            }
         }
 
-        private DateTime getFromDate()
+        public async Task DailyEditionPrices()
+        {
+            var editionStart = getEditionFromDate();
+            var editionEnd = DateTime.UtcNow.AddDays(-1);
+
+            if (editionEnd.Subtract(editionStart).Days == 0)
+                return;
+
+            if (specificationStart.Subtract(editionStart).TotalHours != 0)
+                rows = await rawPriceSummaryService.RawPriceSummariesByDays(editionStart, editionEnd);
+
+            if (!rows.Any())
+                return;
+
+            ///hard refill zero values
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByDays(editionStart.AddDays(-2), editionEnd);
+            refillPrices(rows, priorPrices);
+
+            checkPrice(rows);
+
+
+            try
+            {
+                List<EditionDaily> finalEditionResult = new List<EditionDaily>();
+                var editins = rows.Where(c => c.Avg > 0).GroupBy(c => new { c.EditionId, c.Date });
+                foreach (var item in editins)
+                {
+                    finalEditionResult.Add(new EditionDaily()
+                    {
+                        EditionId = item.Key.EditionId,
+                        TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, item.Key.Date.Day, item.Key.Date.Hour, 0, 0),
+                        AveragePrice = item.Average(c => c.Avg),
+                        Lowest = item.Average(c => c.Min),
+                        Highest = item.Average(c => c.Max),
+                        Open = item.Average(c => c.Open),
+                        Close = item.Average(c => c.Close),
+                        Ratio = item.Average(c => c.CalcRatio()),
+                    });
+                }
+
+                await editionDailyService.AddRang(finalEditionResult);
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError("DailyEditionPrices", ex);
+            }
+
+        }
+
+        private DateTime getSpecificationFromDate()
         {
             DateTime? lastProcess = specificationDailyService.GetLastDate();
             if (lastProcess.HasValue)
@@ -76,6 +141,20 @@ namespace com.Service.DataCalculatorAgent
             }
 
         }
+
+        private DateTime getEditionFromDate()
+        {
+            DateTime? lastProcess = editionDailyService.GetLastDate();
+            if (lastProcess.HasValue)
+                return lastProcess.Value;
+            else
+            {
+                var strtPoint = DateTime.UtcNow.AddDays(-3);
+                return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
+            }
+
+        }
+
         private void refillPrices(List<RawPriceSpecDaily> rows, List<RawPriceSpecDaily> backupPrices)
         {
             foreach (var item in rows)
