@@ -6,7 +6,7 @@ namespace Service.DataAccess.Model
 {
     public class SpecificationDaily : BaseEntity
     {
-        public int SpecificationId { get; set; }
+        public long SpecificationId { get; set; }
 
         public Specification Specification { get; set; }
 

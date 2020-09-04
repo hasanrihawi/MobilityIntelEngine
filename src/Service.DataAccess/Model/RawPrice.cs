@@ -6,13 +6,12 @@ namespace Service.DataAccess.Model
 {
     public class RawPrice : BaseEntity
     {
-        public int Id { get; set; }
 
-        public int SpecificationId { get; set; }
+        public long SpecificationId { get; set; }
 
         public Specification Specification { get; set; }
 
-        public int LinkId { get; set; }
+        public long LinkId { get; set; }
 
         public Link Link { get; set; }
 

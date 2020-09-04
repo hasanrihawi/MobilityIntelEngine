@@ -9,7 +9,7 @@ namespace Service.DataAccess.Model
     {
         [Index(IsUnique = true)]
         public string ExternalReferenceId { get; set; }
-        public int? BusinessId { get; set; }
+        public long? BusinessId { get; set; }
         public Business Business { get; set; }
         public string FullName { get; set; }
         public string UserName { get; set; }

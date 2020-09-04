@@ -314,7 +314,7 @@ namespace Service.DataAccess.Extensions
 
         internal static readonly Market[] Markets =
         {
-            new Market() {Id  = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"), Name = "US", OpenAT = new TimeSpan(8,0,0), CloseAt = new TimeSpan(17,0,0)   },
+            new Market() {Id  = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"), Name = "US", OpenAt = new TimeSpan(8,0,0), CloseAt = new TimeSpan(17,0,0)   },
         };
 
         internal static readonly Edition[] Editions =

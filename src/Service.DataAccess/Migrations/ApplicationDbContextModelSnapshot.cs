@@ -19,12 +19,12 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeName", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -52,8 +52,8 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            CreatedById = 1,
+                            Id = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Capacity",
@@ -62,8 +62,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 2,
-                            CreatedById = 1,
+                            Id = 2L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "ChargingType",
@@ -72,8 +72,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 3,
-                            CreatedById = 1,
+                            Id = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Color",
@@ -82,8 +82,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            CreatedById = 1,
+                            Id = 4L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Headphones Connection",
@@ -92,8 +92,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 5,
-                            CreatedById = 1,
+                            Id = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "CPU",
@@ -102,8 +102,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 6,
-                            CreatedById = 1,
+                            Id = 6L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Game Edition",
@@ -112,8 +112,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            CreatedById = 1,
+                            Id = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Gen",
@@ -122,8 +122,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 8,
-                            CreatedById = 1,
+                            Id = 8L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "GPS",
@@ -132,8 +132,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 9,
-                            CreatedById = 1,
+                            Id = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Grade",
@@ -142,8 +142,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 10,
-                            CreatedById = 1,
+                            Id = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Graphic",
@@ -152,8 +152,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 11,
-                            CreatedById = 1,
+                            Id = 11L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "HeadphonesType",
@@ -162,8 +162,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 12,
-                            CreatedById = 1,
+                            Id = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Memory",
@@ -172,8 +172,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 13,
-                            CreatedById = 1,
+                            Id = 13L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "MobileNetwork",
@@ -182,8 +182,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 14,
-                            CreatedById = 1,
+                            Id = 14L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Network",
@@ -192,8 +192,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 15,
-                            CreatedById = 1,
+                            Id = 15L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "OS",
@@ -202,8 +202,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 16,
-                            CreatedById = 1,
+                            Id = 16L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "RAM",
@@ -212,8 +212,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 17,
-                            CreatedById = 1,
+                            Id = 17L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Resolution",
@@ -222,8 +222,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 18,
-                            CreatedById = 1,
+                            Id = 18L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "ROM",
@@ -232,8 +232,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 19,
-                            CreatedById = 1,
+                            Id = 19L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Laptop Screen",
@@ -242,8 +242,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 20,
-                            CreatedById = 1,
+                            Id = 20L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Watch Size",
@@ -252,8 +252,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 21,
-                            CreatedById = 1,
+                            Id = 21L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Smart",
@@ -262,8 +262,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 22,
-                            CreatedById = 1,
+                            Id = 22L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Spec",
@@ -272,8 +272,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 23,
-                            CreatedById = 1,
+                            Id = 23L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "TouchScreen",
@@ -282,8 +282,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 24,
-                            CreatedById = 1,
+                            Id = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "HDD",
@@ -292,8 +292,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 25,
-                            CreatedById = 1,
+                            Id = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "TV Size",
@@ -304,15 +304,15 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("AttributeNameId")
-                        .HasColumnType("int");
+                    b.Property<long>("AttributeNameId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -345,9 +345,9 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 5,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 5L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("246d40e7-735c-497c-9eea-e0e9e735987b"),
@@ -357,9 +357,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 7L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("c872001c-1c22-4b73-8af4-df3bf78b6a7b"),
@@ -369,9 +369,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 1,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 1L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("01ee0d37-bf7e-4f1b-b7ba-9e45a01ab6dd"),
@@ -381,9 +381,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 3,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 3L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("9e8716d8-ae12-4931-a586-bad2ac49e5da"),
@@ -393,9 +393,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 6,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 6L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("888ed4f5-ce02-4c5e-a651-3a3689d22336"),
@@ -405,9 +405,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 2,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 2L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("878dd510-e4dd-40af-ac15-cedd4d965ff4"),
@@ -417,9 +417,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            AttributeNameId = 1,
-                            CreatedById = 1,
+                            Id = 4L,
+                            AttributeNameId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("b01a3b22-70b8-4bc7-881c-cb7c8afe8363"),
@@ -429,9 +429,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 8,
-                            AttributeNameId = 2,
-                            CreatedById = 1,
+                            Id = 8L,
+                            AttributeNameId = 2L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("a67b07f2-3e26-4cdd-97d9-7a78e8033728"),
@@ -441,9 +441,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 9,
-                            AttributeNameId = 2,
-                            CreatedById = 1,
+                            Id = 9L,
+                            AttributeNameId = 2L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("4bb4ab86-b506-45bc-be7c-3ee0d7a8fa0a"),
@@ -453,9 +453,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 10,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 10L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f9c29f18-f5ba-473f-9b22-7debae001592"),
@@ -465,9 +465,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 11,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 11L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("3b41b238-3afd-442b-a128-057007ad0735"),
@@ -477,9 +477,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 12,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 12L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("bccb0952-79a2-4bc6-8243-bc84471d0ab6"),
@@ -489,9 +489,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 13,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 13L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("4d8985d1-d4df-4d4c-b6c7-d0e2a7ea43b8"),
@@ -501,9 +501,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 14,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 14L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2917ca08-91af-4dee-8fbf-e65a60152a10"),
@@ -513,9 +513,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 15,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 15L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("127a1f68-bf72-47b2-922f-327f717cebdd"),
@@ -525,9 +525,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 16,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 16L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("0cfe800d-03f1-4cf7-af47-5d8302135015"),
@@ -537,9 +537,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 17,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 17L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("55e23737-653d-4873-94b4-15b324c8b600"),
@@ -549,9 +549,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 18,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 18L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("feb2d609-20de-4ba7-a890-2bcffc3a495e"),
@@ -561,9 +561,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 19,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 19L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("b41f5167-cb97-49c0-9737-2cfbd858292a"),
@@ -573,9 +573,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 20,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 20L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("df1afad1-5cd8-4102-aeed-0b0089c366c7"),
@@ -585,9 +585,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 22,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 22L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("e9293c48-23b6-46ee-85f0-e96ac21d2dca"),
@@ -597,9 +597,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 23,
-                            AttributeNameId = 3,
-                            CreatedById = 1,
+                            Id = 23L,
+                            AttributeNameId = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f25a4ebc-1cf9-4d73-b681-34ca85dc47d4"),
@@ -609,9 +609,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 24,
-                            AttributeNameId = 4,
-                            CreatedById = 1,
+                            Id = 24L,
+                            AttributeNameId = 4L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("c0b3920a-22a2-41ef-9f8c-63ea6a92b996"),
@@ -621,9 +621,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 25,
-                            AttributeNameId = 4,
-                            CreatedById = 1,
+                            Id = 25L,
+                            AttributeNameId = 4L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("06343d34-3282-4fe1-9ba8-615f5decfc56"),
@@ -633,9 +633,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 27,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 27L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("02341cf5-ff68-4db4-8029-f11638717e30"),
@@ -645,9 +645,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 28,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 28L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("112ee7a1-f882-40de-ade0-3c34c65d5a5e"),
@@ -657,9 +657,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 29,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 29L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("a354d9b0-5a70-7671-f9b6-48d54090a5d9"),
@@ -669,9 +669,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 26,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 26L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f60b78fa-4cfd-4c30-8d65-c7ffd8ccc78a"),
@@ -681,9 +681,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 30,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 30L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("84a4fd4d-6c2b-1e19-5703-29e5bcd320b6"),
@@ -693,9 +693,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 31,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 31L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("c1e82da2-d812-fdf0-7837-b586149c23d2"),
@@ -705,9 +705,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 32,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 32L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("a8e7b8d7-c584-80d0-278f-672dae2fce63"),
@@ -717,9 +717,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 33,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 33L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("49df6b48-4f2e-9e7a-64ba-20e0921d8e3d"),
@@ -729,9 +729,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 34,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 34L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d79ab349-84e1-7e9d-8d53-3745657986cd"),
@@ -741,9 +741,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 35,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 35L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("5a4d561a-1e65-d926-c25f-fc1e860a4f64"),
@@ -753,9 +753,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 36,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 36L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("357edc67-1cde-be37-48a9-3c0926ed1d2a"),
@@ -765,9 +765,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 37,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 37L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2159df84-8531-709a-3b4a-950eca207bd0"),
@@ -777,9 +777,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 38,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 38L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("b4183cb7-2b7f-8197-32a0-e605a5ed35b3"),
@@ -789,9 +789,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 39,
-                            AttributeNameId = 5,
-                            CreatedById = 1,
+                            Id = 39L,
+                            AttributeNameId = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("90c21035-1d20-ce6b-b92c-707c5257249d"),
@@ -801,9 +801,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 40,
-                            AttributeNameId = 6,
-                            CreatedById = 1,
+                            Id = 40L,
+                            AttributeNameId = 6L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("3c9b9812-1876-7af8-7829-2373763d9871"),
@@ -813,9 +813,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 42,
-                            AttributeNameId = 6,
-                            CreatedById = 1,
+                            Id = 42L,
+                            AttributeNameId = 6L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("3821e18f-9f26-3c7f-78bf-b36502ef3e48"),
@@ -825,9 +825,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 41,
-                            AttributeNameId = 6,
-                            CreatedById = 1,
+                            Id = 41L,
+                            AttributeNameId = 6L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("9d51c984-983d-a724-174f-7d76e4deae3b"),
@@ -837,9 +837,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 43,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 43L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("fd30b229-4c85-24f0-3070-2085469c7b20"),
@@ -849,9 +849,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 44,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 44L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("8343814d-539e-6f98-d73c-e476a952a7b9"),
@@ -861,9 +861,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 45,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 45L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("1040ed9a-6579-8187-428c-42dbf4bfe53c"),
@@ -873,9 +873,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 46,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 46L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("ec57b816-c930-ac85-84c9-56dcb7d4a863"),
@@ -885,9 +885,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 47,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 47L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("fc2abc1f-181f-4732-9464-409a838c6b3a"),
@@ -897,9 +897,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 48,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 48L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("519ff6e7-879d-4840-844b-9d128067cf22"),
@@ -909,9 +909,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 49,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 49L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("fd4b9258-6377-48f9-beb9-c687efb7760c"),
@@ -921,9 +921,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 50,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 50L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("cde17510-6c59-5bf6-e97c-9fedbeaf01fc"),
@@ -933,9 +933,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 51,
-                            AttributeNameId = 7,
-                            CreatedById = 1,
+                            Id = 51L,
+                            AttributeNameId = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("1e7819d1-9294-4362-a0fa-713d7d49864a"),
@@ -945,9 +945,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 52,
-                            AttributeNameId = 8,
-                            CreatedById = 1,
+                            Id = 52L,
+                            AttributeNameId = 8L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2a5360d5-ed45-d687-f4ae-248de132fbcd"),
@@ -957,9 +957,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 53,
-                            AttributeNameId = 9,
-                            CreatedById = 1,
+                            Id = 53L,
+                            AttributeNameId = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d53a1c95-7bd5-abed-2e4b-e0b980a03456"),
@@ -969,9 +969,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 54,
-                            AttributeNameId = 9,
-                            CreatedById = 1,
+                            Id = 54L,
+                            AttributeNameId = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2e01c83c-a30f-7424-3e83-ac7717cb9ac8"),
@@ -981,9 +981,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 55,
-                            AttributeNameId = 9,
-                            CreatedById = 1,
+                            Id = 55L,
+                            AttributeNameId = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("47b91ac8-63ab-64c7-30de-4b4c2f2af03b"),
@@ -993,9 +993,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 56,
-                            AttributeNameId = 9,
-                            CreatedById = 1,
+                            Id = 56L,
+                            AttributeNameId = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("52968ab0-16b0-29e5-fa7d-d28f80e6895c"),
@@ -1005,9 +1005,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 57,
-                            AttributeNameId = 9,
-                            CreatedById = 1,
+                            Id = 57L,
+                            AttributeNameId = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("7db9ce23-5c49-7dfa-14e7-eab2e4a1bf2f"),
@@ -1017,9 +1017,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 58,
-                            AttributeNameId = 9,
-                            CreatedById = 1,
+                            Id = 58L,
+                            AttributeNameId = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("b0b9458f-a9be-4e69-3f6a-7cbd0b1ad094"),
@@ -1029,9 +1029,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 59,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 59L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("69dc951c-bf75-1e45-e5ea-39cae3428f23"),
@@ -1041,9 +1041,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 60,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 60L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d65a9147-6978-eca6-301b-14de761edc4d"),
@@ -1053,9 +1053,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 61,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 61L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("fdcb8b87-a37f-e748-43b7-9483ce81538f"),
@@ -1065,9 +1065,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 62,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 62L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("7ef6f89d-6934-4c89-f148-f165a7a2131d"),
@@ -1077,9 +1077,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 63,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 63L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("28def270-2a6a-350a-2ae8-4f70e3d69bfa"),
@@ -1089,9 +1089,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 64,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 64L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("cf52c406-9b16-a1b4-e80d-57f4b46d3547"),
@@ -1101,9 +1101,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 65,
-                            AttributeNameId = 10,
-                            CreatedById = 1,
+                            Id = 65L,
+                            AttributeNameId = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("9086e1ed-87b4-75c2-71e8-cec123793b4a"),
@@ -1113,9 +1113,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 66,
-                            AttributeNameId = 11,
-                            CreatedById = 1,
+                            Id = 66L,
+                            AttributeNameId = 11L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("1fe6d7d3-9ace-3eae-da45-d6e1dce106cd"),
@@ -1125,9 +1125,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 67,
-                            AttributeNameId = 11,
-                            CreatedById = 1,
+                            Id = 67L,
+                            AttributeNameId = 11L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("54d008a3-d090-234f-e470-413c8e9a1d64"),
@@ -1137,9 +1137,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 71,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 71L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2de3fa04-ede8-f3f0-8e1b-79f47f3454c9"),
@@ -1149,9 +1149,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 73,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 73L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f5a5dfbc-5acd-12a3-a847-dc7835349634"),
@@ -1161,9 +1161,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 75,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 75L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2e24ea44-c5c8-4b8b-949e-e63487694290"),
@@ -1173,9 +1173,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 76,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 76L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("260c08fb-01d9-4bb0-acb6-e843015a1480"),
@@ -1185,9 +1185,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 78,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 78L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("062238bb-ff35-4c86-a7ab-c3ee0b438187"),
@@ -1197,9 +1197,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 68,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 68L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d8b5abe9-18fa-3c08-a0dc-c97be6d18b7c"),
@@ -1209,9 +1209,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 70,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 70L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("53a19093-1628-3b0f-437b-e8cb524275bd"),
@@ -1221,9 +1221,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 72,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 72L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("41d5ab39-8e4d-3206-24b0-bc03b51a76e6"),
@@ -1233,9 +1233,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 74,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 74L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("dcb370c5-e717-4e9a-7061-320905d59edc"),
@@ -1245,9 +1245,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 77,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 77L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("27a40dbc-398e-473c-9cbe-9dd761d23d5a"),
@@ -1257,9 +1257,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 69,
-                            AttributeNameId = 12,
-                            CreatedById = 1,
+                            Id = 69L,
+                            AttributeNameId = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("657a2f59-13c7-ce29-44ce-7fb230c010a5"),
@@ -1269,9 +1269,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 79,
-                            AttributeNameId = 13,
-                            CreatedById = 1,
+                            Id = 79L,
+                            AttributeNameId = 13L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("9de6d29f-e4f4-49ad-997f-bbf486109d3b"),
@@ -1281,9 +1281,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 80,
-                            AttributeNameId = 13,
-                            CreatedById = 1,
+                            Id = 80L,
+                            AttributeNameId = 13L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("10f3cae9-65ff-47a7-b6bf-75dc4cd5bc0e"),
@@ -1293,9 +1293,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 81,
-                            AttributeNameId = 14,
-                            CreatedById = 1,
+                            Id = 81L,
+                            AttributeNameId = 14L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2d1cc911-6b8b-4627-9026-5fdeaf723769"),
@@ -1305,9 +1305,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 82,
-                            AttributeNameId = 14,
-                            CreatedById = 1,
+                            Id = 82L,
+                            AttributeNameId = 14L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("cafcb9c7-a309-41a0-b194-5a1126b7ff79"),
@@ -1317,9 +1317,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 83,
-                            AttributeNameId = 15,
-                            CreatedById = 1,
+                            Id = 83L,
+                            AttributeNameId = 15L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("14eb7bc7-acdf-40e2-a47f-65acad6baaac"),
@@ -1329,9 +1329,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 88,
-                            AttributeNameId = 17,
-                            CreatedById = 1,
+                            Id = 88L,
+                            AttributeNameId = 17L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("3f4bb912-1de5-49fa-ab60-037c8e22f761"),
@@ -1341,9 +1341,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 87,
-                            AttributeNameId = 17,
-                            CreatedById = 1,
+                            Id = 87L,
+                            AttributeNameId = 17L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("00a91bea-54fe-4fe1-b75e-e7fa9de303f9"),
@@ -1353,9 +1353,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 85,
-                            AttributeNameId = 17,
-                            CreatedById = 1,
+                            Id = 85L,
+                            AttributeNameId = 17L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("ffc94c7e-d6db-45f6-abb0-45ab1716c8fa"),
@@ -1365,9 +1365,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 86,
-                            AttributeNameId = 17,
-                            CreatedById = 1,
+                            Id = 86L,
+                            AttributeNameId = 17L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("58950857-dacc-49bb-abe2-19d3c423fc85"),
@@ -1377,9 +1377,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 84,
-                            AttributeNameId = 17,
-                            CreatedById = 1,
+                            Id = 84L,
+                            AttributeNameId = 17L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("1806d817-d415-4cbe-82cd-7902838cbc00"),
@@ -1389,9 +1389,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 90,
-                            AttributeNameId = 19,
-                            CreatedById = 1,
+                            Id = 90L,
+                            AttributeNameId = 19L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2b3646f7-833c-42ce-80f5-5d11c60c9be5"),
@@ -1401,9 +1401,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 91,
-                            AttributeNameId = 19,
-                            CreatedById = 1,
+                            Id = 91L,
+                            AttributeNameId = 19L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d2dd5d40-cc19-413f-b28b-970be9c05631"),
@@ -1413,9 +1413,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 92,
-                            AttributeNameId = 19,
-                            CreatedById = 1,
+                            Id = 92L,
+                            AttributeNameId = 19L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("a8d6db45-e2ce-4f7b-9a0f-edef0fd51978"),
@@ -1425,9 +1425,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 93,
-                            AttributeNameId = 19,
-                            CreatedById = 1,
+                            Id = 93L,
+                            AttributeNameId = 19L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("0ab3f26d-8539-41f3-ac43-a7927cdc748c"),
@@ -1437,9 +1437,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 94,
-                            AttributeNameId = 20,
-                            CreatedById = 1,
+                            Id = 94L,
+                            AttributeNameId = 20L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("42a2b98d-61c6-473b-adbd-3a3d057fa172"),
@@ -1449,9 +1449,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 95,
-                            AttributeNameId = 20,
-                            CreatedById = 1,
+                            Id = 95L,
+                            AttributeNameId = 20L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("ad92424c-b2a7-4873-954c-506d0931f2b9"),
@@ -1461,9 +1461,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 96,
-                            AttributeNameId = 20,
-                            CreatedById = 1,
+                            Id = 96L,
+                            AttributeNameId = 20L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("e50ace34-d3f6-4896-8b9e-681dc6813c55"),
@@ -1473,9 +1473,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 97,
-                            AttributeNameId = 20,
-                            CreatedById = 1,
+                            Id = 97L,
+                            AttributeNameId = 20L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("b009e2ca-d758-46af-83ea-52d3ae57a65e"),
@@ -1485,9 +1485,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 98,
-                            AttributeNameId = 21,
-                            CreatedById = 1,
+                            Id = 98L,
+                            AttributeNameId = 21L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("89d8aacd-164b-40f0-bf97-0ff01bace3ed"),
@@ -1497,9 +1497,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 99,
-                            AttributeNameId = 22,
-                            CreatedById = 1,
+                            Id = 99L,
+                            AttributeNameId = 22L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("56bc3832-e759-4083-b0a3-39c77a8bb4ef"),
@@ -1509,9 +1509,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 100,
-                            AttributeNameId = 23,
-                            CreatedById = 1,
+                            Id = 100L,
+                            AttributeNameId = 23L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("70f81946-7633-4d4a-bec6-b2e378aabceb"),
@@ -1521,9 +1521,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 101,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 101L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("91774407-46ce-4bc9-80aa-515b7c5b7740"),
@@ -1533,9 +1533,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 105,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 105L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f58368d0-7ee6-4681-9f93-aed8c644f728"),
@@ -1545,9 +1545,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 111,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 111L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("c8128bbf-464b-4683-a6d9-14ab944f1d15"),
@@ -1557,9 +1557,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 103,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 103L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f03f19b4-f6d5-4fc5-9c5f-aebaf76ff5ec"),
@@ -1569,9 +1569,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 107,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 107L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("155798cf-d0a0-4d77-9838-38cd7700b57b"),
@@ -1581,9 +1581,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 110,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 110L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("574e5cfb-3378-4166-9b6c-80996ca2dea0"),
@@ -1593,9 +1593,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 102,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 102L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("1be6565b-e5b3-4a9f-9ded-4daaf3117b5c"),
@@ -1605,9 +1605,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 104,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 104L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("50a66cc7-4b85-4b41-9522-0461505193d4"),
@@ -1617,9 +1617,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 106,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 106L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d60e900a-09cb-4ba5-a43f-9d2fb15d212c"),
@@ -1629,9 +1629,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 108,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 108L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("58c88681-f302-470b-94cc-4cce6a82982f"),
@@ -1641,9 +1641,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 109,
-                            AttributeNameId = 24,
-                            CreatedById = 1,
+                            Id = 109L,
+                            AttributeNameId = 24L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("3c988bc6-be71-4ef2-9a95-157da87a0fa5"),
@@ -1653,9 +1653,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 124,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 124L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("f03f5164-be60-d9f1-bfa0-a0e1857e4527"),
@@ -1665,9 +1665,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 112,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 112L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("a0e34907-acf0-4c0b-b5ca-a19c62bd9dd1"),
@@ -1677,9 +1677,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 113,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 113L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("84319d10-c7e7-4eb3-883c-c3bd79de4ed7"),
@@ -1689,9 +1689,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 114,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 114L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("e84b18c3-f84f-d489-9b25-926a015bf8e3"),
@@ -1701,9 +1701,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 115,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 115L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("dcd24f40-2386-4580-e4e2-f8a56fed2940"),
@@ -1713,9 +1713,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 116,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 116L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("7b016713-6742-f3a2-fb3a-c7c71495628f"),
@@ -1725,9 +1725,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 117,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 117L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("87bce49b-630e-1f7e-d961-36372b658467"),
@@ -1737,9 +1737,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 118,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 118L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("4fd08e4e-d7ad-ec56-c40e-4a6f4c83380c"),
@@ -1749,9 +1749,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 119,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 119L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("4b8b8d5a-fede-daec-8683-ed6271a8dc15"),
@@ -1761,9 +1761,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 120,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 120L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2faef36b-98df-6c13-58e4-104b1ba8073d"),
@@ -1773,9 +1773,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 121,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 121L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("89408e8c-471e-59d4-ca41-6c1d9be73909"),
@@ -1785,9 +1785,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 122,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 122L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("2c25703e-2085-bf2a-b324-798fe85cac72"),
@@ -1797,9 +1797,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 123,
-                            AttributeNameId = 25,
-                            CreatedById = 1,
+                            Id = 123L,
+                            AttributeNameId = 25L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("96ab5202-5ed5-3f1e-da6c-5f21b1627590"),
@@ -1811,12 +1811,12 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Brand", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -1849,8 +1849,8 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            CreatedById = 1,
+                            Id = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Apple",
@@ -1859,8 +1859,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 2,
-                            CreatedById = 1,
+                            Id = 2L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Samsung",
@@ -1869,8 +1869,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 3,
-                            CreatedById = 1,
+                            Id = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Huawei",
@@ -1879,8 +1879,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            CreatedById = 1,
+                            Id = 4L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Nokia",
@@ -1889,8 +1889,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 5,
-                            CreatedById = 1,
+                            Id = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Sony",
@@ -1899,8 +1899,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 6,
-                            CreatedById = 1,
+                            Id = 6L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "LG",
@@ -1909,8 +1909,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            CreatedById = 1,
+                            Id = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Google",
@@ -1919,8 +1919,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 8,
-                            CreatedById = 1,
+                            Id = 8L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "HTC",
@@ -1929,8 +1929,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 9,
-                            CreatedById = 1,
+                            Id = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Motorola",
@@ -1939,8 +1939,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 10,
-                            CreatedById = 1,
+                            Id = 10L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Xiaomi",
@@ -1949,8 +1949,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 11,
-                            CreatedById = 1,
+                            Id = 11L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Lenovo",
@@ -1959,8 +1959,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 12,
-                            CreatedById = 1,
+                            Id = 12L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Oppo",
@@ -1971,12 +1971,12 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.BrandHourly", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("BrandId")
-                        .HasColumnType("int");
+                    b.Property<long>("BrandId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -2007,9 +2007,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Business", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Address")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
@@ -2069,7 +2069,7 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             BusinessField = 0,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
@@ -2084,12 +2084,12 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Category", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -2120,8 +2120,8 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            CreatedById = 1,
+                            Id = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Phone",
@@ -2130,8 +2130,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 2,
-                            CreatedById = 1,
+                            Id = 2L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Tablet",
@@ -2140,8 +2140,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 3,
-                            CreatedById = 1,
+                            Id = 3L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Smart Watch",
@@ -2150,8 +2150,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            CreatedById = 1,
+                            Id = 4L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Gaming Console",
@@ -2160,8 +2160,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 5,
-                            CreatedById = 1,
+                            Id = 5L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Laptop",
@@ -2170,8 +2170,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 6,
-                            CreatedById = 1,
+                            Id = 6L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Television",
@@ -2180,8 +2180,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            CreatedById = 1,
+                            Id = 7L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "TV Box",
@@ -2190,8 +2190,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 8,
-                            CreatedById = 1,
+                            Id = 8L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Headphone",
@@ -2200,8 +2200,8 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 9,
-                            CreatedById = 1,
+                            Id = 9L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "Speaker",
@@ -2212,15 +2212,15 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.CategoryAttribute", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("AttributeNameId")
-                        .HasColumnType("int");
+                    b.Property<long>("AttributeNameId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("int");
+                    b.Property<long>("CategoryId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -2250,9 +2250,9 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            AttributeNameId = 1,
-                            CategoryId = 1,
+                            Id = 1L,
+                            AttributeNameId = 1L,
+                            CategoryId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2261,9 +2261,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 2,
-                            AttributeNameId = 13,
-                            CategoryId = 1,
+                            Id = 2L,
+                            AttributeNameId = 13L,
+                            CategoryId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2272,9 +2272,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 3,
-                            AttributeNameId = 3,
-                            CategoryId = 1,
+                            Id = 3L,
+                            AttributeNameId = 3L,
+                            CategoryId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2283,9 +2283,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            AttributeNameId = 9,
-                            CategoryId = 1,
+                            Id = 4L,
+                            AttributeNameId = 9L,
+                            CategoryId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2294,9 +2294,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 5,
-                            AttributeNameId = 22,
-                            CategoryId = 1,
+                            Id = 5L,
+                            AttributeNameId = 22L,
+                            CategoryId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2305,9 +2305,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 6,
-                            AttributeNameId = 1,
-                            CategoryId = 2,
+                            Id = 6L,
+                            AttributeNameId = 1L,
+                            CategoryId = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2316,9 +2316,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            AttributeNameId = 14,
-                            CategoryId = 2,
+                            Id = 7L,
+                            AttributeNameId = 14L,
+                            CategoryId = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2327,9 +2327,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 8,
-                            AttributeNameId = 3,
-                            CategoryId = 2,
+                            Id = 8L,
+                            AttributeNameId = 3L,
+                            CategoryId = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2338,9 +2338,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 9,
-                            AttributeNameId = 9,
-                            CategoryId = 2,
+                            Id = 9L,
+                            AttributeNameId = 9L,
+                            CategoryId = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2349,9 +2349,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 10,
-                            AttributeNameId = 22,
-                            CategoryId = 2,
+                            Id = 10L,
+                            AttributeNameId = 22L,
+                            CategoryId = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2360,9 +2360,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 11,
-                            AttributeNameId = 1,
-                            CategoryId = 3,
+                            Id = 11L,
+                            AttributeNameId = 1L,
+                            CategoryId = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2371,9 +2371,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 12,
-                            AttributeNameId = 14,
-                            CategoryId = 3,
+                            Id = 12L,
+                            AttributeNameId = 14L,
+                            CategoryId = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2382,9 +2382,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 13,
-                            AttributeNameId = 3,
-                            CategoryId = 3,
+                            Id = 13L,
+                            AttributeNameId = 3L,
+                            CategoryId = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2393,9 +2393,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 14,
-                            AttributeNameId = 9,
-                            CategoryId = 3,
+                            Id = 14L,
+                            AttributeNameId = 9L,
+                            CategoryId = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2404,9 +2404,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 15,
-                            AttributeNameId = 20,
-                            CategoryId = 3,
+                            Id = 15L,
+                            AttributeNameId = 20L,
+                            CategoryId = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2415,9 +2415,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 16,
-                            AttributeNameId = 8,
-                            CategoryId = 3,
+                            Id = 16L,
+                            AttributeNameId = 8L,
+                            CategoryId = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2426,9 +2426,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 17,
-                            AttributeNameId = 1,
-                            CategoryId = 4,
+                            Id = 17L,
+                            AttributeNameId = 1L,
+                            CategoryId = 4L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2437,9 +2437,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 18,
-                            AttributeNameId = 3,
-                            CategoryId = 4,
+                            Id = 18L,
+                            AttributeNameId = 3L,
+                            CategoryId = 4L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2448,9 +2448,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 19,
-                            AttributeNameId = 6,
-                            CategoryId = 4,
+                            Id = 19L,
+                            AttributeNameId = 6L,
+                            CategoryId = 4L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2459,9 +2459,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 20,
-                            AttributeNameId = 9,
-                            CategoryId = 4,
+                            Id = 20L,
+                            AttributeNameId = 9L,
+                            CategoryId = 4L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2470,9 +2470,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 21,
-                            AttributeNameId = 5,
-                            CategoryId = 5,
+                            Id = 21L,
+                            AttributeNameId = 5L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2481,9 +2481,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 22,
-                            AttributeNameId = 7,
-                            CategoryId = 5,
+                            Id = 22L,
+                            AttributeNameId = 7L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2492,9 +2492,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 23,
-                            AttributeNameId = 24,
-                            CategoryId = 5,
+                            Id = 23L,
+                            AttributeNameId = 24L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2503,9 +2503,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 24,
-                            AttributeNameId = 3,
-                            CategoryId = 5,
+                            Id = 24L,
+                            AttributeNameId = 3L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2514,9 +2514,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 25,
-                            AttributeNameId = 9,
-                            CategoryId = 5,
+                            Id = 25L,
+                            AttributeNameId = 9L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2525,9 +2525,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 26,
-                            AttributeNameId = 19,
-                            CategoryId = 5,
+                            Id = 26L,
+                            AttributeNameId = 19L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2536,9 +2536,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 27,
-                            AttributeNameId = 12,
-                            CategoryId = 5,
+                            Id = 27L,
+                            AttributeNameId = 12L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2547,9 +2547,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 28,
-                            AttributeNameId = 10,
-                            CategoryId = 5,
+                            Id = 28L,
+                            AttributeNameId = 10L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2558,9 +2558,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 29,
-                            AttributeNameId = 23,
-                            CategoryId = 5,
+                            Id = 29L,
+                            AttributeNameId = 23L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2569,9 +2569,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 30,
-                            AttributeNameId = 15,
-                            CategoryId = 5,
+                            Id = 30L,
+                            AttributeNameId = 15L,
+                            CategoryId = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2580,9 +2580,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 31,
-                            AttributeNameId = 21,
-                            CategoryId = 6,
+                            Id = 31L,
+                            AttributeNameId = 21L,
+                            CategoryId = 6L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2591,9 +2591,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 33,
-                            AttributeNameId = 17,
-                            CategoryId = 6,
+                            Id = 33L,
+                            AttributeNameId = 17L,
+                            CategoryId = 6L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2602,9 +2602,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 34,
-                            AttributeNameId = 9,
-                            CategoryId = 6,
+                            Id = 34L,
+                            AttributeNameId = 9L,
+                            CategoryId = 6L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2613,9 +2613,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 35,
-                            AttributeNameId = 25,
-                            CategoryId = 6,
+                            Id = 35L,
+                            AttributeNameId = 25L,
+                            CategoryId = 6L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2624,9 +2624,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 36,
-                            AttributeNameId = 4,
-                            CategoryId = 8,
+                            Id = 36L,
+                            AttributeNameId = 4L,
+                            CategoryId = 8L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2635,9 +2635,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 37,
-                            AttributeNameId = 2,
-                            CategoryId = 8,
+                            Id = 37L,
+                            AttributeNameId = 2L,
+                            CategoryId = 8L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2646,9 +2646,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 38,
-                            AttributeNameId = 11,
-                            CategoryId = 8,
+                            Id = 38L,
+                            AttributeNameId = 11L,
+                            CategoryId = 8L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2657,9 +2657,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 39,
-                            AttributeNameId = 9,
-                            CategoryId = 8,
+                            Id = 39L,
+                            AttributeNameId = 9L,
+                            CategoryId = 8L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2668,9 +2668,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 40,
-                            AttributeNameId = 16,
-                            CategoryId = 7,
+                            Id = 40L,
+                            AttributeNameId = 16L,
+                            CategoryId = 7L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2679,9 +2679,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 41,
-                            AttributeNameId = 18,
-                            CategoryId = 7,
+                            Id = 41L,
+                            AttributeNameId = 18L,
+                            CategoryId = 7L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2690,9 +2690,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 42,
-                            AttributeNameId = 17,
-                            CategoryId = 7,
+                            Id = 42L,
+                            AttributeNameId = 17L,
+                            CategoryId = 7L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = true,
@@ -2701,9 +2701,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 43,
-                            AttributeNameId = 9,
-                            CategoryId = 7,
+                            Id = 43L,
+                            AttributeNameId = 9L,
+                            CategoryId = 7L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2712,9 +2712,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 44,
-                            AttributeNameId = 3,
-                            CategoryId = 9,
+                            Id = 44L,
+                            AttributeNameId = 3L,
+                            CategoryId = 9L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2723,9 +2723,9 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 45,
-                            AttributeNameId = 9,
-                            CategoryId = 9,
+                            Id = 45L,
+                            AttributeNameId = 9L,
+                            CategoryId = 9L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsEditionAttribute = false,
@@ -2736,15 +2736,15 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Edition", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("Close")
                         .HasColumnType("double");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -2770,8 +2770,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<double>("Open")
                         .HasColumnType("double");
 
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
+                    b.Property<long>("ProductId")
+                        .HasColumnType("bigint");
 
                     b.Property<double>("Ratio")
                         .HasColumnType("double");
@@ -2795,9 +2795,9 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             Close = 0.0,
-                            CreatedById = 1,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             CurrentAverage = 0.0,
                             Highest = 0.0,
@@ -2806,7 +2806,7 @@ namespace Service.DataAccess.Migrations
                             Lowest = 0.0,
                             Name = "128 GB",
                             Open = 0.0,
-                            ProductId = 1,
+                            ProductId = 1L,
                             Ratio = 0.0,
                             ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -2815,21 +2815,21 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionAttribute", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("AttributeNameId")
-                        .HasColumnType("int");
+                    b.Property<long>("AttributeNameId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("AttributeValueId")
-                        .HasColumnType("int");
+                    b.Property<long>("AttributeValueId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("EditionId")
-                        .HasColumnType("int");
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -2855,11 +2855,11 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            AttributeNameId = 1,
-                            AttributeValueId = 1,
+                            Id = 1L,
+                            AttributeNameId = 1L,
+                            AttributeValueId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EditionId = 1,
+                            EditionId = 1L,
                             IsDeleted = false,
                             ReferenceId = new Guid("8516feb7-7a33-45af-92c0-fd693ec2b3fa"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -2868,9 +2868,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionDaily", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("AveragePrice")
                         .HasColumnType("double");
@@ -2881,8 +2881,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("EditionId")
-                        .HasColumnType("int");
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
 
                     b.Property<double>("Highest")
                         .HasColumnType("double");
@@ -2919,9 +2919,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionHourly", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("AveragePrice")
                         .HasColumnType("double");
@@ -2929,8 +2929,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("EditionId")
-                        .HasColumnType("int");
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -2955,9 +2955,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionMonthly", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("AveragePrice")
                         .HasColumnType("double");
@@ -2965,8 +2965,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("EditionId")
-                        .HasColumnType("int");
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -2991,12 +2991,12 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Link", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3010,14 +3010,14 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("NextTime")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("ProviderId")
-                        .HasColumnType("int");
+                    b.Property<long>("ProviderId")
+                        .HasColumnType("bigint");
 
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SpecificationId")
-                        .HasColumnType("int");
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("Timestamp")
                         .IsConcurrencyToken()
@@ -3045,30 +3045,30 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            CreatedById = 1,
+                            Id = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsActive = false,
                             IsDeleted = false,
                             NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProviderId = 1,
+                            ProviderId = 1L,
                             ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"),
-                            SpecificationId = 1,
+                            SpecificationId = 1L,
                             Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
-                            Id = 2,
-                            CreatedById = 1,
+                            Id = 2L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsActive = true,
                             IsDeleted = false,
                             NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProviderId = 2,
+                            ProviderId = 2L,
                             ReferenceId = new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"),
-                            SpecificationId = 1,
+                            SpecificationId = 1L,
                             Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             URL = "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3077,9 +3077,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.LinkActivity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3090,14 +3090,14 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int>("LinkId")
-                        .HasColumnType("int");
+                    b.Property<long>("LinkId")
+                        .HasColumnType("bigint");
 
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("ResponseStatus")
-                        .HasColumnType("int");
+                    b.Property<long>("ResponseStatus")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -3116,9 +3116,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Market", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<TimeSpan>("CloseAt")
                         .HasColumnType("time(6)");
@@ -3133,7 +3133,7 @@ namespace Service.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
-                    b.Property<TimeSpan>("OpenAT")
+                    b.Property<TimeSpan>("OpenAt")
                         .HasColumnType("time(6)");
 
                     b.Property<Guid>("ReferenceId")
@@ -3153,12 +3153,12 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             CloseAt = new TimeSpan(0, 17, 0, 0, 0),
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "US",
-                            OpenAT = new TimeSpan(0, 8, 0, 0, 0),
+                            OpenAt = new TimeSpan(0, 8, 0, 0, 0),
                             ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
@@ -3166,18 +3166,18 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("BrandId")
-                        .HasColumnType("int");
+                    b.Property<long>("BrandId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("int");
+                    b.Property<long>("CategoryId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("CreatedById")
-                        .HasColumnType("int");
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3215,10 +3215,10 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            BrandId = 1,
-                            CategoryId = 1,
-                            CreatedById = 1,
+                            Id = 1L,
+                            BrandId = 1L,
+                            CategoryId = 1L,
+                            CreatedById = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsActive = true,
                             IsDeleted = false,
@@ -3230,9 +3230,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Provider", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3276,7 +3276,7 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "ourprice_shippingmessage",
                             IsDeleted = false,
@@ -3290,7 +3290,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "isum-shipCostDiv",
                             IsDeleted = false,
@@ -3304,7 +3304,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</div>",
                             IsDeleted = false,
@@ -3318,7 +3318,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 4L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
@@ -3332,7 +3332,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
@@ -3346,7 +3346,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 6L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
@@ -3360,7 +3360,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 7L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
@@ -3374,7 +3374,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 8L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
@@ -3388,7 +3388,7 @@ namespace Service.DataAccess.Migrations
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 9L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
@@ -3404,9 +3404,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.RawPrice", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3414,8 +3414,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int>("LinkId")
-                        .HasColumnType("int");
+                    b.Property<long>("LinkId")
+                        .HasColumnType("bigint");
 
                     b.Property<double>("Price")
                         .HasColumnType("double");
@@ -3423,8 +3423,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SpecificationId")
-                        .HasColumnType("int");
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("UpdatedDate")
                         .HasColumnType("datetime(6)");
@@ -3442,9 +3442,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("Close")
                         .HasColumnType("double");
@@ -3455,8 +3455,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<double>("CurrentAverage")
                         .HasColumnType("double");
 
-                    b.Property<int>("EditionId")
-                        .HasColumnType("int");
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
 
                     b.Property<double>("Highest")
                         .HasColumnType("double");
@@ -3496,11 +3496,11 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             Close = 0.0,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             CurrentAverage = 0.0,
-                            EditionId = 1,
+                            EditionId = 1L,
                             Highest = 0.0,
                             IsActive = true,
                             IsDeleted = false,
@@ -3515,15 +3515,15 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationAttribute", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("AttributeNameId")
-                        .HasColumnType("int");
+                    b.Property<long>("AttributeNameId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("AttributeValueId")
-                        .HasColumnType("int");
+                    b.Property<long>("AttributeValueId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3534,8 +3534,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SpecificationId")
-                        .HasColumnType("int");
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("UpdatedDate")
                         .HasColumnType("datetime(6)");
@@ -3555,22 +3555,22 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            AttributeNameId = 9,
-                            AttributeValueId = 53,
+                            Id = 1L,
+                            AttributeNameId = 9L,
+                            AttributeValueId = 53L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             ReferenceId = new Guid("d317093e-4475-488d-93c9-3f11376ae4c6"),
-                            SpecificationId = 1,
+                            SpecificationId = 1L,
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationDaily", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("AveragePrice")
                         .HasColumnType("double");
@@ -3599,8 +3599,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SpecificationId")
-                        .HasColumnType("int");
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("TimeFrame")
                         .HasColumnType("datetime(6)");
@@ -3619,9 +3619,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationHourly", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("AveragePrice")
                         .HasColumnType("double");
@@ -3635,8 +3635,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SpecificationId")
-                        .HasColumnType("int");
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("TimeFrame")
                         .HasColumnType("datetime(6)");
@@ -3655,9 +3655,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationMonthly", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<double>("AveragePrice")
                         .HasColumnType("double");
@@ -3671,8 +3671,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
-                    b.Property<int>("SpecificationId")
-                        .HasColumnType("int");
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("TimeFrame")
                         .HasColumnType("datetime(6)");
@@ -3691,12 +3691,12 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.User", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    b.Property<int?>("BusinessId")
-                        .HasColumnType("int");
+                    b.Property<long?>("BusinessId")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3748,8 +3748,8 @@ namespace Service.DataAccess.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            BusinessId = 1,
+                            Id = 1L,
+                            BusinessId = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EmailVerified = false,
                             ExternalReferenceId = "SeedUser",
@@ -3764,9 +3764,9 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
@@ -3780,8 +3780,8 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("UpdatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
@@ -3795,11 +3795,11 @@ namespace Service.DataAccess.Migrations
 
             modelBuilder.Entity("Service.DataAccess.Model.WatchListEditions", b =>
                 {
-                    b.Property<int>("WatchListId")
-                        .HasColumnType("int");
+                    b.Property<long>("WatchListId")
+                        .HasColumnType("bigint");
 
-                    b.Property<int>("EditionId")
-                        .HasColumnType("int");
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("WatchListId", "EditionId");
 

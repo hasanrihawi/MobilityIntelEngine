@@ -6,11 +6,11 @@ namespace Service.DataAccess.Model
 {
     public class CategoryAttribute : BaseEntity
     {
-        public int CategoryId { get; set; }
+        public long CategoryId { get; set; }
 
         public Category Category { get; set; }
 
-        public int AttributeNameId { get; set; }
+        public long AttributeNameId { get; set; }
 
         public AttributeName AttributeName { get; set; }
 
