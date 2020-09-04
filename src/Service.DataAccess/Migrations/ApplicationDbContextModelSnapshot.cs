@@ -1969,7 +1969,7 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.BrandDaily", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.BrandHourly", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -2002,7 +2002,7 @@ namespace Service.DataAccess.Migrations
 
                     b.HasIndex("BrandId");
 
-                    b.ToTable("BrandDaily");
+                    b.ToTable("BrandHourly");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Business", b =>
@@ -3019,10 +3019,10 @@ namespace Service.DataAccess.Migrations
                     b.Property<int>("SpecificationId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("Timestamp")
+                    b.Property<DateTime>("Timestamp")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("timestamp(6)");
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("URL")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
@@ -3054,6 +3054,7 @@ namespace Service.DataAccess.Migrations
                             ProviderId = 1,
                             ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"),
                             SpecificationId = 1,
+                            Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
@@ -3068,6 +3069,7 @@ namespace Service.DataAccess.Migrations
                             ProviderId = 2,
                             ReferenceId = new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"),
                             SpecificationId = 1,
+                            Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             URL = "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
@@ -3839,7 +3841,7 @@ namespace Service.DataAccess.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Service.DataAccess.Model.BrandDaily", b =>
+            modelBuilder.Entity("Service.DataAccess.Model.BrandHourly", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Brand", "Brand")
                         .WithMany()

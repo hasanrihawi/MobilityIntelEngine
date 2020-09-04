@@ -24,6 +24,6 @@ namespace Service.DataAccess.Model
         public DateTime NextTime { get; set; }
 
         [Timestamp]
-        public byte[] Timestamp { get; set; }
+        public DateTime Timestamp { get; set; }
     }
 }

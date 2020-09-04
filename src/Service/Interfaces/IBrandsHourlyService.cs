@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IBrandsDailyService : IBaseService
+    public interface IBrandsHourlyService : IBaseService
     {
         public Task<List<BrandsDailyForReturn>> GetByIds(DateTime dayDateTime);
 
-        Task AddRang(List<BrandDaily> objs);
+        Task AddRang(List<BrandHourly> objs);
         DateTime? GetLastDate();
     }
 }

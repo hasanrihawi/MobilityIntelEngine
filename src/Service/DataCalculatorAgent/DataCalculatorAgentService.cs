@@ -29,7 +29,7 @@ namespace com.Service.DataCalculatorAgent
 
         public readonly CalcBrandHourly calcBrandHourly;
 
-        public IBrandsDailyService BrandsDailyService { get; }
+        public IBrandsHourlyService BrandsDailyService { get; }
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
@@ -44,7 +44,7 @@ namespace com.Service.DataCalculatorAgent
             IEditionDailyService editionDailyService,
             IEditionMonthlyService editionMonthlyService,
 
-            IBrandsDailyService brandsDailyService,
+            IBrandsHourlyService brandsDailyService,
 
             IEditionsService editionsService,
             IRawPriceSummaryService rawPriceSummaryService)

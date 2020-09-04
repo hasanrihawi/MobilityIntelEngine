@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.DataAccess.Model
 {
-    public class BrandDaily : BaseEntity
+    public class BrandHourly : BaseEntity
     {
         public int BrandId { get; set; }
 

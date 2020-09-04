@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
-    public class BrandsDailyService : BaseService<BrandDaily>, IBrandsDailyService
+    public class BrandsHourlyService : BaseService<BrandHourly>, IBrandsHourlyService
     {
-        public BrandsDailyService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        public BrandsHourlyService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
             : base(currentRequestData, unitOfWork, mapper)
         {
             
@@ -23,14 +23,14 @@ namespace com.Service
         public async Task<List<BrandsDailyForReturn>> GetByIds(DateTime dayDateTime)
         {
             var finalResults = new List<BrandsDailyForReturn>();
-            var spec = new SearchCriteriaSpec<BrandDaily>();
+            var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.AddInclude(x => x.Brand);
             spec.ApplyOrderBy(x => x.TimeFrame);
             spec.AddCriteria(x => x.TimeFrame >= new DateTime(dayDateTime.Year, dayDateTime.Month, dayDateTime.Day));
             var nextdayDateTime = dayDateTime.AddDays(1);
             spec.AddCriteria(x => x.TimeFrame < new DateTime(nextdayDateTime.Year, nextdayDateTime.Month, nextdayDateTime.Day));
 
-            var queryResult = await unitOfWork.Repository<BrandDaily>().SearchAsync(spec);
+            var queryResult = await unitOfWork.Repository<BrandHourly>().SearchAsync(spec);
             var groupedResults =
                 queryResult.Result
                     .GroupBy(c => new
@@ -57,20 +57,20 @@ namespace com.Service
             throw new NotImplementedException();
         }
 
-        public async Task AddRang(List<BrandDaily> objs)
+        public async Task AddRang(List<BrandHourly> objs)
         {
-            await unitOfWork.Repository<BrandDaily>().BulkInsert(objs);
+            await unitOfWork.Repository<BrandHourly>().BulkInsert(objs);
             await unitOfWork.CompleteAsync();
         }
 
         public DateTime? GetLastDate()
         {
-            var spec = new SearchCriteriaSpec<SpecificationDaily>();
+            var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.ApplyOrderByDescending(c => c.TimeFrame);
             spec.ApplyPaging(0, 1);
 
 
-            var result = unitOfWork.Repository<SpecificationDaily>().SearchAsync(spec).Result;
+            var result = unitOfWork.Repository<BrandHourly>().SearchAsync(spec).Result;
 
             if (result.Result.Any())
                 return result.Result.First().TimeFrame;

@@ -28,7 +28,7 @@ namespace com.Service
             services.AddScoped<IWatchListService, WatchListService>();
             services.AddScoped<IEditionsService, EditionsService>();
             services.AddScoped<IMarketService, MarketService>();
-            services.AddScoped<IBrandsDailyService, BrandsDailyService>();
+            services.AddScoped<IBrandsHourlyService, BrandsHourlyService>();
             services.AddScoped<IRawPriceSummaryService, RawPriceSummaryService>();
             services.AddScoped<ISpecificationHourlyService, SpecificationHourlyService>();
             services.AddScoped<ISpecificationDailyService, SpecificationDailyService>();

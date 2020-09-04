@@ -16,11 +16,11 @@ namespace com.Service.DataCalculatorAgent
     public class CalcBrandHourly
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
-        private readonly IBrandsDailyService brandsDailyService;
+        private readonly IBrandsHourlyService brandsDailyService;
         private List<RawPriceBrandHourly> rows = new List<RawPriceBrandHourly>();
 
         public CalcBrandHourly(IRawPriceSummaryService rawPriceSummaryService,
-                               IBrandsDailyService brandsDailyService)
+                               IBrandsHourlyService brandsDailyService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.brandsDailyService = brandsDailyService;
@@ -53,11 +53,11 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                List<BrandDaily> finalSpecResult = new List<BrandDaily>();
+                List<BrandHourly> finalSpecResult = new List<BrandHourly>();
 
                 foreach (var item in rows)
                 {
-                    finalSpecResult.Add(new BrandDaily()
+                    finalSpecResult.Add(new BrandHourly()
                     {
                         BrandId = item.BrandId,
                         TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
@@ -91,7 +91,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var date = DateTime.UtcNow.AddDays(-3);
+                var date = DateTime.UtcNow.AddDays(-5);
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
