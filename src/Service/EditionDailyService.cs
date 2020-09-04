@@ -2,12 +2,14 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -26,8 +28,12 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<EditionDaily>();
             spec.AddInclude(x => x.Edition);
             spec.ApplyOrderBy(x => x.TimeFrame);
+
+            Expression<Func<EditionDaily, bool>> editionsCondition = c => false;
             foreach (var id in editionReferenceIds)
-                spec.OrCriteria(x => x.Edition.ReferenceId == id);
+                editionsCondition = editionsCondition.Or(c => c.Edition.ReferenceId == id);
+            spec.AddCriteria(editionsCondition);
+
             var utcNow = DateTime.UtcNow;
             switch (timeFrameCriteria)
             {
