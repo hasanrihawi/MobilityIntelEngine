@@ -118,22 +118,52 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="RawPriceSummaryBrandHourly" xml:space="preserve">
-    <value>Set @Date = {0};
+    <value>Set @num = 0;
+Set @From = {0};
+Set @To = {1};
 
-Set @MarketStartAt = (SELECT Hour(OpenAt) FROM testdb.markets limit 1);
-Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
+Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
+Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
 
-SELECT  p.id BrandId, Year(r.CreatedDate) Year, Month(r.CreatedDate) Month, Day(r.CreatedDate) Day, avg(Price) AVG,Hour(r.CreatedDate), Count(*) Count
+SELECT   m.Id BrandId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour,
+ifnull((
+		Select AVG(Price)
+		From rawprices as  r 
+		Inner JOIN specifications AS spc on r.SpecificationId = spc.id
+		Inner Join editions e on e.Id = spc.EditionId
+		Inner Join products p on p.Id = e.ProductId
+		Where DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  DATE_FORMAT(m.date,"%Y-%m-%d %H") And m.Id = p.brandId
+    
+    LIMIT 1
+),0) as AVG
 
-From rawprices as  r 
-inner JOIN specifications AS spc on r.SpecificationId = spc.id
-Inner Join editions e on e.Id = spc.EditionId
-Inner Join products p on p.Id = e.ProductId
+FROM 
+(
+	with digit as (
+		select 0 as d union all 
+		select 1 union all select 2 union all select 3 union all
+		select 4 union all select 5 union all select 6 union all
+		select 7 union all select 8 union all select 9 
+		),
+		calendar as (
+			select DATE_ADD(@From, INTERVAL  @num:=@num + 1 HOUR) date
+			from digit a
+				cross join
+				digit b
+				cross join
+				digit c
+				cross join
+				digit d
+				WHERE DATE_ADD(@From, INTERVAL  @num + 1 HOUR) &lt; DATE_ADD(@To, INTERVAL 1 second)
+			order by 1
+		)
+		SELECT b.Id, Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date), calendar.date
+		From calendar 
+		cross join Brands b
+		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date),calendar.date, b.Id
+) as  m
 
-WHERE DATE_FORMAT(r.CreatedDate,"%Y-%m-%d") &gt;  DATE_FORMAT(@Date,"%Y-%m-%d") 
-		AND Hour(r.CreatedDate) &gt;= @MarketStartAt And Hour(r.CreatedDate) &lt;= @MarketCloseAt 
-        
-Group By Year(r.CreatedDate), Month(r.CreatedDate), Day(r.CreatedDate), Hour(r.CreatedDate),  p.id;</value>
+Where Hour(m.date) &gt;= @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt</value>
   </data>
   <data name="RawPriceSummaryDaily" xml:space="preserve">
     <value>Set @num =0;
@@ -187,8 +217,8 @@ GROUP BY Year(m.date), Month(m.date), Day(m.date), m.id, m.EditionId;</value>
 Set @From = {0};
 Set @To = {1};
 
-Set @MarketStartAt = (SELECT Hour(OpenAt) FROM testdb.markets limit 1);
-Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
+Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
+Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
 
 
 SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,

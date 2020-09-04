@@ -40,5 +40,11 @@ namespace Service.DataAccess.Repository
             return await _context.Set<RawPriceSpecMonthly>().FromSqlRaw(Resources.RawPriceSummaryMontly, from, to).ToListAsync();
         }
 
+
+        public async Task<List<RawPriceBrandHourly>> RawPriceBrandByMonthly(DateTime from, DateTime to)
+        {
+            return await _context.Set<RawPriceBrandHourly>().FromSqlRaw(Resources.RawPriceSummaryBrandHourly, from, to).ToListAsync();
+        }
+
     }
 }

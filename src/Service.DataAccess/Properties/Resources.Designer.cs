@@ -61,19 +61,21 @@ namespace Service.DataAccess.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Set @Date = {0};
+        ///   Looks up a localized string similar to Set @num = 0;
+        ///Set @From = {0};
+        ///Set @To = {1};
         ///
-        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM testdb.markets limit 1);
-        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
+        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
+        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
         ///
-        ///SELECT  p.id BrandId, Year(r.CreatedDate) Year, Month(r.CreatedDate) Month, Day(r.CreatedDate) Day, avg(Price) AVG,Hour(r.CreatedDate), Count(*) Count
-        ///
-        ///From rawprices as  r 
-        ///inner JOIN specifications AS spc on r.SpecificationId = spc.id
-        ///Inner Join editions e on e.Id = spc.EditionId
-        ///Inner Join products p on p.Id = e.ProductId
-        ///
-        ///WHERE DA [rest of string was truncated]&quot;;.
+        ///SELECT   m.Id BrandId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour,
+        ///ifnull((
+        ///		Select AVG(Price)
+        ///		From rawprices as  r 
+        ///		Inner JOIN specifications AS spc on r.SpecificationId = spc.id
+        ///		Inner Join editions e on e.Id = spc.EditionId
+        ///		Inner Join products p on p.Id = e.ProductId
+        ///		Where [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryBrandHourly {
             get {
@@ -108,14 +110,14 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM testdb.markets limit 1);
-        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM testdb.markets limit 1);
+        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
+        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
         ///
         ///
         ///SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,
         ///ifnull((
         ///    SELECT Price From rawprices rp 
-        ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId And [rest of string was truncated]&quot;;.
+        ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;) =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) And m.Id = rp.SpecificationId And  Hour(Created [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryHourly {
             get {
