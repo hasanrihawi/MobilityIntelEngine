@@ -1,10 +1,5 @@
-﻿using com.Shared.Core.Consts.Attributes;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Service.DataAccess.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Service.DataAccess.Extensions
 {
@@ -23,14 +18,6 @@ namespace Service.DataAccess.Extensions
             modelBuilder.Entity<Provider>().HasData(SeedData.Providers);
             modelBuilder.Entity<Product>().HasData(SeedData.Products);
             modelBuilder.Entity<Market>().HasData(SeedData.Markets);
-
-            modelBuilder.Entity<Edition>().HasData(SeedData.Editions);
-
-            modelBuilder.Entity<EditionAttribute>().HasData(SeedData.EditionAttributes);
-            modelBuilder.Entity<Specification>().HasData(SeedData.Specifications);
-            modelBuilder.Entity<SpecificationAttribute>().HasData(SeedData.SpecificationAttributes);
-
-            modelBuilder.Entity<Link>().HasData(SeedData.Links);
         }
 
 
