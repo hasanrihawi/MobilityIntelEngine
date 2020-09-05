@@ -1,0 +1,2378 @@
+[
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 1,
+		"attributeValue" : "128GB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 2,
+		"attributeValue" : "1TB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 3,
+		"attributeValue" : "256GB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 4,
+		"attributeValue" : "2TB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 5,
+		"attributeValue" : "32GB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 6,
+		"attributeValue" : "512GB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 7,
+		"attributeValue" : "64GB"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 10,
+		"attributeValue" : "Black"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 11,
+		"attributeValue" : "Blue"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 12,
+		"attributeValue" : "Coral"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 13,
+		"attributeValue" : "Gold"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 14,
+		"attributeValue" : "Green"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 15,
+		"attributeValue" : "Jet Black"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 16,
+		"attributeValue" : "Matt Black"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 17,
+		"attributeValue" : "Perl"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 18,
+		"attributeValue" : "Red"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 19,
+		"attributeValue" : "Rose Gold"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 20,
+		"attributeValue" : "Silver"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 22,
+		"attributeValue" : "White"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 23,
+		"attributeValue" : "Yellow"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 6,
+		"attributeName" : "Game Edition",
+		"attributeValueId" : 40,
+		"attributeValue" : "LIMITED"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 6,
+		"attributeName" : "Game Edition",
+		"attributeValueId" : 41,
+		"attributeValue" : "PRO"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 6,
+		"attributeName" : "Game Edition",
+		"attributeValueId" : 42,
+		"attributeValue" : "SLIM"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 4,
+		"categoryName" : "Gaming Console",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 4,
+		"attributeName" : "Headphones Connection",
+		"attributeValueId" : 24,
+		"attributeValue" : "Wired"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 4,
+		"attributeName" : "Headphones Connection",
+		"attributeValueId" : 25,
+		"attributeValue" : "Wireless"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 2,
+		"attributeName" : "ChargingType",
+		"attributeValueId" : 8,
+		"attributeValue" : "Wired"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 2,
+		"attributeName" : "ChargingType",
+		"attributeValueId" : 9,
+		"attributeValue" : "Wireless Charging"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 11,
+		"attributeName" : "HeadphonesType",
+		"attributeValueId" : 66,
+		"attributeValue" : "In-Ear"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 11,
+		"attributeName" : "HeadphonesType",
+		"attributeValueId" : 67,
+		"attributeValue" : "On-Ear"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 8,
+		"categoryName" : "Headphone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 26,
+		"attributeValue" : "AMD A10"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 27,
+		"attributeValue" : "AMD A6"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 28,
+		"attributeValue" : "AMD A8"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 29,
+		"attributeValue" : "AMD A9"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 30,
+		"attributeValue" : "AMD Ryzen 3"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 31,
+		"attributeValue" : "AMD Ryzen 5"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 32,
+		"attributeValue" : "AMD Ryzen 7"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 33,
+		"attributeValue" : "AMD Ryzen 9"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 34,
+		"attributeValue" : "Intel Celeron"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 35,
+		"attributeValue" : "Intel Core2 Duo"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 36,
+		"attributeValue" : "Intel Core I3"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 37,
+		"attributeValue" : "Intel Core I5"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 38,
+		"attributeValue" : "Intel Core I7"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 5,
+		"attributeName" : "CPU",
+		"attributeValueId" : 39,
+		"attributeValue" : "Intel Core I9"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 43,
+		"attributeValue" : "1st"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 44,
+		"attributeValue" : "2nd"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 45,
+		"attributeValue" : "3rd"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 46,
+		"attributeValue" : "4th"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 47,
+		"attributeValue" : "5th"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 48,
+		"attributeValue" : "6th"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 49,
+		"attributeValue" : "7th"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 50,
+		"attributeValue" : "9th"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 7,
+		"attributeName" : "Gen",
+		"attributeValueId" : 51,
+		"attributeValue" : "10th"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 101,
+		"attributeValue" : "128GB SSD"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 102,
+		"attributeValue" : "1TB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 103,
+		"attributeValue" : "1TB SSD"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 104,
+		"attributeValue" : "1.5TB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 105,
+		"attributeValue" : "256GB SSD"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 106,
+		"attributeValue" : "2TB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 107,
+		"attributeValue" : "320GB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 108,
+		"attributeValue" : "3TB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 109,
+		"attributeValue" : "4TB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 110,
+		"attributeValue" : "500GB SATA"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 24,
+		"attributeName" : "HDD",
+		"attributeValueId" : 111,
+		"attributeValue" : "512 SSD"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 10,
+		"attributeValue" : "Black"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 11,
+		"attributeValue" : "Blue"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 12,
+		"attributeValue" : "Coral"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 13,
+		"attributeValue" : "Gold"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 14,
+		"attributeValue" : "Green"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 15,
+		"attributeValue" : "Jet Black"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 16,
+		"attributeValue" : "Matt Black"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 17,
+		"attributeValue" : "Perl"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 18,
+		"attributeValue" : "Red"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 19,
+		"attributeValue" : "Rose Gold"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 20,
+		"attributeValue" : "Silver"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 22,
+		"attributeValue" : "White"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 23,
+		"attributeValue" : "Yellow"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 19,
+		"attributeName" : "Laptop Screen",
+		"attributeValueId" : 90,
+		"attributeValue" : "11.6-In"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 19,
+		"attributeName" : "Laptop Screen",
+		"attributeValueId" : 91,
+		"attributeValue" : "13.4-In"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 19,
+		"attributeName" : "Laptop Screen",
+		"attributeValueId" : 92,
+		"attributeValue" : "15.6-In"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 19,
+		"attributeName" : "Laptop Screen",
+		"attributeValueId" : 93,
+		"attributeValue" : "17.3-In"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 68,
+		"attributeValue" : "12 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 69,
+		"attributeValue" : "128 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 70,
+		"attributeValue" : "16 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 71,
+		"attributeValue" : "2 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 72,
+		"attributeValue" : "24 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 73,
+		"attributeValue" : "3 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 74,
+		"attributeValue" : "32 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 75,
+		"attributeValue" : "4 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 76,
+		"attributeValue" : "6 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 77,
+		"attributeValue" : "64 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 12,
+		"attributeName" : "Memory",
+		"attributeValueId" : 78,
+		"attributeValue" : "8 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 59,
+		"attributeValue" : "16 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 60,
+		"attributeValue" : "1 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 61,
+		"attributeValue" : "2 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 62,
+		"attributeValue" : "3 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 63,
+		"attributeValue" : "4 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 64,
+		"attributeValue" : "7 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 10,
+		"attributeName" : "Graphic",
+		"attributeValueId" : 65,
+		"attributeValue" : "8 GB"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 23,
+		"attributeName" : "TouchScreen",
+		"attributeValueId" : 100,
+		"attributeValue" : "TouchScreen"
+	},
+	{
+		"categoryId" : 5,
+		"categoryName" : "Laptop",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 15,
+		"attributeName" : "OS",
+		"attributeValueId" : 83,
+		"attributeValue" : "Windows 10"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 1,
+		"attributeValue" : "128GB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 2,
+		"attributeValue" : "1TB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 3,
+		"attributeValue" : "256GB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 4,
+		"attributeValue" : "2TB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 5,
+		"attributeValue" : "32GB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 6,
+		"attributeValue" : "512GB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 7,
+		"attributeValue" : "64GB"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 13,
+		"attributeName" : "MobileNetwork",
+		"attributeValueId" : 79,
+		"attributeValue" : "CDMA"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 13,
+		"attributeName" : "MobileNetwork",
+		"attributeValueId" : 80,
+		"attributeValue" : "GSM"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 10,
+		"attributeValue" : "Black"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 11,
+		"attributeValue" : "Blue"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 12,
+		"attributeValue" : "Coral"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 13,
+		"attributeValue" : "Gold"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 14,
+		"attributeValue" : "Green"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 15,
+		"attributeValue" : "Jet Black"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 16,
+		"attributeValue" : "Matt Black"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 17,
+		"attributeValue" : "Perl"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 18,
+		"attributeValue" : "Red"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 19,
+		"attributeValue" : "Rose Gold"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 20,
+		"attributeValue" : "Silver"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 22,
+		"attributeValue" : "White"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 23,
+		"attributeValue" : "Yellow"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 1,
+		"categoryName" : "Phone",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 22,
+		"attributeName" : "Spec",
+		"attributeValueId" : 99,
+		"attributeValue" : "Smart"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 1,
+		"attributeValue" : "128GB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 2,
+		"attributeValue" : "1TB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 3,
+		"attributeValue" : "256GB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 4,
+		"attributeValue" : "2TB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 5,
+		"attributeValue" : "32GB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 6,
+		"attributeValue" : "512GB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 7,
+		"attributeValue" : "64GB"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 14,
+		"attributeName" : "Network",
+		"attributeValueId" : 81,
+		"attributeValue" : "Wi-Fi"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 14,
+		"attributeName" : "Network",
+		"attributeValueId" : 82,
+		"attributeValue" : "Wi-Fi + Cellular"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 10,
+		"attributeValue" : "Black"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 11,
+		"attributeValue" : "Blue"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 12,
+		"attributeValue" : "Coral"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 13,
+		"attributeValue" : "Gold"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 14,
+		"attributeValue" : "Green"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 15,
+		"attributeValue" : "Jet Black"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 16,
+		"attributeValue" : "Matt Black"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 17,
+		"attributeValue" : "Perl"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 18,
+		"attributeValue" : "Red"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 19,
+		"attributeValue" : "Rose Gold"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 20,
+		"attributeValue" : "Silver"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 22,
+		"attributeValue" : "White"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 23,
+		"attributeValue" : "Yellow"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 20,
+		"attributeName" : "Watch Size",
+		"attributeValueId" : 94,
+		"attributeValue" : "38mm"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 20,
+		"attributeName" : "Watch Size",
+		"attributeValueId" : 95,
+		"attributeValue" : "40mm"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 20,
+		"attributeName" : "Watch Size",
+		"attributeValueId" : 96,
+		"attributeValue" : "42mm"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 20,
+		"attributeName" : "Watch Size",
+		"attributeValueId" : 97,
+		"attributeValue" : "44mm"
+	},
+	{
+		"categoryId" : 3,
+		"categoryName" : "Smart Watch",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 8,
+		"attributeName" : "GPS",
+		"attributeValueId" : 52,
+		"attributeValue" : "GPS"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 10,
+		"attributeValue" : "Black"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 11,
+		"attributeValue" : "Blue"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 12,
+		"attributeValue" : "Coral"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 13,
+		"attributeValue" : "Gold"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 14,
+		"attributeValue" : "Green"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 15,
+		"attributeValue" : "Jet Black"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 16,
+		"attributeValue" : "Matt Black"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 17,
+		"attributeValue" : "Perl"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 18,
+		"attributeValue" : "Red"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 19,
+		"attributeValue" : "Rose Gold"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 20,
+		"attributeValue" : "Silver"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 22,
+		"attributeValue" : "White"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 23,
+		"attributeValue" : "Yellow"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 9,
+		"categoryName" : "Speaker",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 1,
+		"attributeValue" : "128GB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 2,
+		"attributeValue" : "1TB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 3,
+		"attributeValue" : "256GB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 4,
+		"attributeValue" : "2TB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 5,
+		"attributeValue" : "32GB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 6,
+		"attributeValue" : "512GB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 1,
+		"attributeName" : "Capacity",
+		"attributeValueId" : 7,
+		"attributeValue" : "64GB"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 14,
+		"attributeName" : "Network",
+		"attributeValueId" : 81,
+		"attributeValue" : "Wi-Fi"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 14,
+		"attributeName" : "Network",
+		"attributeValueId" : 82,
+		"attributeValue" : "Wi-Fi + Cellular"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 10,
+		"attributeValue" : "Black"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 11,
+		"attributeValue" : "Blue"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 12,
+		"attributeValue" : "Coral"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 13,
+		"attributeValue" : "Gold"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 14,
+		"attributeValue" : "Green"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 15,
+		"attributeValue" : "Jet Black"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 16,
+		"attributeValue" : "Matt Black"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 17,
+		"attributeValue" : "Perl"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 18,
+		"attributeValue" : "Red"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 19,
+		"attributeValue" : "Rose Gold"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 20,
+		"attributeValue" : "Silver"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 22,
+		"attributeValue" : "White"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 3,
+		"attributeName" : "Color",
+		"attributeValueId" : 23,
+		"attributeValue" : "Yellow"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 2,
+		"categoryName" : "Tablet",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 22,
+		"attributeName" : "Spec",
+		"attributeValueId" : 99,
+		"attributeValue" : "Smart"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 21,
+		"attributeName" : "Smart",
+		"attributeValueId" : 98,
+		"attributeValue" : "Smart"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 84,
+		"attributeValue" : "16K"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 85,
+		"attributeValue" : "4K"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 86,
+		"attributeValue" : "8K"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 87,
+		"attributeValue" : "FULL HD"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 88,
+		"attributeValue" : "HD"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 112,
+		"attributeValue" : "24-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 113,
+		"attributeValue" : "32-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 114,
+		"attributeValue" : "40-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 115,
+		"attributeValue" : "42-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 116,
+		"attributeValue" : "49-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 117,
+		"attributeValue" : "50-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 118,
+		"attributeValue" : "60-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 119,
+		"attributeValue" : "65-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 120,
+		"attributeValue" : "70-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 121,
+		"attributeValue" : "75-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 122,
+		"attributeValue" : "82-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 123,
+		"attributeValue" : "85-Inch"
+	},
+	{
+		"categoryId" : 6,
+		"categoryName" : "Television",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 25,
+		"attributeName" : "TV Size",
+		"attributeValueId" : 124,
+		"attributeValue" : "20-Inch"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 84,
+		"attributeValue" : "16K"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 85,
+		"attributeValue" : "4K"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 86,
+		"attributeValue" : "8K"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 87,
+		"attributeValue" : "FULL HD"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 1,
+		"attributeNameId" : 17,
+		"attributeName" : "Resolution",
+		"attributeValueId" : 88,
+		"attributeValue" : "HD"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 53,
+		"attributeValue" : "A"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 54,
+		"attributeValue" : "B"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 55,
+		"attributeValue" : "C"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 56,
+		"attributeValue" : "D"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 57,
+		"attributeValue" : "F"
+	},
+	{
+		"categoryId" : 7,
+		"categoryName" : "TV Box",
+		"IsEditionAttribute" : 0,
+		"attributeNameId" : 9,
+		"attributeName" : "Grade",
+		"attributeValueId" : 58,
+		"attributeValue" : "New"
+	}
+]

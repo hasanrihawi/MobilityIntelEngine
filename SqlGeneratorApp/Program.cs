@@ -1,4 +1,8 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Text;
 
 namespace SqlGeneratorApp
@@ -7,13 +11,76 @@ namespace SqlGeneratorApp
     {
         static void Main(string[] args)
         {
+            StringBuilder productsBuilder = new StringBuilder();
 
+            List<dynamic> allBrands;
+            List<CategoriesWithAttributesAndValues> categoriesWithAttributesAndValues;
+            using (StreamReader r = new StreamReader("AllBrands.json"))
+            {
+                string json = r.ReadToEnd();
+                allBrands = JsonConvert.DeserializeObject<List<dynamic>>(json);
+            }
+            using (StreamReader r = new StreamReader("CategoriesWithAttributesAndValues.json"))
+            {
+                string json = r.ReadToEnd();
+                categoriesWithAttributesAndValues = JsonConvert.DeserializeObject<List<CategoriesWithAttributesAndValues>>(json);
+            }
+            int productId = 1;
+            int editionId = 1;
+            int specificationId = 1;
+            int editionAttributeId = 1;
+            foreach (var brand in allBrands)
+            {
+                foreach (var categoryGroup in categoriesWithAttributesAndValues.GroupBy(x => x.categoryName))
+                {
+                    string productName = RandomProductName();
+
+                    productsBuilder.AppendLine($"INSERT INTO `mobilityintedbcluster`.`Products` (`Id`, `ReferenceId`, " +
+                    $"`IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `BrandId`, `Name`, " +
+                    $"`IsActive`, `CreatedById`) VALUES ('{productId}', uuid(), '0', '2020-07-27 15:53:02.901853', " +
+                    $"'2020-07-27 15:53:02.901853', '{categoryGroup.First().categoryId}', '{brand.Id}', '{productName}', '1', '1');  ");
+
+                    var cgEditions = categoryGroup.Where(x => x.IsEditionAttribute == "1");
+                    var cgSpecs = categoryGroup.Where(x => x.IsEditionAttribute == "0");
+                    foreach (var edition in cgEditions)
+                    {
+                        var randomd = new Random();
+                        int editionPrice = 200 * randomd.Next(2, 10);
+                        double editionAveragePrice = editionPrice + randomd.Next(-50, 50);
+                        double editionOpen = editionPrice + randomd.Next(-50, 50);
+                        double editionClose = editionPrice + randomd.Next(-50, 50);
+                        double editionHighest = editionPrice + randomd.Next(50, 100);
+                        double editionLowest = editionPrice + randomd.Next(-100, -50);
+                        double editionRatio = Math.Round((((editionClose - editionOpen) / editionOpen) * 100), 2);
+                        string editionName = productName + ": " + edition.attributeValue;
+                        productsBuilder.AppendLine($" INSERT INTO `mobilityintedbcluster`.`Editions` " +
+                            $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `ProductId`, `Name`, `Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `CreatedById`, `IsActive`)" +
+                            $" VALUES " +
+                        $"('{editionId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{productId}', '{editionName}', '{editionOpen}', '{editionClose}', '{editionHighest}', '{editionLowest}', '{editionAveragePrice}', '{editionRatio}', '1', '1');  ");
+                        productsBuilder.AppendLine($"INSERT INTO `mobilityintedbcluster`.`EditionAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AttributeNameId`, `AttributeValueId`) VALUES     "
+                            + $" ('{editionAttributeId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{edition.attributeNameId}', '{edition.attributeValueId}');   ");
+
+                        foreach (var spec in cgSpecs)
+                        {
+                            string specificationName = editionName + " " + spec.attributeValue;
+                            productsBuilder.AppendLine($" INSERT INTO `mobilityintedbcluster`.`Specifications` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `Name` ,`Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `IsActive`) VALUES  "
+                                + $"   ('{specificationId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{specificationName}', '0', '0', '0', '0', '555', '6', '1');");
+                            specificationId++;
+                        }
+                        editionId++;
+                        editionAttributeId++;
+                    }
+
+                    productId++;
+                }
+            }
+            string productsQuery = productsBuilder.ToString();
 
 
             StringBuilder editionhourly = new StringBuilder();
-            for (int editionId = 1; editionId < 5; editionId++)
+            for (int eId = 1; eId < 5; eId++)
             {
-                DateTime startDate = new DateTime(2020, 8, 1, 8, 0, 0).ToUniversalTime();
+                DateTime startDate = new DateTime(2020, 8, 25, 8, 0, 0).ToUniversalTime();
                 var difference = DateTime.UtcNow - startDate;
                 var randomd = new Random();
                 int price = 300 * randomd.Next(2, 5);
@@ -23,7 +90,7 @@ namespace SqlGeneratorApp
                     for (int z = 0; z <= 9; z++)
                     {
                         string query = $"INSERT INTO `mobilityintedbcluster`.`EditionHourly` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `TimeFrame`) " +
-                                            $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {editionId}, {price + randomd.Next(-50, 50)}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
+                                            $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {price + randomd.Next(-50, 50)}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
                         editionhourly.AppendLine(query);
                         currentDay = currentDay.AddHours(1);
                     }
@@ -32,9 +99,9 @@ namespace SqlGeneratorApp
             string editionhourlyQuery = editionhourly.ToString();
 
             StringBuilder editionDaily = new StringBuilder();
-            for (int editionId = 1; editionId < 5; editionId++)
+            for (int eId = 1; eId < 5; eId++)
             {
-                DateTime startDate = new DateTime(2015, 1, 1, 0, 0, 0);
+                DateTime startDate = new DateTime(2019, 1, 1, 0, 0, 0);
                 var difference = DateTime.Now - startDate;
                 var randomd = new Random();
                 int price = 300 * randomd.Next(2, 5);
@@ -50,13 +117,20 @@ namespace SqlGeneratorApp
                     double ratio = Math.Round((((close - open) / open) * 100), 2);
 
                     string query = $"INSERT INTO `mobilityintedbcluster`.`EditionDaily` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `Open`, `Close`, `Highest`, `Lowest`, `Ratio`, `TimeFrame`) " +
-                        $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {editionId}, {averagePrice}, {open}, {close}, {highest}, {lowest}, {ratio}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
+                        $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {averagePrice}, {open}, {close}, {highest}, {lowest}, {ratio}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
                     editionDaily.AppendLine(query);
                 }
             }
             string editionDailyQuery = editionDaily.ToString();
 
+        }
 
+        private static Random random = new Random();
+        public static string RandomProductName()
+        {
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            return "Product " + new string(Enumerable.Repeat(chars, 5)
+              .Select(s => s[random.Next(s.Length)]).ToArray());
         }
     }
 }
