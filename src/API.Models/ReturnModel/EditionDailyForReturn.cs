@@ -25,7 +25,7 @@ namespace com.API.Models
 
         public double Ratio { get; set; }
 
-        public DateTime TimeFrame { get; set; }
+        public long TimeFrame { get; set; }
 
         public double AveragePrice { get; set; }
     }

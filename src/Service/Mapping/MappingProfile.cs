@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using com.API.Models;
 using Service.DataAccess.Model;
+using System;
+using System.Linq;
 
 namespace com.Service.Mapping
 {
@@ -23,9 +25,13 @@ namespace com.Service.Mapping
                 ;
             CreateMap<AttributeValue, string>().ConvertUsing(r => r.Value);
 
-            CreateMap<EditionDaily, EditionDailyItem>();
+            CreateMap<EditionDaily, EditionDailyItem>()
+                .ForMember(q => q.TimeFrame, option => option.MapFrom(q => new DateTimeOffset(q.TimeFrame).ToUniversalTime().ToUnixTimeSeconds()))
+                ;
 
-            CreateMap<EditionHourly, EditionHourlyItem>();
+            CreateMap<EditionHourly, EditionHourlyItem>()
+                .ForMember(q => q.TimeFrame, option => option.MapFrom(q => new DateTimeOffset(q.TimeFrame).ToUniversalTime().ToUnixTimeSeconds()))
+                ;
 
             CreateMap<CategoryForAdd, Category>();
             CreateMap<CategoryForReturn, Category>();
@@ -67,6 +73,7 @@ namespace com.Service.Mapping
 
             CreateMap<WatchList, WatchListForReturn>()
             .ForMember(q => q.Editions, option => option.MapFrom(q => q.Editions));
+
             CreateMap<WatchListEditions, EditionForReturn>()
                 .ForMember(q => q.ReferenceId, option => option.MapFrom(q => q.Edition.ReferenceId))
                 .ForMember(q => q.Name, option => option.MapFrom(q => q.Edition.Name))
@@ -79,18 +86,18 @@ namespace com.Service.Mapping
                 .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Edition.Product.Brand.Name))
                 .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Edition.Product.Category.Name))
                 .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Edition.Attributes))
+                .ForMember(q => q.IsExistInWatchList, option => option.MapFrom(q => true))
                 ;
 
 
             CreateMap<WatchListForReturn, WatchList>();
             CreateMap<SearchResult<WatchList>, SearchResult<WatchListForReturn>>();
 
-            CreateMap<Edition, EditionForReturn>();
-
             CreateMap<Edition, EditionForReturn>()
                 .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Product.Brand.Name))
                 .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Product.Category.Name))
                 .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Attributes))
+                .ForMember(q => q.IsExistInWatchList, option => option.MapFrom(q => q.IsExistInWatchList))
                 ;
             CreateMap<EditionAttribute, EditionAttributeForReturn>()
                 .ForMember(q => q.AttributeName, option => option.MapFrom(q => q.AttributeName.Name))
@@ -99,6 +106,12 @@ namespace com.Service.Mapping
             CreateMap<EditionForAdd, Edition>();
             CreateMap<EditionForReturn, Edition>();
             CreateMap<SearchResult<Edition>, SearchResult<EditionForReturn>>();
+
+            CreateMap<WatchList, WatchChartsForReturn>()
+                .ForMember(q => q.EditionReferenceIds, option => option.MapFrom(q => q.Editions.Select(x => x.Edition.ReferenceId)));
+                ;
+
+            CreateMap<SearchResult<WatchList>, SearchResult<WatchChartsForReturn>>();
 
         }
     }

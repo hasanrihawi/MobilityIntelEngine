@@ -314,33 +314,7 @@ namespace Service.DataAccess.Extensions
 
         internal static readonly Market[] Markets =
         {
-            new Market() {Id  = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"), Name = "US", OpenAt = new TimeSpan(8,0,0), CloseAt = new TimeSpan(17,0,0)   },
-        };
-
-        internal static readonly Edition[] Editions =
-        {
-            new Edition() {Id = 1, ProductId = 1, Name = "128 GB", ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"), CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,},
-        };
-
-        internal static readonly EditionAttribute[] EditionAttributes =
-        {
-            new EditionAttribute() {Id = 1, EditionId = 1, AttributeNameId  = 1 , ReferenceId = new Guid("8516feb7-7a33-45af-92c0-fd693ec2b3fa"), CreatedDate = dateTime, UpdatedDate = dateTime, AttributeValueId = 1,}
-        };
-
-        internal static readonly Specification[] Specifications =
-        {
-            new Specification() {Id = 1, EditionId = 1, Name = "", ReferenceId = new Guid("2a782814-1403-442b-b121-b0fd4bc56bbf"), IsActive = true, CreatedDate = dateTime, UpdatedDate = dateTime}
-        };
-
-        internal static readonly SpecificationAttribute[] SpecificationAttributes =
-        {
-            new SpecificationAttribute() { AttributeNameId  = 9,SpecificationId=1 ,Id = 1, ReferenceId = new Guid("d317093e-4475-488d-93c9-3f11376ae4c6") , CreatedDate = dateTime, UpdatedDate = dateTime, AttributeValueId = 53 }
-        };
-
-        internal static readonly Link[] Links =
-        {
-            new Link() {Id = 1, SpecificationId = 1,ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"), ProviderId = 1, URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = false,  },
-            new Link() {Id = 2, SpecificationId = 1,ReferenceId = new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"), ProviderId = 2, URL = "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8", CreatedById = 1, CreatedDate = dateTime, UpdatedDate = dateTime, IsActive = true,  },
+            new Market() {Id  = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"), Name = "US", OpenAt = new TimeSpan(13,0,0), CloseAt = new TimeSpan(20,0,0)   },
         };
     }
 }

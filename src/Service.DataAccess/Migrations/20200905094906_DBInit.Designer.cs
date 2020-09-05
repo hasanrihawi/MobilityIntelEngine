@@ -9,8 +9,8 @@ using Service.DataAccess.Repository;
 namespace Service.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20200904164344_DBIniti")]
-    partial class DBIniti
+    [Migration("20200905094906_DBInit")]
+    partial class DBInit
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -2793,26 +2793,6 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("Editions");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            Close = 0.0,
-                            CreatedById = 1L,
-                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            CurrentAverage = 0.0,
-                            Highest = 0.0,
-                            IsActive = true,
-                            IsDeleted = false,
-                            Lowest = 0.0,
-                            Name = "128 GB",
-                            Open = 0.0,
-                            ProductId = 1L,
-                            Ratio = 0.0,
-                            ReferenceId = new Guid("4a42599c-af0b-42b1-b2b1-60896d5f0999"),
-                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
-                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionAttribute", b =>
@@ -2853,19 +2833,6 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("EditionId");
 
                     b.ToTable("EditionAttribute");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            AttributeNameId = 1L,
-                            AttributeValueId = 1L,
-                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EditionId = 1L,
-                            IsDeleted = false,
-                            ReferenceId = new Guid("8516feb7-7a33-45af-92c0-fd693ec2b3fa"),
-                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
-                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionDaily", b =>
@@ -3043,38 +3010,6 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("SpecificationId");
 
                     b.ToTable("Links");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            CreatedById = 1L,
-                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            IsActive = false,
-                            IsDeleted = false,
-                            NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProviderId = 1L,
-                            ReferenceId = new Guid("d3448fe9-d8d4-4caf-be4c-76b7645d7d21"),
-                            SpecificationId = 1L,
-                            Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            URL = "https://www.amazon.com/dp/B087XY6XT9/ref=dp_cerb_1",
-                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
-                        },
-                        new
-                        {
-                            Id = 2L,
-                            CreatedById = 1L,
-                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            IsActive = true,
-                            IsDeleted = false,
-                            NextTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            ProviderId = 2L,
-                            ReferenceId = new Guid("12a51b19-b135-4e6a-b469-b01be5a01b05"),
-                            SpecificationId = 1L,
-                            Timestamp = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            URL = "https://www.ebay.com/itm/Apple-iPhone-XS-64GB-Gold-Unlocked-A1920-CDMA-GSM/224110085255?epid=11023704198&hash=item342e008487:g:XQEAAOSwlQhdJEL8",
-                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
-                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.LinkActivity", b =>
@@ -3156,11 +3091,11 @@ namespace Service.DataAccess.Migrations
                         new
                         {
                             Id = 1L,
-                            CloseAt = new TimeSpan(0, 17, 0, 0, 0),
+                            CloseAt = new TimeSpan(0, 20, 0, 0, 0),
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "US",
-                            OpenAt = new TimeSpan(0, 8, 0, 0, 0),
+                            OpenAt = new TimeSpan(0, 13, 0, 0, 0),
                             ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
@@ -3494,25 +3429,6 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("EditionId");
 
                     b.ToTable("Specifications");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            Close = 0.0,
-                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            CurrentAverage = 0.0,
-                            EditionId = 1L,
-                            Highest = 0.0,
-                            IsActive = true,
-                            IsDeleted = false,
-                            Lowest = 0.0,
-                            Name = "",
-                            Open = 0.0,
-                            Ratio = 0.0,
-                            ReferenceId = new Guid("2a782814-1403-442b-b121-b0fd4bc56bbf"),
-                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
-                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationAttribute", b =>
@@ -3553,19 +3469,6 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("SpecificationId");
 
                     b.ToTable("SpecificationAttribute");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1L,
-                            AttributeNameId = 9L,
-                            AttributeValueId = 53L,
-                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            IsDeleted = false,
-                            ReferenceId = new Guid("d317093e-4475-488d-93c9-3f11376ae4c6"),
-                            SpecificationId = 1L,
-                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
-                        });
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationDaily", b =>
@@ -3802,6 +3705,9 @@ namespace Service.DataAccess.Migrations
 
                     b.Property<long>("EditionId")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("IsExistInWatchChart")
+                        .HasColumnType("tinyint(1)");
 
                     b.HasKey("WatchListId", "EditionId");
 

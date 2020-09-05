@@ -8,7 +8,9 @@ using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
+using LinqKit;
 
 namespace com.Service
 {
@@ -26,8 +28,12 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<EditionHourly>();
             spec.AddInclude(x => x.Edition);
             spec.ApplyOrderBy(x => x.TimeFrame);
+
+            Expression<Func<EditionHourly, bool>> editionsCondition = c => false;
             foreach (var id in editionReferenceIds)
-                spec.OrCriteria(x => x.Edition.ReferenceId == id);
+                editionsCondition = editionsCondition.Or(c => c.Edition.ReferenceId == id);
+            spec.AddCriteria(editionsCondition);
+
             var utcNow = DateTime.UtcNow;
             switch (timeFrameCriteria)
             {

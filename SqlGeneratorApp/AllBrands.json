@@ -1,0 +1,110 @@
+[
+	{
+		"Id" : 1,
+		"ReferenceId" : "d4737a77-0127-4303-bab4-8f65141d910a",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Apple",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 2,
+		"ReferenceId" : "783c33a8-93d1-49f6-bd29-d3c59e54d4ee",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Samsung",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 3,
+		"ReferenceId" : "bcfc699a-9e9d-4340-98ad-ffb3743eedd7",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Huawei",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 4,
+		"ReferenceId" : "70994218-bf89-4238-a24c-c1dd67323651",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Nokia",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 5,
+		"ReferenceId" : "4e09b818-f95c-4b3b-9854-5a4c33516acd",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Sony",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 6,
+		"ReferenceId" : "5d4ef3a4-593b-41fa-ba87-ff266ce0f65a",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "LG",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 7,
+		"ReferenceId" : "9fd6b27c-ef11-47ce-86b9-1359ba64b5a3",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Google",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 8,
+		"ReferenceId" : "5a55de2b-e24f-49f6-958a-c3471b136bf8",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "HTC",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 9,
+		"ReferenceId" : "62ea00d5-da26-4a12-9cf5-6133320933d2",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Motorola",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 10,
+		"ReferenceId" : "6204fe18-1155-4a08-80ea-182accf9e23e",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Xiaomi",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 11,
+		"ReferenceId" : "18e52173-68f5-461c-9b69-49e636d3b6e3",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Lenovo",
+		"CreatedById" : 1
+	},
+	{
+		"Id" : 12,
+		"ReferenceId" : "a9a9ad15-8259-43f6-8e29-6c165d75b63c",
+		"IsDeleted" : 0,
+		"CreatedDate" : "2020-07-27 15:53:02.901853",
+		"UpdatedDate" : "2020-07-27 15:53:02.901853",
+		"Name" : "Oppo",
+		"CreatedById" : 1
+	}
+]

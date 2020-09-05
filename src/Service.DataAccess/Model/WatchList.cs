@@ -17,5 +17,8 @@ namespace Service.DataAccess.Model
 
         public long EditionId { get; set; }
         public Edition Edition { get; set; }
+
+        public bool IsExistInWatchChart { get; set; }
+
     }
 }
