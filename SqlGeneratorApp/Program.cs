@@ -11,6 +11,8 @@ namespace SqlGeneratorApp
     {
         static void Main(string[] args)
         {
+            string schemaName = "mobilityintel";
+            //string SchemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
 
             List<dynamic> allBrands;
@@ -35,7 +37,7 @@ namespace SqlGeneratorApp
                 {
                     string productName = RandomProductName();
 
-                    productsBuilder.AppendLine($"INSERT INTO `mobilityintedbcluster`.`Products` (`Id`, `ReferenceId`, " +
+                    productsBuilder.AppendLine($"INSERT INTO `{schemaName}`.`Products` (`Id`, `ReferenceId`, " +
                     $"`IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `BrandId`, `Name`, " +
                     $"`IsActive`, `CreatedById`) VALUES ('{productId}', uuid(), '0', '2020-07-27 15:53:02.901853', " +
                     $"'2020-07-27 15:53:02.901853', '{categoryGroup.First().categoryId}', '{brand.Id}', '{productName}', '1', '1');  ");
@@ -53,17 +55,17 @@ namespace SqlGeneratorApp
                         double editionLowest = editionPrice + randomd.Next(-100, -50);
                         double editionRatio = Math.Round((((editionClose - editionOpen) / editionOpen) * 100), 2);
                         string editionName = productName + ": " + edition.attributeValue;
-                        productsBuilder.AppendLine($" INSERT INTO `mobilityintedbcluster`.`Editions` " +
+                        productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Editions` " +
                             $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `ProductId`, `Name`, `Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `CreatedById`, `IsActive`)" +
                             $" VALUES " +
                         $"('{editionId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{productId}', '{editionName}', '{editionOpen}', '{editionClose}', '{editionHighest}', '{editionLowest}', '{editionAveragePrice}', '{editionRatio}', '1', '1');  ");
-                        productsBuilder.AppendLine($"INSERT INTO `mobilityintedbcluster`.`EditionAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AttributeNameId`, `AttributeValueId`) VALUES     "
+                        productsBuilder.AppendLine($"INSERT INTO `{schemaName}`.`EditionAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AttributeNameId`, `AttributeValueId`) VALUES     "
                             + $" ('{editionAttributeId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{edition.attributeNameId}', '{edition.attributeValueId}');   ");
 
                         foreach (var spec in cgSpecs)
                         {
                             string specificationName = editionName + " " + spec.attributeValue;
-                            productsBuilder.AppendLine($" INSERT INTO `mobilityintedbcluster`.`Specifications` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `Name` ,`Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `IsActive`) VALUES  "
+                            productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Specifications` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `Name` ,`Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `IsActive`) VALUES  "
                                 + $"   ('{specificationId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{specificationName}', '0', '0', '0', '0', '555', '6', '1');");
                             specificationId++;
                         }
@@ -74,10 +76,10 @@ namespace SqlGeneratorApp
                     productId++;
                 }
             }
-            string productsQuery = productsBuilder.ToString();
+            //string productsQuery = productsBuilder.ToString();
 
 
-            StringBuilder editionhourly = new StringBuilder();
+            //StringBuilder editionhourly = new StringBuilder();
             for (int eId = 1; eId < 5; eId++)
             {
                 DateTime startDate = new DateTime(2020, 8, 25, 8, 0, 0).ToUniversalTime();
@@ -89,16 +91,16 @@ namespace SqlGeneratorApp
                     var currentDay = startDate.AddDays(i);
                     for (int z = 0; z <= 9; z++)
                     {
-                        string query = $"INSERT INTO `mobilityintedbcluster`.`EditionHourly` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `TimeFrame`) " +
+                        string query = $"INSERT INTO `{schemaName}`.`EditionHourly` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `TimeFrame`) " +
                                             $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {price + randomd.Next(-50, 50)}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
-                        editionhourly.AppendLine(query);
+                        productsBuilder.AppendLine(query);
                         currentDay = currentDay.AddHours(1);
                     }
                 }
             }
-            string editionhourlyQuery = editionhourly.ToString();
+            //string editionhourlyQuery = editionhourly.ToString();
 
-            StringBuilder editionDaily = new StringBuilder();
+            //StringBuilder editionDaily = new StringBuilder();
             for (int eId = 1; eId < 5; eId++)
             {
                 DateTime startDate = new DateTime(2019, 1, 1, 0, 0, 0);
@@ -116,12 +118,13 @@ namespace SqlGeneratorApp
                     double lowest = price + randomd.Next(-100, -50);
                     double ratio = Math.Round((((close - open) / open) * 100), 2);
 
-                    string query = $"INSERT INTO `mobilityintedbcluster`.`EditionDaily` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `Open`, `Close`, `Highest`, `Lowest`, `Ratio`, `TimeFrame`) " +
+                    string query = $"INSERT INTO `{schemaName}`.`EditionDaily` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `Open`, `Close`, `Highest`, `Lowest`, `Ratio`, `TimeFrame`) " +
                         $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {averagePrice}, {open}, {close}, {highest}, {lowest}, {ratio}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
-                    editionDaily.AppendLine(query);
+                    productsBuilder.AppendLine(query);
                 }
             }
-            string editionDailyQuery = editionDaily.ToString();
+            //string editionDailyQuery = editionDaily.ToString();
+            File.WriteAllText("d:\\productQuery.txt", productsBuilder.ToString());
 
         }
 

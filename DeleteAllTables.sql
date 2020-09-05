@@ -34,3 +34,11 @@ DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `watchlisteditions`;
 DROP TABLE IF EXISTS `watchlists`;
 SET FOREIGN_KEY_CHECKS=1;
+
+
+-------------------------------------------------------
+delete  from `mobilityintel`.`products`;
+delete  from `mobilityintel`.`editions`;
+delete  from `mobilityintel`.`specifications`;
+delete  from `mobilityintel`.`EditionHourly`;
+delete  from `mobilityintel`.`EditionDaily`;
