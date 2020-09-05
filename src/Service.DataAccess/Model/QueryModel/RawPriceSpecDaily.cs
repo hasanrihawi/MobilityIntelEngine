@@ -31,7 +31,7 @@ namespace Service.DataAccess.Model
         public double CalcRatio()
         {
             double ratio = ((Close - Open) / Open) * 100;
-            return double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
+            return double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
         }
 
 

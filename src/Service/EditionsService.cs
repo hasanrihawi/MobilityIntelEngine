@@ -94,7 +94,14 @@ namespace com.Service
 
         public async Task UpdatePrice(Edition entity)
         {
-            await unitOfWork.Repository<Edition>().PatchAsync(entity, p => p.CurrentAverage, p => p.Ratio);
+            await unitOfWork.Repository<Edition>().PatchAsync(entity, 
+                p => p.CurrentAverage, 
+                p => p.Ratio, 
+                p => p.Highest, 
+                p => p.Lowest, 
+                p => p.Open, 
+                p => p.Close);
+
             await unitOfWork.CompleteAsync();
         }
 
