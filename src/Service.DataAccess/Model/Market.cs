@@ -11,7 +11,7 @@ namespace Service.DataAccess.Model
         [Index(IsUnique = true)]
         [Required]
         public string Name { get; set; }
-        public TimeSpan OpenAT { get; set; }
+        public TimeSpan OpenAt { get; set; }
         public TimeSpan CloseAt { get; set; }
 
     }

@@ -65,7 +65,7 @@ namespace Service.DataAccess.Extensions
             modelBuilder.Entity<LinkActivity>().HasAlternateKey(c => c.ReferenceId);
 
 
-            modelBuilder.Entity<BrandDaily>().HasAlternateKey(c => c.ReferenceId);
+            modelBuilder.Entity<BrandHourly>().HasAlternateKey(c => c.ReferenceId);
             modelBuilder.Entity<EditionDaily>().HasAlternateKey(c => c.ReferenceId);
             modelBuilder.Entity<EditionHourly>().HasAlternateKey(c => c.ReferenceId);
             modelBuilder.Entity<EditionMonthly>().HasAlternateKey(c => c.ReferenceId);

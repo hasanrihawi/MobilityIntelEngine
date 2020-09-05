@@ -6,7 +6,7 @@ namespace Service.DataAccess.Model
 {
     public class SpecificationMonthly : BaseEntity
     {
-        public int SpecificationId { get; set; }
+        public long SpecificationId { get; set; }
         public Specification Specification { get; set; }
         public double AveragePrice { get; set; }
         public DateTime TimeFrame { get; set; }

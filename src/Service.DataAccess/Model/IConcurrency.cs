@@ -8,6 +8,6 @@ namespace Service.DataAccess.Model
     public interface IConcurrency 
     {
         [Timestamp]
-        public byte[] Timestamp { get; set; }
+        public DateTime Timestamp { get; set; }
     }
 }

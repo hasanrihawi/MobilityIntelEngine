@@ -11,7 +11,7 @@ namespace Service.DataAccess.Model
         [Index(IsUnique = true)]
         [Required]
         public string Name { get; set; }
-        public int CreatedById { get; set; }
+        public long CreatedById { get; set; }
         public User CreatedBy { get; set; }
         public List<CategoryAttribute> CategoryAttributes { get; set; }
         public override string ToString()

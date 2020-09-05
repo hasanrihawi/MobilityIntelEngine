@@ -9,7 +9,7 @@ namespace Service.DataAccess.Model
     {
         public Product Product { get; set; }
 
-        public int ProductId { get; set; }
+        public long ProductId { get; set; }
 
         public string Name { get; set; }
 
@@ -25,7 +25,7 @@ namespace Service.DataAccess.Model
 
         public double Ratio { get; set; }
 
-        public int CreatedById { get; set; }
+        public long CreatedById { get; set; }
 
         public User CreatedBy { get; set; }
 

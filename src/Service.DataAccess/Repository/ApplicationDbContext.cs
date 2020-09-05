@@ -30,7 +30,7 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<RawPrice> RawPrices { get; set; }
         public virtual DbSet<LinkActivity> LinkActivities { get; set; }
 
-        public virtual DbSet<BrandDaily> BrandDaily { get; set; }
+        public virtual DbSet<BrandHourly> BrandHourly { get; set; }
         public virtual DbSet<EditionDaily> EditionDaily { get; set; }
         public virtual DbSet<EditionHourly> EditionHourly { get; set; }
         public virtual DbSet<EditionMonthly> EditionMonthly { get; set; }

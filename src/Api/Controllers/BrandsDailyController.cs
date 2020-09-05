@@ -13,9 +13,9 @@ namespace com.API.Controllers
     [ApiController]
     public class BrandsDailyController : ControllerBase
     {
-        private readonly IBrandsDailyService brandsDailyService;
+        private readonly IBrandsHourlyService brandsDailyService;
 
-        public BrandsDailyController(IBrandsDailyService brandsDailyService)
+        public BrandsDailyController(IBrandsHourlyService brandsDailyService)
         {
             this.brandsDailyService = brandsDailyService;
         }

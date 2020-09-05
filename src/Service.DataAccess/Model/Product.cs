@@ -8,11 +8,11 @@ namespace Service.DataAccess.Model
 {
     public class Product : BaseEntity, IBaseAudit
     {
-        public int CategoryId { get; set; }
+        public long CategoryId { get; set; }
 
         public Category Category { get; set; }
 
-        public int BrandId { get; set; }
+        public long BrandId { get; set; }
 
         public Brand Brand { get; set; }
 
@@ -22,7 +22,7 @@ namespace Service.DataAccess.Model
 
         public bool IsActive { get; set; }
 
-        public int CreatedById { get; set; }
+        public long CreatedById { get; set; }
         public User CreatedBy { get; set; }
 
         public List<Edition> Editions { get; set; }

@@ -6,7 +6,7 @@ namespace Service.DataAccess.Model
 {
     public interface IBaseAudit
     {
-        public int CreatedById { get; set; }
+        public long CreatedById { get; set; }
         public User CreatedBy { get; set; }
 
 

@@ -6,12 +6,12 @@ namespace Service.DataAccess.Model
 {
     public class LinkActivity : BaseEntity
     {
-        public int LinkId { get; set; }
+        public long LinkId { get; set; }
         public Link Link { get; set; }
 
         public LinkActivityStatus Status { get; set; }
 
-        public int ResponseStatus { get; set; }
+        public long ResponseStatus { get; set; }
 
         public string Description { get; set; }
     }

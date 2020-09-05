@@ -19,6 +19,7 @@ namespace com.Service.DataCalculatorAgent
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
         private readonly IEditionMonthlyService editionMonthlyService;
+
         private readonly IEditionsService editionsService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
 
@@ -26,7 +27,9 @@ namespace com.Service.DataCalculatorAgent
         public readonly CalcSpecificationDaily calcSpecificationDaily;
         public readonly CalcSpecificationMonthly calcSpecificationMonthly;
 
+        public readonly CalcBrandHourly calcBrandHourly;
 
+        public IBrandsHourlyService BrandsDailyService { get; }
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
@@ -41,6 +44,8 @@ namespace com.Service.DataCalculatorAgent
             IEditionDailyService editionDailyService,
             IEditionMonthlyService editionMonthlyService,
 
+            IBrandsHourlyService brandsDailyService,
+
             IEditionsService editionsService,
             IRawPriceSummaryService rawPriceSummaryService)
         {
@@ -49,12 +54,14 @@ namespace com.Service.DataCalculatorAgent
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
             this.editionMonthlyService = editionMonthlyService;
+            BrandsDailyService = brandsDailyService;
             this.editionsService = editionsService;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
             calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, editionsService);
             calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
+            calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService);
         }
 
         public async Task<DataCalculatorAgentResult> Process()
@@ -94,6 +101,18 @@ namespace com.Service.DataCalculatorAgent
                 result.Errors.Add(ex.Message);
                 this.Log().LogError("calcSpecificationMonthly", ex);
             }
+
+
+            try
+            {
+                await calcBrandHourly.Run();
+            }
+            catch (Exception ex)
+            {
+                result.Errors.Add(ex.Message);
+                this.Log().LogError("calcBrandHourly", ex);
+            }
+
 
             return result;
         }

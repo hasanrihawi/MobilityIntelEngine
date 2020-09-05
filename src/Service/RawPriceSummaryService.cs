@@ -41,5 +41,9 @@ namespace com.Service
 
         }
 
+        public async Task<List<RawPriceBrandHourly>> RawPriceBrandByMonths(DateTime from, DateTime to)
+        {
+            return await unitOfWork.ReadRepository().RawPriceBrandByMonthly(from, to);
+        }
     }
 }

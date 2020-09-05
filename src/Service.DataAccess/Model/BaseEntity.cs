@@ -8,7 +8,7 @@ namespace Service.DataAccess.Model
     public class BaseEntity
     {
 
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Index(IsUnique = true)]
         public Guid ReferenceId { get; set; } = Guid.NewGuid();

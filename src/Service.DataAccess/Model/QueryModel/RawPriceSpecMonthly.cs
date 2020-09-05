@@ -6,9 +6,9 @@ namespace Service.DataAccess.Model
 {
     public class RawPriceSpecMonthly
     {
-        public int SpecificationId { get; set; }
+        public long SpecificationId { get; set; }
 
-        public int EditionId { get; set; }
+        public long EditionId { get; set; }
 
         public int Year { get; set; }
 

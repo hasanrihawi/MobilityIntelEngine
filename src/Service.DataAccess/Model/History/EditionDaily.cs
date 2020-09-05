@@ -6,7 +6,7 @@ namespace Service.DataAccess.Model
 {
     public class EditionDaily : BaseEntity
     {
-        public int EditionId { get; set; }
+        public long EditionId { get; set; }
 
         public Edition Edition { get; set; }
 

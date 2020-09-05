@@ -7,7 +7,7 @@ namespace Service.DataAccess.Model
 {
     public class Specification : BaseEntity
     {
-        public int EditionId { get; set; }
+        public long EditionId { get; set; }
         public Edition Edition { get; set; }
         public string Name { get; set; }
 

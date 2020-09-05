@@ -6,7 +6,7 @@ namespace Service.DataAccess.Model
 {
     public class RawPriceBrandHourly
     {
-        public int BrandId { get; set; }
+        public long BrandId { get; set; }
 
         public int Year { get; set; }
 
