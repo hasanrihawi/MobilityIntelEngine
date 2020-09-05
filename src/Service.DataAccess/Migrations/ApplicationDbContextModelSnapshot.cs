@@ -3799,6 +3799,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<int>("EditionId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsExistInWatchChart")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("WatchListId", "EditionId");
 
                     b.HasIndex("EditionId");

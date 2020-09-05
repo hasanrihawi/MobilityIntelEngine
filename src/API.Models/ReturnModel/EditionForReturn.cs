@@ -24,6 +24,7 @@ namespace com.API.Models
         public string CategoryName { get; set; }
         public string ProductName { get; set; }
         public bool IsExistInWatchList { get; set; }
+        public bool IsExistInWatchChart { get; set; }
 
         public List<EditionAttributeForReturn> Attributes { get; set; }
 
