@@ -144,6 +144,13 @@ namespace com.Service.DataCalculatorAgent
                     entity.Id = editin.Key.EditionId;
 
                     entity.CurrentAverage = editin.Average(c => c.Avg);
+                    entity.Highest = editin.Max(c => c.Max);
+                    entity.Lowest = editin.Min(c => c.Min);
+
+                    entity.Open = editin.Average(c => c.Open);
+                    entity.Close = editin.Average(c => c.Avg);
+
+
                     entity.Ratio = editin.Average(c => c.CalcRatio());
 
                     await editionsService.UpdatePrice(entity);
@@ -197,7 +204,7 @@ namespace com.Service.DataCalculatorAgent
                     if (lastItemHasPrice != null)
                     {
                         item.Avg = lastItemHasPrice.Avg;
-                        item.Open = lastItemHasPrice.Open;
+                        //item.Open = lastItemHasPrice.Open;
 
                         this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
                     }

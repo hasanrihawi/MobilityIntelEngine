@@ -170,19 +170,53 @@ Where Hour(m.date) &gt;= @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt</v
 Set @From = {0};
 Set @To = {1};
 
-SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, ifnull(min(Price),0) Min, ifnull(max(Price),0) Max,
+Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
+Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
+
+SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, 
 ifnull((
-    SELECT Price From rawprices rp 
-    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") And m.Id = rp.SpecificationId
-    order by CreatedDate 
-    LIMIT 1
-),0) as Open,
+	SELECT Min(AVG) FROM (
+				SELECT AVG(Price) AVG
+				From rawprices rp 
+				where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+					And m.Id = rp.SpecificationId
+					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt AND Hour(rp.CreatedDate) &lt;= @MarketCloseAt
+				Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+            ) c
+
+),0) Min, 
 ifnull((
-    SELECT Price From rawprices rp 
-    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") And m.Id = rp.SpecificationId
-    order by CreatedDate Desc
-    LIMIT 1
-),0) as Close
+	SELECT Max(AVG) FROM (
+				SELECT AVG(Price) AVG
+				From rawprices rp 
+				where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+					And m.Id = rp.SpecificationId
+					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt AND Hour(rp.CreatedDate) &lt;= @MarketCloseAt
+				Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+            ) c
+
+),0) Max,
+ifnull((
+    SELECT AVG(Price)
+    From rawprices rp 
+    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+		And m.Id = rp.SpecificationId  
+        And  Hour(rp.CreatedDate) &gt;= @MarketStartAt
+    Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+    Order by DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+    Limit 1
+),0) Open,
+
+ifnull((
+    SELECT AVG(Price)
+    From rawprices rp 
+    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+		And m.Id = rp.SpecificationId  
+        And  Hour(rp.CreatedDate) &gt;= @MarketStartAt AND Hour(rp.CreatedDate) &lt;= @MarketCloseAt
+    Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+    Order by DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H") Desc
+    Limit 1
+),0) Close
 
 FROM 
 (
@@ -205,7 +239,7 @@ FROM
                  
 			order by 1
 		)
-		SELECT s.id,s.EditionId, Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date
+		SELECT s.id, s.EditionId, Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date
 		From calendar 
 		cross join specifications s
 		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), calendar.date, s.id , s.EditionId
@@ -221,13 +255,41 @@ Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
 Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
 
 
-SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,
+SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,Count(*) Count,
 ifnull((
-    SELECT Price From rawprices rp 
-    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") And m.Id = rp.SpecificationId And  Hour(CreatedDate) &gt;= @MarketStartAt
-    order by CreatedDate 
-    LIMIT 1
-),0) as Open
+    SELECT AVG(Price)
+    From rawprices rp 
+    where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+		And m.Id = rp.SpecificationId  
+        And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= Hour(m.date)
+    Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+    Order by DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+    Limit 1
+),0) Open, # First price 
+ifnull((
+	SELECT Max(AVG) FROM (
+				SELECT AVG(Price) AVG
+				From rawprices rp 
+				where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+					And m.Id = rp.SpecificationId
+					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= Hour(m.date)
+				Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+            ) c
+
+),0) Max,
+ifnull((
+	SELECT Min(AVG) FROM (
+				SELECT AVG(Price) AVG
+				From rawprices rp 
+				where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
+					And m.Id = rp.SpecificationId
+					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= Hour(m.date)
+				Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
+            ) c
+
+),0) Min
+
+
 FROM 
 (
 	with digit as (
