@@ -11,8 +11,8 @@ namespace SqlGeneratorApp
     {
         static void Main(string[] args)
         {
-            string schemaName = "mobilityintel";
-            //string SchemaName = "mobilityintedbcluster";
+            //string schemaName = "mobilityintel";
+            string schemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
 
             List<dynamic> allBrands;
@@ -80,19 +80,21 @@ namespace SqlGeneratorApp
 
 
             //StringBuilder editionhourly = new StringBuilder();
-            for (int eId = 1; eId < 5; eId++)
+            for (int eId = 5; eId < 10; eId++)
             {
                 DateTime startDate = new DateTime(2020, 8, 25, 8, 0, 0).ToUniversalTime();
                 var difference = DateTime.UtcNow - startDate;
                 var randomd = new Random();
-                int price = 300 * randomd.Next(2, 5);
+                int basePrice = 300 * randomd.Next(2, 5);
                 for (int i = 0; i <= difference.Days; i++)
                 {
+                    int dayPrice = basePrice + randomd.Next(-10, 30);
                     var currentDay = startDate.AddDays(i);
                     for (int z = 0; z <= 9; z++)
                     {
+                        int currentAverage = dayPrice + randomd.Next(-5, 5);
                         string query = $"INSERT INTO `{schemaName}`.`EditionHourly` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `TimeFrame`) " +
-                                            $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {price + randomd.Next(-50, 50)}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
+                                            $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {currentAverage}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
                         productsBuilder.AppendLine(query);
                         currentDay = currentDay.AddHours(1);
                     }
@@ -101,21 +103,21 @@ namespace SqlGeneratorApp
             //string editionhourlyQuery = editionhourly.ToString();
 
             //StringBuilder editionDaily = new StringBuilder();
-            for (int eId = 1; eId < 5; eId++)
+            for (int eId = 5; eId < 10; eId++)
             {
                 DateTime startDate = new DateTime(2019, 1, 1, 0, 0, 0);
                 var difference = DateTime.Now - startDate;
                 var randomd = new Random();
-                int price = 300 * randomd.Next(2, 5);
+                int basePrice = 300 * randomd.Next(2, 5);
                 for (int i = 0; i <= difference.Days; i++)
                 {
                     var currentDay = startDate.AddDays(i);
 
-                    double averagePrice = price + randomd.Next(-50, 50);
-                    double open = price + randomd.Next(-50, 50);
-                    double close = price + randomd.Next(-50, 50);
-                    double highest = price + randomd.Next(50, 100);
-                    double lowest = price + randomd.Next(-100, -50);
+                    double averagePrice = basePrice + randomd.Next(-10, 20);
+                    double open = basePrice + randomd.Next(-50, 50);
+                    double close = basePrice + randomd.Next(-50, 50);
+                    double highest = basePrice + randomd.Next(50, 100);
+                    double lowest = basePrice + randomd.Next(-100, -50);
                     double ratio = Math.Round((((close - open) / open) * 100), 2);
 
                     string query = $"INSERT INTO `{schemaName}`.`EditionDaily` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `Open`, `Close`, `Highest`, `Lowest`, `Ratio`, `TimeFrame`) " +
@@ -131,9 +133,12 @@ namespace SqlGeneratorApp
         private static Random random = new Random();
         public static string RandomProductName()
         {
-            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-            return "Product " + new string(Enumerable.Repeat(chars, 5)
-              .Select(s => s[random.Next(s.Length)]).ToArray());
+            string[] lines = null;
+            if (lines == null)
+                lines = File.ReadAllLines(@"productsNamesFake.txt");
+            var r = new Random();
+            var randomLineNumber = r.Next(0, lines.Length - 1);
+            return lines[randomLineNumber];
         }
     }
 }

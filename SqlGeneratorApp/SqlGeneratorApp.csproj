@@ -8,6 +8,7 @@
   <ItemGroup>
     <None Remove="AllBrands.json" />
     <None Remove="CategoriesWithAttributesAndValues.json" />
+    <None Remove="productsNamesFake.txt" />
   </ItemGroup>
 
   <ItemGroup>
@@ -15,6 +16,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="CategoriesWithAttributesAndValues.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="productsNamesFake.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>
