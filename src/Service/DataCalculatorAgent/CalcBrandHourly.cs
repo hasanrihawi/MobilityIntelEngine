@@ -91,14 +91,14 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var date = DateTime.UtcNow.AddDays(-5);
+                var date = DateTime.UtcNow.CurrentUTC().AddDays(-5);
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
 
         private DateTime getEndDate()
         {
-            var date = DateTime.UtcNow.AddDays(-1);
+            var date = DateTime.UtcNow.CurrentUTC().AddDays(-1);
             return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
         }
 

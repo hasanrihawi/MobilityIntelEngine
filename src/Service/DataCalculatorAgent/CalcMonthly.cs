@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace com.Service.DataCalculatorAgent
 {
-    public class CalcSpecificationMonthly
+    public class CalcMonthly
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly IEditionMonthlyService editionMonthlyService;
@@ -18,7 +18,7 @@ namespace com.Service.DataCalculatorAgent
         private List<RawPriceSpecMonthly> rows = new List<RawPriceSpecMonthly>();
 
         private DateTime specificationStart;
-        public CalcSpecificationMonthly(
+        public CalcMonthly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionMonthlyService editionMonthlyService,
                         ISpecificationMonthlyService specificationMonthlyService)
@@ -113,7 +113,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var strtPoint = DateTime.UtcNow.AddMonths(-2);
+                var strtPoint = DateTime.UtcNow.CurrentUTC().AddMonths(-2);
                 return new DateTime(strtPoint.Year, strtPoint.Month, 1);
             }
 
@@ -126,7 +126,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var strtPoint = DateTime.UtcNow.AddMonths(-2);
+                var strtPoint = DateTime.UtcNow.CurrentUTC().AddMonths(-2);
                 return new DateTime(strtPoint.Year, strtPoint.Month, 1);
             }
 
@@ -134,7 +134,7 @@ namespace com.Service.DataCalculatorAgent
 
         private DateTime getEndDate()
         {
-            var date = DateTime.UtcNow.AddMonths(-1);
+            var date = DateTime.UtcNow.CurrentUTC().CurrentUTC().AddMonths(-1);
             return new DateTime(date.Year, date.Month, 1, 0, 0, 0);
         }
 

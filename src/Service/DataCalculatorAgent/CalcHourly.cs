@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace com.Service.DataCalculatorAgent
 {
-    public class CalcSpecificationHourly
+    public class CalcHourly
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly ISpecificationHourlyService specificationHourlyService;
@@ -21,7 +21,7 @@ namespace com.Service.DataCalculatorAgent
 
         private DateTime specificationStart;
 
-        public CalcSpecificationHourly(
+        public CalcHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionHourlyService editionHourlyService,
                         ISpecificationHourlyService specificationHourlyService,
@@ -87,7 +87,7 @@ namespace com.Service.DataCalculatorAgent
             var editionStart = getEditionFromDate();
             var editionEnd = getEndDate();
 
-            if (editionEnd.Subtract(editionStart).Hours == 0)
+            if (editionEnd.Subtract(editionStart).TotalHours == 0)
                 return;
 
             if (specificationStart.Subtract(editionStart).Hours != 0)
@@ -169,7 +169,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var date = DateTime.UtcNow.AddDays(-3);
+                var date = DateTime.UtcNow.CurrentUTC().AddDays(-3);
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
@@ -181,14 +181,14 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var date = DateTime.UtcNow.AddDays(-3);
+                var date = DateTime.UtcNow.CurrentUTC().AddDays(-3);
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
 
         private DateTime getEndDate()
         {
-            var date = DateTime.UtcNow.AddHours(-1);
+            var date = DateTime.UtcNow.CurrentUTC().AddHours(-1);
             return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
         }
 

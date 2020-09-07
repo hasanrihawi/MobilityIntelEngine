@@ -23,9 +23,9 @@ namespace com.Service.DataCalculatorAgent
         private readonly IEditionsService editionsService;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
 
-        public readonly CalcSpecificationHourly calcSpecificationHourly;
-        public readonly CalcSpecificationDaily calcSpecificationDaily;
-        public readonly CalcSpecificationMonthly calcSpecificationMonthly;
+        public readonly CalcHourly calcHourly;
+        public readonly CalcDaily calcDaily;
+        public readonly CalcMonthly calcMonthly;
 
         public readonly CalcBrandHourly calcBrandHourly;
 
@@ -58,9 +58,9 @@ namespace com.Service.DataCalculatorAgent
             this.editionsService = editionsService;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
-            calcSpecificationHourly = new CalcSpecificationHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, editionsService);
-            calcSpecificationDaily = new CalcSpecificationDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
-            calcSpecificationMonthly = new CalcSpecificationMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
+            calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, editionsService);
+            calcDaily = new CalcDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
+            calcMonthly = new CalcMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
             calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService);
         }
 
@@ -72,34 +72,34 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                await calcSpecificationHourly.Run();
+                await calcHourly.Run();
             }
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcSpecificationHourly", ex);
+                this.Log().LogError("calcHourly", ex);
             }
 
 
             try
             {
-                await calcSpecificationDaily.Run();
+                await calcDaily.Run();
             }
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcSpecificationDaily", ex);
+                this.Log().LogError("calcDaily", ex);
             }
 
 
             try
             {
-                await calcSpecificationMonthly.Run();
+                await calcMonthly.Run();
             }
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcSpecificationMonthly", ex);
+                this.Log().LogError("calcMonthly", ex);
             }
 
 

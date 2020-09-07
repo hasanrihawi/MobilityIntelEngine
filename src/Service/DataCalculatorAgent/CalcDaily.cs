@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace com.Service.DataCalculatorAgent
 {
-    public class CalcSpecificationDaily
+    public class CalcDaily
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly IEditionDailyService editionDailyService;
@@ -21,7 +21,7 @@ namespace com.Service.DataCalculatorAgent
 
         private DateTime specificationStart;
 
-        public CalcSpecificationDaily(
+        public CalcDaily(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionDailyService editionDailyService,
                         ISpecificationDailyService specificationDailyService)
@@ -40,9 +40,9 @@ namespace com.Service.DataCalculatorAgent
         public async Task DailySpecificationPrices()
         {
             specificationStart = getSpecificationFromDate();
-            var end = DateTime.UtcNow.AddDays(-1);
+            var end = DateTime.UtcNow.CurrentUTC().AddDays(-1);
 
-            if (end.Subtract(specificationStart).Days == 0)
+            if (end.Subtract(specificationStart).TotalDays <= 0)
                 return;
 
             rows = await rawPriceSummaryService.RawPriceSummariesByDays(specificationStart, end);
@@ -83,7 +83,7 @@ namespace com.Service.DataCalculatorAgent
         public async Task DailyEditionPrices()
         {
             var editionStart = getEditionFromDate();
-            var editionEnd = DateTime.UtcNow.AddDays(-1);
+            var editionEnd = DateTime.UtcNow.CurrentUTC().AddDays(-1);
 
             if (editionEnd.Subtract(editionStart).Days == 0)
                 return;
@@ -136,7 +136,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var strtPoint = DateTime.UtcNow.AddDays(-3);
+                var strtPoint = DateTime.UtcNow.CurrentUTC().AddDays(-3);
                 return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
             }
 
@@ -149,7 +149,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var strtPoint = DateTime.UtcNow.AddDays(-3);
+                var strtPoint = DateTime.UtcNow.CurrentUTC().AddDays(-3);
                 return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
             }
 
