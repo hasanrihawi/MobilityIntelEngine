@@ -58,6 +58,10 @@ namespace com.API.BackgroundTasks
                 Statistics.SetNewBlocks(errors);
                 Statistics.IncrementHitDataAgent();
             }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "BackgroundHostedService");
+            }
             finally
             {
                 _timer.Start();

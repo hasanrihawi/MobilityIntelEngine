@@ -65,7 +65,6 @@ namespace com.Service.DataCollectorAgent
                         var activityForAdd = new LinkActivityForAdd() { LinkId = result.Key.Id, Status = Convert.ToInt32(result.Value.Status), ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode) };
                         var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
 
-
                         if (result.Value.Status == LinkActivityStatus.Failed_LinkBlocked)
                         {
                             addError(errors, result.Key);
@@ -136,6 +135,7 @@ namespace com.Service.DataCollectorAgent
             {
                 link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
                 var isBooked = await linksService.BookingLink<LinkForAgent>(link);
+                
                 if (isBooked)
                 {
 

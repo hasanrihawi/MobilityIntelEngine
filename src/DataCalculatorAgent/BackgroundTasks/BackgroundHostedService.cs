@@ -55,6 +55,10 @@ namespace com.API.BackgroundTasks
                 var errors = await dataCollectorAgentService.Process();
 
             }
+            catch(Exception ex)
+            {
+                _logger.LogError(ex, "BackgroundHostedService");
+            }
             finally
             {
                 _timer.Start();
