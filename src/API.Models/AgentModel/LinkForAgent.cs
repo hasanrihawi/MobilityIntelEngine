@@ -23,6 +23,6 @@ namespace com.API.Models
 
         public DateTime NextTime { get; set; }
 
-        public byte[] Timestamp { get; set; }
+        public DateTime Timestamp { get; set; }
     }
 }
