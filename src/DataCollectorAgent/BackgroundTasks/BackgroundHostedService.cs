@@ -30,7 +30,7 @@ namespace com.API.BackgroundTasks
         {
             var appSettings = _services.GetRequiredService<IOptions<AppSettings>>().Value;
 
-            _logger.LogInformation("Timed Background Service is starting.");
+            _logger.LogInformation("Background Service is starting.");
             _timer = new System.Timers.Timer(TimeSpan.FromMinutes(appSettings.DataCollectorAgentSettings.SchedulerByMinutes).TotalMilliseconds);
             _timer.Elapsed += async (sender, e) => await DoWorkAsync();
             _timer.Start();

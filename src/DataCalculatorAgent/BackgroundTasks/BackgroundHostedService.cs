@@ -25,7 +25,7 @@ namespace com.API.BackgroundTasks
             _services = services;
         }
 
-        public Task StartAsync(CancellationToken cancellationToken)
+        public async Task StartAsync(CancellationToken cancellationToken)
         {
             var appSettings = _services.GetRequiredService<IOptions<AppSettings>>().Value;
 
@@ -35,15 +35,15 @@ namespace com.API.BackgroundTasks
             _timer.Start();
 
 
-            DoWorkAsync().Wait();
+            await DoWorkAsync();
 
-            return Task.CompletedTask;
+            //return Task.CompletedTask;
         }
 
         private async Task DoWorkAsync()
         {
             _timer.Stop();
-            _logger.LogInformation("Timed Background Service is working.");
+            _logger.LogInformation("Background Service is working.");
 
             using var scope = _services.CreateScope();
 

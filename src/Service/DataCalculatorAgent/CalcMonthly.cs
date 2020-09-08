@@ -56,7 +56,7 @@ namespace com.Service.DataCalculatorAgent
                     {
                         SpecificationId = item.SpecificationId,
                         TimeFrame = new DateTime(item.Year, item.Month, 1, 0, 0, 0),
-                        AveragePrice = item.Avg,
+                        AveragePrice = Math.Round(item.Avg, 2),
                     });
                 }
 
@@ -94,7 +94,7 @@ namespace com.Service.DataCalculatorAgent
                     {
                         EditionId = item.Key.EditionId,
                         TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, 1, 0, 0, 0),
-                        AveragePrice = item.Average(c => c.Avg),
+                        AveragePrice = Math.Round(item.Average(c => c.Avg), 2),
                     });
                 }
 
