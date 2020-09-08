@@ -11,8 +11,8 @@ namespace SqlGeneratorApp
     {
         static void Main(string[] args)
         {
-            //string schemaName = "mobilityintel";
-            string schemaName = "mobilityintedbcluster";
+            string schemaName = "mobilityintel";
+            //string schemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
 
             List<dynamic> allBrands;
@@ -131,14 +131,22 @@ namespace SqlGeneratorApp
         }
 
         private static Random random = new Random();
+        static List<string> lines = null;
+
         public static string RandomProductName()
         {
-            string[] lines = null;
-            if (lines == null)
-                lines = File.ReadAllLines(@"productsNamesFake.txt");
+            int currentYear = DateTime.Now.Year;
+            int i = 0;
+            if (lines == null || lines.Count() == 0)
+            {
+                lines = File.ReadAllLines(@"productsNamesFake.txt").Select(x => x + $" {currentYear - i}").ToList();
+                i++;
+            }
             var r = new Random();
-            var randomLineNumber = r.Next(0, lines.Length - 1);
-            return lines[randomLineNumber];
+            var randomLineNumber = r.Next(0, lines.Count() - 1);
+            var line = lines[randomLineNumber];
+            lines.Remove(line);
+            return line;
         }
     }
 }

@@ -108,7 +108,12 @@ namespace com.Service.Mapping
             CreateMap<SearchResult<Edition>, SearchResult<EditionForReturn>>();
 
             CreateMap<WatchList, WatchChartsForReturn>()
-                .ForMember(q => q.EditionReferenceIds, option => option.MapFrom(q => q.Editions.Select(x => x.Edition.ReferenceId)));
+                .ForMember(q => q.Editions, option => option.MapFrom(q => q.Editions));
+                //.ForMember(q => q.EditionReferenceIds, option => option.MapFrom(q => q.Editions.Select(x => x.Edition.ReferenceId)));
+                ;
+            CreateMap<WatchListEditions, WatchChartsItem>()
+                .ForMember(q => q.EditionReferenceId, option => option.MapFrom(q => q.Edition.ReferenceId))
+                .ForMember(q => q.EditionName, option => option.MapFrom(q => q.Edition.Name))
                 ;
 
             CreateMap<SearchResult<WatchList>, SearchResult<WatchChartsForReturn>>();
