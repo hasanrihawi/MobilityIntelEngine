@@ -63,12 +63,12 @@ namespace com.Service.DataCalculatorAgent
                     {
                         SpecificationId = item.SpecificationId,
                         TimeFrame = new DateTime(item.Year, item.Month, item.Day, 0, 0, 0),
-                        AveragePrice = item.Avg,
-                        Lowest = item.Min,
-                        Highest = item.Max,
-                        Open = item.Open,
-                        Close = item.Close,
-                        Ratio = item.CalcRatio()
+                        AveragePrice = Math.Round(item.Avg,2),
+                        Lowest = Math.Round(item.Min, 2),
+                        Highest = Math.Round(item.Max, 2),
+                        Open = Math.Round(item.Open, 2),
+                        Close = Math.Round(item.Close, 2),
+                        Ratio = Math.Round(item.CalcRatio(), 2)
                     });
                 }
 

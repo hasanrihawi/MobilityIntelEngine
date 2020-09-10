@@ -70,7 +70,7 @@ namespace com.Service.DataCalculatorAgent
                     {
                         SpecificationId = item.SpecificationId,
                         TimeFrame = new DateTime(item.Year, item.Month, item.Day, item.Hour, 0, 0),
-                        AveragePrice = item.Avg,
+                        AveragePrice = Math.Round(item.Avg, 2),
                     });
                 }
 
@@ -112,7 +112,7 @@ namespace com.Service.DataCalculatorAgent
                     {
                         EditionId = item.Key.EditionId,
                         TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, item.Key.Date.Day, item.Key.Date.Hour, 0, 0),
-                        AveragePrice = item.Average(c => c.Avg),
+                        AveragePrice = Math.Round(item.Average(c => c.Avg), 2),
                     });
                 }
 
@@ -143,15 +143,15 @@ namespace com.Service.DataCalculatorAgent
                     Edition entity = new Edition();
                     entity.Id = editin.Key.EditionId;
 
-                    entity.CurrentAverage = editin.Average(c => c.Avg);
-                    entity.Highest = editin.Max(c => c.Max);
-                    entity.Lowest = editin.Min(c => c.Min);
+                    entity.CurrentAverage = Math.Round(editin.Average(c => c.Avg), 2);
+                    entity.Highest = Math.Round(editin.Max(c => c.Max), 2);
+                    entity.Lowest = Math.Round(editin.Min(c => c.Min), 2);
 
-                    entity.Open = editin.Average(c => c.Open);
-                    entity.Close = editin.Average(c => c.Avg);
+                    entity.Open = Math.Round(editin.Average(c => c.Open), 2);
+                    entity.Close = Math.Round(editin.Average(c => c.Avg), 2);
 
 
-                    entity.Ratio = editin.Average(c => c.CalcRatio());
+                    entity.Ratio = Math.Round(editin.Average(c => c.CalcRatio()), 2);
 
                     await editionsService.UpdatePrice(entity);
                 }

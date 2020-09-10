@@ -138,9 +138,7 @@ namespace com.Service.DataCollectorAgent
                 
                 if (isBooked)
                 {
-
                     links.Add(link);
-
                 }
                 else
                 {
