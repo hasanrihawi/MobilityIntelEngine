@@ -95,7 +95,8 @@ namespace com.Service.DataCollectorAgent
 
         private static bool isBlocked(string contentPage)
         {
-            return contentPage.Contains("captcha");
+            return contentPage.Contains("Enter the characters you see below", StringComparison.InvariantCultureIgnoreCase) &&
+                contentPage.Contains("Type the characters you see in this image", StringComparison.InvariantCultureIgnoreCase);
         }
 
         private static FetchPriceResult pageNotFound()

@@ -30,7 +30,7 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
-        public async Task<bool> BookingLink<TReturn>(TReturn objForUpdate)
+        public async Task<Link> BookingLink<TReturn>(TReturn objForUpdate)
         {
             try
             {
@@ -39,11 +39,31 @@ namespace com.Service
                 var finalEntity = mapper.Map(objForUpdate, originalEntity);
                 var result = await unitOfWork.Repository<Link>().UpdateAsync(finalEntity);
                 await unitOfWork.CompleteAsync();
-                return true;
+
+                return result;
             }
             catch (DbUpdateConcurrencyException ex)
             {
-                return false;
+                return null;
+            }
+        }
+
+        public async Task SetNextTime<TReturn>(TReturn objForUpdate)
+        {
+            try
+            {
+                var updatedEntity = mapper.Map<Link>(objForUpdate);
+
+                var originalEntity = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(updatedEntity.ReferenceId);
+                originalEntity.NextTime = updatedEntity.NextTime;
+
+                await unitOfWork.Repository<Link>().PatchAsync(originalEntity, p => p.NextTime);
+
+                await unitOfWork.CompleteAsync();
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+                return;
             }
         }
 
@@ -63,5 +83,7 @@ namespace com.Service
 
             return mapper.Map<SearchResult<TReturn>>(result);
         }
+
+
     }
 }

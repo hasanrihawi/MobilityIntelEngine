@@ -103,7 +103,7 @@ namespace com.Service.DataCollectorAgent
                 link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
             }
 
-            var isBooked = await linksService.BookingLink<LinkForAgent>(link);
+            await linksService.SetNextTime<LinkForAgent>(link);
 
             this.Log().LogDebug($"Set New NextTime : {link.NextTime}, LinkId: {link.Id} ");
         }
@@ -134,17 +134,19 @@ namespace com.Service.DataCollectorAgent
             foreach (var link in LinkBag.Result)
             {
                 link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
+                var newLink = await linksService.BookingLink<LinkForAgent>(link);
                 var isBooked = await linksService.BookingLink<LinkForAgent>(link);
-                
-                if (isBooked)
+
+                if (newLink != null)
                 {
+                    link.Timestamp = newLink.Timestamp;
                     links.Add(link);
                 }
                 else
                 {
                     this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
                 }
-                //isBooked = await linksService.BookingLink<LinkForAgent>(link);
+                
             }
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");

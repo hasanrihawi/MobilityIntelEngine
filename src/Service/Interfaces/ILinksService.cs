@@ -10,7 +10,9 @@ namespace com.Service.Interfaces
 {
     public interface ILinksService : IBaseService
     {
-        Task<bool> BookingLink<TReturn>(TReturn obj);
+        Task<Link> BookingLink<TReturn>(TReturn obj);
+
+        Task SetNextTime<TReturn>(TReturn obj);
 
         Task<SearchResult<TReturn>> GetActiveLinks<TReturn>(AppSettings appSettings);
     }
