@@ -23,10 +23,13 @@ using Newtonsoft.Json;
 using Microsoft.IdentityModel.Logging;
 using com.Service;
 using Microsoft.OpenApi.Models;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
-using Service.DataAccess;
 using AutoMapper;
 using com.Service.Mapping;
+using System.Collections.Generic;
+using Swashbuckle.AspNetCore.SwaggerGen;
+using FluentValidation.AspNetCore;
+using Service.DataAccess.Repository;
+using Microsoft.EntityFrameworkCore;
 
 namespace com.API
 {
@@ -53,10 +56,20 @@ namespace com.API
 
                 services.AddCorsPolicy();
 
-                services.AddSwaggerGen(c =>
+                services.AddSwaggerGen(options =>
                 {
-                    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Admin API", Version = "v1" });
-                    c.EnableAnnotations();
+                    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Admin API", Version = "v1" });
+                    options.EnableAnnotations();
+
+                    options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        BearerFormat = "JWT",
+                        In = ParameterLocation.Header,
+                        Scheme = "bearer"
+                    });
+                    options.OperationFilter<AuthenticationRequirementsOperationFilter>();
+
                 });
 
                 var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
@@ -71,9 +84,16 @@ namespace com.API
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();
                 services.AddServices();
-                services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
+                services.AddControllers(op =>
+                {
+                    op.Filters.Add(typeof(ValidationFilterAttribute));
+                }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
+                services.Configure<ApiBehaviorOptions>(options =>
+                {
+                    options.SuppressModelStateInvalidFilter = true;
+                });
 
                 // Auto Mapper Configurations
                 var mappingConfig = new MapperConfiguration(mc =>
@@ -83,7 +103,11 @@ namespace com.API
                 IMapper mapper = mappingConfig.CreateMapper();
                 services.AddSingleton(mapper);
 
-                services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
+                services.AddMvcCore().AddFluentValidation(fvc =>
+                {
+                    fvc.RunDefaultMvcValidationAfterFluentValidationExecutes = false;
+                });
+
             }
             catch (Exception exceptionDuringConfigure)
             {
@@ -140,6 +164,24 @@ namespace com.API
                 endpoints.MapControllers();
             });
 
+        }
+    }
+
+
+
+    public class AuthenticationRequirementsOperationFilter : IOperationFilter
+    {
+        public void Apply(OpenApiOperation operation, OperationFilterContext context)
+        {
+            if (operation.Security == null)
+                operation.Security = new List<OpenApiSecurityRequirement>();
+
+
+            var scheme = new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "bearer" } };
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [scheme] = new List<string>()
+            });
         }
     }
 }
