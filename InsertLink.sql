@@ -1,0 +1,3 @@
+﻿INSERT INTO `mobilityintedbcluster`.`Links`
+(`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`)
+VALUES (uuid(),curdate(),curdate(), 1, 2, 1, "https://www.ebay.com/itm/Apple-iPhone-11-256GB-White-Unlocked/392921612661?_trkparms=aid%3D1110006%26algo%3DHOMESPLICE.SIM%26ao%3D1%26asc%3D20200520130048%26meid%3D038366c9113c4ced97e4b85ffbfd61d9%26pid%3D100005%26rk%3D3%26rkt%3D12%26mehot%3Dco%26sd%3D392929872451%26itm%3D392921612661%26pmt%3D1%26noa%3D0%26pg%3D2047675%26algv%3DSimplAMLv5PairwiseWebWithBBEV2bDemotion%26brand%3DApple&_trksid=p2047675.c100005.m1851",1,curdate(),0);

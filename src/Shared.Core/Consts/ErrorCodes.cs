@@ -20,6 +20,7 @@ namespace com.Shared.Core
 
         public const int ResourceNotFound = 2006;
         public const int DuplicatedEntry = 2100;
+        public const int AddLimitReachedEntry = 2101;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -83,6 +84,14 @@ namespace com.Shared.Core
                     Problem = "You are trying to add Duplicated Entry",
                     Action = "Please try to use update action if you are trying to update the object",
                     HttpResponseCode = (int)HttpStatusCode.Conflict
+                },
+
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.AddLimitReachedEntry,
+                    Problem = "You reached maximum allowed count for add",
+                    Action = "Please remove items in order to add more!",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
 
                 new ErrorCatalog()
