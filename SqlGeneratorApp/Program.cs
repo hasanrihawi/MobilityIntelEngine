@@ -14,7 +14,66 @@ namespace SqlGeneratorApp
             string schemaName = "mobilityintel";
             //string schemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
+            InsertProductEditionSpes(schemaName, productsBuilder);
 
+            InsertEditionHourly(schemaName, productsBuilder);
+
+            InsertEditionDaily(schemaName, productsBuilder);
+            File.WriteAllText("d:\\productQuery.txt", productsBuilder.ToString());
+        }
+
+        private static void InsertEditionDaily(string schemaName, StringBuilder productsBuilder)
+        {
+            for (int eId = 5; eId < 10; eId++)
+            {
+                DateTime startDate = new DateTime(2019, 1, 1, 0, 0, 0);
+                var difference = DateTime.Now - startDate;
+                var randomd = new Random();
+                int basePrice = 300 * randomd.Next(2, 5);
+                for (int i = 0; i <= difference.Days; i++)
+                {
+                    var currentDay = startDate.AddDays(i);
+
+                    double averagePrice = basePrice + randomd.Next(-10, 20);
+                    double open = basePrice + randomd.Next(-50, 50);
+                    double close = basePrice + randomd.Next(-50, 50);
+                    double highest = basePrice + randomd.Next(50, 100);
+                    double lowest = basePrice + randomd.Next(-100, -50);
+                    double ratio = Math.Round((((close - open) / open) * 100), 2);
+
+                    string query = $"INSERT INTO `{schemaName}`.`EditionDaily` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `Open`, `Close`, `Highest`, `Lowest`, `Ratio`, `TimeFrame`) " +
+                        $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {averagePrice}, {open}, {close}, {highest}, {lowest}, {ratio}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
+                    productsBuilder.AppendLine(query);
+                }
+            }
+        }
+
+        private static void InsertEditionHourly(string schemaName, StringBuilder productsBuilder)
+        {
+            for (int eId = 5; eId < 10; eId++)
+            {
+                DateTime startDate = new DateTime(2020, 8, 25, 8, 0, 0).ToUniversalTime();
+                var difference = DateTime.UtcNow - startDate;
+                var randomd = new Random();
+                int basePrice = 300 * randomd.Next(2, 5);
+                for (int i = 0; i <= difference.Days; i++)
+                {
+                    int dayPrice = basePrice + randomd.Next(-10, 30);
+                    var currentDay = startDate.AddDays(i);
+                    for (int z = 0; z <= 9; z++)
+                    {
+                        int currentAverage = dayPrice + randomd.Next(-5, 5);
+                        string query = $"INSERT INTO `{schemaName}`.`EditionHourly` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `TimeFrame`) " +
+                                            $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {currentAverage}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
+                        productsBuilder.AppendLine(query);
+                        currentDay = currentDay.AddHours(1);
+                    }
+                }
+            }
+        }
+
+        private static void InsertProductEditionSpes(string schemaName, StringBuilder productsBuilder)
+        {
             List<dynamic> allBrands;
             List<CategoriesWithAttributesAndValues> categoriesWithAttributesAndValues;
             using (StreamReader r = new StreamReader("AllBrands.json"))
@@ -76,58 +135,6 @@ namespace SqlGeneratorApp
                     productId++;
                 }
             }
-            //string productsQuery = productsBuilder.ToString();
-
-
-            //StringBuilder editionhourly = new StringBuilder();
-            for (int eId = 5; eId < 10; eId++)
-            {
-                DateTime startDate = new DateTime(2020, 8, 25, 8, 0, 0).ToUniversalTime();
-                var difference = DateTime.UtcNow - startDate;
-                var randomd = new Random();
-                int basePrice = 300 * randomd.Next(2, 5);
-                for (int i = 0; i <= difference.Days; i++)
-                {
-                    int dayPrice = basePrice + randomd.Next(-10, 30);
-                    var currentDay = startDate.AddDays(i);
-                    for (int z = 0; z <= 9; z++)
-                    {
-                        int currentAverage = dayPrice + randomd.Next(-5, 5);
-                        string query = $"INSERT INTO `{schemaName}`.`EditionHourly` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `TimeFrame`) " +
-                                            $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {currentAverage}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
-                        productsBuilder.AppendLine(query);
-                        currentDay = currentDay.AddHours(1);
-                    }
-                }
-            }
-            //string editionhourlyQuery = editionhourly.ToString();
-
-            //StringBuilder editionDaily = new StringBuilder();
-            for (int eId = 5; eId < 10; eId++)
-            {
-                DateTime startDate = new DateTime(2019, 1, 1, 0, 0, 0);
-                var difference = DateTime.Now - startDate;
-                var randomd = new Random();
-                int basePrice = 300 * randomd.Next(2, 5);
-                for (int i = 0; i <= difference.Days; i++)
-                {
-                    var currentDay = startDate.AddDays(i);
-
-                    double averagePrice = basePrice + randomd.Next(-10, 20);
-                    double open = basePrice + randomd.Next(-50, 50);
-                    double close = basePrice + randomd.Next(-50, 50);
-                    double highest = basePrice + randomd.Next(50, 100);
-                    double lowest = basePrice + randomd.Next(-100, -50);
-                    double ratio = Math.Round((((close - open) / open) * 100), 2);
-
-                    string query = $"INSERT INTO `{schemaName}`.`EditionDaily` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AveragePrice`, `Open`, `Close`, `Highest`, `Lowest`, `Ratio`, `TimeFrame`) " +
-                        $"VALUES (uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', {eId}, {averagePrice}, {open}, {close}, {highest}, {lowest}, {ratio}, '{currentDay:yyyy-MM-dd HH:mm:ss}');";
-                    productsBuilder.AppendLine(query);
-                }
-            }
-            //string editionDailyQuery = editionDaily.ToString();
-            File.WriteAllText("d:\\productQuery.txt", productsBuilder.ToString());
-
         }
 
         private static Random random = new Random();
