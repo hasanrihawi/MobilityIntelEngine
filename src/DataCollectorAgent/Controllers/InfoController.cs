@@ -18,7 +18,9 @@ namespace DataCollectorAgentApi.Controllers
             return Ok(new {
                             StartedAt = Statistics.StartedAt,
                             HitDataAgentCounts = Statistics.HitDataAgentCounts, 
-                            OverviewBlocks = Statistics.OverviewBlocks });
+                            OverviewBlocks = Statistics.OverviewBlocks,
+                            OverviewSuccess = Statistics.OverviewSuccess,
+                    });
         }
     }
 }

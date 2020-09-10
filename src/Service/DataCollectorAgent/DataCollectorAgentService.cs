@@ -33,18 +33,17 @@ namespace com.Service.DataCollectorAgent
             this.linkActivitiesService = linkActivitiesService;
         }
 
-        public async Task<Dictionary<string, int>> Process()
+        public async Task<DataCollectorAgentResult> Process()
         {
+            DataCollectorAgentResult agentResult = new DataCollectorAgentResult();
+
             this.Log().LogInformation($"Start processing");
-            Dictionary<string, int> errors = new Dictionary<string, int>();
             List<LinkForAgent> links = new List<LinkForAgent>();
 
             do
             {
                 links = await getLinkToProcess();
-
                 Dictionary<LinkForAgent, FetchPriceResult> linkResults = new Dictionary<LinkForAgent, FetchPriceResult>();
-                Stopwatch sw = Stopwatch.StartNew();
 
                 Parallel.ForEach(links, async link =>
                 {
@@ -53,11 +52,9 @@ namespace com.Service.DataCollectorAgent
                     linkResults.Add(link, linkResult);
                 });
 
-                sw.Stop();
 
                 foreach (var result in linkResults)
                 {
-                    Stopwatch sw1 = Stopwatch.StartNew();
                     try
                     {
                         this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
@@ -67,25 +64,26 @@ namespace com.Service.DataCollectorAgent
 
                         if (result.Value.Status == LinkActivityStatus.Failed_LinkBlocked)
                         {
-                            addError(errors, result.Key);
+                            addError(agentResult.ProviderBlocked, result.Key);
                             continue;
                         }
 
                         if (result.Value.Status == LinkActivityStatus.Success)
                         {
+                            addSuccess(agentResult.ProviderSuccess, result.Key);
                             await addingRawPrice(result.Key, result.Value);
                             await setNextTime(result.Key);
                         }
-                        sw1.Stop();
                     }
                     catch (Exception ex)
                     {
                         this.Log().LogError($"Error linkId: {result.Key.Id}, linkUrl: {result.Key.URL}", ex);
                     }
                 }
+
             } while (links.Any());
 
-            return errors;
+            return agentResult;
         }
 
         private async Task setNextTime(LinkForAgent link)
@@ -126,6 +124,18 @@ namespace com.Service.DataCollectorAgent
             }
         }
 
+        private void addSuccess(Dictionary<string, int> errors, LinkForAgent link)
+        {
+            if (errors.ContainsKey(link.ProviderName))
+            {
+                errors[link.ProviderName] += 1;
+            }
+            else
+            {
+                errors.Add(link.ProviderName, 1);
+            }
+        }
+
         private async Task<List<LinkForAgent>> getLinkToProcess()
         {
             List<LinkForAgent> links = new List<LinkForAgent>();
@@ -146,7 +156,7 @@ namespace com.Service.DataCollectorAgent
                 {
                     this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
                 }
-                
+
             }
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");
