@@ -37,7 +37,8 @@ namespace com.Service.DataCollectorAgent
         {
             DataCollectorAgentResult agentResult = new DataCollectorAgentResult();
 
-            this.Log().LogInformation($"Start processing");
+            this.Log().LogInformation($"The agent is starting");
+
             List<LinkForAgent> links = new List<LinkForAgent>();
 
             do
