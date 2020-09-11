@@ -35,6 +35,8 @@ namespace com.Service.DataCalculatorAgent
         {
             await DailySpecificationPrices();
             await DailyEditionPrices();
+
+
         }
 
         public async Task DailySpecificationPrices()
@@ -63,7 +65,7 @@ namespace com.Service.DataCalculatorAgent
                     {
                         SpecificationId = item.SpecificationId,
                         TimeFrame = new DateTime(item.Year, item.Month, item.Day, 0, 0, 0),
-                        AveragePrice = Math.Round(item.Avg,2),
+                        AveragePrice = Math.Round(item.Avg, 2),
                         Lowest = Math.Round(item.Min, 2),
                         Highest = Math.Round(item.Max, 2),
                         Open = Math.Round(item.Open, 2),
@@ -78,6 +80,8 @@ namespace com.Service.DataCalculatorAgent
             {
                 this.Log().LogError("DailySpecificationPrices", ex);
             }
+
+            this.Log().LogInformation($"Finish Daily Specification");
         }
 
         public async Task DailyEditionPrices()
@@ -111,12 +115,12 @@ namespace com.Service.DataCalculatorAgent
                     {
                         EditionId = item.Key.EditionId,
                         TimeFrame = new DateTime(item.Key.Date.Year, item.Key.Date.Month, item.Key.Date.Day, item.Key.Date.Hour, 0, 0),
-                        AveragePrice = item.Average(c => c.Avg),
-                        Lowest = item.Average(c => c.Min),
-                        Highest = item.Average(c => c.Max),
-                        Open = item.Average(c => c.Open),
-                        Close = item.Average(c => c.Close),
-                        Ratio = item.Average(c => c.CalcRatio()),
+                        AveragePrice = Math.Round(item.Average(c => c.Avg), 0),
+                        Lowest = Math.Round(item.Average(c => c.Min), 0),
+                        Highest = Math.Round(item.Average(c => c.Max), 0),
+                        Open = Math.Round(item.Average(c => c.Open), 0),
+                        Close = Math.Round(item.Average(c => c.Close), 0),
+                        Ratio = Math.Round(item.Average(c => c.CalcRatio()), 0),
                     });
                 }
 
@@ -127,6 +131,7 @@ namespace com.Service.DataCalculatorAgent
                 this.Log().LogError("DailyEditionPrices", ex);
             }
 
+            this.Log().LogInformation($"Finish Daily Edition");
         }
 
         private DateTime getSpecificationFromDate()

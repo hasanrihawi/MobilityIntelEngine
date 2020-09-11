@@ -76,11 +76,17 @@ namespace com.Service.DataCalculatorAgent
         private double calcRetio(RawPriceBrandHourly item)
         {
             ///get first price at for the smae day for the brand
-            var Open = rows.Where(c => c.BrandId == item.BrandId && item.Year == item.Year && item.Month == item.Month && item.Day == item.Day).OrderBy(c => c.Date).FirstOrDefault().Avg;
+            var Open = rows.Where(c => c.BrandId == item.BrandId 
+                                    && c.Year == item.Year 
+                                    && c.Month == item.Month 
+                                    && c.Day == item.Day)
+                                    .OrderBy(c => c.Date)
+                                    .FirstOrDefault().Avg;
+            
 
 
             double ratio = ((item.Avg - Open) / Open) * 100;
-            return double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
+            return double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
 
         }
 
@@ -91,7 +97,7 @@ namespace com.Service.DataCalculatorAgent
                 return lastProcess.Value;
             else
             {
-                var date = DateTime.UtcNow.CurrentUTC().AddDays(-5);
+                var date = DateTime.UtcNow.CurrentUTC().AddDays(-2);
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
