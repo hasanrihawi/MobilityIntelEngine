@@ -53,9 +53,10 @@ namespace com.API.BackgroundTasks
 
                 var dataCollectorAgentService = scope.ServiceProvider.GetRequiredService<IDataCollectorAgentService>();
 
-                var errors = await dataCollectorAgentService.Process();
+                var agentResult = await dataCollectorAgentService.Process();
 
-                Statistics.SetNewBlocks(errors);
+                Statistics.SetNewBlocks(agentResult.ProviderBlocked);
+                Statistics.SetSuccess(agentResult.ProviderSuccess);
                 Statistics.IncrementHitDataAgent();
             }
             catch(Exception ex)

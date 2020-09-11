@@ -30,9 +30,10 @@ namespace com.API.Controllers
         [HttpPost]
         public async Task<ActionResult> Run()
         {
-            Dictionary<string, int> errors = await agentService.Process();
+            var agentResult = await agentService.Process();
 
-            Statistics.SetNewBlocks(errors);
+            Statistics.SetNewBlocks(agentResult.ProviderBlocked);
+            Statistics.SetSuccess(agentResult.ProviderSuccess);
             Statistics.IncrementHitDataAgent();
             return Ok();
         }

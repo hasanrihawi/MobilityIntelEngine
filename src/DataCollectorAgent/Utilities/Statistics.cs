@@ -8,6 +8,8 @@ namespace com.API.Utilities
     public static class Statistics
     {
         public static Dictionary<string, int> OverviewBlocks = new Dictionary<string, int>();
+        public static Dictionary<string, int> OverviewSuccess = new Dictionary<string, int>();
+
         public static int HitDataAgentCounts = 0;
         public static DateTime StartedAt;
 
@@ -27,6 +29,22 @@ namespace com.API.Utilities
                 else
                 {
                     OverviewBlocks.Add(item.Key, item.Value);
+                }
+            }
+        }
+
+
+        public static void SetSuccess(Dictionary<string, int> newDic)
+        {
+            foreach (var item in newDic)
+            {
+                if (OverviewSuccess.ContainsKey(item.Key))
+                {
+                    OverviewSuccess[item.Key] += item.Value;
+                }
+                else
+                {
+                    OverviewSuccess.Add(item.Key, item.Value);
                 }
             }
         }
