@@ -38,6 +38,8 @@ namespace com.Service.DataCalculatorAgent
             await HourlySpecificationPrices();
             await HourlyEditionPrices();
             await UpdateCurrentPrice();
+
+            
         }
 
         public async Task HourlySpecificationPrices()
@@ -80,6 +82,8 @@ namespace com.Service.DataCalculatorAgent
             {
                 this.Log().LogError("HourlySpecificationPrices", ex);
             }
+
+            this.Log().LogInformation($"Finish Hourly Specification");
         }
 
         public async Task HourlyEditionPrices()
@@ -122,6 +126,8 @@ namespace com.Service.DataCalculatorAgent
             {
                 this.Log().LogError("HourlyEditionPrices", ex);
             }
+
+            this.Log().LogInformation($"Finish Hourly Edition");
         }
 
 
@@ -160,6 +166,8 @@ namespace com.Service.DataCalculatorAgent
                     this.Log().LogError($"UpdateCurrentPrice - Edition {editin.Key.EditionId}", ex);
                 }
             }
+
+            this.Log().LogInformation($"Finish Update CurrentPrice");
         }
 
         private DateTime getSpecificationFromDate()

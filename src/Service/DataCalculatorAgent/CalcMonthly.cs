@@ -32,6 +32,8 @@ namespace com.Service.DataCalculatorAgent
         {
             await MonthlySpecificationPrices();
             await MonthlyEditionPrices();
+
+            
         }
 
         public async Task MonthlySpecificationPrices()
@@ -66,6 +68,8 @@ namespace com.Service.DataCalculatorAgent
             {
                 this.Log().LogError("MonthlySpecificationPrices", ex);
             }
+
+            this.Log().LogInformation($"Finish Monthly Specification");
         }
 
         public async Task MonthlyEditionPrices()
@@ -104,6 +108,8 @@ namespace com.Service.DataCalculatorAgent
             {
                 this.Log().LogError("MonthlyEditionPrices", ex);
             }
+
+            this.Log().LogInformation($"Finish Monthly Edition");
         }
 
         private DateTime getSpecificationFromDate()

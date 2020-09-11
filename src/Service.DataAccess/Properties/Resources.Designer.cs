@@ -88,14 +88,14 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
-        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
+        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM Markets limit 1);
+        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM Markets limit 1);
         ///
         ///SELECT  m.id SpecificationId, m.EditionId EditionId, Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, ifnull(Avg(Price),0) Avg, 
         ///ifnull((
         ///	SELECT Min(AVG) FROM (
         ///				SELECT AVG(Price) AVG
-        ///				From rawprices rp 
+        ///				From Rawprices rp 
         ///				where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;)  =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) 
         ///					And m.Id = r [rest of string was truncated]&quot;;.
         /// </summary>
@@ -110,14 +110,14 @@ namespace Service.DataAccess.Properties {
         ///Set @From = {0};
         ///Set @To = {1};
         ///
-        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM markets limit 1);
-        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM markets limit 1);
+        ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM Markets limit 1);
+        ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM Markets limit 1);
         ///
         ///
         ///SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,Count(*) Count,
         ///ifnull((
         ///    SELECT AVG(Price)
-        ///    From rawprices rp 
+        ///    From Rawprices rp 
         ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;)  =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) 
         ///		And m.Id = rp.Spe [rest of string was truncated]&quot;;.
         /// </summary>
