@@ -19,4 +19,8 @@
     <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DataCollectorAgentTests\" />
+  </ItemGroup>
+
 </Project>
