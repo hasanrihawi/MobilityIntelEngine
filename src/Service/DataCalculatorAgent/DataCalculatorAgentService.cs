@@ -3,11 +3,7 @@ using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Service.DataAccess.Model;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace com.Service.DataCalculatorAgent
@@ -77,7 +73,7 @@ namespace com.Service.DataCalculatorAgent
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcHourly", ex);
+                this.Log().LogError(ex, "calcHourly");
             }
 
 
@@ -88,7 +84,7 @@ namespace com.Service.DataCalculatorAgent
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcDaily", ex);
+                this.Log().LogError(ex, "calcDaily");
             }
 
 
@@ -99,7 +95,7 @@ namespace com.Service.DataCalculatorAgent
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcMonthly", ex);
+                this.Log().LogError(ex, "calcMonthly");
             }
 
 
@@ -110,7 +106,7 @@ namespace com.Service.DataCalculatorAgent
             catch (Exception ex)
             {
                 result.Errors.Add(ex.Message);
-                this.Log().LogError("calcBrandHourly", ex);
+                this.Log().LogError(ex, "calcBrandHourly");
             }
 
 
