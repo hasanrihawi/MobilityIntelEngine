@@ -2,6 +2,9 @@
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
+using com.Shared.Core;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -10,20 +13,23 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class ProductsController : ControllerBase
     {
         private readonly IProductsService productsService;
+        private readonly ICurrentRequestData currentRequestData;
 
-        public ProductsController(IProductsService productsService)
+        public ProductsController(IProductsService productsService, ICurrentRequestData currentRequestData)
         {
             this.productsService = productsService;
+            this.currentRequestData = currentRequestData;
         }
 
-        // GET: api/Products
+        // Post: api/Products
         [HttpPost]
-        public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria)
+        public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
+            currentRequestData.Set(authorization);
             return await productsService.Find<ProductForReturn>(searchCriteria);
         }
 
@@ -31,14 +37,10 @@ namespace com.API.Controllers
         [HttpGet("{referenceId}")]
         public async Task<ActionResult<ProductForReturn>> GetByReferenceId(Guid referenceId)
         {
-            return await productsService.GetByReferenceId<ProductForReturn>(referenceId);
-        }
-
-        // POST api/Products
-        [HttpPost("{referenceId}")]
-        public async Task<ActionResult<ProductForReturn>> Update(Guid referenceId,ProductForReturn productForReturn)
-        {
-            return await productsService.Update<ProductForReturn>(productForReturn);
+            var result = await productsService.GetByReferenceId<ProductForReturn>(referenceId);
+            if (result == null)
+                return NotFound();
+            return result;
         }
 
         // Put api/Products

@@ -118,6 +118,10 @@ namespace com.Service.Mapping
 
             CreateMap<SearchResult<WatchList>, SearchResult<WatchChartsForReturn>>();
 
+            CreateMap<SpecificationForAdd, Specification>();
+
+            CreateMap<SpecificationAttributeForAdd, SpecificationAttribute>();
+
         }
     }
 }

@@ -1,0 +1,1 @@
+﻿UPDATE `mobilityintedbcluster`.`Providers` set IterationPeriodByMinutes=1,IsMixedIterations=false
