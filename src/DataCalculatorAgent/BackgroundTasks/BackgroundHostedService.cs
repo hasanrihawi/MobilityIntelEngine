@@ -10,18 +10,17 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Timers;
+using com.Shared.Core;
 
 namespace com.API.BackgroundTasks
 {
     internal class BackgroundHostedService : IHostedService, IDisposable
     {
-        private readonly ILogger _logger;
         private readonly IServiceProvider _services;
         private System.Timers.Timer _timer;
 
-        public BackgroundHostedService(ILogger<BackgroundHostedService> logger, IServiceProvider services)
+        public BackgroundHostedService(IServiceProvider services)
         {
-            _logger = logger;
             _services = services;
         }
 
@@ -29,7 +28,7 @@ namespace com.API.BackgroundTasks
         {
             var appSettings = _services.GetRequiredService<IOptions<AppSettings>>().Value;
 
-            _logger.LogInformation("Timed Background Service is starting.");
+            this.Log().LogInformation("Timed Background Service is starting.");
             _timer = new System.Timers.Timer(TimeSpan.FromMinutes(appSettings.DataCalculatorAgentSettings.SchedulerByMinutes).TotalMilliseconds);
             _timer.Elapsed += async (sender, e) => await DoWorkAsync();
             _timer.Start();
@@ -43,7 +42,7 @@ namespace com.API.BackgroundTasks
         private async Task DoWorkAsync()
         {
             _timer.Stop();
-            _logger.LogInformation("Background Service is working.");
+            this.Log().LogInformation("Background Service is working.");
 
             using var scope = _services.CreateScope();
 
@@ -57,7 +56,7 @@ namespace com.API.BackgroundTasks
             }
             catch(Exception ex)
             {
-                _logger.LogError(ex, "BackgroundHostedService");
+                this.Log().LogError(ex, "BackgroundHostedService");
             }
             finally
             {
@@ -67,7 +66,7 @@ namespace com.API.BackgroundTasks
 
         public Task StopAsync(CancellationToken cancellationToken)
         {
-            _logger.LogInformation("Timed Background Service is stopping.");
+            this.Log().LogInformation("Timed Background Service is stopping.");
 
             _timer?.Stop();
 

@@ -14,12 +14,38 @@ namespace SqlGeneratorApp
             string schemaName = "mobilityintel";
             //string schemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
-            InsertProductEditionSpes(schemaName, productsBuilder);
+            //InsertProductEditionSpes(schemaName, productsBuilder);
 
-            InsertEditionHourly(schemaName, productsBuilder);
+            //InsertEditionHourly(schemaName, productsBuilder);
 
-            InsertEditionDaily(schemaName, productsBuilder);
+            //InsertEditionDaily(schemaName, productsBuilder);
+
+            InsertLinks(schemaName, productsBuilder);
+
             File.WriteAllText("d:\\productQuery.txt", productsBuilder.ToString());
+        }
+
+        private static void InsertLinks(string schemaName, StringBuilder productsBuilder)
+        {
+            for (int specId = 1; specId < 100; specId++)
+            {
+                var amazonLinks = File.ReadAllLines(@"amazonLinks.txt");
+                var epayLinks = File.ReadAllLines(@"epayLinks.txt");
+
+                foreach (var amazonLink in amazonLinks)
+                {
+                    string amazonquery = $"INSERT INTO `{schemaName}`.`links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+                    $"(uuid(), curdate(), curdate(), '{specId}', 1, 1, '{amazonLink}', 1, curdate(), 0); ";
+                    productsBuilder.AppendLine(amazonquery);
+                }
+
+                foreach (var epayLink in epayLinks)
+                {
+                    string epayquery = $"INSERT INTO `{schemaName}`.`links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+                    $"(uuid(), curdate(), curdate(), '{specId}', 2, 1, '{epayLink}', 1, curdate(), 0); ";
+                    productsBuilder.AppendLine(epayquery);
+                }
+            }
         }
 
         private static void InsertEditionDaily(string schemaName, StringBuilder productsBuilder)

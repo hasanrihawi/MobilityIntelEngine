@@ -24,7 +24,7 @@ namespace com.API.Middleware
         }
         public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
-            httpContext.Request.EnableBuffering();
+            //httpContext.Request.ReadFormAsync();
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             //Set log level on each request to support run time config update
             LogHelper.SetLogLevel(minLogLevel);

@@ -33,6 +33,7 @@ namespace com.Service
             services.AddScoped<ISpecificationHourlyService, SpecificationHourlyService>();
             services.AddScoped<ISpecificationDailyService, SpecificationDailyService>();
             services.AddScoped<ISpecificationMonthlyService, SpecificationMonthlyService>();
+            services.AddScoped<ISpecificationsService, SpecificationsService>();
             services.AddScoped<ISeedService, SeedService>();
 
             services.AddScoped<IWatchChartsService, WatchChartsService>();

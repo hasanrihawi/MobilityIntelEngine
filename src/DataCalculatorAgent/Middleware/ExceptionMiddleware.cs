@@ -28,7 +28,7 @@ namespace com.API.Middleware
         {
             try
             {
-                httpContext.Request.EnableBuffering();
+                //httpContext.Request.EnableBuffering();
                 await _next(httpContext);
             }
             catch (Exception ex)

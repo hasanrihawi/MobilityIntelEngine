@@ -2,6 +2,9 @@
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
+using com.Shared.Core;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -10,20 +13,24 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoriesService categoriesService;
+        private readonly ICurrentRequestData currentRequestData;
 
-        public CategoriesController(ICategoriesService categoriesService)
+        public CategoriesController(ICategoriesService categoriesService, ICurrentRequestData currentRequestData)
         {
             this.categoriesService = categoriesService;
+            this.currentRequestData = currentRequestData;
         }
 
-        // GET: api/Categories
-        [HttpGet]
-        public async Task<ActionResult<SearchResult<CategoryForReturn>>> Get()
+        // Post: api/Categories
+        [HttpPost]
+        public async Task<ActionResult<SearchResult<CategoryForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
-            return await categoriesService.Find<CategoryForReturn>();
+            currentRequestData.Set(authorization);
+            return await categoriesService.Find<CategoryForReturn>(searchCriteria);
         }
 
         // GET api/Categories/5
@@ -33,12 +40,12 @@ namespace com.API.Controllers
             return await categoriesService.GetByReferenceId<CategoryForReturn>(referenceId);
         }
 
-        // POST api/Categories
-        [HttpPost]
-        public async Task<ActionResult<CategoryForReturn>> Update(CategoryForReturn categoryForReturn)
-        {
-            return await categoriesService.Update<CategoryForReturn>(categoryForReturn);
-        }
+        //// POST api/Categories
+        //[HttpPost]
+        //public async Task<ActionResult<CategoryForReturn>> Update(CategoryForReturn categoryForReturn)
+        //{
+        //    return await categoriesService.Update<CategoryForReturn>(categoryForReturn);
+        //}
 
         // Put api/Categories
         [HttpPut]
