@@ -3099,6 +3099,165 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.ProcessingTemplate", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("EndText")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("PriceExpressions")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<long>("ProviderId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StartText")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProviderId");
+
+                    b.ToTable("ProcessingTemplate");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "ourprice_shippingmessage",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 1L,
+                            ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"),
+                            Sort = 0,
+                            StartText = "a-size-medium a-color-price priceBlockBuyingPriceString",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "isum-shipCostDiv",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 2L,
+                            ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"),
+                            Sort = 0,
+                            StartText = "u-flL w29 vi-price",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</div>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 3L,
+                            ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"),
+                            Sort = 0,
+                            StartText = "data-test=\"price",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 4L,
+                            ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"),
+                            Sort = 0,
+                            StartText = "data-product-price-without-tax",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 5L,
+                            ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"),
+                            Sort = 0,
+                            StartText = "product-price-386_clone",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 6L,
+                            ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"),
+                            Sort = 0,
+                            StartText = "class=\"price\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 7L,
+                            ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"),
+                            Sort = 0,
+                            StartText = "VariationProductPrice",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 8L,
+                            ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"),
+                            Sort = 0,
+                            StartText = "itemprop=\"price\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 9L,
+                            ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"),
+                            Sort = 0,
+                            StartText = "class=\"btn btn-inverse\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        });
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
                 {
                     b.Property<long>("Id")
@@ -3172,9 +3331,6 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("EndText")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
@@ -3188,14 +3344,8 @@ namespace Service.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
-                    b.Property<string>("PriceExpressions")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
-
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
-
-                    b.Property<string>("StartText")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
 
                     b.Property<DateTime>("UpdatedDate")
                         .HasColumnType("datetime(6)");
@@ -3213,126 +3363,99 @@ namespace Service.DataAccess.Migrations
                         {
                             Id = 1L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "ourprice_shippingmessage",
                             IsDeleted = false,
                             IsMixedIterations = true,
                             IterationPeriodByMinutes = 15,
                             Name = "Amazon",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"),
-                            StartText = "a-size-medium a-color-price priceBlockBuyingPriceString",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 2L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "isum-shipCostDiv",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "ebay",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"),
-                            StartText = "prcIsum_bidPrice",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 3L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</div>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "Backmarket",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"),
-                            StartText = "data-test=\"price",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 4L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "FusionElectronix",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"),
-                            StartText = "data-product-price-without-tax",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 5L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "n1wireless",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"),
-                            StartText = "product-price-386_clone",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 6L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "smarter-phone",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"),
-                            StartText = "class=\"price\"",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 7L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "BuybackWorld",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"),
-                            StartText = "VariationProductPrice",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 8L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "Becextech",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"),
-                            StartText = "itemprop=\"price\"",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
                         {
                             Id = 9L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
                             IsDeleted = false,
-                            IsMixedIterations = true,
+                            IsMixedIterations = false,
                             IterationPeriodByMinutes = 15,
                             Name = "Ecrater",
-                            PriceExpressions = "\\d+.\\d\\d",
                             ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"),
-                            StartText = "class=\"btn btn-inverse\"",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
@@ -3869,6 +3992,15 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Link", "Link")
                         .WithMany()
                         .HasForeignKey("LinkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.ProcessingTemplate", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Provider", "Provider")
+                        .WithMany("Templates")
+                        .HasForeignKey("ProviderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

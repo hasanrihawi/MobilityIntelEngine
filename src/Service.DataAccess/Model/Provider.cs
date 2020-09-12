@@ -9,10 +9,8 @@ namespace Service.DataAccess.Model
     {
         [Index(IsUnique = true)]
         public string Name { get; set; }
-        public string StartText { get; set; }
-        public string EndText { get; set; }
-        public string PriceExpressions { get; set; }
         public bool IsMixedIterations { get; set; }
         public int IterationPeriodByMinutes { get; set; }
+        public List<ProcessingTemplate> Templates { get; set; }
     }
 }

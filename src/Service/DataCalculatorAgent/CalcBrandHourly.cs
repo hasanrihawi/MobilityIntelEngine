@@ -69,7 +69,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("HourlySpecificationPrices", ex);
+                this.Log().LogError(ex, "HourlySpecificationPrices");
             }
         }
 

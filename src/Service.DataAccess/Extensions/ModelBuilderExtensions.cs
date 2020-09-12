@@ -16,6 +16,8 @@ namespace Service.DataAccess.Extensions
             modelBuilder.Entity<CategoryAttribute>().HasData(SeedData.CategoryAttributes);
 
             modelBuilder.Entity<Provider>().HasData(SeedData.Providers);
+            modelBuilder.Entity<ProcessingTemplate>().HasData(SeedData.Templates);
+
             modelBuilder.Entity<Product>().HasData(SeedData.Products);
             modelBuilder.Entity<Market>().HasData(SeedData.Markets);
         }

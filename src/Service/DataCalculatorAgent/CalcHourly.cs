@@ -80,7 +80,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("HourlySpecificationPrices", ex);
+                this.Log().LogError(ex, "HourlySpecificationPrices");
             }
 
             this.Log().LogInformation($"Finish Hourly Specification");
@@ -124,7 +124,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("HourlyEditionPrices", ex);
+                this.Log().LogError(ex, "HourlyEditionPrices");
             }
 
             this.Log().LogInformation($"Finish Hourly Edition");
@@ -163,7 +163,7 @@ namespace com.Service.DataCalculatorAgent
                 }
                 catch (Exception ex)
                 {
-                    this.Log().LogError($"UpdateCurrentPrice - Edition {editin.Key.EditionId}", ex);
+                    this.Log().LogError(ex, $"UpdateCurrentPrice - Edition {editin.Key.EditionId}");
                 }
             }
 

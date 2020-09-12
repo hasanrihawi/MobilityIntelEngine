@@ -66,7 +66,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("MonthlySpecificationPrices", ex);
+                this.Log().LogError(ex, "MonthlySpecificationPrices");
             }
 
             this.Log().LogInformation($"Finish Monthly Specification");
@@ -106,7 +106,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("MonthlyEditionPrices", ex);
+                this.Log().LogError(ex, "MonthlyEditionPrices");
             }
 
             this.Log().LogInformation($"Finish Monthly Edition");

@@ -78,7 +78,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("DailySpecificationPrices", ex);
+                this.Log().LogError(ex, "DailySpecificationPrices");
             }
 
             this.Log().LogInformation($"Finish Daily Specification");
@@ -128,7 +128,7 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError("DailyEditionPrices", ex);
+                this.Log().LogError(ex, "DailyEditionPrices");
             }
 
             this.Log().LogInformation($"Finish Daily Edition");

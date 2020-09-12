@@ -51,6 +51,10 @@ namespace com.Service.Mapping
             CreateMap<Link, LinkForAgent>();
             CreateMap<LinkForAgent, Link>();
             CreateMap<SearchResult<Link>, SearchResult<LinkForAgent>>();
+            
+            CreateMap<ProcessingTemplate, ProcessingTemplateForAgent>();
+            CreateMap<ProcessingTemplateForAgent, ProcessingTemplate>();
+
 
             CreateMap<Business, BusinessForReturn>();
             CreateMap<BusinessForAdd, Business>();

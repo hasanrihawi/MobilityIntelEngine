@@ -296,16 +296,30 @@ namespace Service.DataAccess.Extensions
 
         internal static readonly Provider[] Providers =
         {
-            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon", StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="ourprice_shippingmessage", PriceExpressions = "\\d+.\\d\\d" , IsMixedIterations =true, IterationPeriodByMinutes = 15},
-            new Provider() {Id = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), Name="ebay", StartText="prcIsum_bidPrice" ,EndText ="isum-shipCostDiv", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 3, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"), Name="Backmarket", StartText="data-test=\"price" ,EndText ="</div>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 4, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"), Name="FusionElectronix", StartText="data-product-price-without-tax" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 5, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"), Name="n1wireless", StartText="product-price-386_clone" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 6, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"), Name="smarter-phone", StartText="class=\"price\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 7, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), Name="BuybackWorld", StartText="VariationProductPrice" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), Name="Becextech", StartText="itemprop=\"price\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), Name="Ecrater", StartText="class=\"btn btn-inverse\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d",IsMixedIterations =true, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon",  IsMixedIterations =true, IterationPeriodByMinutes = 15},
+            new Provider() {Id = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), Name="ebay", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 3, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"), Name="Backmarket", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 4, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"), Name="FusionElectronix",IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 5, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"), Name="n1wireless", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 6, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"), Name="smarter-phone", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 7, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), Name="BuybackWorld", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), Name="Becextech", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), Name="Ecrater", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
         };
+
+        internal static readonly ProcessingTemplate[] Templates =
+        {
+            new ProcessingTemplate() {Id = 1, ProviderId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="ourprice_shippingmessage", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 2, ProviderId = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), StartText="u-flL w29 vi-price" ,EndText ="isum-shipCostDiv", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 3, ProviderId = 3, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"), StartText="data-test=\"price" ,EndText ="</div>", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 4, ProviderId = 4, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"), StartText="data-product-price-without-tax" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 5, ProviderId = 5, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"), StartText="product-price-386_clone" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 6, ProviderId = 6, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"), StartText="class=\"price\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 7, ProviderId = 7, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), StartText="VariationProductPrice" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 8, ProviderId = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), StartText="itemprop=\"price\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+            new ProcessingTemplate() {Id = 9, ProviderId = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), StartText="class=\"btn btn-inverse\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+        };
+
 
         internal static readonly Product[] Products =
         {

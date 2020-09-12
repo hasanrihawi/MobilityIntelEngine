@@ -78,7 +78,7 @@ namespace com.Service.DataCollectorAgent
                     }
                     catch (Exception ex)
                     {
-                        this.Log().LogError($"Error linkId: {result.Key.Id}, linkUrl: {result.Key.URL}", ex);
+                        this.Log().LogError(ex, $"Error linkId: {result.Key.Id}, linkUrl: {result.Key.URL}");
                     }
                 }
 

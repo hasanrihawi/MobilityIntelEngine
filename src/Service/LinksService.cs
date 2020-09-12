@@ -76,7 +76,7 @@ namespace com.Service
             spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page);
             spec.ApplyOrderBy(o => o.NextTime);
 
-            spec.AddInclude(c => c.Provider);
+            spec.AddInclude(c => c.Provider.Templates);
 
 
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);

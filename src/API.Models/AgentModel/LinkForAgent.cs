@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace com.API.Models
 {
@@ -11,11 +12,13 @@ namespace com.API.Models
         public int ProviderId { get; set; }
 
         public string ProviderName { get; set; }
-        public string ProviderStartText { get; set; }
-        public string ProviderEndText { get; set; }
-        public string ProviderPriceExpressions { get; set; }
+        //public string ProviderStartText { get; set; }
+        //public string ProviderEndText { get; set; }
+        //public string ProviderPriceExpressions { get; set; }
         public bool ProviderIsMixedIterations { get; set; }
         public int ProviderIterationPeriodByMinutes { get; set; }
+
+        public List<ProcessingTemplateForAgent> ProviderTemplates { get; set; }
 
         public bool IsActive { get; set; }
 

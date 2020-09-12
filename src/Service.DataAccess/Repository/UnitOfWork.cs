@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using com.Shared.Core;
+using Microsoft.Extensions.Logging;
 
 namespace Service.DataAccess.Repository
 {
@@ -35,6 +36,11 @@ namespace Service.DataAccess.Repository
             catch (DbUpdateConcurrencyException ex)
             {
                 ex.Entries.ToList().ForEach(x => x.State = EntityState.Detached);
+                throw;
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError(ex, "UnitOfWork");
                 throw;
             }
         }
