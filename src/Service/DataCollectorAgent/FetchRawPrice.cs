@@ -81,7 +81,7 @@ namespace com.Service.DataCollectorAgent
             }
             catch (Exception ex)
             {
-                typeof(FetchRawPrice).Log().LogError(ex, ex.Message);
+                typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message}");
                 return unexpectedError();
             }
         }

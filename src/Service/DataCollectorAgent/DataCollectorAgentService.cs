@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Service.DataAccess.Model;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -44,13 +45,13 @@ namespace com.Service.DataCollectorAgent
             do
             {
                 links = await getLinkToProcess();
-                Dictionary<LinkForAgent, FetchPriceResult> linkResults = new Dictionary<LinkForAgent, FetchPriceResult>();
+                ConcurrentDictionary<LinkForAgent, FetchPriceResult> linkResults = new ConcurrentDictionary<LinkForAgent, FetchPriceResult>();
 
                 Parallel.ForEach(links, async link =>
                 {
-                    this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}, linkUrl: {link.URL}");
+                    this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}");
                     var linkResult = await FetchRawPrice.Process(link);
-                    linkResults.Add(link, linkResult);
+                    linkResults.TryAdd(link, linkResult);
                 });
 
 
@@ -78,7 +79,7 @@ namespace com.Service.DataCollectorAgent
                     }
                     catch (Exception ex)
                     {
-                        this.Log().LogError(ex, $"Error linkId: {result.Key.Id}, linkUrl: {result.Key.URL}");
+                        this.Log().LogError(ex, $"Error linkId: {result.Key.Id}");
                     }
                 }
 
@@ -146,7 +147,7 @@ namespace com.Service.DataCollectorAgent
             {
                 link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
                 var newLink = await linksService.BookingLink<LinkForAgent>(link);
-                var isBooked = await linksService.BookingLink<LinkForAgent>(link);
+                //var isBooked = await linksService.BookingLink<LinkForAgent>(link);
 
                 if (newLink != null)
                 {
