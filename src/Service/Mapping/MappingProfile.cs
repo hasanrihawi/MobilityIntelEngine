@@ -51,7 +51,7 @@ namespace com.Service.Mapping
             CreateMap<Link, LinkForAgent>();
             CreateMap<LinkForAgent, Link>();
             CreateMap<SearchResult<Link>, SearchResult<LinkForAgent>>();
-            
+
             CreateMap<ProcessingTemplate, ProcessingTemplateForAgent>();
             CreateMap<ProcessingTemplateForAgent, ProcessingTemplate>();
 
@@ -113,8 +113,8 @@ namespace com.Service.Mapping
 
             CreateMap<WatchList, WatchChartsForReturn>()
                 .ForMember(q => q.Editions, option => option.MapFrom(q => q.Editions));
-                //.ForMember(q => q.EditionReferenceIds, option => option.MapFrom(q => q.Editions.Select(x => x.Edition.ReferenceId)));
-                ;
+            //.ForMember(q => q.EditionReferenceIds, option => option.MapFrom(q => q.Editions.Select(x => x.Edition.ReferenceId)));
+            ;
             CreateMap<WatchListEditions, WatchChartsItem>()
                 .ForMember(q => q.EditionReferenceId, option => option.MapFrom(q => q.Edition.ReferenceId))
                 .ForMember(q => q.EditionName, option => option.MapFrom(q => q.Edition.Name))
@@ -123,7 +123,13 @@ namespace com.Service.Mapping
             CreateMap<SearchResult<WatchList>, SearchResult<WatchChartsForReturn>>();
 
             CreateMap<SpecificationForAdd, Specification>();
-
+            CreateMap<Specification, SpecificationForReturn>()
+                .ForMember(q => q.ProductReferenceId, option => option.MapFrom(q => q.Edition.Product.ReferenceId))
+                ;
+            CreateMap<SpecificationAttribute, SpecificationAttributeForReturn>()
+                .ForMember(q => q.AttributeName, option => option.MapFrom(q => q.AttributeName.Name))
+                .ForMember(q => q.AttributeValue, option => option.MapFrom(q => q.AttributeValue.Value))
+                ;
             CreateMap<SpecificationAttributeForAdd, SpecificationAttribute>();
 
         }

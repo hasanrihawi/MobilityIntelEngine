@@ -29,7 +29,7 @@ namespace Service.DataAccess.Model
 
         public User CreatedBy { get; set; }
 
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = false;
 
         [NotMapped]
         public bool IsExistInWatchList { get; set; }

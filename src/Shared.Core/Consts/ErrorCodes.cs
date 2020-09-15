@@ -10,8 +10,8 @@ namespace com.Shared.Core
         public const int ContractValidation = 1000;
 
         public const int FieldNotProvided = 1001;
-
         public const int OrganizationAlreadyExists = 1002;
+        public const int MandatoryFieldsNotProvided = 1003;
 
 
         public const int HeaderNotProvided = 1101;
@@ -63,7 +63,13 @@ namespace com.Shared.Core
                     Action = "Please try again using different organization name",
                     HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
-
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.MandatoryFieldsNotProvided,
+                    Problem = "All Mandatory fields should be provided",
+                    Action = "Please try again with sending all mandatory fields needed to create the object",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
                 new ErrorCatalog()
                 {
                     Code = ErrorCodes.HeaderNotProvided,
@@ -75,7 +81,8 @@ namespace com.Shared.Core
                 {
                     Code = ErrorCodes.ResourceNotFound,
                     Problem = "A resource with specified id was not found",
-                    Action = "Please be sure that the provided id is valid"
+                    Action = "Please be sure that the provided id is valid",
+                    HttpResponseCode =(int)HttpStatusCode.NotFound
                 },
 
                 new ErrorCatalog()
