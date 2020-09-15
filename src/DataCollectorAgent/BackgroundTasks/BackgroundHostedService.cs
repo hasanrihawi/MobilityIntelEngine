@@ -35,7 +35,7 @@ namespace com.API.BackgroundTasks
             _timer.Start();
 
 
-            DoWorkAsync().Wait();
+            //await DoWorkAsync();
 
             return Task.CompletedTask;
         }
