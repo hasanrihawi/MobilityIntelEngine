@@ -108,7 +108,7 @@ namespace com.Service
 
                 var specification = new Specification()
                 {
-                    Name = "",
+                    Name = $"{product.Name}: {string.Join(' ', attributesForAdd_All.Select(x => x.AttributeValue.Value))}",
                     Edition = existEdtion,
                     Attributes = attributesForAdd_All.Select(x => new SpecificationAttribute()
                     {
