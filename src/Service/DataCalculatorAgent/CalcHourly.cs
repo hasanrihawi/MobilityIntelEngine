@@ -39,13 +39,13 @@ namespace com.Service.DataCalculatorAgent
             await HourlyEditionPrices();
             await UpdateCurrentPrice();
 
-            
+
         }
 
         public async Task HourlySpecificationPrices()
         {
             var specificationStart = getSpecificationFromDate();
-            var specificationEnd = getEndDate();
+            var specificationEnd = getEndDate(specificationStart);
 
             if (specificationEnd.Subtract(specificationStart).TotalHours == 0)
                 return;
@@ -76,7 +76,12 @@ namespace com.Service.DataCalculatorAgent
                     });
                 }
 
-                await specificationHourlyService.AddRang(finalSpecResult);
+                var batchs = finalSpecResult.GroupBy(item => new { item.TimeFrame });
+
+                foreach (var batch in batchs)
+                {
+                    await specificationHourlyService.AddRang(batch.ToList()); 
+                }
             }
             catch (Exception ex)
             {
@@ -89,7 +94,7 @@ namespace com.Service.DataCalculatorAgent
         public async Task HourlyEditionPrices()
         {
             var editionStart = getEditionFromDate();
-            var editionEnd = getEndDate();
+            var editionEnd = getEndDate(editionStart);
 
             if (editionEnd.Subtract(editionStart).TotalHours == 0)
                 return;
@@ -194,20 +199,26 @@ namespace com.Service.DataCalculatorAgent
             }
         }
 
-        private DateTime getEndDate()
+        private DateTime getEndDate(DateTime startPoint)
         {
-            var date = DateTime.UtcNow.CurrentUTC().AddHours(-1);
-            return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
+            var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
+
+            if (currentDate.Subtract(startPoint).TotalDays > 1)
+                currentDate = startPoint.AddDays(1);
+
+            return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
         }
 
         private void refillPrices(List<RawPriceSpecHourly> rows, List<RawPriceSpecHourly> backupPrices)
         {
-            foreach (var item in rows)
+            backupPrices = backupPrices.OrderByDescending(c => c.Date).Where(c => c.Avg > 0).ToList();
+
+            Parallel.ForEach(rows, item =>
             {
                 if (item.Avg == 0)
                 {
                     this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour}");
-                    var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).OrderByDescending(c => c.Date).FirstOrDefault();
+                    var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).FirstOrDefault();
 
                     if (lastItemHasPrice != null)
                     {
@@ -217,7 +228,7 @@ namespace com.Service.DataCalculatorAgent
                         this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
                     }
                 }
-            }
+            });
         }
 
         private void checkPrice(List<RawPriceSpecHourly> rows)

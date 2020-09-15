@@ -256,24 +256,24 @@ Set @MarketStartAt = (SELECT Hour(OpenAt) FROM Markets limit 1);
 Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM Markets limit 1);
 
 
-SELECT  m.id SpecificationId, m.EditionId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour, ifnull(Avg(Price),0) Avg,Count(*) Count,
+SELECT  m.id SpecificationId, m.EditionId,  m.Year, m.Month, m.Day, m.Hour, ifnull(Avg(Price),0) Avg, Count(*) Count,
 ifnull((
     SELECT AVG(Price)
     From RawPrices rp 
     where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
 		And m.Id = rp.SpecificationId  
-        And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= Hour(m.date)
+        And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= m.Hour
     Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
     Order by DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
     Limit 1
-),0) Open, # First price 
-ifnull((
+),0) Open # First price 
+,ifnull((
 	SELECT Max(AVG) FROM (
 				SELECT AVG(Price) AVG
 				From RawPrices rp 
 				where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
 					And m.Id = rp.SpecificationId
-					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= Hour(m.date)
+					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= m.Hour
 				Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
             ) c
 
@@ -284,7 +284,7 @@ ifnull((
 				From RawPrices rp 
 				where DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d")  =  DATE_FORMAT(m.date,"%Y-%m-%d") 
 					And m.Id = rp.SpecificationId
-					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= Hour(m.date)
+					And  Hour(rp.CreatedDate) &gt;= @MarketStartAt And Hour(rp.CreatedDate) &lt;= m.Hour
 				Group By DATE_FORMAT(rp.CreatedDate,"%Y-%m-%d %H")
             ) c
 
@@ -311,13 +311,13 @@ FROM
                 
 			order by 1
 		)
-		SELECT s.id,s.EditionId, Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date), calendar.date
+		SELECT s.id,s.EditionId, Year(calendar.date) Year, Month(calendar.date) Month, Day(calendar.date) Day, Hour(calendar.date) Hour, calendar.date, DATE_FORMAT(calendar.date,"%Y-%m-%d %H") DateWithHour
 		From calendar 
 		cross join Specifications s
 		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date),calendar.date, s.id , s.EditionId
-) as  m left join RawPrices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  DATE_FORMAT(m.date,"%Y-%m-%d %H") and m.id = r.SpecificationId
-Where Hour(m.date) &gt;= @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt
-GROUP BY Year(m.date), Month(m.date), Day(m.date), Hour(m.date), m.id, m.EditionId;</value>
+) as  m left join RawPrices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  m.DateWithHour and m.id = r.SpecificationId
+Where m.Hour &gt;= @MarketStartAt And m.Hour &lt;= @MarketCloseAt
+GROUP BY m.Year, m.Month, m.Day, m.Hour, m.id, m.EditionId;</value>
   </data>
   <data name="RawPriceSummaryMontly" xml:space="preserve">
     <value>Set @num = 0;
