@@ -36,7 +36,7 @@ namespace com.Service
             {
                 Expression<Func<Edition, bool>> brandsCondition = c => false;
                 foreach (var brandName in searchCriteria?.BrandNames)
-                    brandsCondition = brandsCondition.Or(c => c.Product.Brand.Name.ToLower().Contains(brandName.ToLower()));
+                    brandsCondition = brandsCondition.Or(c => c.Product.Brand.Name.ToLower() == brandName.ToLower());
                 spec.AddCriteria(brandsCondition);
             }
 
@@ -44,7 +44,7 @@ namespace com.Service
             {
                 Expression<Func<Edition, bool>> categoriesCondition = c => false;
                 foreach (var categoryName in searchCriteria?.CategoryNames)
-                    categoriesCondition = categoriesCondition.Or(c => c.Product.Category.Name.ToLower().Contains(categoryName.ToLower()));
+                    categoriesCondition = categoriesCondition.Or(c => c.Product.Category.Name.ToLower() == categoryName.ToLower());
                 spec.AddCriteria(categoriesCondition);
             }
 
