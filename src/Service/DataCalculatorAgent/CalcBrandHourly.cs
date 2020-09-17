@@ -104,7 +104,7 @@ namespace com.Service.DataCalculatorAgent
 
         private DateTime getEndDate()
         {
-            var date = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+            var date = DateTime.UtcNow.CurrentUTC().AddHours(-1);
             return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
         }
 
