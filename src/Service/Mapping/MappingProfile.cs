@@ -134,6 +134,9 @@ namespace com.Service.Mapping
                 ;
             CreateMap<SpecificationAttributeForAdd, SpecificationAttribute>();
 
+            CreateMap<Provider, ProviderForReturn>();
+            CreateMap<SearchResult<Provider>, SearchResult<ProviderForReturn>>();
+
         }
     }
 }

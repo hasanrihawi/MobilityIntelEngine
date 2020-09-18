@@ -8,6 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DataCollectorAgentTests\**" />
+    <EmbeddedResource Remove="DataCollectorAgentTests\**" />
+    <EntityDeploy Remove="DataCollectorAgentTests\**" />
+    <None Remove="DataCollectorAgentTests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="AutoMapper" Version="10.0.0" />
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.0.1" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="3.0.0" />
@@ -17,10 +24,6 @@
     <ProjectReference Include="..\API.Models\API.Models.csproj" />
     <ProjectReference Include="..\Service.DataAccess\Service.DataAccess.csproj" />
     <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="DataCollectorAgentTests\" />
   </ItemGroup>
 
 </Project>
