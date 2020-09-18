@@ -123,6 +123,8 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Specification>();
+            spec.AddInclude("Attributes.AttributeName");
+            spec.AddInclude("Attributes.AttributeValue");
 
             if (searchCriteria != null && searchCriteria.ProductReferenceId.HasValue)
                 spec.AddCriteria(x => x.Edition.Product.ReferenceId == searchCriteria.ProductReferenceId.Value);
