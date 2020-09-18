@@ -28,8 +28,8 @@ namespace com.API.Middleware
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             //Set log level on each request to support run time config update
             LogHelper.SetLogLevel(minLogLevel);
-            this.Log().LogDebug("Setting Logs Configs");
-            this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
+            //this.Log().LogDebug("Setting Logs Configs");
+            //this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
             DateTime start = DateTime.UtcNow;
 
             registerContextValue(httpContext, start, logSettings, currentRequestData);
@@ -70,9 +70,6 @@ namespace com.API.Middleware
             {
                 LogHelper.SetContextValue(LogAdditionalKeys.CorrelationId, currentRequestData.CorrelationId);
             }
-         
-         
-
         }
     }
 

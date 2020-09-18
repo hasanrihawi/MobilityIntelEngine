@@ -185,13 +185,13 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day}");
+                    //this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day}");
                     var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).OrderByDescending(c => c.Date).FirstOrDefault();
 
                     if (lastItemHasPrice != null)
                     {
                         item.Avg = lastItemHasPrice.Avg;
-                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} the new price {item.Avg}");
+                        //this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} the new price {item.Avg}");
                     }
                 }
             }

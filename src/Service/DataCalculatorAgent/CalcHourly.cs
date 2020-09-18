@@ -38,8 +38,6 @@ namespace com.Service.DataCalculatorAgent
             await HourlySpecificationPrices();
             await HourlyEditionPrices();
             await UpdateCurrentPrice();
-
-
         }
 
         public async Task HourlySpecificationPrices()
@@ -78,10 +76,10 @@ namespace com.Service.DataCalculatorAgent
 
                 var batchs = finalSpecResult.GroupBy(item => new { item.TimeFrame });
 
-                //foreach (var batch in batchs)
-                //{
-                //    await specificationHourlyService.AddRang(batch.ToList());
-                //}
+                foreach (var batch in batchs)
+                {
+                    await specificationHourlyService.AddRang(batch.ToList());
+                }
             }
             catch (Exception ex)
             {
@@ -125,7 +123,7 @@ namespace com.Service.DataCalculatorAgent
                     });
                 }
 
-                //await editionHourlyService.AddRang(finalEditionResult);
+                await editionHourlyService.AddRang(finalEditionResult);
             }
             catch (Exception ex)
             {
@@ -155,9 +153,10 @@ namespace com.Service.DataCalculatorAgent
 
                     entity.CurrentAverage = Math.Round(item.Average(c => c.Avg), 2);
                     entity.Highest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Max(c => c.Avg), 2);
-                    entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Min(c => c.Avg), 2);
 
-                    entity.Open = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Average(c => c.Open), 2);
+                    entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Where(c => c.Avg > 0).Min(c => c.Avg), 2);
+
+                    entity.Open = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Open > 0).Average(c => c.Open), 2);
 
                     entity.Close = Math.Round(item.Average(c => c.Avg), 2);
 
@@ -228,7 +227,7 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour}");
+                    //this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour}");
                     var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).FirstOrDefault();
 
                     if (lastItemHasPrice != null)
@@ -236,7 +235,7 @@ namespace com.Service.DataCalculatorAgent
                         item.Avg = lastItemHasPrice.Avg;
                         //item.Open = lastItemHasPrice.Open;
 
-                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
+                        //this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
                     }
                 }
             });
