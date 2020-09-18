@@ -22,7 +22,7 @@ namespace com.API.Controllers
 
         // GET: api/BrandsDaily
         [HttpGet]
-        public async Task<ActionResult<List<BrandsDailyForReturn>>> GetBrandsInfoByDay([FromQuery] DateTime dayDateTime)
+        public async Task<ActionResult<List<BrandsDailyForReturn>>> GetBrandsInfoByDay([FromQuery] DateTime? dayDateTime)
         {
             return await brandsDailyService.GetByIds(dayDateTime);
         }

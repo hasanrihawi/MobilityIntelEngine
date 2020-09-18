@@ -30,7 +30,11 @@ namespace com.Service
             spec.AddInclude("Attributes.AttributeName");
             spec.AddInclude("Attributes.AttributeValue");
             if (searchCriteria?.EditionName != null)
-                spec.AddCriteria(x => x.Name.ToLower().Contains(searchCriteria.EditionName.ToLower()));
+            {
+                var editionKeywords = searchCriteria?.EditionName.ToLower().Split(' ');
+                foreach (var editionKeyword in editionKeywords.Where(x => !string.IsNullOrWhiteSpace(x)))
+                    spec.AddCriteria(x => x.Name.ToLower().Contains(editionKeyword));
+            }
 
             if (searchCriteria?.BrandNames != null && searchCriteria?.BrandNames.Count() > 0)
             {

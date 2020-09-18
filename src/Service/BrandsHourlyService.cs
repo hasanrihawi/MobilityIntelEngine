@@ -20,14 +20,17 @@ namespace com.Service
             
         }
 
-        public async Task<List<BrandsDailyForReturn>> GetByIds(DateTime dayDateTime)
+        public async Task<List<BrandsDailyForReturn>> GetByIds(DateTime? dayDateTime)
         {
+            if (dayDateTime == null)
+                dayDateTime = DateTime.UtcNow;
+            
             var finalResults = new List<BrandsDailyForReturn>();
             var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.AddInclude(x => x.Brand);
             spec.ApplyOrderBy(x => x.TimeFrame);
-            spec.AddCriteria(x => x.TimeFrame >= new DateTime(dayDateTime.Year, dayDateTime.Month, dayDateTime.Day));
-            var nextdayDateTime = dayDateTime.AddDays(1);
+            spec.AddCriteria(x => x.TimeFrame >= new DateTime(dayDateTime.Value.Year, dayDateTime.Value.Month, dayDateTime.Value.Day));
+            var nextdayDateTime = dayDateTime.Value.AddDays(1);
             spec.AddCriteria(x => x.TimeFrame < new DateTime(nextdayDateTime.Year, nextdayDateTime.Month, nextdayDateTime.Day));
 
             var queryResult = await unitOfWork.Repository<BrandHourly>().SearchAsync(spec);
@@ -42,7 +45,6 @@ namespace com.Service
                     {
                         BrandReferenceId = gd.Key.ReferenceId,
                         BrandName= gd.Key.Name,
-                        //TimeFrame = gd.FirstOrDefault().TimeFrame,
                         Ratio = gd.Average(c => c.Ratio),
                     });
 

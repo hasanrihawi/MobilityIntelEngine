@@ -1,4 +1,4 @@
-﻿namespace com.Shared.Core.Consts
+﻿namespace com.Shared.Core
 {
     public static class StringsConsts
     {

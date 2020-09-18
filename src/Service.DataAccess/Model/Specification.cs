@@ -17,7 +17,7 @@ namespace Service.DataAccess.Model
         public double Lowest { get; set; }
         public double CurrentAverage { get; set; }
         public double Ratio { get; set; }
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = false;
 
         public List<SpecificationAttribute> Attributes { get; set; }
 

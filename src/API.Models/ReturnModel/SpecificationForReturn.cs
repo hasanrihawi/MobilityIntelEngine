@@ -6,6 +6,12 @@ namespace com.API.Models
     {
         public string ProductReferenceId { get; set; }
         public string Name { get; set; }
-        public List<SpecificationAttributeForAdd> Attributes { get; set; }
+        public List<SpecificationAttributeForReturn> Attributes { get; set; }
+    }
+
+    public class SpecificationAttributeForReturn
+    {
+        public string AttributeName { get; set; }
+        public string AttributeValue { get; set; }
     }
 }
