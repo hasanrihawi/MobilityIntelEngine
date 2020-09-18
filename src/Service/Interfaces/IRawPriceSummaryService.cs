@@ -8,12 +8,14 @@ namespace com.Service.Interfaces
 {
     public interface IRawPriceSummaryService
     {
+        DateTime? GetFirstDate();
+
         Task<List<RawPriceSpecHourly>> RawPriceSummariesByHours(DateTime from, DateTime to);
 
         Task<List<RawPriceSpecDaily>> RawPriceSummariesByDays(DateTime from, DateTime to);
 
         Task<List<RawPriceSpecMonthly>> RawPriceSummariesByMonths(DateTime from, DateTime to);
 
-        Task<List<RawPriceBrandHourly>> RawPriceBrandByMonths(DateTime from, DateTime to);
+        Task<List<RawPriceBrandHourly>> RawPriceBrandByHours(DateTime from, DateTime to);
     }
 }

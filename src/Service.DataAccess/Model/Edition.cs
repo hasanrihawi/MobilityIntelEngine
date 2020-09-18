@@ -37,5 +37,11 @@ namespace Service.DataAccess.Model
         public List<EditionAttribute> Attributes { get; set; }
 
         public List<Specification> Specifications { get; set; }
+
+        public void CalcRatio()
+        {
+            double ratio = ((CurrentAverage - Open) / Open) * 100;
+            this.Ratio= double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
+        }
     }
 }

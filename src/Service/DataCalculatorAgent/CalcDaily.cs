@@ -35,14 +35,12 @@ namespace com.Service.DataCalculatorAgent
         {
             await DailySpecificationPrices();
             await DailyEditionPrices();
-
-
         }
 
         public async Task DailySpecificationPrices()
         {
             specificationStart = getSpecificationFromDate();
-            var end = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+            var end = getEndDate(specificationStart);
 
             if (end.Subtract(specificationStart).TotalDays <= 0)
                 return;
@@ -87,7 +85,7 @@ namespace com.Service.DataCalculatorAgent
         public async Task DailyEditionPrices()
         {
             var editionStart = getEditionFromDate();
-            var editionEnd = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+            var editionEnd = getEndDate(editionStart);
 
             if (editionEnd.Subtract(editionStart).Days == 0)
                 return;
@@ -142,6 +140,12 @@ namespace com.Service.DataCalculatorAgent
             else
             {
                 var strtPoint = DateTime.UtcNow.CurrentUTC().AddDays(-3);
+
+                var firstRow = rawPriceSummaryService.GetFirstDate();
+
+                if (firstRow.HasValue)
+                    strtPoint = firstRow.Value;
+
                 return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
             }
 
@@ -155,9 +159,24 @@ namespace com.Service.DataCalculatorAgent
             else
             {
                 var strtPoint = DateTime.UtcNow.CurrentUTC().AddDays(-3);
+
+                var firstRow = rawPriceSummaryService.GetFirstDate();
+
+                if (firstRow.HasValue)
+                    strtPoint = firstRow.Value;
+
                 return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
             }
+        }
 
+        private DateTime getEndDate(DateTime startPoint)
+        {
+            var currentDate = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+
+            if (currentDate.Subtract(startPoint).TotalDays > 3)
+                currentDate = startPoint.AddDays(3);
+
+            return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, 0, 0, 0);
         }
 
         private void refillPrices(List<RawPriceSpecDaily> rows, List<RawPriceSpecDaily> backupPrices)
@@ -184,7 +203,7 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogError($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date}");
+                    this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date}");
                 }
             }
         }
