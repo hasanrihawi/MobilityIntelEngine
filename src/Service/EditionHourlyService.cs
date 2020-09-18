@@ -34,6 +34,8 @@ namespace com.Service
                 editionsCondition = editionsCondition.Or(c => c.Edition.ReferenceId == id);
             spec.AddCriteria(editionsCondition);
 
+            var market = await unitOfWork.Repository<Market>().GetByIdAsync(1);
+
             var utcNow = DateTime.UtcNow;
             switch (timeFrameCriteria)
             {
@@ -43,6 +45,8 @@ namespace com.Service
                     break;
                 case HourlyTimeFrameEnum.Day:
                 default:
+                    if (utcNow.Hour <= market.OpenAt.Hours)
+                        utcNow = utcNow.AddDays(-1);
                     spec.AddCriteria(x => x.TimeFrame > new DateTime(utcNow.Year, utcNow.Month, utcNow.Day));
                     break;
             }

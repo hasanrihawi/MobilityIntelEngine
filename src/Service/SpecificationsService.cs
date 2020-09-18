@@ -2,7 +2,6 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using LinqKit;
 using Microsoft.EntityFrameworkCore.Internal;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
@@ -10,7 +9,6 @@ using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -124,112 +122,13 @@ namespace com.Service
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
-            var spec = new SearchCriteriaSpec<Edition>();
-            spec.AddInclude(x => x.Product.Brand);
-            spec.AddInclude(x => x.Product.Category);
-            spec.AddInclude("Attributes.AttributeName");
-            spec.AddInclude("Attributes.AttributeValue");
-            if (searchCriteria?.EditionName != null)
-                spec.AddCriteria(x => x.Name.ToLower().Contains(searchCriteria.EditionName.ToLower()));
+            var spec = new SearchCriteriaSpec<Specification>();
 
-            if (searchCriteria?.BrandNames != null && searchCriteria?.BrandNames.Count() > 0)
-            {
-                Expression<Func<Edition, bool>> brandsCondition = c => false;
-                foreach (var brandName in searchCriteria?.BrandNames)
-                    brandsCondition = brandsCondition.Or(c => c.Product.Brand.Name.ToLower().Contains(brandName.ToLower()));
-                spec.AddCriteria(brandsCondition);
-            }
+            if (searchCriteria != null && searchCriteria.ProductReferenceId.HasValue)
+                spec.AddCriteria(x => x.Edition.Product.ReferenceId == searchCriteria.ProductReferenceId.Value);
 
-            if (searchCriteria?.CategoryNames != null && searchCriteria?.CategoryNames.Count() > 0)
-            {
-                Expression<Func<Edition, bool>> categoriesCondition = c => false;
-                foreach (var categoryName in searchCriteria?.CategoryNames)
-                    categoriesCondition = categoriesCondition.Or(c => c.Product.Category.Name.ToLower().Contains(categoryName.ToLower()));
-                spec.AddCriteria(categoriesCondition);
-            }
-
-            applySorting(searchCriteria, spec);
-
-            foreach (var attcriteria in searchCriteria?.AttributeCriteria)
-            {
-                if (attcriteria.AttributeValues.Count() == 0)
-                    continue;
-                spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
-                attcriteria.AttributeValues.Any(av => av == a.AttributeValue.Value)));
-            }
-            if (searchCriteria?.MinPrice != null)
-                spec.AddCriteria(x => x.CurrentAverage >= searchCriteria.MinPrice.Value);
-            if (searchCriteria?.MaxPrice != null)
-                spec.AddCriteria(x => x.CurrentAverage <= searchCriteria.MaxPrice.Value);
-            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
-
-            var result = await unitOfWork.Repository<Edition>().SearchAsync(spec);
-
-            var specw = new SearchCriteriaSpec<WatchList>();
-            specw.AddInclude("Editions.Edition");
-            specw.AddCriteria(x => x.UserId == currentRequestData.UserId);
-
-            if (result.Result != null && result.Result.Count() > 0)
-            {
-                Expression<Func<WatchList, bool>> editionIdsCondition = c => false;
-                foreach (var edition in result.Result)
-                    editionIdsCondition = editionIdsCondition.Or(x => x.Editions.Any(x => x.EditionId == edition.Id));
-                specw.AddCriteria(editionIdsCondition);
-            }
-
-            var watchList = await unitOfWork.Repository<WatchList>().SearchAsync(specw);
-            var wL = watchList.Result?.FirstOrDefault();
-            if (wL != null)
-                foreach (var ed in result.Result)
-                    ed.IsExistInWatchList = wL.Editions.Any(x => x.EditionId == ed.Id);
-
+            var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
-        }
-
-        private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Edition> spec)
-        {
-            switch (searchCriteria.OrderByCriteria?.Keyword)
-            {
-                case KeywordEnum.CurrentAverage:
-                    switch (searchCriteria.OrderByCriteria.SortType)
-                    {
-                        case SortTypeEnum.DESC:
-                            spec.ApplyOrderByDescending(x => x.CurrentAverage);
-                            break;
-                        case SortTypeEnum.ASC:
-                        default:
-                            spec.ApplyOrderBy(x => x.CurrentAverage);
-                            break;
-                    }
-                    break;
-                case KeywordEnum.Ratio:
-                    switch (searchCriteria.OrderByCriteria.SortType)
-                    {
-                        case SortTypeEnum.DESC:
-                            spec.ApplyOrderByDescending(x => x.Ratio);
-                            break;
-                        case SortTypeEnum.ASC:
-                        default:
-                            spec.ApplyOrderBy(x => x.Ratio);
-                            break;
-                    }
-                    break;
-                case KeywordEnum.Name:
-                    switch (searchCriteria.OrderByCriteria.SortType)
-                    {
-                        case SortTypeEnum.DESC:
-                            spec.ApplyOrderByDescending(x => x.Name);
-                            break;
-                        case SortTypeEnum.ASC:
-                        default:
-                            spec.ApplyOrderBy(x => x.Name);
-                            break;
-                    }
-                    break;
-                case KeywordEnum.None:
-                default:
-                    break;
-            }
         }
     }
 
