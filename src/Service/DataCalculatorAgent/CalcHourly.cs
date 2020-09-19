@@ -152,13 +152,11 @@ namespace com.Service.DataCalculatorAgent
                     entity.Id = item.Key.EditionId;
 
                     entity.CurrentAverage = Math.Round(item.Average(c => c.Avg), 2);
+                    entity.Close = entity.CurrentAverage;
+
                     entity.Highest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Max(c => c.Avg), 2);
-
                     entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Where(c => c.Avg > 0).Min(c => c.Avg), 2);
-
                     entity.Open = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Open > 0).Average(c => c.Open), 2);
-
-                    entity.Close = Math.Round(item.Average(c => c.Avg), 2);
 
                     entity.CalcRatio();
 
