@@ -1,0 +1,36 @@
+﻿using System.Threading.Tasks;
+using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace com.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+    public class LinkActivitiesController : ControllerBase
+    {
+        private readonly ILinkActivitiesService linkActivitiesService;
+        private readonly ICurrentRequestData currentRequestData;
+        
+        public LinkActivitiesController(ILinkActivitiesService linkActivitiesService, ICurrentRequestData currentRequestData)
+        {
+            this.linkActivitiesService = linkActivitiesService;
+            this.currentRequestData = currentRequestData;
+        }
+
+        // Post: api/LinkActivities
+        [HttpPost]
+        public async Task<ActionResult<SearchResult<LinkActivityInfoForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await linkActivitiesService.GetInfo<LinkActivityInfoForReturn>(searchCriteria);
+        }
+
+    }
+}
