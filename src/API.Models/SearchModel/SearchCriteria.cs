@@ -26,6 +26,7 @@ namespace com.API.Models
         public List<AttributeCriteria> AttributeCriteria { get; set; }
         public string ProductName { get; set; }
         public Guid? ProductReferenceId { get; set; }
+        public Guid? SpecificationReferenceId { get; set; }
         public string EditionName { get; set; }
         public string UserName { get; set; }
         public string Email { get; set; }

@@ -61,6 +61,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Queries", "Queries", "{A99F
 		DeleteAllTables.sql = DeleteAllTables.sql
 		GetCategoriesWithAttributesAndValues.sql = GetCategoriesWithAttributesAndValues.sql
 		InsertLink.sql = InsertLink.sql
+		JoinTables.sql = JoinTables.sql
 		SelectAllTables.sql = SelectAllTables.sql
 		UpdateTables.sql = UpdateTables.sql
 	EndProjectSection

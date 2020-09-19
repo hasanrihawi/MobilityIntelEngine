@@ -11,7 +11,7 @@ namespace Service.DataAccess.Model
         public Provider Provider { get; set; }
         public long ProviderId { get; set; }
 
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
 
         public string URL { get; set; }
 

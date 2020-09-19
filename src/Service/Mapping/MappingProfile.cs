@@ -137,6 +137,11 @@ namespace com.Service.Mapping
             CreateMap<Provider, ProviderForReturn>();
             CreateMap<SearchResult<Provider>, SearchResult<ProviderForReturn>>();
 
+            CreateMap<LinkForAdd, Link>()
+                .ForMember(q => q.URL, option => option.MapFrom(q => q.Urls))
+                ;
+            CreateMap<Link, LinkForReturn>();
+            CreateMap<SearchResult<Link>, SearchResult<LinkForReturn>>();
         }
     }
 }
