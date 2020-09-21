@@ -58,11 +58,16 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Generator App", "Generator 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Queries", "Queries", "{A99F8999-4028-489A-86DD-58870BC2ABF7}"
 	ProjectSection(SolutionItems) = preProject
-		DeleteAllTables.sql = DeleteAllTables.sql
-		GetCategoriesWithAttributesAndValues.sql = GetCategoriesWithAttributesAndValues.sql
-		InsertLink.sql = InsertLink.sql
-		SelectAllTables.sql = SelectAllTables.sql
-		UpdateTables.sql = UpdateTables.sql
+		Queries\BrandHourly.sql = Queries\BrandHourly.sql
+		Queries\DeleteAllTables.sql = Queries\DeleteAllTables.sql
+		Queries\GetCategoriesWithAttributesAndValues.sql = Queries\GetCategoriesWithAttributesAndValues.sql
+		Queries\InsertLink.sql = Queries\InsertLink.sql
+		Queries\PurgeHistory.sql = Queries\PurgeHistory.sql
+		Queries\SelectAllTables.sql = Queries\SelectAllTables.sql
+		Queries\SpecDaily.sql = Queries\SpecDaily.sql
+		Queries\SpecHourly.sql = Queries\SpecHourly.sql
+		Queries\SpecMonthly.sql = Queries\SpecMonthly.sql
+		Queries\UpdateTables.sql = Queries\UpdateTables.sql
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SqlGeneratorApp", "SqlGeneratorApp\SqlGeneratorApp.csproj", "{D919E7DF-AAEA-4F6C-A327-81C4D8C25B9F}"
