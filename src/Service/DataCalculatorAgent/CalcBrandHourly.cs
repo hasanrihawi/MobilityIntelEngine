@@ -39,14 +39,14 @@ namespace com.Service.DataCalculatorAgent
             if (end.Subtract(start).TotalHours == 0)
                 return;
 
-            rows = await rawPriceSummaryService.RawPriceBrandByMonths(start, end);
+            rows = await rawPriceSummaryService.RawPriceBrandByHours(start, end);
 
             if (!rows.Any())
                 return;
 
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceBrandByMonths(start.AddDays(-1), end);
+            var priorPrices = await rawPriceSummaryService.RawPriceBrandByHours(start.AddDays(-1), end);
             refillPrices(rows, priorPrices);
 
             checkPrice(rows);
@@ -133,7 +133,7 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogError($"Couldn't fix price for Brand: {item.BrandId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
+                    this.Log().LogWarning($"Couldn't fix price for Brand: {item.BrandId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
                 }
             }
         }

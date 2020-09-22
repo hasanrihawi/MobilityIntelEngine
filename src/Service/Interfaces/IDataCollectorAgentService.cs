@@ -9,6 +9,7 @@ namespace com.Service.Interfaces
 {
     public interface IDataCollectorAgentService
     {
+        bool CanRunNow();
         Task<DataCollectorAgentResult> Process();
     }
 }

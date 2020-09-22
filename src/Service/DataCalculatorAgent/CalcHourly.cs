@@ -38,8 +38,6 @@ namespace com.Service.DataCalculatorAgent
             await HourlySpecificationPrices();
             await HourlyEditionPrices();
             await UpdateCurrentPrice();
-
-
         }
 
         public async Task HourlySpecificationPrices()
@@ -80,7 +78,7 @@ namespace com.Service.DataCalculatorAgent
 
                 foreach (var batch in batchs)
                 {
-                    await specificationHourlyService.AddRang(batch.ToList()); 
+                    await specificationHourlyService.AddRang(batch.ToList());
                 }
             }
             catch (Exception ex)
@@ -114,8 +112,8 @@ namespace com.Service.DataCalculatorAgent
             try
             {
                 List<EditionHourly> finalEditionResult = new List<EditionHourly>();
-                var editins = rows.Where(c => c.Avg > 0).GroupBy(c => new { c.EditionId, c.Date });
-                foreach (var item in editins)
+                var editions = rows.Where(c => c.Avg > 0).GroupBy(c => new { c.EditionId, c.Date });
+                foreach (var item in editions)
                 {
                     finalEditionResult.Add(new EditionHourly()
                     {
@@ -138,37 +136,35 @@ namespace com.Service.DataCalculatorAgent
 
         public async Task UpdateCurrentPrice()
         {
-
             if (!rows.Any())
                 return;
 
-            var lastDate = rows.OrderByDescending(c => c.Date).First().Date;
+            var lastRecordOfDate = rows.OrderByDescending(c => c.Date).First().Date;
 
-            var editins = rows.Where(c => c.Avg > 0 && c.Date == lastDate)
+            var LastDateEditions = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
                               .GroupBy(c => new { c.EditionId, c.Date });
 
-            foreach (var editin in editins.Where(c => c.Average(c => c.Avg) > 0))
+            foreach (var item in LastDateEditions.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
                 {
                     Edition entity = new Edition();
-                    entity.Id = editin.Key.EditionId;
+                    entity.Id = item.Key.EditionId;
 
-                    entity.CurrentAverage = Math.Round(editin.Average(c => c.Avg), 2);
-                    entity.Highest = Math.Round(editin.Max(c => c.Max), 2);
-                    entity.Lowest = Math.Round(editin.Min(c => c.Min), 2);
+                    entity.CurrentAverage = Math.Round(item.Average(c => c.Avg), 2);
+                    entity.Close = entity.CurrentAverage;
 
-                    entity.Open = Math.Round(editin.Average(c => c.Open), 2);
-                    entity.Close = Math.Round(editin.Average(c => c.Avg), 2);
+                    entity.Highest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Max(c => c.Avg), 2);
+                    entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Where(c => c.Avg > 0).Min(c => c.Avg), 2);
+                    entity.Open = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Open > 0).Average(c => c.Open), 2);
 
-
-                    entity.Ratio = Math.Round(editin.Average(c => c.CalcRatio()), 2);
+                    entity.CalcRatio();
 
                     await editionsService.UpdatePrice(entity);
                 }
                 catch (Exception ex)
                 {
-                    this.Log().LogError(ex, $"UpdateCurrentPrice - Edition {editin.Key.EditionId}");
+                    this.Log().LogError(ex, $"UpdateCurrentPrice - Edition {item.Key.EditionId}");
                 }
             }
 
@@ -183,6 +179,12 @@ namespace com.Service.DataCalculatorAgent
             else
             {
                 var date = DateTime.UtcNow.CurrentUTC().AddDays(-3);
+
+                var firstRow = rawPriceSummaryService.GetFirstDate();
+
+                if (firstRow.HasValue)
+                    date = firstRow.Value;
+
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
@@ -195,6 +197,12 @@ namespace com.Service.DataCalculatorAgent
             else
             {
                 var date = DateTime.UtcNow.CurrentUTC().AddDays(-3);
+
+                var firstRow = rawPriceSummaryService.GetFirstDate();
+
+                if (firstRow.HasValue)
+                    date = firstRow.Value;
+
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
         }
@@ -217,7 +225,7 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour}");
+                    //this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour}");
                     var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).FirstOrDefault();
 
                     if (lastItemHasPrice != null)
@@ -225,7 +233,7 @@ namespace com.Service.DataCalculatorAgent
                         item.Avg = lastItemHasPrice.Avg;
                         //item.Open = lastItemHasPrice.Open;
 
-                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
+                        //this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
                     }
                 }
             });
@@ -233,13 +241,17 @@ namespace com.Service.DataCalculatorAgent
 
         private void checkPrice(List<RawPriceSpecHourly> rows)
         {
-            foreach (var item in rows)
-            {
-                if (item.Avg == 0)
-                {
-                    this.Log().LogError($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
-                }
-            }
+            int noValueCount = rows.Count(c => c.Avg == 0);
+            if (noValueCount > 0)
+                this.Log().LogWarning($"CalcHourly - Couldn't fix price for Spec count:{noValueCount} ");
+
+            //foreach (var item in rows)
+            //{
+            //    if (item.Avg == 0)
+            //    {
+            //        this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
+            //    }
+            //}
         }
     }
 }

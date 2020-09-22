@@ -116,11 +116,10 @@ namespace Service.DataAccess.Properties {
         ///
         ///SELECT  m.id SpecificationId, m.EditionId,  m.Year, m.Month, m.Day, m.Hour, ifnull(Avg(Price),0) Avg, Count(*) Count,
         ///ifnull((
-        ///    SELECT AVG(Price)
-        ///    From RawPrices rp 
-        ///    where DATE_FORMAT(rp.CreatedDate,&quot;%Y-%m-%d&quot;)  =  DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;) 
-        ///		And m.Id = rp.SpecificationId  
-        ///        And  Hour(rp.Created [rest of string was truncated]&quot;;.
+        ///	SELECT Avg(sh.AveragePrice)  
+        ///    FROM SpecificationHourly sh 
+        ///    WHERE sh.SpecificationId = m.id 
+        ///	AND DATE_FORMAT(sh.TimeFrame,&quot;%Y-%m-%d&quot;)  = DATE_FORMAT(m.date,&quot;%Y-%m-%d&quot;)  AND Hour(sh.Tim [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryHourly {
             get {

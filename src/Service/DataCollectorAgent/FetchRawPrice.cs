@@ -79,6 +79,20 @@ namespace com.Service.DataCollectorAgent
 
                 return priceNotFound(response.StatusCode);
             }
+            catch (System.Net.WebException ex)
+            {
+                var response = ex.Response as HttpWebResponse;
+
+                if (response != null)
+                {
+                    if (response.StatusCode == HttpStatusCode.NotFound)
+                        return pageNotFound();
+                    else if (response != null && response.StatusCode == HttpStatusCode.ServiceUnavailable)
+                        return unavailableError(response.StatusCode);
+                }
+                return unexpectedError();
+
+            }
             catch (Exception ex)
             {
                 typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message}");
@@ -110,6 +124,10 @@ namespace com.Service.DataCollectorAgent
         private static FetchPriceResult blockedError(HttpStatusCode responseStatusCode)
         {
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_LinkBlocked, ResponseStatusCode = responseStatusCode };
+        }
+        private static FetchPriceResult unavailableError(HttpStatusCode responseStatusCode)
+        {
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_ServerUnavailable, ResponseStatusCode = responseStatusCode };
         }
     }
 

@@ -2,6 +2,7 @@
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
+using System.Collections.ObjectModel;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -17,29 +18,19 @@ namespace com.API.Controllers
 
         public Task<HealthCheckResult> CheckHealthAsync(
             HealthCheckContext context,
-            
+
             CancellationToken cancellationToken = new CancellationToken())
         {
-            var isHealthy = true;
-
             foreach (var item in Statistics.OverviewBlocks)
             {
-                if(item.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider)
+                if (item.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider)
                 {
-                    isHealthy = false;
-                    break;
+                    return Task.FromResult(HealthCheckResult.Unhealthy("Data Agent API is NOT Healthy!"));
                 }
             }
 
-            if (isHealthy)
-            {
-                return Task.FromResult(HealthCheckResult.Healthy("Data Agent API is Alive!"));
-            }
-            else
-            {
-                return Task.FromResult(HealthCheckResult.Unhealthy("Data Agent API is NOT Healthy!"));
-            }
-            
+            return Task.FromResult(HealthCheckResult.Healthy("Data Agent API is Alive!"));
+
         }
     }
 }

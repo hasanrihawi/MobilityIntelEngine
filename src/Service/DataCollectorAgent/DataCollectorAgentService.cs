@@ -4,6 +4,7 @@ using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Concurrent;
@@ -23,15 +24,23 @@ namespace com.Service.DataCollectorAgent
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
+        private static MarketForReturn market = null;
+
         public DataCollectorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
             ILinksService linksService,
+            IMarketService marketService,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
+
+            if (market == null)
+            {
+                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
+            }
         }
 
         public async Task<DataCollectorAgentResult> Process()
@@ -63,18 +72,25 @@ namespace com.Service.DataCollectorAgent
 
                         var activityForAdd = new LinkActivityForAdd() { LinkId = result.Key.Id, Status = Convert.ToInt32(result.Value.Status), ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode) };
                         var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
-
-                        if (result.Value.Status == LinkActivityStatus.Failed_LinkBlocked)
+                        switch (result.Value.Status)
                         {
-                            addError(agentResult.ProviderBlocked, result.Key);
-                            continue;
-                        }
+                            case LinkActivityStatus.Success:
+                                addSuccess(agentResult.ProviderSuccess, result.Key);
+                                await addingRawPrice(result.Key, result.Value);
+                                await setNextTime(result.Key);
+                                break;
 
-                        if (result.Value.Status == LinkActivityStatus.Success)
-                        {
-                            addSuccess(agentResult.ProviderSuccess, result.Key);
-                            await addingRawPrice(result.Key, result.Value);
-                            await setNextTime(result.Key);
+                            case LinkActivityStatus.Failed_PriceNotMatchRule:
+                            case LinkActivityStatus.Failed_PriceNotFound:
+                            case LinkActivityStatus.Failed_PageNotFound:
+                                await setNextTime(result.Key);
+                                break;
+
+                            case LinkActivityStatus.Failed_UnexpectedError:
+                            case LinkActivityStatus.Failed_ServerUnavailable:
+                            case LinkActivityStatus.Failed_LinkBlocked:
+                                addError(agentResult.ProviderBlocked, result.Key);
+                                break;
                         }
                     }
                     catch (Exception ex)
@@ -86,6 +102,12 @@ namespace com.Service.DataCollectorAgent
             } while (links.Any());
 
             return agentResult;
+        }
+
+        public bool CanRunNow()
+        {
+            return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
+                    DateTime.UtcNow.Hour <= market.CloseAt.Hours;
         }
 
         private async Task setNextTime(LinkForAgent link)
@@ -158,7 +180,6 @@ namespace com.Service.DataCollectorAgent
                 {
                     this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
                 }
-
             }
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");

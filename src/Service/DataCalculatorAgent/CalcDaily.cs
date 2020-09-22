@@ -35,14 +35,12 @@ namespace com.Service.DataCalculatorAgent
         {
             await DailySpecificationPrices();
             await DailyEditionPrices();
-
-
         }
 
         public async Task DailySpecificationPrices()
         {
             specificationStart = getSpecificationFromDate();
-            var end = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+            var end = getEndDate(specificationStart);
 
             if (end.Subtract(specificationStart).TotalDays <= 0)
                 return;
@@ -87,7 +85,7 @@ namespace com.Service.DataCalculatorAgent
         public async Task DailyEditionPrices()
         {
             var editionStart = getEditionFromDate();
-            var editionEnd = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+            var editionEnd = getEndDate(editionStart);
 
             if (editionEnd.Subtract(editionStart).Days == 0)
                 return;
@@ -142,6 +140,12 @@ namespace com.Service.DataCalculatorAgent
             else
             {
                 var strtPoint = DateTime.UtcNow.CurrentUTC().AddDays(-3);
+
+                var firstRow = rawPriceSummaryService.GetFirstDate();
+
+                if (firstRow.HasValue)
+                    strtPoint = firstRow.Value;
+
                 return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
             }
 
@@ -155,9 +159,24 @@ namespace com.Service.DataCalculatorAgent
             else
             {
                 var strtPoint = DateTime.UtcNow.CurrentUTC().AddDays(-3);
+
+                var firstRow = rawPriceSummaryService.GetFirstDate();
+
+                if (firstRow.HasValue)
+                    strtPoint = firstRow.Value;
+
                 return new DateTime(strtPoint.Year, strtPoint.Month, strtPoint.Day);
             }
+        }
 
+        private DateTime getEndDate(DateTime startPoint)
+        {
+            var currentDate = DateTime.UtcNow.CurrentUTC().AddDays(-1);
+
+            if (currentDate.Subtract(startPoint).TotalDays > 3)
+                currentDate = startPoint.AddDays(3);
+
+            return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, 0, 0, 0);
         }
 
         private void refillPrices(List<RawPriceSpecDaily> rows, List<RawPriceSpecDaily> backupPrices)
@@ -166,13 +185,13 @@ namespace com.Service.DataCalculatorAgent
             {
                 if (item.Avg == 0)
                 {
-                    this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day}");
+                    //this.Log().LogDebug($"Average is zero for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day}");
                     var lastItemHasPrice = backupPrices.Where(c => c.Date < item.Date && c.Avg > 0 && c.SpecificationId == item.SpecificationId).OrderByDescending(c => c.Date).FirstOrDefault();
 
                     if (lastItemHasPrice != null)
                     {
                         item.Avg = lastItemHasPrice.Avg;
-                        this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} the new price {item.Avg}");
+                        //this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} the new price {item.Avg}");
                     }
                 }
             }
@@ -180,13 +199,17 @@ namespace com.Service.DataCalculatorAgent
 
         private void checkPrice(List<RawPriceSpecDaily> rows)
         {
-            foreach (var item in rows)
-            {
-                if (item.Avg == 0)
-                {
-                    this.Log().LogError($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date}");
-                }
-            }
+            int noValueCount = rows.Count(c => c.Avg == 0);
+            if (noValueCount > 0)
+                this.Log().LogWarning($"CalcDaily - Couldn't fix price for Spec count:{noValueCount} ");
+
+            //foreach (var item in rows)
+            //{
+            //    if (item.Avg == 0)
+            //    {
+            //        this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date}");
+            //    }
+            //}
         }
     }
 }

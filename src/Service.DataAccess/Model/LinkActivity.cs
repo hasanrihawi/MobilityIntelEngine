@@ -26,5 +26,6 @@ namespace Service.DataAccess.Model
         Failed_PriceNotMatchRule = 4,
         Failed_LinkBlocked = 5,
         Failed_UnexpectedError = 6,
+        Failed_ServerUnavailable = 7,
     }
 }

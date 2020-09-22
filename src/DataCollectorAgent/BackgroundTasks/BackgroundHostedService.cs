@@ -43,8 +43,7 @@ namespace com.API.BackgroundTasks
         private async Task DoWorkAsync()
         {
             _timer.Stop();
-            this.Log().LogInformation("Timed Background Service is working.");
-
+            
             using var scope = _services.CreateScope();
 
             try
@@ -52,13 +51,18 @@ namespace com.API.BackgroundTasks
 
                 var dataCollectorAgentService = scope.ServiceProvider.GetRequiredService<IDataCollectorAgentService>();
 
-                var agentResult = await dataCollectorAgentService.Process();
+                if (dataCollectorAgentService.CanRunNow())
+                {
+                    this.Log().LogInformation("Timed Background Service is working.");
 
-                Statistics.SetNewBlocks(agentResult.ProviderBlocked);
-                Statistics.SetSuccess(agentResult.ProviderSuccess);
-                Statistics.IncrementHitDataAgent();
+                    var agentResult = await dataCollectorAgentService.Process();
+
+                    Statistics.SetNewBlocks(agentResult.ProviderBlocked);
+                    Statistics.SetSuccess(agentResult.ProviderSuccess);
+                    Statistics.IncrementHitDataAgent();
+                }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 this.Log().LogError(ex, "BackgroundHostedService");
             }
