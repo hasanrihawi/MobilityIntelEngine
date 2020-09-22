@@ -14,8 +14,8 @@ namespace com.Shared.Core.AppSettings
 
         public int SchedulerByMinutes { get; set; }
 
-        public int PriceNotFoundIterationFactor { get; set; }
+        public double PriceNotFoundIterationFactor { get; set; }
 
-        public int PageNotFoundIterationFactor { get; set; }
+        public double PageNotFoundIterationFactor { get; set; }
     }
 }

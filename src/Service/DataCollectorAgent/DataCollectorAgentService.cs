@@ -85,13 +85,13 @@ namespace com.Service.DataCollectorAgent
                             case LinkActivityStatus.Success:
                                 addSuccess(agentResult.ProviderSuccess, result.Key);
                                 await addingRawPrice(result.Key, result.Value);
-                                await setNextTime(result.Key);
+                                await setNextTime(result.Key, result.Value.Status);
                                 break;
 
                             case LinkActivityStatus.Failed_PriceNotMatchRule:
                             case LinkActivityStatus.Failed_PriceNotFound:
                             case LinkActivityStatus.Failed_PageNotFound:
-                                await setNextTime(result.Key);
+                                await setNextTime(result.Key, result.Value.Status);
                                 break;
 
                             case LinkActivityStatus.Failed_UnexpectedError:
@@ -118,19 +118,34 @@ namespace com.Service.DataCollectorAgent
                     DateTime.UtcNow.Hour <= market.CloseAt.Hours;
         }
 
-        private async Task setNextTime(LinkForAgent link)
+        private async Task setNextTime(LinkForAgent link, LinkActivityStatus status)
         {
-            if (link.ProviderIsMixedIterations)
+            if (status == LinkActivityStatus.Success)
             {
-                var min = link.ProviderIterationPeriodByMinutes / 2;
-                var max = link.ProviderIterationPeriodByMinutes;
-                var iterationPeriodByMinutes = new Random().Next(min, max);
+                if (link.ProviderIsMixedIterations)
+                {
+                    var min = link.ProviderIterationPeriodByMinutes / 2;
+                    var max = link.ProviderIterationPeriodByMinutes;
+                    var iterationPeriodByMinutes = new Random().Next(min, max);
 
-                link.NextTime = DateTime.UtcNow.AddMinutes(iterationPeriodByMinutes);
+                    link.NextTime = DateTime.UtcNow.AddMinutes(iterationPeriodByMinutes);
+                }
+                else
+                {
+                    link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
+                }
+            }
+            else if (status == LinkActivityStatus.Failed_PriceNotFound)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PriceNotFoundIterationFactor);
+            }
+            else if (status == LinkActivityStatus.Failed_PageNotFound)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PageNotFoundIterationFactor);
             }
             else
             {
-                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
+                return;
             }
 
             await linksService.SetNextTime<LinkForAgent>(link);
