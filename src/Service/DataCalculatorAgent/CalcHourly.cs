@@ -241,13 +241,17 @@ namespace com.Service.DataCalculatorAgent
 
         private void checkPrice(List<RawPriceSpecHourly> rows)
         {
-            foreach (var item in rows)
-            {
-                if (item.Avg == 0)
-                {
-                    this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
-                }
-            }
+            int noValueCount = rows.Count(c => c.Avg == 0);
+            if (noValueCount > 0)
+                this.Log().LogWarning($"CalcHourly - Couldn't fix price for Spec count:{noValueCount} ");
+
+            //foreach (var item in rows)
+            //{
+            //    if (item.Avg == 0)
+            //    {
+            //        this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Date} {item.Hour}");
+            //    }
+            //}
         }
     }
 }

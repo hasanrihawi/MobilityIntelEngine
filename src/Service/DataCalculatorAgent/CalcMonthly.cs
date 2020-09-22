@@ -156,19 +156,23 @@ namespace com.Service.DataCalculatorAgent
 
             if (date.Subtract(startPoint).TotalDays > 120)
                 date = startPoint.AddDays(120);
-            
+
             return new DateTime(date.Year, date.Month, 1, 0, 0, 0);
         }
 
         private void checkPrice(List<RawPriceSpecMonthly> rows)
         {
-            foreach (var item in rows)
-            {
-                if (item.Avg == 0)
-                {
-                    this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}");
-                }
-            }
+            int noValueCount = rows.Count(c => c.Avg == 0);
+            if (noValueCount > 0)
+                this.Log().LogWarning($"CalcMonthly - Couldn't fix price for Spec count:{noValueCount} ");
+
+            //foreach (var item in rows)
+            //{
+            //    if (item.Avg == 0)
+            //    {
+            //this.Log().LogWarning($"Couldn't fix price for Spec: {item.SpecificationId} at {item.Year}/{item.Month}");
+            //    }
+            //}
         }
     }
 }
