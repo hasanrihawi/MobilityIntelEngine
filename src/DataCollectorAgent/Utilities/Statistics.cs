@@ -10,8 +10,12 @@ namespace com.API.Utilities
         public static Dictionary<string, int> OverviewBlocks = new Dictionary<string, int>();
         public static Dictionary<string, int> OverviewSuccess = new Dictionary<string, int>();
 
+        public static Dictionary<string, int> LastOverviewBlocks = new Dictionary<string, int>();
+        public static Dictionary<string, int> LastOverviewSuccess = new Dictionary<string, int>();
+
         public static int HitDataAgentCounts = 0;
         public static DateTime StartedAt;
+        public static DateTime LastRunAt;
 
         public static void StartedNow()
         {
@@ -31,6 +35,8 @@ namespace com.API.Utilities
                     OverviewBlocks.Add(item.Key, item.Value);
                 }
             }
+
+            LastOverviewBlocks = newDic;
         }
 
 
@@ -47,11 +53,14 @@ namespace com.API.Utilities
                     OverviewSuccess.Add(item.Key, item.Value);
                 }
             }
+
+            LastOverviewSuccess = newDic;
         }
 
         public static void IncrementHitDataAgent()
         {
             HitDataAgentCounts += 1;
+            LastRunAt = DateTime.UtcNow;
         }
     }
 }
