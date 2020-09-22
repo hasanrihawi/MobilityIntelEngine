@@ -15,5 +15,8 @@ namespace com.API.Models
     {
         public string AttributeName { get; set; }
         public string AttributeValue { get; set; }
+        public bool IsEditionAttribute { get; set; }
     }
+
+
 }

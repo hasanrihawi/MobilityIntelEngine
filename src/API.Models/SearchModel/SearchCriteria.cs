@@ -21,13 +21,14 @@ namespace com.API.Models
         public int Skip { get; set; }
 
         public string[] BrandNames { get; set; }
-        public Guid ReferenceId { get; set; }
+        public Guid? ReferenceId { get; set; }
         public string[] CategoryNames { get; set; }
         public List<AttributeCriteria> AttributeCriteria { get; set; }
         public string ProductName { get; set; }
         public Guid? ProductReferenceId { get; set; }
         public Guid? SpecificationReferenceId { get; set; }
         public string EditionName { get; set; }
+        public bool IsEditionAttribute { get; set; } = true;
         public string UserName { get; set; }
         public string Email { get; set; }
         public string BusinessName { get; set; }

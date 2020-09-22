@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace Service.DataAccess.Model
@@ -21,5 +22,30 @@ namespace Service.DataAccess.Model
 
         public List<SpecificationAttribute> Attributes { get; set; }
 
+        public static Specification Create(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification)
+        {
+            var specification = new Specification()
+            {
+                Name = $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))} {string.Join(' ', attributesForAdd_Specification.Select(x => x.AttributeValue.Value))}",
+            };
+            specification.Attributes.AddRange(attributesForAdd_Edition.Select(x => new SpecificationAttribute()
+            {
+                AttributeName = x.AttributeName,
+                AttributeValue = x.AttributeValue,
+                IsEditionAttribute = true
+            }).ToList());
+            specification.Attributes.AddRange(attributesForAdd_Specification.Select(x => new SpecificationAttribute()
+            {
+                AttributeName = x.AttributeName,
+                AttributeValue = x.AttributeValue,
+                IsEditionAttribute = false
+            }).ToList());
+            return specification;
+        }
+    }
+    public class AttributeItem
+    {
+        public AttributeName AttributeName { get; set; }
+        public AttributeValue AttributeValue { get; set; }
     }
 }

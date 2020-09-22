@@ -33,10 +33,12 @@ namespace com.Service
             }
             spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
 
+            if (searchCriteria.ReferenceId.HasValue)
+                spec.AddCriteria(x => x.ReferenceId == searchCriteria.ReferenceId.Value);
             var result = await unitOfWork.Repository<Category>().SearchAsync(spec);
             foreach (var cat in result.Result)
             {
-                cat.CategoryAttributes = cat.CategoryAttributes.Where(x => x.IsEditionAttribute == true).ToList();
+                cat.CategoryAttributes = cat.CategoryAttributes.Where(x => x.IsEditionAttribute == searchCriteria.IsEditionAttribute).ToList();
                 foreach (var catt in cat.CategoryAttributes)
                     catt.AttributeName.AttributeValues = catt.AttributeName.AttributeValues.OrderBy(x => x.Sort).ToList();
             }

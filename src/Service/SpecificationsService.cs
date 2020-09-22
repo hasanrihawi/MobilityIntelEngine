@@ -2,7 +2,6 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using Microsoft.EntityFrameworkCore.Internal;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -37,6 +36,8 @@ namespace com.Service
 
             var categoryEditionAtt = product.Category.CategoryAttributes
                 .Where(x => x.IsEditionAttribute).Select(x => x.AttributeName).ToList();
+            var categorySpecificationAtt = product.Category.CategoryAttributes
+                .Where(x => x.IsEditionAttribute == false).Select(x => x.AttributeName).ToList();
 
             List<AttributeItem> attributesForAdd_All = objFoAdd.Attributes.Select(x => new AttributeItem
             {
@@ -44,7 +45,9 @@ namespace com.Service
                 AttributeValue = unitOfWork.Repository<AttributeValue>().GetByReferenceIdAsync(x.AttributeValueReferenceId).GetAwaiter().GetResult(),
             }).ToList();
 
-            var attributesForAdd_Edition = attributesForAdd_All.Where(o => categoryEditionAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId));
+            var attributesForAdd_Edition = attributesForAdd_All.Where(o => categoryEditionAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
+            var attributesForAdd_Specification = attributesForAdd_All.Where(o => categorySpecificationAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
+
             if (attributesForAdd_Edition.Count() != categoryEditionAtt.Count())
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
 
@@ -62,28 +65,7 @@ namespace com.Service
             // check if the new edition already created, otherwise create it
             if (existEdtion == null)
             {
-                var newEdtion = new Edition()
-                {
-                    Product = product,
-                    Attributes = attributesForAdd_Edition.Select(x => new EditionAttribute()
-                    {
-                        AttributeName = x.AttributeName,
-                        AttributeValue = x.AttributeValue,
-                    }).ToList(),
-                    Name = $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))}",
-                    Specifications = new List<Specification>()
-                    {
-                        new Specification()
-                        {
-                            Name = $"{product.Name}: {string.Join(' ', attributesForAdd_All.Select(x => x.AttributeValue.Value))}",
-                            Attributes = attributesForAdd_All.Select(x => new SpecificationAttribute()
-                            {
-                                AttributeName = x.AttributeName,
-                                AttributeValue = x.AttributeValue,
-                            }).ToList(),
-                        }
-                    }
-                };
+                var newEdtion = Edition.Create(product, attributesForAdd_Edition, attributesForAdd_Specification);
                 var result = await unitOfWork.Repository<Edition>().AddAsync(newEdtion);
                 await unitOfWork.CompleteAsync();
                 return mapper.Map<SpecificationForReturn>(result.Specifications[0]);
@@ -104,16 +86,8 @@ namespace com.Service
                 if (existSpecification != null)
                     throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
 
-                var specification = new Specification()
-                {
-                    Name = $"{product.Name}: {string.Join(' ', attributesForAdd_All.Select(x => x.AttributeValue.Value))}",
-                    Edition = existEdtion,
-                    Attributes = attributesForAdd_All.Select(x => new SpecificationAttribute()
-                    {
-                        AttributeName = x.AttributeName,
-                        AttributeValue = x.AttributeValue,
-                    }).ToList(),
-                };
+                var specification = Specification.Create(product, attributesForAdd_Edition, attributesForAdd_Specification);
+
                 var result = await unitOfWork.Repository<Specification>().AddAsync(specification);
                 await unitOfWork.CompleteAsync();
                 return mapper.Map<SpecificationForReturn>(result);
@@ -129,14 +103,9 @@ namespace com.Service
             if (searchCriteria != null && searchCriteria.ProductReferenceId.HasValue)
                 spec.AddCriteria(x => x.Edition.Product.ReferenceId == searchCriteria.ProductReferenceId.Value);
 
+            //spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
             var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
-    }
-
-    internal class AttributeItem
-    {
-        public AttributeName AttributeName { get; set; }
-        public AttributeValue AttributeValue { get; set; }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 using System.Text;
 
 namespace Service.DataAccess.Model
@@ -37,5 +38,24 @@ namespace Service.DataAccess.Model
         public List<EditionAttribute> Attributes { get; set; }
 
         public List<Specification> Specifications { get; set; }
+
+        public static Edition Create(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification)
+        {
+            var newEdtion = new Edition()
+            {
+                Product = product,
+                Attributes = attributesForAdd_Edition.Select(x => new EditionAttribute()
+                {
+                    AttributeName = x.AttributeName,
+                    AttributeValue = x.AttributeValue,
+                }).ToList(),
+                Name = $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))}",
+                Specifications = new List<Specification>()
+                    {
+                        Specification.Create(product, attributesForAdd_Edition, attributesForAdd_Specification)
+                    }
+            };
+            return newEdtion;
+        }
     }
 }

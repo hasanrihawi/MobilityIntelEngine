@@ -3570,6 +3570,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("IsEditionAttribute")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 

@@ -1,9 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Service.DataAccess.Model
+﻿namespace Service.DataAccess.Model
 {
     //[Owned]
     public class SpecificationAttribute : BaseEntity
@@ -19,6 +14,8 @@ namespace Service.DataAccess.Model
         public AttributeValue AttributeValue { get; set; }
 
         public long AttributeValueId { get; set; }
+
+        public bool IsEditionAttribute { get; set; }
 
         public override string ToString()
         {

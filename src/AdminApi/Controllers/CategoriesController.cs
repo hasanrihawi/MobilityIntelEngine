@@ -37,7 +37,13 @@ namespace com.API.Controllers
         [HttpGet("{referenceId}")]
         public async Task<ActionResult<CategoryForReturn>> GetByReferenceId(Guid referenceId)
         {
-            return await categoriesService.GetByReferenceId<CategoryForReturn>(referenceId);
+            SearchCriteria searchCriteria = new SearchCriteria()
+            {
+                ReferenceId = referenceId,
+                IsEditionAttribute = false,
+            };
+            var result = await categoriesService.Find<CategoryForReturn>(searchCriteria);
+            return result.Result[0];
         }
 
         //// POST api/Categories
