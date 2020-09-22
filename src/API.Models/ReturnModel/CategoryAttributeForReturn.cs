@@ -9,5 +9,7 @@ namespace com.API.Models
         public string Name { get; set; }
 
         public string[] Values { get; set; }
+
+        public bool IsEditionAttribute { get; set; }
     }
 }

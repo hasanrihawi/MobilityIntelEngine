@@ -8,6 +8,7 @@ using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -21,10 +22,36 @@ namespace com.Service
 
         }
 
+        public async Task<List<LinkForReturn>> Add(LinkForAdd objFoAdd)
+        {
+            var specification = await unitOfWork.Repository<Specification>().SingleOrDefaultAsync(x => x.ReferenceId == objFoAdd.SpecificationReferenceId);
+            var provider = await unitOfWork.Repository<Provider>().SingleOrDefaultAsync(x => x.ReferenceId == objFoAdd.ProviderReferenceId);
+            if (specification == null || provider == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            var results = new List<Link>();
+            foreach (var url in objFoAdd.Urls)
+            {
+                var entity = mapper.Map<Link>(objFoAdd);
+                entity.Specification = specification;
+                entity.Provider = provider;
+                entity.URL = url;
+                var result = await unitOfWork.Repository<Link>().AddAsync(entity);
+                results.Add(result);
+            }
+            await unitOfWork.CompleteAsync();
+            return mapper.Map<List<LinkForReturn>>(results);
+        }
+
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Link>();
-
+            spec.AddInclude(x => x.Specification);
+            spec.AddInclude(x => x.Provider);
+            if (searchCriteria?.SpecificationReferenceId != null)
+                spec.AddCriteria(x => x.Specification.ReferenceId == searchCriteria.SpecificationReferenceId);
+            else
+                spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);

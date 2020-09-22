@@ -15,8 +15,8 @@ namespace com.API.Models
         public DateTime DateTime { get; set; }
         public string Name { get; set; }
         public string FullName { get; set; }
-        public string Brand { get; set; }
-        public string Category { get; set; }
+        public string BrandName { get; set; }
+        public string CategoryName { get; set; }
         public string Ratio { get; set; }
     }
 }

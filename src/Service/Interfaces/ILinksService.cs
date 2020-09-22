@@ -10,6 +10,8 @@ namespace com.Service.Interfaces
 {
     public interface ILinksService : IBaseService
     {
+        Task<List<LinkForReturn>> Add(LinkForAdd objFoAdd);
+
         Task<Link> BookingLink<TReturn>(TReturn obj);
 
         Task SetNextTime<TReturn>(TReturn obj);

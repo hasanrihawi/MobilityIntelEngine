@@ -2,6 +2,7 @@
 using com.Shared.Core;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -60,6 +61,25 @@ namespace Service.DataAccess.Repository
             }
 
             return query.SingleOrDefaultAsync(e => e.ReferenceId == referenceId);
+        }
+
+        private IQueryable<T> IncludeOneChildLevel(IQueryable<T> query, INavigation property)
+        {
+            try
+            {
+                if (property.ClrType.GenericTypeArguments.Count() > 0)
+                    foreach (var childProp in _context.Model.FindEntityType(property.ClrType.GenericTypeArguments[0]).GetNavigations())
+                        query = query.Include($"{property.Name}.{childProp.Name}");
+                else
+                    foreach (var childProp in _context.Model.FindEntityType(property.ClrType).GetNavigations())
+                        query = query.Include($"{property.Name}.{childProp.Name}");
+            }
+            catch (Exception)
+            {
+
+            }
+
+            return query;
         }
 
         public Task<T> GetByIdAsync(int id, bool eager = true)

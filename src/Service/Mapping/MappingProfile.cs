@@ -126,12 +126,22 @@ namespace com.Service.Mapping
             CreateMap<Specification, SpecificationForReturn>()
                 .ForMember(q => q.ProductReferenceId, option => option.MapFrom(q => q.Edition.Product.ReferenceId))
                 ;
+            CreateMap<SearchResult<Specification>, SearchResult<SpecificationForReturn>>();
+
             CreateMap<SpecificationAttribute, SpecificationAttributeForReturn>()
                 .ForMember(q => q.AttributeName, option => option.MapFrom(q => q.AttributeName.Name))
                 .ForMember(q => q.AttributeValue, option => option.MapFrom(q => q.AttributeValue.Value))
                 ;
             CreateMap<SpecificationAttributeForAdd, SpecificationAttribute>();
 
+            CreateMap<Provider, ProviderForReturn>();
+            CreateMap<SearchResult<Provider>, SearchResult<ProviderForReturn>>();
+
+            CreateMap<LinkForAdd, Link>()
+                .ForMember(q => q.URL, option => option.MapFrom(q => q.Urls))
+                ;
+            CreateMap<Link, LinkForReturn>();
+            CreateMap<SearchResult<Link>, SearchResult<LinkForReturn>>();
         }
     }
 }
