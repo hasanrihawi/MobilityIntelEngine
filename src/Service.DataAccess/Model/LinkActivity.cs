@@ -13,6 +13,11 @@ namespace Service.DataAccess.Model
 
         public long ResponseStatus { get; set; }
 
+        /// <summary>
+        /// Represent's lantency of processing link (by minutes)
+        /// </summary>
+        public int ExecutionLatency { get; set; }
+
         public string Description { get; set; }
     }
 

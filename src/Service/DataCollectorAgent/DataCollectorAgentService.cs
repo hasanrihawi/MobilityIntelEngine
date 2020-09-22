@@ -70,8 +70,16 @@ namespace com.Service.DataCollectorAgent
                     {
                         this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
 
-                        var activityForAdd = new LinkActivityForAdd() { LinkId = result.Key.Id, Status = Convert.ToInt32(result.Value.Status), ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode) };
-                        var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+                        var activityForAdd = new LinkActivityForAdd()
+                        {
+                            LinkId = result.Key.Id,
+                            Status = Convert.ToInt32(result.Value.Status),
+                            ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode),
+                            ExecutionLatency = Convert.ToInt32((DateTime.UtcNow - result.Key.OriginalNextTime).TotalMinutes)
+                        };
+
+                        await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+
                         switch (result.Value.Status)
                         {
                             case LinkActivityStatus.Success:
@@ -164,11 +172,13 @@ namespace com.Service.DataCollectorAgent
         {
             List<LinkForAgent> links = new List<LinkForAgent>();
 
-            var LinkBag = await linksService.GetActiveLinks<LinkForAgent>(appSettings);
+            var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
             foreach (var link in LinkBag.Result)
             {
+                link.OriginalNextTime = link.NextTime;
                 link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
                 var newLink = await linksService.BookingLink<LinkForAgent>(link);
+
                 //var isBooked = await linksService.BookingLink<LinkForAgent>(link);
 
                 if (newLink != null)

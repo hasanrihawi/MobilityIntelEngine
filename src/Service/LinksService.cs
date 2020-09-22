@@ -94,7 +94,7 @@ namespace com.Service
             }
         }
 
-        public async Task<SearchResult<TReturn>> GetActiveLinks<TReturn>(AppSettings appSettings)
+        public async Task<SearchResult<TReturn>> GetReadyToProcess<TReturn>(AppSettings appSettings)
         {
             var spec = new SearchCriteriaSpec<Link>();
 

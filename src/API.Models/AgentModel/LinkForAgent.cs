@@ -26,6 +26,8 @@ namespace com.API.Models
 
         public DateTime NextTime { get; set; }
 
+        public DateTime OriginalNextTime { get; set; }
+
         public DateTime Timestamp { get; set; }
     }
 }
