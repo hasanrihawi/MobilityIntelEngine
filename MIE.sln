@@ -74,6 +74,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SqlGeneratorApp", "SqlGener
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Analytics", "Analytics", "{0B2F4D5F-0185-488C-947E-4DBF2AFD37D9}"
 	ProjectSection(SolutionItems) = preProject
+		AVG_ExecutionLatency.sql = AVG_ExecutionLatency.sql
 		LinkProcessedCount.sql = LinkProcessedCount.sql
 		ProviderProcessedStatusCount.sql = ProviderProcessedStatusCount.sql
 	EndProjectSection
