@@ -36,7 +36,7 @@ namespace Service.DataAccess.Repository
             catch (DbUpdateConcurrencyException ex)
             {
                 ex.Entries.ToList().ForEach(x => x.State = EntityState.Detached);
-                this.Log().LogError(ex, "UnitOfWork-DbUpdateConcurrencyException");
+                //this.Log().LogError(ex, "UnitOfWork-DbUpdateConcurrencyException");
                 throw;
             }
             catch (Exception ex)
