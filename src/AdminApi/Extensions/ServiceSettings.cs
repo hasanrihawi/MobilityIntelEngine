@@ -11,15 +11,6 @@ namespace com.API.Extensions
 {
     public static class ServiceSettings
     {
-        public static void AddCorsPolicy(this IServiceCollection service) {
-            service.AddCors(p => p.AddPolicy(PoliciesConsts.AllowAll, builder =>
-            {
-                builder.AllowAnyOrigin();
-                builder.AllowAnyMethod();
-                builder.AllowAnyHeader();
-                builder.SetPreflightMaxAge(TimeSpan.FromSeconds(30));
-            }));
-        }
         public static void AddJsonSettings(this IServiceCollection service)
         {
             var settings = new JsonSerializerSettings();
