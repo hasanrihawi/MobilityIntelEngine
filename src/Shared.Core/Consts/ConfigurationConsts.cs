@@ -8,4 +8,9 @@
 
 		public const string RequiredPermissionsConst = "permissions";
 	}
+
+	public class PoliciesConsts
+	{
+		public const string AllowAll = "AllowAll";
+	}
 }

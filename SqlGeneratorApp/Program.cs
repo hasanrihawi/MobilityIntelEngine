@@ -11,35 +11,40 @@ namespace SqlGeneratorApp
     {
         static void Main(string[] args)
         {
-            string schemaName = "mobilityintel";
+            string schemaName = "mobilityIntelDev";
             //string schemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
-            //InsertProductEditionSpes(schemaName, productsBuilder);
+            int specCount = InsertProductEditionSpes(schemaName, productsBuilder);
 
-            //InsertEditionHourly(schemaName, productsBuilder);
+            InsertEditionHourly(schemaName, productsBuilder);
 
-            //InsertEditionDaily(schemaName, productsBuilder);
+            InsertEditionDaily(schemaName, productsBuilder);
 
-            InsertLinks(schemaName, productsBuilder);
+            InsertLinks(schemaName, productsBuilder, specCount);
 
             File.WriteAllText("d:\\productQuery.txt", productsBuilder.ToString());
         }
 
-        private static void InsertLinks(string schemaName, StringBuilder productsBuilder)
+        private static void InsertLinks(string schemaName, StringBuilder productsBuilder, int specCount)
         {
-            for (int specId = 1; specId < 100; specId++)
+            List<ProductWithLinksItem> realProductsWithLinks;
+            using (StreamReader r = new StreamReader("products.json"))
             {
-                var amazonLinks = File.ReadAllLines(@"amazonLinks.txt");
-                var epayLinks = File.ReadAllLines(@"epayLinks.txt");
+                string json = r.ReadToEnd();
+                realProductsWithLinks = JsonConvert.DeserializeObject<List<ProductWithLinksItem>>(json);
+            }
+            for (int specId = 1; specId < specCount; specId++)
+            {
+                var currentRealProduct = realProductsWithLinks.ToArray()[random.Next(realProductsWithLinks.Count())];
 
-                foreach (var amazonLink in amazonLinks)
+                foreach (var amazonLink in currentRealProduct.AmazonLinks)
                 {
                     string amazonquery = $"INSERT INTO `{schemaName}`.`links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
                     $"(uuid(), curdate(), curdate(), '{specId}', 1, 1, '{amazonLink}', 1, curdate(), 0); ";
                     productsBuilder.AppendLine(amazonquery);
                 }
 
-                foreach (var epayLink in epayLinks)
+                foreach (var epayLink in currentRealProduct.EbayLinks)
                 {
                     string epayquery = $"INSERT INTO `{schemaName}`.`links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
                     $"(uuid(), curdate(), curdate(), '{specId}', 2, 1, '{epayLink}', 1, curdate(), 0); ";
@@ -98,15 +103,16 @@ namespace SqlGeneratorApp
             }
         }
 
-        private static void InsertProductEditionSpes(string schemaName, StringBuilder productsBuilder)
+        private static int InsertProductEditionSpes(string schemaName, StringBuilder productsBuilder)
         {
             List<dynamic> allBrands;
-            List<CategoriesWithAttributesAndValues> categoriesWithAttributesAndValues;
             using (StreamReader r = new StreamReader("AllBrands.json"))
             {
                 string json = r.ReadToEnd();
                 allBrands = JsonConvert.DeserializeObject<List<dynamic>>(json);
             }
+
+            List<CategoriesWithAttributesAndValues> categoriesWithAttributesAndValues;
             using (StreamReader r = new StreamReader("CategoriesWithAttributesAndValues.json"))
             {
                 string json = r.ReadToEnd();
@@ -116,6 +122,7 @@ namespace SqlGeneratorApp
             int editionId = 1;
             int specificationId = 1;
             int editionAttributeId = 1;
+            int specificationAttributeId = 1;
             foreach (var brand in allBrands)
             {
                 foreach (var categoryGroup in categoriesWithAttributesAndValues.GroupBy(x => x.categoryName))
@@ -129,8 +136,14 @@ namespace SqlGeneratorApp
 
                     var cgEditions = categoryGroup.Where(x => x.IsEditionAttribute == "1");
                     var cgSpecs = categoryGroup.Where(x => x.IsEditionAttribute == "0");
-                    foreach (var edition in cgEditions)
+
+                    var editionAttributes = categoryGroup.Where(x => x.IsEditionAttribute == "1").GroupBy(x => x.attributeName);
+                    var specAttributes = categoryGroup.Where(x => x.IsEditionAttribute == "0").GroupBy(x => x.attributeName);
+
+                    // add 5 editions
+                    for (int i = 0; i < 5; i++)
                     {
+                        var currentEditionAttributes = editionAttributes.Select(x => x.ToArray()[random.Next(x.Count())]);
                         var randomd = new Random();
                         int editionPrice = 200 * randomd.Next(2, 10);
                         double editionAveragePrice = editionPrice + randomd.Next(-50, 50);
@@ -139,31 +152,54 @@ namespace SqlGeneratorApp
                         double editionHighest = editionPrice + randomd.Next(50, 100);
                         double editionLowest = editionPrice + randomd.Next(-100, -50);
                         double editionRatio = Math.Round((((editionClose - editionOpen) / editionOpen) * 100), 2);
-                        string editionName = productName + ": " + edition.attributeValue;
+                        string editionName = $"{productName}: {string.Join(' ', currentEditionAttributes.Select(x => x.attributeValue))}";
+
                         productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Editions` " +
                             $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `ProductId`, `Name`, `Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `CreatedById`, `IsActive`)" +
                             $" VALUES " +
                         $"('{editionId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{productId}', '{editionName}', '{editionOpen}', '{editionClose}', '{editionHighest}', '{editionLowest}', '{editionAveragePrice}', '{editionRatio}', '1', '1');  ");
-                        productsBuilder.AppendLine($"INSERT INTO `{schemaName}`.`EditionAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AttributeNameId`, `AttributeValueId`) VALUES     "
-                            + $" ('{editionAttributeId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{edition.attributeNameId}', '{edition.attributeValueId}');   ");
 
-                        foreach (var spec in cgSpecs)
+                        // add the current edition Attributes
+                        foreach (var currentEditionAttribute in currentEditionAttributes)
                         {
-                            string specificationName = editionName + " " + spec.attributeValue;
+                            productsBuilder.AppendLine($"INSERT INTO `{schemaName}`.`EditionAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `AttributeNameId`, `AttributeValueId`) VALUES     "
+                                + $" ('{editionAttributeId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{currentEditionAttribute.attributeNameId}', '{currentEditionAttribute.attributeValueId}');   ");
+                            editionAttributeId++;
+                        }
+
+                        // add 5 Specifications
+                        for (int y = 0; y < 5; y++)
+                        {
+                            var currentSpecAttributes = specAttributes.Select(x => x.ToArray()[random.Next(x.Count())]);
+                            string specificationName = $"{productName}: {string.Join(' ', currentEditionAttributes.Select(x => x.attributeValue))} {string.Join(' ', currentSpecAttributes.Select(x => x.attributeValue))}";
                             productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Specifications` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `Name` ,`Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `IsActive`) VALUES  "
                                 + $"   ('{specificationId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{specificationName}', '0', '0', '0', '0', '555', '6', '1');");
+
+                            // add the current edition Attributes to the Specification as well
+                            foreach (var currentEditionAttribute in currentEditionAttributes)
+                            {
+                                productsBuilder.AppendLine($"INSERT INTO `{schemaName}`.`SpecificationAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `SpecificationId`, `AttributeNameId`, `AttributeValueId`, `IsEditionAttribute`)  VALUES     "
+                                + $" ('{specificationAttributeId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{specificationId}', '{currentEditionAttribute.attributeNameId}', '{currentEditionAttribute.attributeValueId}', '1');   ");
+                                specificationAttributeId++;
+                            }
+                            // add the current specification Attributes
+                            foreach (var currentSpecAttribute in currentSpecAttributes)
+                            {
+                                productsBuilder.AppendLine($"INSERT INTO `{schemaName}`.`SpecificationAttribute` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `SpecificationId`, `AttributeNameId`, `AttributeValueId`, `IsEditionAttribute`)  VALUES     "
+                                + $" ('{specificationAttributeId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{specificationId}', '{currentSpecAttribute.attributeNameId}', '{currentSpecAttribute.attributeValueId}', '0');   ");
+                                specificationAttributeId++;
+                            }
                             specificationId++;
                         }
                         editionId++;
-                        editionAttributeId++;
                     }
-
                     productId++;
                 }
             }
+            return specificationId;
         }
 
-        private static Random random = new Random();
+        private static readonly Random random = new Random();
         static List<string> lines = null;
 
         public static string RandomProductName()
@@ -172,7 +208,7 @@ namespace SqlGeneratorApp
             int i = 0;
             if (lines == null || lines.Count() == 0)
             {
-                lines = File.ReadAllLines(@"productsNamesFake.txt").Select(x => x + $" {currentYear - i}").ToList();
+                lines = File.ReadAllLines(@"productsNamesFake.txt").Select(x => x + $"{currentYear - i}").ToList();
                 i++;
             }
             var r = new Random();
