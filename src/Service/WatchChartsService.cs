@@ -2,7 +2,6 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using com.Shared.Core.Consts;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -30,7 +29,7 @@ namespace com.Service
             // edition already added to watchlist
             var WatchChartCount = existWatchList.Result[0].Editions.Count(e => e.IsExistInWatchChart);
             if (WatchChartCount > 5)
-                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.AddLimitReachedEntry);
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.AddLimitReachedEntry);
             var edition = existWatchList.Result[0].Editions.FirstOrDefault(e => e.Edition.ReferenceId == editionReferenceId);
             if (edition != null)
             {
@@ -65,7 +64,8 @@ namespace com.Service
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
             spec.AddInclude("Editions.Edition");
             var existWatchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
-            existWatchList.Result[0].Editions = existWatchList.Result[0].Editions.Where(x => x.IsExistInWatchChart == true).ToList();
+            if (existWatchList.Result.Count > 0)
+                existWatchList.Result[0].Editions = existWatchList.Result[0].Editions.Where(x => x.IsExistInWatchChart == true).ToList();
             return mapper.Map<SearchResult<TReturn>>(existWatchList);
         }
     }
