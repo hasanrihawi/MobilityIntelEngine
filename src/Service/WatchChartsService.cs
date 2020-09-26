@@ -27,10 +27,10 @@ namespace com.Service
             var existWatchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
 
             // edition already added to watchlist
-            var WatchChartCount = existWatchList.Result[0].Editions.Count(e => e.IsExistInWatchChart);
+            var WatchChartCount = existWatchList.Result[0]?.Editions.Count(e => e.IsExistInWatchChart);
             if (WatchChartCount > 5)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.AddLimitReachedEntry);
-            var edition = existWatchList.Result[0].Editions.FirstOrDefault(e => e.Edition.ReferenceId == editionReferenceId);
+            var edition = existWatchList.Result[0]?.Editions.FirstOrDefault(e => e.Edition.ReferenceId == editionReferenceId);
             if (edition != null)
             {
                 edition.IsExistInWatchChart = true;
@@ -49,7 +49,7 @@ namespace com.Service
             var existWatchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
 
             // edition already added to watchlist
-            var edition = existWatchList.Result[0].Editions.FirstOrDefault(e => e.Edition.ReferenceId == editionReferenceId);
+            var edition = existWatchList.Result[0]?.Editions.FirstOrDefault(e => e.Edition.ReferenceId == editionReferenceId);
             if (edition != null)
                 edition.IsExistInWatchChart = false;
 
