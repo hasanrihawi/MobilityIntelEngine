@@ -1,5 +1,4 @@
 ﻿using com.Shared.Core;
-using com.Shared.Core.Consts;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -28,13 +27,13 @@ namespace com.API.Middleware
         {
             try
             {
-                httpContext.Request.EnableBuffering();
+                //httpContext.Request.EnableBuffering();
                 await _next(httpContext);
             }
             catch (Exception ex)
             {
                 var exception = cheekAggregateException(ex);
-                this.Log().LogInformation(exception, $"Something went wrong cause unexpected exception.");
+                this.Log().LogError(exception, $"ExceptionMiddleware caught exception.");
                 await HandleExceptionAsync(httpContext, exception);
             }
         }

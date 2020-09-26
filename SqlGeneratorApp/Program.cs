@@ -39,14 +39,14 @@ namespace SqlGeneratorApp
 
                 foreach (var amazonLink in currentRealProduct.AmazonLinks)
                 {
-                    string amazonquery = $"INSERT INTO `{schemaName}`.`links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+                    string amazonquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
                     $"(uuid(), curdate(), curdate(), '{specId}', 1, 1, '{amazonLink}', 1, curdate(), 0); ";
                     productsBuilder.AppendLine(amazonquery);
                 }
 
                 foreach (var epayLink in currentRealProduct.EbayLinks)
                 {
-                    string epayquery = $"INSERT INTO `{schemaName}`.`links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+                    string epayquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
                     $"(uuid(), curdate(), curdate(), '{specId}', 2, 1, '{epayLink}', 1, curdate(), 0); ";
                     productsBuilder.AppendLine(epayquery);
                 }

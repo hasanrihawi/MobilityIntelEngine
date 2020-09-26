@@ -38,8 +38,8 @@ SET FOREIGN_KEY_CHECKS=1;
 
 -------------------------------------------------------
 
-delete  from `mobilityintedbcluster`.`products`;
-delete  from `mobilityintedbcluster`.`editions`;
-delete  from `mobilityintedbcluster`.`specifications`;
+delete  from `mobilityintedbcluster`.`Products`;
+delete  from `mobilityintedbcluster`.`Editions`;
+delete  from `mobilityintedbcluster`.`Specifications`;
 delete  from `mobilityintedbcluster`.`EditionHourly`;
 delete  from `mobilityintedbcluster`.`EditionDaily`;
