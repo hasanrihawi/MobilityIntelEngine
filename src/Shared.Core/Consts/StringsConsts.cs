@@ -17,5 +17,13 @@
             public static string Authorization = "authorization";
             public static string Authentication = "Authentication";
         }
+
+        public static class Metrics
+        {
+            public static string Namespace = "DataAgentApi";
+
+            public static string MetricDatumPending = "PendingToProcess";
+            public static string MetricAverageLatency = "AverageLatency";
+        }
     }
 }

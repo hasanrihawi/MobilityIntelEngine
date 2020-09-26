@@ -29,6 +29,7 @@ using AutoMapper;
 using com.Service.Mapping;
 using com.API.Utilities;
 using com.API.BackgroundTasks;
+using Amazon.CloudWatch;
 
 namespace com.API
 {
@@ -87,6 +88,10 @@ namespace com.API
                 services.AddSingleton(mapper);
 
                 services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+                services.AddDefaultAWSOptions(Configuration.GetAWSOptions());
+                services.AddAWSService<IAmazonCloudWatch>();
+
             }
             catch (Exception exceptionDuringConfigure)
             {

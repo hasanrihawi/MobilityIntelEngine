@@ -3368,7 +3368,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = true,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "Amazon",
                             ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3379,7 +3379,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "ebay",
                             ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3390,7 +3390,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "Backmarket",
                             ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3401,7 +3401,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "FusionElectronix",
                             ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3412,7 +3412,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "n1wireless",
                             ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3423,7 +3423,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "smarter-phone",
                             ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3434,7 +3434,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "BuybackWorld",
                             ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3445,7 +3445,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "Becextech",
                             ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
@@ -3456,7 +3456,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             IsMixedIterations = false,
-                            IterationPeriodByMinutes = 15,
+                            IterationPeriodByMinutes = 30,
                             Name = "Ecrater",
                             ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)

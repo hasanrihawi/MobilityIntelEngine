@@ -296,15 +296,15 @@ namespace Service.DataAccess.Extensions
 
         internal static readonly Provider[] Providers =
         {
-            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon",  IsMixedIterations =true, IterationPeriodByMinutes = 15},
-            new Provider() {Id = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), Name="ebay", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 3, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"), Name="Backmarket", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 4, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"), Name="FusionElectronix",IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 5, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"), Name="n1wireless", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 6, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"), Name="smarter-phone", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 7, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), Name="BuybackWorld", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), Name="Becextech", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
-            new Provider() {Id = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), Name="Ecrater", IsMixedIterations =false, IterationPeriodByMinutes = 15 },
+            new Provider() {Id = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), Name="Amazon",  IsMixedIterations =true, IterationPeriodByMinutes = 30},
+            new Provider() {Id = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("9f9e50af-45d9-43b3-98d8-a29e27c81465"), Name="ebay", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 3, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("6929ebed-23e4-4092-8efd-a65069bdd7db"), Name="Backmarket", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 4, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("ceb9ee47-b3e4-4c33-8a11-dd697c5688f4"), Name="FusionElectronix",IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 5, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"), Name="n1wireless", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 6, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("51aa6a53-6e91-4a46-a996-20a0e1ad69f5"), Name="smarter-phone", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 7, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), Name="BuybackWorld", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), Name="Becextech", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), Name="Ecrater", IsMixedIterations =false, IterationPeriodByMinutes = 30 },
         };
 
         internal static readonly ProcessingTemplate[] Templates =

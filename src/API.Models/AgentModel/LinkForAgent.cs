@@ -29,5 +29,7 @@ namespace com.API.Models
         public DateTime OriginalNextTime { get; set; }
 
         public DateTime Timestamp { get; set; }
+
+        public TimeSpan Latency { get { return DateTime.UtcNow - OriginalNextTime; } }
     }
 }
