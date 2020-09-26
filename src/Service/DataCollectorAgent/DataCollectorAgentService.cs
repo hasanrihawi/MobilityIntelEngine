@@ -1,7 +1,10 @@
-﻿using com.API.Models;
+﻿using Amazon.CloudWatch;
+using com.API.Models;
+using com.Service.Helper;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Service.DataAccess.Interfaces;
@@ -21,6 +24,8 @@ namespace com.Service.DataCollectorAgent
     {
         public readonly AppSettings appSettings;
         public readonly ILinksService linksService;
+        private readonly IWebHostEnvironment env;
+        private readonly IAmazonCloudWatch amazonCloudWatch;
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
@@ -30,10 +35,14 @@ namespace com.Service.DataCollectorAgent
             IRawPricesService rawPricesService,
             ILinksService linksService,
             IMarketService marketService,
+            IWebHostEnvironment env,
+            IAmazonCloudWatch _amazonCloudWatch,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
+            this.env = env;
+            amazonCloudWatch = _amazonCloudWatch;
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
 
@@ -58,7 +67,7 @@ namespace com.Service.DataCollectorAgent
 
                 Parallel.ForEach(links, async link =>
                 {
-                    this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}");
+                    // this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}");
                     var linkResult = await FetchRawPrice.Process(link);
                     linkResults.TryAdd(link, linkResult);
                 });
@@ -68,7 +77,7 @@ namespace com.Service.DataCollectorAgent
                 {
                     try
                     {
-                        this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
+                        // this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
 
                         var activityForAdd = new LinkActivityForAdd()
                         {
@@ -206,6 +215,10 @@ namespace com.Service.DataCollectorAgent
                     this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
                 }
             }
+
+            var avgLatency = links.Average(c => c.Latency.TotalSeconds);
+
+            await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, avgLatency);
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");
             return links;
