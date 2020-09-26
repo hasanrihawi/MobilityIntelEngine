@@ -131,7 +131,7 @@ namespace com.API
             applicationLifetime.RegisterApplicationLifetimeEvents();
 
             app.UseCors(
-                options => options.SetIsOriginAllowed(x => _ = true).AllowAnyMethod().AllowAnyHeader().AllowCredentials().SetPreflightMaxAge(TimeSpan.FromSeconds(60))
+                op => op.SetIsOriginAllowed(x => _ = true).AllowAnyMethod().AllowAnyHeader().AllowCredentials().SetPreflightMaxAge(TimeSpan.FromSeconds(60))
             );
 
             app.UseMiddleware<LoggingMiddleware>();
