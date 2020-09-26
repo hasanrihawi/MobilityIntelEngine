@@ -17,7 +17,7 @@ function CompleteRegistrationRule(user, context, callback) {
 
     // You should make your requests over SSL to protect your app secrets.
     request.post({
-        url: 'https://0968a5da8dd8.ngrok.io/api/Users',
+        url: 'https://superapi.mobilityintel.com/api/Users',
         json: {
             code: 'nTSuKsKuj45n8jGHBeMUMn8v',
             fullName: user.name,
@@ -33,12 +33,14 @@ function CompleteRegistrationRule(user, context, callback) {
         user.app_metadata.id = user.app_metadata.id || body.id;
         user.app_metadata.referenceId = user.app_metadata.referenceId || body.referenceId;
         user.app_metadata.externalReferenceId = user.app_metadata.externalReferenceId || body.externalReferenceId;
-        user.app_metadata.businessName = user.app_metadata.businessName || body.businessName;
+        if (body.business !== null)
+            user.app_metadata.businessName = user.app_metadata.businessName || body.business.name;
 
         context.accessToken['https://mobilityintel.com/id'] = user.app_metadata.id || body.id;
         context.accessToken['https://mobilityintel.com/referenceId'] = user.app_metadata.referenceId || body.referenceId;
         context.accessToken['https://mobilityintel.com/externalReferenceId'] = user.app_metadata.externalReferenceId || body.externalReferenceId;
-        context.accessToken['https://mobilityintel.com/businessName'] = user.app_metadata.businessName || body.businessName;
+        if (body.business !== null)
+            context.accessToken['https://mobilityintel.com/businessName'] = user.app_metadata.businessName || body.business.name;
 
         auth0.users.updateAppMetadata(user.user_id, user.app_metadata)
             .then(function () {

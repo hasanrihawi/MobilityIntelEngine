@@ -36,3 +36,4 @@ x64/
 /src/Api/Properties/PublishProfiles
 /src/DataCalculatorAgent/aws-logger-errors.txt
 /src/AdminApi/.config/dotnet-tools.json
+/src/Api/aws-logger-errors.txt
