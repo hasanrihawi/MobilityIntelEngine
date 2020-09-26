@@ -11,8 +11,8 @@ namespace com.API.Models
 
     public class SpecificationAttributeForAdd
     {
-        public Guid AttributeNameReferenceId { get; set; }
+        public string AttributeName { get; set; }
 
-        public Guid AttributeValueReferenceId { get; set; }
+        public string AttributeValue { get; set; }
     }
 }

@@ -41,8 +41,8 @@ namespace com.Service
 
             List<AttributeItem> attributesForAdd_All = objFoAdd.Attributes.Select(x => new AttributeItem
             {
-                AttributeName = unitOfWork.Repository<AttributeName>().GetByReferenceIdAsync(x.AttributeNameReferenceId).GetAwaiter().GetResult(),
-                AttributeValue = unitOfWork.Repository<AttributeValue>().GetByReferenceIdAsync(x.AttributeValueReferenceId).GetAwaiter().GetResult(),
+                AttributeName = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult(),
+                AttributeValue = unitOfWork.Repository<AttributeValue>().SingleOrDefaultAsync(y => y.Value == x.AttributeValue).GetAwaiter().GetResult(),
             }).ToList();
 
             var attributesForAdd_Edition = attributesForAdd_All.Where(o => categoryEditionAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
@@ -102,8 +102,9 @@ namespace com.Service
 
             if (searchCriteria != null && searchCriteria.ProductReferenceId.HasValue)
                 spec.AddCriteria(x => x.Edition.Product.ReferenceId == searchCriteria.ProductReferenceId.Value);
+            else
+                spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
-            //spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
             var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }

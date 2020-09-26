@@ -7,9 +7,9 @@
 
   <ItemGroup>
     <None Remove="AllBrands.json" />
-    <None Remove="amazonLinks.txt" />
+    <None Remove="amazon_product_1.txt" />
     <None Remove="CategoriesWithAttributesAndValues.json" />
-    <None Remove="epayLinks.txt" />
+    <None Remove="products.json" />
     <None Remove="productsNamesFake.txt" />
   </ItemGroup>
 
@@ -17,13 +17,10 @@
     <EmbeddedResource Include="AllBrands.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="epayLinks.txt">
+    <EmbeddedResource Include="products.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="CategoriesWithAttributesAndValues.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </EmbeddedResource>
-    <EmbeddedResource Include="amazonLinks.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="productsNamesFake.txt">

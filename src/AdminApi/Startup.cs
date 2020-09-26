@@ -54,7 +54,7 @@ namespace com.API
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
 
-                services.AddCorsPolicy();
+                services.AddCors();
 
                 services.AddSwaggerGen(options =>
                 {
@@ -130,6 +130,10 @@ namespace com.API
             }
             applicationLifetime.RegisterApplicationLifetimeEvents();
 
+            app.UseCors(
+                options => options.SetIsOriginAllowed(x => _ = true).AllowAnyMethod().AllowAnyHeader().AllowCredentials().SetPreflightMaxAge(TimeSpan.FromSeconds(60))
+            );
+
             app.UseMiddleware<LoggingMiddleware>();
             app.UseMiddleware<ExceptionMiddleware>();
 
@@ -144,7 +148,7 @@ namespace com.API
             app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();
-            app.UseCors(PoliciesConsts.AllowAll);
+
             var options = new HealthCheckOptions
             {
                 ResponseWriter = async (c, r) =>

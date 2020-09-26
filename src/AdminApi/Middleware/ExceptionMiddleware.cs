@@ -33,7 +33,7 @@ namespace com.API.Middleware
             catch (Exception ex)
             {
                 var exception = cheekAggregateException(ex);
-                this.Log().LogInformation(exception, $"Something went wrong cause unexpected exception.");
+                this.Log().LogError(exception, $"ExceptionMiddleware caught exception.");
                 await HandleExceptionAsync(httpContext, exception);
             }
         }
