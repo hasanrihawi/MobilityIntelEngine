@@ -53,7 +53,7 @@ namespace com.Service
 
             services.AddScoped<ValidationFilterAttribute>();
 
-
+            ///Aws Services
             services.AddDefaultAWSOptions(configuration.GetAWSOptions());
             services.AddAWSService<IAmazonCloudWatch>();
 
