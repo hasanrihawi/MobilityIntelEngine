@@ -1,17 +1,20 @@
-﻿using com.API.Models;
+﻿using Amazon.CloudWatch;
+using com.API.Models;
 using com.Service.DataCalculatorAgent;
 using com.Service.DataCollectorAgent;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using FluentValidation;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Service.DataAccess;
+using System.Configuration;
 
 namespace com.Service
 {
     public static class AddServicesHelper
     {
-        public static void AddServices(this IServiceCollection services)
+        public static void AddServices(this IServiceCollection services, IConfiguration configuration)
         {
             ///Services
             services.AddScoped<IBrandsService, BrandsService>();
@@ -49,6 +52,10 @@ namespace com.Service
             services.AddTransient<IValidator<BusinessForAdd>, BusinessValidator>();
 
             services.AddScoped<ValidationFilterAttribute>();
+
+
+            services.AddDefaultAWSOptions(configuration.GetAWSOptions());
+            services.AddAWSService<IAmazonCloudWatch>();
 
         }
 

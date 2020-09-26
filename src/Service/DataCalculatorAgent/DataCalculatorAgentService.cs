@@ -1,9 +1,11 @@
-﻿using com.Service.Interfaces;
+﻿using com.API.Models;
+using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service.DataCalculatorAgent
@@ -25,6 +27,7 @@ namespace com.Service.DataCalculatorAgent
 
         public readonly CalcBrandHourly calcBrandHourly;
 
+        private static MarketForReturn market = null;
         public IBrandsHourlyService BrandsDailyService { get; }
 
         public DataCalculatorAgentService(IOptions<AppSettings> options,
@@ -43,6 +46,8 @@ namespace com.Service.DataCalculatorAgent
             IBrandsHourlyService brandsDailyService,
 
             IEditionsService editionsService,
+
+            IMarketService marketService,
             IRawPriceSummaryService rawPriceSummaryService)
         {
             this.appSettings = options.Value;
@@ -58,6 +63,11 @@ namespace com.Service.DataCalculatorAgent
             calcDaily = new CalcDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcMonthly = new CalcMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
             calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService);
+
+            if (market == null)
+            {
+                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
+            }
         }
 
         public async Task<DataCalculatorAgentResult> Process()
@@ -111,6 +121,12 @@ namespace com.Service.DataCalculatorAgent
 
 
             return result;
+        }
+
+        public bool CanRunNow()
+        {
+            return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
+                    DateTime.UtcNow.Hour <= market.CloseAt.Hours;
         }
     }
 }

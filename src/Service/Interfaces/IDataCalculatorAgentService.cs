@@ -7,6 +7,8 @@ namespace com.Service.Interfaces
 {
     public interface IDataCalculatorAgentService
     {
+        bool CanRunNow();
+
         Task<DataCalculatorAgentResult> Process();
     }
 

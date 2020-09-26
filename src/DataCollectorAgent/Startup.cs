@@ -74,7 +74,7 @@ namespace com.API
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();
-                services.AddServices();
+                services.AddServices(Configuration);
                 services.AddControllers().SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
@@ -89,8 +89,8 @@ namespace com.API
 
                 services.AddMvcCore().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
-                services.AddDefaultAWSOptions(Configuration.GetAWSOptions());
-                services.AddAWSService<IAmazonCloudWatch>();
+                //services.AddDefaultAWSOptions(Configuration.GetAWSOptions());
+                //services.AddAWSService<IAmazonCloudWatch>();
 
             }
             catch (Exception exceptionDuringConfigure)

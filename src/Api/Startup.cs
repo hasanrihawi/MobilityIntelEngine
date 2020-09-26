@@ -83,7 +83,7 @@ namespace com.API
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();
-                services.AddServices();
+                services.AddServices(Configuration);
                 services.AddControllers(op =>
                 {
                     op.Filters.Add(typeof(ValidationFilterAttribute));

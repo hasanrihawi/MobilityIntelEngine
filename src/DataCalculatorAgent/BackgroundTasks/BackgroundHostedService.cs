@@ -51,10 +51,12 @@ namespace com.API.BackgroundTasks
 
                 var dataCollectorAgentService = scope.ServiceProvider.GetRequiredService<IDataCalculatorAgentService>();
 
-                var errors = await dataCollectorAgentService.Process();
-
+                if (dataCollectorAgentService.CanRunNow())
+                {
+                    var errors = await dataCollectorAgentService.Process();
+                }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 this.Log().LogError(ex, "BackgroundHostedService");
             }
