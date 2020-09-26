@@ -16,6 +16,6 @@ namespace com.Service.Interfaces
 
         Task SetNextTime<TReturn>(TReturn obj);
 
-        Task<SearchResult<TReturn>> GetActiveLinks<TReturn>(AppSettings appSettings);
+        Task<SearchResult<TReturn>> GetReadyToProcess<TReturn>(AppSettings appSettings);
     }
 }

@@ -13,5 +13,9 @@ namespace com.Shared.Core.AppSettings
         public int MaxErrorsByProvider { get; set; }
 
         public int SchedulerByMinutes { get; set; }
+
+        public double PriceNotFoundIterationFactor { get; set; }
+
+        public double PageNotFoundIterationFactor { get; set; }
     }
 }

@@ -13,5 +13,7 @@ namespace com.API.Models
         public int ResponseStatus { get; set; }
 
         public string Description { get; set; }
+
+        public int ExecutionLatency { get; set; }
     }
 }

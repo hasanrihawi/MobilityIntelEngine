@@ -90,6 +90,8 @@ namespace com.Service.DataCollectorAgent
                     else if (response != null && response.StatusCode == HttpStatusCode.ServiceUnavailable)
                         return unavailableError(response.StatusCode);
                 }
+
+                typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message}");
                 return unexpectedError();
 
             }

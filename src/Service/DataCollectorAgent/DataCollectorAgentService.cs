@@ -70,20 +70,28 @@ namespace com.Service.DataCollectorAgent
                     {
                         this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
 
-                        var activityForAdd = new LinkActivityForAdd() { LinkId = result.Key.Id, Status = Convert.ToInt32(result.Value.Status), ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode) };
-                        var activityForReturn = await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+                        var activityForAdd = new LinkActivityForAdd()
+                        {
+                            LinkId = result.Key.Id,
+                            Status = Convert.ToInt32(result.Value.Status),
+                            ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode),
+                            ExecutionLatency = Convert.ToInt32((DateTime.UtcNow - result.Key.OriginalNextTime).TotalMinutes)
+                        };
+
+                        await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+
                         switch (result.Value.Status)
                         {
                             case LinkActivityStatus.Success:
                                 addSuccess(agentResult.ProviderSuccess, result.Key);
                                 await addingRawPrice(result.Key, result.Value);
-                                await setNextTime(result.Key);
+                                await setNextTime(result.Key, result.Value.Status);
                                 break;
 
                             case LinkActivityStatus.Failed_PriceNotMatchRule:
                             case LinkActivityStatus.Failed_PriceNotFound:
                             case LinkActivityStatus.Failed_PageNotFound:
-                                await setNextTime(result.Key);
+                                await setNextTime(result.Key, result.Value.Status);
                                 break;
 
                             case LinkActivityStatus.Failed_UnexpectedError:
@@ -110,19 +118,34 @@ namespace com.Service.DataCollectorAgent
                     DateTime.UtcNow.Hour <= market.CloseAt.Hours;
         }
 
-        private async Task setNextTime(LinkForAgent link)
+        private async Task setNextTime(LinkForAgent link, LinkActivityStatus status)
         {
-            if (link.ProviderIsMixedIterations)
+            if (status == LinkActivityStatus.Success)
             {
-                var min = link.ProviderIterationPeriodByMinutes / 2;
-                var max = link.ProviderIterationPeriodByMinutes;
-                var iterationPeriodByMinutes = new Random().Next(min, max);
+                if (link.ProviderIsMixedIterations)
+                {
+                    var min = link.ProviderIterationPeriodByMinutes / 2;
+                    var max = link.ProviderIterationPeriodByMinutes;
+                    var iterationPeriodByMinutes = new Random().Next(min, max);
 
-                link.NextTime = DateTime.UtcNow.AddMinutes(iterationPeriodByMinutes);
+                    link.NextTime = DateTime.UtcNow.AddMinutes(iterationPeriodByMinutes);
+                }
+                else
+                {
+                    link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
+                }
+            }
+            else if (status == LinkActivityStatus.Failed_PriceNotFound)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PriceNotFoundIterationFactor);
+            }
+            else if (status == LinkActivityStatus.Failed_PageNotFound)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PageNotFoundIterationFactor);
             }
             else
             {
-                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
+                return;
             }
 
             await linksService.SetNextTime<LinkForAgent>(link);
@@ -164,11 +187,13 @@ namespace com.Service.DataCollectorAgent
         {
             List<LinkForAgent> links = new List<LinkForAgent>();
 
-            var LinkBag = await linksService.GetActiveLinks<LinkForAgent>(appSettings);
+            var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
             foreach (var link in LinkBag.Result)
             {
+                link.OriginalNextTime = link.NextTime;
                 link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
                 var newLink = await linksService.BookingLink<LinkForAgent>(link);
+
                 //var isBooked = await linksService.BookingLink<LinkForAgent>(link);
 
                 if (newLink != null)
