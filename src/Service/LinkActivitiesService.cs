@@ -33,8 +33,10 @@ namespace com.Service
             spec.AddInclude(x => x.Link.Specification);
             spec.AddInclude(x => x.Link.Provider);
 
-            if (searchCriteria?.SpecificationReferenceId != null)
-                spec.AddCriteria(x => x.Link.Specification.ReferenceId == searchCriteria.SpecificationReferenceId);
+            if (searchCriteria?.SpecificationReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
+            
+            spec.AddCriteria(x => x.Link.Specification.ReferenceId == searchCriteria.SpecificationReferenceId);
 
             var utcNow = DateTime.UtcNow;
             var startOfToday = new DateTime(utcNow.Year, utcNow.Month, utcNow.Day);
@@ -55,7 +57,7 @@ namespace com.Service
                         Url = gd.Key.Link.URL,
                         IsActive = gd.Key.Link.IsActive,
                         CreatedDate = gd.Key.Link.CreatedDate,
-                        Status = (LinkActivityStatusForReturn)gd.ToList().OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.Status,
+                        Status = gd.ToList().OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.Status.ToString(),
                         ResponseStatus = gd.ToList().OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.ResponseStatus,
                         LastActivityDate = gd.ToList().OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.CreatedDate,
                         ActivityDayInfo = getActivityDayInfo(gd.ToList(), startOfToday),

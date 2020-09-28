@@ -9,8 +9,8 @@ namespace com.API.Models
         public int Id { get; set; }
         public string ReferenceId { get; set; }
         public string ExternalReferenceId { get; set; }
-        public DateTime CreateDate { get; set; }
-        public DateTime UpdateDate { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public DateTime UpdatedDate { get; set; }
         public BusinessForReturn Business { get; set; }
         public DateTime BusinessSubscriptionExpire { get; set; }
         public string FullName { get; set; }

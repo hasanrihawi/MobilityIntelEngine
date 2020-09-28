@@ -17,14 +17,14 @@ namespace com.Service
         public BrandsHourlyService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
             : base(currentRequestData, unitOfWork, mapper)
         {
-            
+
         }
 
         public async Task<List<BrandsDailyForReturn>> GetByIds(DateTime? dayDateTime)
         {
             if (dayDateTime == null)
                 dayDateTime = DateTime.UtcNow;
-            
+
             var finalResults = new List<BrandsDailyForReturn>();
             var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.AddInclude(x => x.Brand);
@@ -44,8 +44,8 @@ namespace com.Service
                     .Select(gd => new BrandsDailyForReturn
                     {
                         BrandReferenceId = gd.Key.ReferenceId,
-                        BrandName= gd.Key.Name,
-                        Ratio = gd.Average(c => c.Ratio),
+                        BrandName = gd.Key.Name,
+                        Ratio = Math.Round(gd.Average(c => c.Ratio), 2),
                     });
 
             foreach (var res in groupedResults)

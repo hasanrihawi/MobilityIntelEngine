@@ -103,7 +103,7 @@ namespace com.Service
             if (searchCriteria != null && searchCriteria.ProductReferenceId.HasValue)
                 spec.AddCriteria(x => x.Edition.Product.ReferenceId == searchCriteria.ProductReferenceId.Value);
             else
-                spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
 
             var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);

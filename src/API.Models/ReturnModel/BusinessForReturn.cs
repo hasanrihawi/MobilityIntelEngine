@@ -8,9 +8,9 @@ namespace com.API.Models
         public string Name { get; set; }
         public string Website { get; set; }
         public int YearEstablish { get; set; }
-
-        public BusinessField BusinessField { get; set; }
-        public OwnershipType OwnershipType { get; set; }
+        public string EinOrVatNumber { get; set; }
+        public string BusinessField { get; set; }
+        public string OwnershipType { get; set; }
 
         public string Country { get; set; }
         public string State { get; set; }
