@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace com.API.Models
 {
@@ -18,7 +16,7 @@ namespace com.API.Models
         public string Email { get; set; }
         public bool EmailVerified { get; set; }
         public string PhoneNumber { get; set; }
-        public bool phoneNumberVerified { get; set; }
+        public bool PhoneNumberVerified { get; set; }
         public string ImageUrl { get; set; }
 
     }
