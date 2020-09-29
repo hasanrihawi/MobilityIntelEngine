@@ -50,6 +50,7 @@ namespace com.Service
 
             foreach (var res in groupedResults)
                 finalResults.Add(res);
+            finalResults = finalResults.OrderBy(x => x.BrandName).ToList();
 
             return finalResults;
         }
