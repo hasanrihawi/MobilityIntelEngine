@@ -16,9 +16,9 @@ namespace SqlGeneratorApp
             StringBuilder productsBuilder = new StringBuilder();
             int specCount = InsertProductEditionSpes(schemaName, productsBuilder);
 
-            InsertEditionHourly(schemaName, productsBuilder);
+            //InsertEditionHourly(schemaName, productsBuilder);
 
-            InsertEditionDaily(schemaName, productsBuilder);
+            //InsertEditionDaily(schemaName, productsBuilder);
 
             InsertLinks(schemaName, productsBuilder, specCount);
 
@@ -143,7 +143,7 @@ namespace SqlGeneratorApp
                     // add 5 editions
                     for (int i = 0; i < 5; i++)
                     {
-                        var currentEditionAttributes = editionAttributes.Select(x => x.ToArray()[random.Next(x.Count())]);
+                        var currentEditionAttributes = editionAttributes.Select(x => x.ToArray()[random.Next(x.Count())]).ToList();
                         var randomd = new Random();
                         int editionPrice = 200 * randomd.Next(2, 10);
                         double editionAveragePrice = editionPrice + randomd.Next(-50, 50);
@@ -170,7 +170,7 @@ namespace SqlGeneratorApp
                         // add 5 Specifications
                         for (int y = 0; y < 5; y++)
                         {
-                            var currentSpecAttributes = specAttributes.Select(x => x.ToArray()[random.Next(x.Count())]);
+                            var currentSpecAttributes = specAttributes.Select(x => x.ToArray()[random.Next(x.Count())]).ToList();
                             string specificationName = $"{productName}: {string.Join(' ', currentEditionAttributes.Select(x => x.attributeValue))} {string.Join(' ', currentSpecAttributes.Select(x => x.attributeValue))}";
                             productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Specifications` (`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `EditionId`, `Name` ,`Open`, `Close`, `Highest`, `Lowest`, `CurrentAverage`, `Ratio`, `IsActive`) VALUES  "
                                 + $"   ('{specificationId}', uuid(), '0', '2020-07-27 15:53:02.901853', '2020-07-27 15:53:02.901853', '{editionId}', '{specificationName}', '0', '0', '0', '0', '555', '6', '1');");
