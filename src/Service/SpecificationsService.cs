@@ -97,6 +97,7 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Specification>();
+            //spec.AddInclude("Edition.Product");
             spec.AddInclude("Attributes.AttributeName");
             spec.AddInclude("Attributes.AttributeValue");
 
