@@ -18,6 +18,8 @@ namespace Service.DataAccess.Model
 
         public double Avg { get; set; }
 
+        public double Open { get; set; }
+
         public DateTime Date { get { return new DateTime(Year, Month, Day, Hour, 0, 0); } }
 
         
