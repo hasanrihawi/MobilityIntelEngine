@@ -1,4 +1,5 @@
-﻿using System;
+﻿using com.Shared.Core.AppSettings;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -62,5 +63,20 @@ namespace com.API.Utilities
             HitDataAgentCounts += 1;
             LastRunAt = DateTime.UtcNow;
         }
+
+
+        public static bool IsHealthy(AppSettings appSettings)
+        {
+            foreach (var item in OverviewBlocks)
+            {
+                if (item.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
     }
 }

@@ -21,16 +21,10 @@ namespace com.API.Controllers
 
             CancellationToken cancellationToken = new CancellationToken())
         {
-            foreach (var item in Statistics.OverviewBlocks)
-            {
-                if (item.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider)
-                {
-                    return Task.FromResult(HealthCheckResult.Unhealthy("Data Agent API is NOT Healthy!"));
-                }
-            }
-
-            return Task.FromResult(HealthCheckResult.Healthy("Data Agent API is Alive!"));
-
+            if (Statistics.IsHealthy(appSettings))
+                return Task.FromResult(HealthCheckResult.Healthy("Data Collector Agent API is Alive!"));
+            else
+                return Task.FromResult(HealthCheckResult.Unhealthy("Data Collector Agent API is NOT Healthy!"));
         }
     }
 }

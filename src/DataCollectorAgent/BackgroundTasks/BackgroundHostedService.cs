@@ -19,7 +19,7 @@ namespace com.API.BackgroundTasks
     {
         private readonly IServiceProvider _services;
         private System.Timers.Timer _timer;
-
+        private AppSettings appSettings;
         public BackgroundHostedService(IServiceProvider services)
         {
             _services = services;
@@ -27,7 +27,7 @@ namespace com.API.BackgroundTasks
 
         public Task StartAsync(CancellationToken cancellationToken)
         {
-            var appSettings = _services.GetRequiredService<IOptions<AppSettings>>().Value;
+            appSettings = _services.GetRequiredService<IOptions<AppSettings>>().Value;
 
             this.Log().LogInformation("Background Service is starting.");
             var solt = new Random().Next(0, 60);
@@ -72,7 +72,14 @@ namespace com.API.BackgroundTasks
             }
             finally
             {
-                _timer.Start();
+                if (Statistics.IsHealthy(appSettings))
+                {
+                    _timer.Start();
+                }
+                else
+                {
+                    this.Log().LogInformation("Background Service won't work again due to the agent is unhealthy.");
+                }
             }
         }
 

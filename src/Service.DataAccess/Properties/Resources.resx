@@ -136,7 +136,18 @@ ifnull((
         And m.Id = p.brandId
     
     LIMIT 1
-),0) as AVG
+),0) as AVG,
+ifnull((
+		Select AVG(Price)
+		From RawPrices as  r 
+		Inner JOIN Specifications AS spc on r.SpecificationId = spc.id
+		Inner Join Editions e on e.Id = spc.EditionId
+		Inner Join Products p on p.Id = e.ProductId
+		Where DATE_FORMAT(r.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") and hour(r.CreatedDate) = @MarketStartAt
+        And m.Id = p.brandId
+    
+    LIMIT 1
+),0) as Open
 
 FROM 
 (
@@ -164,7 +175,8 @@ FROM
 		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date),calendar.date, b.Id
 ) as  m
 
-Where Hour(m.date) &gt;= @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt</value>
+Where Hour(m.date) &gt;= @MarketStartAt And Hour(m.date) &lt;= @MarketCloseAt
+ORDER BY m.date, m.Id</value>
   </data>
   <data name="RawPriceSummaryDaily" xml:space="preserve">
     <value>Set @num =0;
