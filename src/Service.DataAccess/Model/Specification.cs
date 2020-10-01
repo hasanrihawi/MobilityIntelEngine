@@ -20,7 +20,7 @@ namespace Service.DataAccess.Model
         public double Ratio { get; set; }
         public bool IsActive { get; set; } = false;
 
-        public List<SpecificationAttribute> Attributes { get; set; }
+        public List<SpecificationAttribute> Attributes { get; set; } = new List<SpecificationAttribute>();
 
         public static Specification Create(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification)
         {

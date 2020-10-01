@@ -28,7 +28,7 @@ namespace com.Service
 
             // edition already added to watchlist
             var WatchChartCount = existWatchList.Result[0]?.Editions.Count(e => e.IsExistInWatchChart);
-            if (WatchChartCount > 5)
+            if (WatchChartCount >= 5)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.AddLimitReachedEntry);
             var edition = existWatchList.Result[0]?.Editions.FirstOrDefault(e => e.Edition.ReferenceId == editionReferenceId);
             if (edition != null)
