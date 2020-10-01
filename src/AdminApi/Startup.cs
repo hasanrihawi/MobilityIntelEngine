@@ -75,11 +75,9 @@ namespace com.API
                 var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
                 services.AddAuthorization(options =>
                 {
-                    options.AddPolicy(ConfigurationConsts.AuthorizationPolicy,
-                        policy =>
-                        {
-                            policy.RequireClaim(ConfigurationConsts.RequiredPermissionsConst, appSettings.AuthenticationSettings.RequiredPermissions);
-                        });
+                    options.AddPolicy(Permissions.GetBrands, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, Permissions.accessAdminapi, Permissions.GetBrands));
+                    options.AddPolicy(Permissions.WriteBrands, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, Permissions.accessAdminapi, Permissions.WriteBrands));
+                    options.AddPolicy(Permissions.DeleteBrands, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, Permissions.accessAdminapi, Permissions.DeleteBrands));
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();

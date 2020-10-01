@@ -12,7 +12,7 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+    //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class LinkActivitiesController : ControllerBase
     {
         private readonly ILinkActivitiesService linkActivitiesService;

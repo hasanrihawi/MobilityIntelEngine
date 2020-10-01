@@ -13,7 +13,7 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+    //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class SpecificationsController : ControllerBase
     {
         private readonly ISpecificationsService specificationsService;

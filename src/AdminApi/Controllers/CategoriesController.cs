@@ -13,7 +13,6 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoriesService categoriesService;
@@ -27,6 +26,7 @@ namespace com.API.Controllers
 
         // Post: api/Categories
         [HttpPost]
+        //[Authorize(Permissions.GetBrands)]
         public async Task<ActionResult<SearchResult<CategoryForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
@@ -35,6 +35,7 @@ namespace com.API.Controllers
 
         // GET api/Categories/5
         [HttpGet("{referenceId}")]
+        //[Authorize(Permissions.GetBrands)]
         public async Task<ActionResult<CategoryForReturn>> GetByReferenceId(Guid referenceId)
         {
             SearchCriteria searchCriteria = new SearchCriteria()
@@ -55,6 +56,7 @@ namespace com.API.Controllers
 
         // Put api/Categories
         [HttpPut]
+        //[Authorize(Permissions.WriteCategories)]
         public async Task<ActionResult<CategoryForReturn>> Add(CategoryForAdd categoryForAdd)
         {
             return await categoriesService.Add<CategoryForReturn, CategoryForAdd>(categoryForAdd);
@@ -62,6 +64,7 @@ namespace com.API.Controllers
 
         // Delete api/Categories/5
         [HttpDelete("{referenceId}")]
+        //[Authorize(Permissions.DeleteCategories)]
         public async Task Delete(Guid referenceId)
         {
             await categoriesService.Delete(referenceId);

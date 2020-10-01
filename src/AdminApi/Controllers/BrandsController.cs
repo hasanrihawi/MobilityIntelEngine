@@ -12,7 +12,6 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class BrandsController : ControllerBase
     {
         private readonly IBrandsService brandsService;
@@ -24,6 +23,7 @@ namespace com.API.Controllers
 
         // GET: api/Brands
         [HttpGet]
+        [Authorize(Permissions.GetBrands)]
         public async Task<ActionResult<SearchResult<BrandForReturn>>> Get()
         {
             return await brandsService.Find<BrandForReturn>();
@@ -31,6 +31,7 @@ namespace com.API.Controllers
 
         // GET api/Brands/5
         [HttpGet("{referenceId}")]
+        [Authorize(Permissions.GetBrands)]
         public async Task<ActionResult<BrandForReturn>> GetByReferenceId(Guid referenceId)
         {
             return await brandsService.GetByReferenceId<BrandForReturn>(referenceId);
@@ -38,6 +39,7 @@ namespace com.API.Controllers
 
         // POST api/Brands
         [HttpPost]
+        [Authorize(Permissions.WriteBrands)]
         public async Task<ActionResult<BrandForReturn>> Update(BrandForReturn brandForReturn)
         {
             return await brandsService.Update<BrandForReturn>(brandForReturn);
@@ -45,6 +47,7 @@ namespace com.API.Controllers
 
         // Put api/Brands
         [HttpPut]
+        [Authorize(Permissions.WriteBrands)]
         public async Task<ActionResult<BrandForReturn>> Add(BrandForAdd brandForAdd)
         {
             return await brandsService.Add<BrandForReturn, BrandForAdd>(brandForAdd);
@@ -52,6 +55,7 @@ namespace com.API.Controllers
 
         // Delete api/Brands/5
         [HttpDelete("{referenceId}")]
+        [Authorize(Permissions.DeleteBrands)]
         public async Task Delete(Guid referenceId)
         {
             await brandsService.Delete(referenceId);
