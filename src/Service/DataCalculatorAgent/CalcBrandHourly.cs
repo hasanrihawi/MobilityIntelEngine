@@ -69,22 +69,12 @@ namespace com.Service.DataCalculatorAgent
             }
             catch (Exception ex)
             {
-                this.Log().LogError(ex, "HourlySpecificationPrices");
+                this.Log().LogError(ex, "CalcBrandHourly");
             }
         }
 
         private double calcRetio(RawPriceBrandHourly item)
         {
-            /////get first price at for the smae day for the brand
-            //var Open = rows.Where(c => c.BrandId == item.BrandId 
-            //                        && c.Year == item.Year 
-            //                        && c.Month == item.Month 
-            //                        && c.Day == item.Day)
-            //                        .OrderBy(c => c.Date)
-            //                        .FirstOrDefault().Avg;
-            
-
-
             double ratio = ((item.Avg - item.Open) / item.Open) * 100;
             return double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
 
