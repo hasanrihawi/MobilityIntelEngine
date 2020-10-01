@@ -38,7 +38,9 @@ namespace com.Service
             var result = await unitOfWork.Repository<Category>().SearchAsync(spec);
             foreach (var cat in result.Result)
             {
-                cat.CategoryAttributes = cat.CategoryAttributes.Where(x => x.IsEditionAttribute == (searchCriteria == null || searchCriteria.IsEditionAttribute)).ToList();
+                if (searchCriteria == null || searchCriteria.IsEditionAttribute)
+                    cat.CategoryAttributes = cat.CategoryAttributes.Where(x => x.IsEditionAttribute == true).ToList();
+
                 foreach (var catt in cat.CategoryAttributes)
                     catt.AttributeName.AttributeValues = catt.AttributeName.AttributeValues.OrderBy(x => x.Sort).ToList();
             }
