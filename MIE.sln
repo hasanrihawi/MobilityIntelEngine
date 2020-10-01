@@ -79,6 +79,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Analytics", "Analytics", "{
 		ProviderProcessedStatusCount.sql = ProviderProcessedStatusCount.sql
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{99965208-D771-47EE-81FC-F058D8800784}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator.Tests", "src\Tests\Calculator.Tests\Calculator.Tests.csproj", "{FD45D067-1AF8-4E94-A055-D82CF3E016C7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -129,6 +133,10 @@ Global
 		{D919E7DF-AAEA-4F6C-A327-81C4D8C25B9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D919E7DF-AAEA-4F6C-A327-81C4D8C25B9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D919E7DF-AAEA-4F6C-A327-81C4D8C25B9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD45D067-1AF8-4E94-A055-D82CF3E016C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD45D067-1AF8-4E94-A055-D82CF3E016C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD45D067-1AF8-4E94-A055-D82CF3E016C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD45D067-1AF8-4E94-A055-D82CF3E016C7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -158,6 +166,8 @@ Global
 		{A99F8999-4028-489A-86DD-58870BC2ABF7} = {7613BCD4-5B48-4BE3-9CB7-847BE5B394D8}
 		{D919E7DF-AAEA-4F6C-A327-81C4D8C25B9F} = {FA96925C-9EEE-4E7C-85FF-419CEC192779}
 		{0B2F4D5F-0185-488C-947E-4DBF2AFD37D9} = {A99F8999-4028-489A-86DD-58870BC2ABF7}
+		{99965208-D771-47EE-81FC-F058D8800784} = {5EC21C95-CFD8-4AED-83E9-1D5DC7859A5B}
+		{FD45D067-1AF8-4E94-A055-D82CF3E016C7} = {99965208-D771-47EE-81FC-F058D8800784}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {76C9F8C8-4980-4C73-A763-B48E81159238}
