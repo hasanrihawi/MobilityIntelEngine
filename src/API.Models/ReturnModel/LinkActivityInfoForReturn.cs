@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace com.API.Models
 {
-    public class LinkActivityInfoForReturn
+    public class LinkStatisticsForReturn
     {
         public Guid LinkReferenceId { get; set; }
         public string ProviderName { get; set; }

@@ -50,7 +50,7 @@ namespace com.Service
                     {
                         c.Link,
                     })
-                    .Select(gd => new LinkActivityInfoForReturn
+                    .Select(gd => new LinkStatisticsForReturn
                     {
                         LinkReferenceId = gd.Key.Link.ReferenceId,
                         ProviderName = gd.Key.Link.Provider.Name,
@@ -62,13 +62,19 @@ namespace com.Service
                         LastActivityDate = gd.ToList().OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.CreatedDate,
                         ActivityDayInfo = getActivityDayInfo(gd.ToList(), startOfToday),
                     }).ToList();
-            var finalResult = new SearchResult<LinkActivityInfoForReturn>()
+            var finalResult = new SearchResult<LinkStatisticsForReturn>()
             {
                 Result = groupedResults,
                 TotalCount = groupedResults.Count
             };
 
             return mapper.Map<SearchResult<TReturn>>(finalResult);
+        }
+
+        public async Task<SearchResult<LinkStatisticsForReturn>> GetReportedLinks(SearchCriteria searchCriteria)
+        {
+
+            throw new NotImplementedException();
         }
 
         private ActivityDayInfo getActivityDayInfo(List<LinkActivity> list, DateTime startOfToday)

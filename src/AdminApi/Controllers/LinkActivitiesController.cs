@@ -26,10 +26,11 @@ namespace com.API.Controllers
 
         // Post: api/LinkActivities
         [HttpPost]
-        public async Task<ActionResult<SearchResult<LinkActivityInfoForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
+        public async Task<ActionResult<SearchResult<LinkStatisticsForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await linkActivitiesService.GetInfo<LinkActivityInfoForReturn>(searchCriteria);
+            return await linkActivitiesService.GetInfo<LinkStatisticsForReturn>(searchCriteria);
+            //return await linkActivitiesService.GetReportedLinks(searchCriteria);
         }
 
     }
