@@ -125,6 +125,7 @@ namespace com.Service.Mapping
             CreateMap<SpecificationForAdd, Specification>();
             CreateMap<Specification, SpecificationForReturn>()
                 .ForMember(q => q.ProductReferenceId, option => option.MapFrom(q => q.Edition.Product.ReferenceId))
+                .ForMember(q => q.EditionReferenceId, option => option.MapFrom(q => q.Edition.ReferenceId))
                 ;
             CreateMap<SearchResult<Specification>, SearchResult<SpecificationForReturn>>();
 

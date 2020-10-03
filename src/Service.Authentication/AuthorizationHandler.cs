@@ -12,19 +12,19 @@ namespace com.Service.Authentication
 	{
 		public Task HandleAsync(AuthorizationHandlerContext context)
 		{
-			if (!context.User.Identity.IsAuthenticated)
-				return Task.CompletedTask;
+            if (!context.User.Identity.IsAuthenticated)
+                return Task.CompletedTask;
 
-			var userPermissions = context.User.Claims.Where(s => s.Type == ConfigurationConsts.RequiredPermissionsConst).ToList();
-			var allowedPermissions = context.Requirements
-				.Select(s => (ClaimsAuthorizationRequirement)s).FirstOrDefault(s => s.ClaimType == ConfigurationConsts.RequiredPermissionsConst);
+            var userPermissions = context.User.Claims.Where(s => s.Type == ConfigurationConsts.PermissionsConst).ToList();
+            var apiActionRequiredPermissions = context.Requirements
+                .Select(s => (ClaimsAuthorizationRequirement)s).FirstOrDefault(s => s.ClaimType == ConfigurationConsts.PermissionsConst);
 
-			foreach (var ap in allowedPermissions.AllowedValues)
-			{
+            foreach (var ap in apiActionRequiredPermissions.AllowedValues)
+            {
                 if (!userPermissions.Select(s => s.Value).Contains(ap))
                     throw new AuthenticationException(StringsConsts.Locations.Authorization, ErrorCodes.NotAuthorized, "", null);
             }
-			return Task.CompletedTask;
+            return Task.CompletedTask;
 		}
 	}
 }

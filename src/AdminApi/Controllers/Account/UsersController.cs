@@ -1,5 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
@@ -13,6 +12,7 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class UsersController : ControllerBase
     {
         private readonly IUsersService usersService;
@@ -22,16 +22,6 @@ namespace com.API.Controllers
         {
             this.usersService = usersService;
             this.currentRequestData = currentRequestData;
-        }
-
-        // Post: api/Users
-        [HttpPost]
-        public async Task<ActionResult<UserForReturn>> AddUser(UserForAdd userForAdd)
-        {
-            if (string.IsNullOrWhiteSpace(userForAdd.Code) || userForAdd.Code != "nTSuKsKuj45n8jGHBeMUMn8v")
-                return BadRequest();
-
-            return await usersService.Add(userForAdd);
         }
 
         // Put: api/Users

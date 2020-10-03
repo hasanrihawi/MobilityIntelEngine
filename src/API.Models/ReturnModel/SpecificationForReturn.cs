@@ -6,6 +6,7 @@ namespace com.API.Models
     public class SpecificationForReturn
     {
         public string ProductReferenceId { get; set; }
+        public string EditionReferenceId { get; set; }
         public Guid ReferenceId { get; set; }
         public string Name { get; set; }
         public List<SpecificationAttributeForReturn> Attributes { get; set; }

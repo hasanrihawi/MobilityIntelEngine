@@ -66,7 +66,7 @@ namespace com.API
                     options.AddPolicy(ConfigurationConsts.AuthorizationPolicy,
                         policy =>
                         {
-                            policy.RequireClaim(ConfigurationConsts.RequiredPermissionsConst, appSettings.AuthenticationSettings.RequiredPermissions);
+                            policy.RequireClaim(ConfigurationConsts.PermissionsConst, appSettings.AuthenticationSettings.RequiredPermissions);
                         });
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
