@@ -8,22 +8,24 @@ namespace com.API.Models
         public Guid LinkReferenceId { get; set; }
         public string ProviderName { get; set; }
         public string Url { get; set; }
+        public Guid SpecificationReferenceId { get; set; }
+        public string SpecificationName { get; set; }
         public bool IsActive { get; set; }
         public DateTime CreatedDate { get; set; }
         public string Status { get; set; }
         public long? ResponseStatus { get; set; }
         public DateTime? LastActivityDate { get; set; }
-        public ActivityDayInfo ActivityDayInfo { get; set; }
+        public ActivityDayInfoForReturn ActivityDayInfo { get; set; }
     }
 
-    public class ActivityDayInfo
+    public class ActivityDayInfoForReturn
     {
         public DateTime TimeFrame { get; set; }
-        public List<ActivityDayStatusCount> ActivityDayByStatus { get; set; }
+        public List<ActivityDayStatusCountForReturn> ActivityDayByStatus { get; set; }
         public int Count { get; set; }
     }
 
-    public class ActivityDayStatusCount
+    public class ActivityDayStatusCountForReturn
     {
         public string Status { get; set; }
         public int Count { get; set; }

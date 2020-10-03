@@ -2,6 +2,7 @@
 using com.API.Models;
 using Service.DataAccess.Model;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace com.Service.Mapping
@@ -143,6 +144,59 @@ namespace com.Service.Mapping
                 ;
             CreateMap<Link, LinkForReturn>();
             CreateMap<SearchResult<Link>, SearchResult<LinkForReturn>>();
+
+            CreateMap<LinkStatistics, LinkStatisticsForReturn>()
+                .ForMember(q => q.Status, option => option.MapFrom(q => q.LastActivityStatus.ToString()))
+                .ForMember(q => q.ActivityDayInfo, option => option.MapFrom(q => getActivityInfo(q)))
+                ;
+
+        }
+
+        private ActivityDayInfoForReturn getActivityInfo(LinkStatistics q)
+        {
+            return new ActivityDayInfoForReturn()
+            {
+                TimeFrame = q.LastActivityDate.Date,
+                ActivityDayByStatus = new List<ActivityDayStatusCountForReturn>()
+                {
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Success.ToString(),
+                        Count = q.Success
+                    },
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Failed_PriceNotFound.ToString(),
+                        Count = q.Failed_PriceNotFound
+                    },
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Failed_PageNotFound.ToString(),
+                        Count = q.Failed_PageNotFound
+                    },
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Failed_PriceNotMatchRule.ToString(),
+                        Count = q.Failed_PriceNotMatchRule
+                    },
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Failed_LinkBlocked.ToString(),
+                        Count = q.Failed_LinkBlocked
+                    },
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Failed_UnexpectedError.ToString(),
+                        Count = q.Failed_UnexpectedError
+                    },
+                    new ActivityDayStatusCountForReturn()
+                    {
+                        Status = LinkActivityStatus.Failed_ServerUnavailable.ToString(),
+                        Count = q.Failed_ServerUnavailable
+                    },
+                },
+                Count = q.Total,
+            };
         }
     }
 }
