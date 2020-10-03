@@ -126,7 +126,7 @@ namespace com.Service.DataCalculatorAgent
         public bool CanRunNow()
         {
             return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
-                    DateTime.UtcNow.Hour <= market.CloseAt.Hours;
+                    DateTime.UtcNow.Hour <= market.CloseAt.Add(TimeSpan.FromHours(1)).Hours;
         }
     }
 }
