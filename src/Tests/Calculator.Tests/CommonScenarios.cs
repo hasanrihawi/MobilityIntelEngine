@@ -15,6 +15,9 @@ using com.Service.Interfaces;
 using com.Shared.Core.IOC;
 using AutoMapper;
 using com.Service.Mapping;
+using com.Shared.Core.Consts;
+using com.Service.DataCalculatorAgent;
+using System.Linq;
 
 namespace Calculator.Tests
 {
@@ -22,7 +25,6 @@ namespace Calculator.Tests
     {
         private readonly ServiceCollection serviceCollection;
         private readonly IConfigurationRoot configuration;
-        private IServiceScope serviceScope;
 
         public CommonScenarios()
         {
@@ -33,7 +35,7 @@ namespace Calculator.Tests
         }
 
         [SetUp]
-        public void Setup()
+        public async Task Setup()
         {
             serviceCollection.Configure<AppSettings>(configuration);
 
@@ -49,18 +51,83 @@ namespace Calculator.Tests
             IMapper mapper = mappingConfig.CreateMapper();
             serviceCollection.AddSingleton(mapper);
 
-            serviceScope = serviceCollection.BuildServiceProvider().CreateScope();
 
 
+            using var serviceScope = serviceCollection.BuildServiceProvider().CreateScope();
             using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            //context.Database.EnsureDeleted();
-            //context.Database.EnsureCreated();
+            context.Database.EnsureDeleted();
+            context.Database.EnsureCreated();
+
+            await Seeding();
+            await RunCalc();
         }
 
-        [Test]
-        public async Task BasicSeeding()
+        [Test, Order(1)]
+        public async Task CheckEditionCardPrices()
         {
+            using (var serviceScope = serviceCollection.BuildServiceProvider().CreateScope())
+            {
+                DateTime.Parse("2020/09/01 20:10").SetCurrent();
+
+                var editions = await serviceScope.ServiceProvider.GetRequiredService<IEditionsService>().Find<EditionForReturn>(new SearchCriteria());
+                var edition = editions.Result.First();
+
+                Assert.AreEqual(650, edition.CurrentAverage, "CurrentAverage");
+                Assert.AreEqual(635, edition.Open, "Open");
+                Assert.AreEqual(675, edition.Highest, "Highest");
+                Assert.AreEqual(615, edition.Lowest, "Lowest");
+                Assert.AreEqual(2.36, edition.Ratio, "Ratio");
+            }
+        }
+
+
+        [Test, Order(2)]
+        public async Task CheckEditionHourly()
+        {
+            using var serviceScope = serviceCollection.BuildServiceProvider().CreateScope();
+
+            var editionHourlyService = serviceScope.ServiceProvider.GetRequiredService<IEditionHourlyService>();
+            var editionsService = serviceScope.ServiceProvider.GetRequiredService<IEditionsService>();
+            var editions = await editionsService.Find<EditionForReturn>(new SearchCriteria());
+            var edition = editions.Result.First();
+
+            DateTime.Parse("2020/09/01 20:10").SetCurrent();
+            var historyHourly = await editionHourlyService.GetByIds(new Guid[] { edition.ReferenceId }, HourlyTimeFrameEnum.Day);
+            var editionHourly = historyHourly.First();
+
+            Assert.AreEqual(635, editionHourly.Values[0].AveragePrice, "HourlyEdition-1 AveragePrice Value");
+            Assert.AreEqual(615, editionHourly.Values[1].AveragePrice, "HourlyEdition-2 AveragePrice Value");
+            Assert.AreEqual(675, editionHourly.Values[2].AveragePrice, "HourlyEdition-3 AveragePrice Value");
+            Assert.AreEqual(645, editionHourly.Values[3].AveragePrice, "HourlyEdition-4 AveragePrice Value");
+            Assert.AreEqual(645, editionHourly.Values[4].AveragePrice, "HourlyEdition-5 AveragePrice Value");
+            Assert.AreEqual(645, editionHourly.Values[5].AveragePrice, "HourlyEdition-6 AveragePrice Value");
+            Assert.AreEqual(650, editionHourly.Values[6].AveragePrice, "HourlyEdition-7 AveragePrice Value");
+            Assert.AreEqual(650, editionHourly.Values[7].AveragePrice, "HourlyEdition-8 AveragePrice Value");
+        }
+
+        [Test, Order(3)]
+        public async Task CheckBrandsHourly()
+        {
+            using var serviceScope = serviceCollection.BuildServiceProvider().CreateScope();
+            DateTime.Parse("2020/09/01 20:10").SetCurrent();
+
+            var brandsHourlyService = serviceScope.ServiceProvider.GetRequiredService<IBrandsHourlyService>();
+            var result = await brandsHourlyService.GetByIds(DateTime.Parse("2020/09/01 20:10"));
+            var appleRatio = result.FirstOrDefault();
+
+            Assert.AreEqual(1.57, appleRatio.Ratio, "Ratio-1 Value");
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            //serviceScope.Dispose();
+        }
+
+        private async Task Seeding()
+        {
+            using var serviceScope = serviceCollection.BuildServiceProvider().CreateScope();
             var productsService = serviceScope.ServiceProvider.GetRequiredService<IProductsService>();
             var product = await productsService.Add(new ProductForAdd()
             {
@@ -69,7 +136,7 @@ namespace Calculator.Tests
                 Name = "IPhone 2020"
             });
 
-            var specificationsService = serviceScope.ServiceProvider.GetRequiredService<SpecificationsService>();
+            var specificationsService = serviceScope.ServiceProvider.GetRequiredService<ISpecificationsService>();
             var spec = await specificationsService.Add(new SpecificationForAdd()
             {
                 ProductReferenceId = new Guid(product.ReferenceId),
@@ -83,22 +150,56 @@ namespace Calculator.Tests
                 }
             });
 
-            var linksService = serviceScope.ServiceProvider.GetRequiredService<LinksService>();
+            var linksService = serviceScope.ServiceProvider.GetRequiredService<ILinksService>();
             await linksService.Add(new LinkForAdd() { ProviderReferenceId = new Guid("d36474c2-90c7-45bd-8ae9-57bbfd499f37"), SpecificationReferenceId = spec.ReferenceId, Urls = new List<string> { "www.amazon.com.mock" } });
 
-            var rawPricesService = serviceScope.ServiceProvider.GetRequiredService<RawPricesService>();
+            var rawPricesService = serviceScope.ServiceProvider.GetRequiredService<IRawPricesService>();
 
-            var rawPrice = await rawPricesService.Add<RawPriceForReturn, RawPriceForAgent>(new RawPriceForAgent() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 8:15"), Price = 630 });
 
-            Assert.Pass();
+            Environment.SetEnvironmentVariable(EnvironmentVariableConsts.ASPNETCORE_ENVIRONMENT, EnvironmentVariableConsts.Testing);
 
-            //return Task.CompletedTask();
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 12:15"), Price = 630 });
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 12:40"), Price = 640 });
+
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 13:15"), Price = 610 });
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 13:40"), Price = 620 });
+
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 14:10"), Price = 670 });
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 14:50"), Price = 680 });
+
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 15:10"), Price = 640 });
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 15:50"), Price = 650 });
+
+            /// empty hour  2020/09/01 16:00
+            /// 
+            /// empty hour  2020/09/01 17:00
+
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 18:10"), Price = 645 });
+            await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(new RawPriceForAdd() { LinkId = 1, SpecificationId = 1, CreatedDate = DateTime.Parse("2020/09/01 18:50"), Price = 655 });
+
+            /// empty hour  2020/09/01 19:00
+            /// 
+            /// empty hour  2020/09/01 20:00
         }
 
-        [TearDown]
-        public void TearDown()
+        private async Task RunCalc()
         {
-            serviceScope.Dispose();
+            using (var serviceScope = serviceCollection.BuildServiceProvider().CreateScope())
+            {
+
+                var dataCollectorAgentService = serviceScope.ServiceProvider.GetRequiredService<IDataCalculatorAgentService>();
+
+                DateTime.Parse("2020/09/01 19:10").SetCurrent();
+                var processResult = await dataCollectorAgentService.Process();
+            }
+
+            using (var serviceScope = serviceCollection.BuildServiceProvider().CreateScope())
+            {
+                DateTime.Parse("2020/09/01 20:10").SetCurrent();
+
+                var dataCollectorAgentService = serviceScope.ServiceProvider.GetRequiredService<IDataCalculatorAgentService>();
+                var processResult = await dataCollectorAgentService.Process();
+            }
         }
     }
 }

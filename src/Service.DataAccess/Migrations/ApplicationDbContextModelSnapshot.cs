@@ -3096,7 +3096,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "US",
-                            OpenAt = new TimeSpan(0, 13, 0, 0, 0),
+                            OpenAt = new TimeSpan(0, 12, 0, 0, 0),
                             ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });

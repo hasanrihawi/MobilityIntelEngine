@@ -154,11 +154,12 @@ namespace com.Service.DataCalculatorAgent
                     entity.CurrentAverage = Math.Round(item.Average(c => c.Avg), 2);
                     entity.Close = entity.CurrentAverage;
 
-                    entity.Highest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Max(c => c.Avg), 2);
+                    if (rows.Any(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate))
+                        entity.Highest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Average(c => c.Max), 2);
 
 
                     if (rows.Any(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Avg > 0))
-                        entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Avg > 0).Min(c => c.Avg), 2);
+                        entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Min > 0).Average(c => c.Min), 2);
 
                     if (rows.Any(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Open > 0))
                         entity.Open = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Open > 0).Average(c => c.Open), 2);
@@ -188,7 +189,7 @@ namespace com.Service.DataCalculatorAgent
                 var firstRow = rawPriceSummaryService.GetFirstDate();
 
                 if (firstRow.HasValue)
-                    date = firstRow.Value;
+                    date = firstRow.Value.AddHours(-1);
 
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }
@@ -206,7 +207,7 @@ namespace com.Service.DataCalculatorAgent
                 var firstRow = rawPriceSummaryService.GetFirstDate();
 
                 if (firstRow.HasValue)
-                    date = firstRow.Value;
+                    date = firstRow.Value.AddHours(-1);
 
                 return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
             }

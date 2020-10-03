@@ -15,6 +15,7 @@ namespace com.Service.Interfaces
     public class DataCalculatorAgentResult
     {
         public List<string> Errors { get; set; }
+
         public DataCalculatorAgentResult()
         {
             Errors = new List<string>();

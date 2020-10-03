@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Calculator.Tests": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Testing"
+      }
+    }
+  }
+}

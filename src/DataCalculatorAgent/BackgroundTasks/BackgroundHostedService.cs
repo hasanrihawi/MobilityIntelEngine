@@ -48,7 +48,6 @@ namespace com.API.BackgroundTasks
 
             try
             {
-
                 var dataCollectorAgentService = scope.ServiceProvider.GetRequiredService<IDataCalculatorAgentService>();
 
                 if (dataCollectorAgentService.CanRunNow())

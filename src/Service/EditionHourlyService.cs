@@ -11,6 +11,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using LinqKit;
+using com.Service.DataCalculatorAgent;
 
 namespace com.Service
 {
@@ -36,7 +37,7 @@ namespace com.Service
 
             var market = await unitOfWork.Repository<Market>().GetByIdAsync(1);
 
-            var utcNow = DateTime.UtcNow;
+            var utcNow = DateTime.UtcNow.CurrentUTC();
             switch (timeFrameCriteria)
             {
                 case HourlyTimeFrameEnum.FiveDays:
