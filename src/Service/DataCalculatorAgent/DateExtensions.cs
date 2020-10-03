@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using com.Shared.Core.Consts;
+using Microsoft.Extensions.Hosting;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -8,6 +9,7 @@ namespace com.Service.DataCalculatorAgent
 {
     public static class DateExtensions
     {
+        private static DateTime currentUTC;
         public static DateTime CurrentUTC(this DateTime date)
         {
             //if (Debugger.IsAttached)
@@ -21,10 +23,19 @@ namespace com.Service.DataCalculatorAgent
 
             //                        second: 0);
             //}
-            //else
+            if (Environment.GetEnvironmentVariable(EnvironmentVariableConsts.ASPNETCORE_ENVIRONMENT) == EnvironmentVariableConsts.Testing)
+            {
+                return currentUTC;
+            }
+            else
             {
                 return DateTime.UtcNow;
             }
+        }
+
+        public static void SetCurrent(this DateTime date)
+        {
+            currentUTC = date;
         }
     }
 }

@@ -3096,7 +3096,7 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             IsDeleted = false,
                             Name = "US",
-                            OpenAt = new TimeSpan(0, 13, 0, 0, 0),
+                            OpenAt = new TimeSpan(0, 12, 0, 0, 0),
                             ReferenceId = new Guid("7282f9f0-9aff-41d0-b5cb-acdf55bcd000"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
@@ -3257,6 +3257,19 @@ namespace Service.DataAccess.Migrations
                             ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"),
                             Sort = 0,
                             StartText = "class=\"btn btn-inverse\"",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "isum-shipCostDiv",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 2L,
+                            ReferenceId = new Guid("8f3ebafc-056f-11eb-adc1-0242ac120002"),
+                            Sort = 1,
+                            StartText = "mm-saleDscPrc",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });

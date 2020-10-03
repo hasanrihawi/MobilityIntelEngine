@@ -11,5 +11,7 @@ namespace com.API.Models
         public int LinkId { get; set; }
 
         public double Price { get; set; }
+
+        public DateTime CreatedDate { get; set; }
     }
 }

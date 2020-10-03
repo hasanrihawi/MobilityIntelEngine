@@ -5,6 +5,9 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
+using com.Shared.Core.Consts;
 
 namespace Service.DataAccess.Repository
 {
@@ -13,9 +16,9 @@ namespace Service.DataAccess.Repository
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
            : base(options)
         {
-           
+
         }
-                
+
         #region DbSets
         public virtual DbSet<Brand> Brands { get; set; }
         public virtual DbSet<AttributeName> AttributeNames { get; set; }
@@ -83,7 +86,9 @@ namespace Service.DataAccess.Repository
             {
                 if (entity.State == EntityState.Added)
                 {
-                    ((BaseEntity)entity.Entity).CreatedDate = DateTime.UtcNow;
+                    if (Environment.GetEnvironmentVariable(EnvironmentVariableConsts.ASPNETCORE_ENVIRONMENT) != EnvironmentVariableConsts.Testing)
+                        ((BaseEntity)entity.Entity).CreatedDate = DateTime.UtcNow;
+
                     ((BaseEntity)entity.Entity).UpdatedDate = DateTime.UtcNow;
                 }
 
@@ -93,9 +98,9 @@ namespace Service.DataAccess.Repository
                     entity.Property(nameof(BaseEntity.CreatedDate)).IsModified = false;
                     entity.Property(nameof(BaseEntity.ReferenceId)).IsModified = false;
                 }
-
             }
-            
+
+
 
             entities = ChangeTracker.Entries().Where(x => x.Entity is IBaseAudit && (x.State == EntityState.Added || x.State == EntityState.Modified));
             foreach (var entity in entities)
