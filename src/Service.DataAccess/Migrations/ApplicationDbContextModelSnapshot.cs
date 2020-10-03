@@ -3258,6 +3258,19 @@ namespace Service.DataAccess.Migrations
                             Sort = 0,
                             StartText = "class=\"btn btn-inverse\"",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "isum-shipCostDiv",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 2L,
+                            ReferenceId = new Guid("8f3ebafc-056f-11eb-adc1-0242ac120002"),
+                            Sort = 1,
+                            StartText = "mm-saleDscPrc",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 

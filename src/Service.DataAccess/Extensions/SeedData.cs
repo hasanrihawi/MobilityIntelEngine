@@ -318,6 +318,9 @@ namespace Service.DataAccess.Extensions
             new ProcessingTemplate() {Id = 7, ProviderId = 7, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("c8571f2b-214c-4045-b14c-a9d9799a7005"), StartText="VariationProductPrice" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
             new ProcessingTemplate() {Id = 8, ProviderId = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), StartText="itemprop=\"price\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
             new ProcessingTemplate() {Id = 9, ProviderId = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), StartText="class=\"btn btn-inverse\"" ,EndText ="</span>", PriceExpressions = "\\d+.\\d\\d" },
+
+            ///ebay new template (SAVE UP TO )
+            new ProcessingTemplate() {Id = 10, ProviderId = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("8f3ebafc-056f-11eb-adc1-0242ac120002"), StartText="mm-saleDscPrc" ,EndText ="isum-shipCostDiv", PriceExpressions = "\\d+.\\d\\d", Sort = 1 },
         };
 
 
