@@ -26,6 +26,7 @@ namespace com.API.Controllers
 
         // Post: api/LinkActivities
         [HttpPost]
+        [Authorize(Permissions.GetLinkActivity)]
         public async Task<ActionResult<SearchResult<LinkStatisticsForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);

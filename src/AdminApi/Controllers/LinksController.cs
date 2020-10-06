@@ -27,6 +27,7 @@ namespace com.API.Controllers
 
         // Post: api/Links
         [HttpPost]
+        [Authorize(Permissions.GetLink)]
         public async Task<ActionResult<SearchResult<LinkForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
@@ -35,6 +36,7 @@ namespace com.API.Controllers
 
         // Put api/Links
         [HttpPut]
+        [Authorize(Permissions.WriteLink)]
         public async Task<ActionResult<List<LinkForReturn>>> Add(LinkForAdd linkForAdd, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);

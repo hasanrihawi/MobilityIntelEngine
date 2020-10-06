@@ -27,6 +27,7 @@ namespace com.API.Controllers
 
         // Post: api/Products
         [HttpPost]
+        [Authorize(Permissions.GetProduct)]
         public async Task<ActionResult<SearchResult<ProductForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
@@ -35,6 +36,7 @@ namespace com.API.Controllers
 
         // GET api/Products/5
         [HttpGet("{referenceId}")]
+        [Authorize(Permissions.GetProduct)]
         public async Task<ActionResult<ProductForReturn>> GetByReferenceId(Guid referenceId)
         {
             var result = await productsService.GetByReferenceId<ProductForReturn>(referenceId);
@@ -45,6 +47,7 @@ namespace com.API.Controllers
 
         // Put api/Products
         [HttpPut]
+        [Authorize(Permissions.WriteProduct)]
         public async Task<ActionResult<ProductForReturn>> Add(ProductForAdd productForAdd)
         {
             return await productsService.Add(productForAdd);
@@ -52,6 +55,7 @@ namespace com.API.Controllers
 
         // Delete api/Products/5
         [HttpDelete("{referenceId}")]
+        [Authorize(Permissions.DeleteProduct)]
         public async Task Delete(Guid referenceId)
         {
             await productsService.Delete(referenceId);

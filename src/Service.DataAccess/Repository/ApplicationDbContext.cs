@@ -48,6 +48,12 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Market> Markets { get; set; }
 
         public virtual DbSet<RawPriceSpecHourly> RawPriceSummaries { get; set; }
+
+        public virtual DbSet<Post> Posts { get; set; }
+        public virtual DbSet<PostComment> PostComments { get; set; }
+        public virtual DbSet<PostTopic> PostTopics { get; set; }
+        
+
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

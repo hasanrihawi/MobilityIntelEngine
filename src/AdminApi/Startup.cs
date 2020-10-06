@@ -76,9 +76,29 @@ namespace com.API
                 services.AddAuthorization(options =>
                 {
                     var apiAccessRequiredPermissions = appSettings.AuthenticationSettings.RequiredPermissions;
-                    options.AddPolicy(Permissions.GetBrands, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetBrands));
-                    options.AddPolicy(Permissions.WriteBrands, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteBrands));
-                    options.AddPolicy(Permissions.DeleteBrands, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteBrands));
+                    options.AddPolicy(Permissions.GetBrand, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetBrand));
+                    options.AddPolicy(Permissions.WriteBrand, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteBrand));
+                    options.AddPolicy(Permissions.DeleteBrand, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteBrand));
+
+                    options.AddPolicy(Permissions.GetCategory, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetCategory));
+                    options.AddPolicy(Permissions.WriteCategory, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteCategory));
+                    options.AddPolicy(Permissions.DeleteCategory, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteCategory));
+
+                    options.AddPolicy(Permissions.GetLinkActivity, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetLinkActivity));
+
+                    options.AddPolicy(Permissions.GetLink, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetLink));
+                    options.AddPolicy(Permissions.WriteLink, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteLink));
+
+                    options.AddPolicy(Permissions.GetProduct, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetProduct));
+                    options.AddPolicy(Permissions.WriteProduct, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteProduct));
+                    options.AddPolicy(Permissions.DeleteProduct, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteProduct));
+
+                    options.AddPolicy(Permissions.GetProvider, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetProvider));
+
+                    options.AddPolicy(Permissions.GetSpecification, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetSpecification));
+                    options.AddPolicy(Permissions.WriteSpecification, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteSpecification));
+                    options.AddPolicy(Permissions.DeleteSpecification, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteSpecification));
+
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();
