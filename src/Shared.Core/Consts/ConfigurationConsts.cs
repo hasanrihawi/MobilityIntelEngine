@@ -14,13 +14,30 @@
 		public const string accessExperienceapi = "access:experienceapi";
 		public const string accessAdminapi = "access:adminapi";
 
-		public const string GetBrands = "get:brands";
-		public const string WriteBrands = "write:brands";
-		public const string DeleteBrands = "delete:brands";
+		public const string GetBrand = "get:brand";
+		public const string WriteBrand = "write:brand";
+		public const string DeleteBrand = "delete:brand";
 
-		public const string GetCategories = "get:Categories";
-		public const string WriteCategories = "write:Categories";
-		public const string DeleteCategories = "delete:Categories";
+		public const string GetCategory = "get:Category";
+		public const string WriteCategory = "write:Category";
+		public const string DeleteCategory = "delete:Category";
+
+		public const string GetLinkActivity = "get:LinkActivity";
+
+		public const string GetLink = "get:Link";
+		public const string WriteLink = "write:Link";
+
+
+		public const string GetProduct = "get:Product";
+		public const string WriteProduct = "write:Product";
+		public const string DeleteProduct = "delete:Product";
+
+		public const string GetProvider = "get:Provider";
+
+
+		public const string GetSpecification = "get:Specification";
+		public const string WriteSpecification = "write:Specification";
+		public const string DeleteSpecification = "delete:Specification";
 	}
 
 	public class PoliciesConsts

@@ -27,6 +27,7 @@ namespace com.API.Controllers
 
         // Post: api/Providers
         [HttpPost]
+        [Authorize(Permissions.GetProvider)]
         public async Task<ActionResult<SearchResult<ProviderForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);

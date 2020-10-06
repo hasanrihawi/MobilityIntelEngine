@@ -27,6 +27,7 @@ namespace com.API.Controllers
 
         // Post: api/Specifications
         [HttpPost]
+        [Authorize(Permissions.GetProvider)]
         public async Task<ActionResult<SearchResult<SpecificationForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
@@ -35,6 +36,7 @@ namespace com.API.Controllers
 
         // GET api/Specifications/5
         [HttpGet("{referenceId}")]
+        [Authorize(Permissions.GetProvider)]
         public async Task<ActionResult<SpecificationForReturn>> GetByReferenceId(Guid referenceId)
         {
             var result = await specificationsService.GetByReferenceId<SpecificationForReturn>(referenceId);
@@ -45,6 +47,7 @@ namespace com.API.Controllers
 
         // Put api/Specifications
         [HttpPut]
+        [Authorize(Permissions.GetProvider)]
         public async Task<ActionResult<SpecificationForReturn>> Add(SpecificationForAdd SpecificationForAdd)
         {
             return await specificationsService.Add(SpecificationForAdd);
@@ -52,6 +55,7 @@ namespace com.API.Controllers
 
         // Delete api/Specifications/5
         [HttpDelete("{referenceId}")]
+        [Authorize(Permissions.GetProvider)]
         public async Task Delete(Guid referenceId)
         {
             await specificationsService.Delete(referenceId);
