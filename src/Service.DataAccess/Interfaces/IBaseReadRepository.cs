@@ -16,5 +16,8 @@ namespace Service.DataAccess.Interfaces
         Task<List<RawPriceSpecMonthly>> RawPriceSummaryByMonthly(DateTime from, DateTime to);
 
         Task<List<RawPriceBrandHourly>> RawPriceBrandByMonthly(DateTime from, DateTime to);
+
+        Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take);
+
     }
 }

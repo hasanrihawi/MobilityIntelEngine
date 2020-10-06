@@ -17,7 +17,7 @@ namespace com.API.Controllers
     {
         private readonly ILinkActivitiesService linkActivitiesService;
         private readonly ICurrentRequestData currentRequestData;
-        
+
         public LinkActivitiesController(ILinkActivitiesService linkActivitiesService, ICurrentRequestData currentRequestData)
         {
             this.linkActivitiesService = linkActivitiesService;
@@ -26,10 +26,15 @@ namespace com.API.Controllers
 
         // Post: api/LinkActivities
         [HttpPost]
-        public async Task<ActionResult<SearchResult<LinkActivityInfoForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
+        public async Task<ActionResult<SearchResult<LinkStatisticsForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await linkActivitiesService.GetInfo<LinkActivityInfoForReturn>(searchCriteria);
+            if (searchCriteria?.SpecificationReferenceId != null)
+                return await linkActivitiesService.GetSpecificationLinksWithCurrentDayActivitiesInfo<LinkStatisticsForReturn>(searchCriteria);
+
+            if (searchCriteria?.DayFilter != null)
+                return await linkActivitiesService.GetReportedLinksStatisticsForSpecificDay(searchCriteria);
+            return BadRequest();
         }
 
     }

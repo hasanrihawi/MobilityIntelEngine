@@ -37,6 +37,11 @@ namespace com.API.Models
         public int? MaxPrice { get; set; }
         public OrderByCriteria OrderByCriteria { get; set; }
 
+        /// <summary>
+        /// This filter will affect the query results to be only related to the selected day only.
+        /// </summary>
+        public DateTime? DayFilter { get; set; }
+
     }
 
     public class AttributeCriteria

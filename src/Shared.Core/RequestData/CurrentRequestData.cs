@@ -22,7 +22,7 @@ namespace com.Shared.Core
 
         public void Set(string authorization, string correlationId = null)
         {
-            Authorization = authorization.Split(",").First();
+            Authorization = authorization?.Split(",").First();
             if (!string.IsNullOrEmpty(correlationId?.Trim()))
                 CorrelationId = Guid.Parse(correlationId.Split(",").First());
 

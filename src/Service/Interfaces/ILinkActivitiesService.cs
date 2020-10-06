@@ -8,6 +8,8 @@ namespace com.Service.Interfaces
 {
     public interface ILinkActivitiesService : IBaseService
     {
-        Task<SearchResult<TReturn>> GetInfo<TReturn>(SearchCriteria searchCriteria = null);
+        Task<SearchResult<TReturn>> GetSpecificationLinksWithCurrentDayActivitiesInfo<TReturn>(SearchCriteria searchCriteria = null);
+        Task<SearchResult<LinkStatisticsForReturn>> GetReportedLinksStatisticsForSpecificDay(SearchCriteria searchCriteria);
+
     }
 }

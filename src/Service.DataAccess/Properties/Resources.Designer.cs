@@ -154,5 +154,23 @@ namespace Service.DataAccess.Properties {
                 return ResourceManager.GetString("RawPriceSummaryMontly", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set @From = {0};
+        ///Set @To = {1};
+        ///Set @Skip = {2};
+        ///Set @Take = {3};
+        ///
+        ///PREPARE LinksStatisticsQuery FROM &apos;SELECT linAc.ReferenceId as LinkReferenceId, prov.Name as ProviderName, link.URL, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, count(*) Total,
+        ///SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) Success,
+        ///SUM(CASE WHEN Status != 1 THEN 1 ELSE 0 END) Failed,
+        ///SUM(CASE WHEN Status = 2 THEN 1 ELSE 0 END) Failed_PriceNotFound,
+        ///SUM(CASE WHEN Status = 3 THEN 1 ELSE 0 END) Failed_PageNotFound [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string ReportedLinksStatistics {
+            get {
+                return ResourceManager.GetString("ReportedLinksStatistics", resourceCulture);
+            }
+        }
     }
 }

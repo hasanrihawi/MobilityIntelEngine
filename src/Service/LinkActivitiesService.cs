@@ -27,7 +27,7 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
-        public async Task<SearchResult<TReturn>> GetInfo<TReturn>(SearchCriteria searchCriteria = null)
+        public async Task<SearchResult<TReturn>> GetSpecificationLinksWithCurrentDayActivitiesInfo<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<LinkActivity>();
             spec.AddInclude(x => x.Link.Specification);
@@ -35,7 +35,7 @@ namespace com.Service
 
             if (searchCriteria?.SpecificationReferenceId == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
-            
+
             spec.AddCriteria(x => x.Link.Specification.ReferenceId == searchCriteria.SpecificationReferenceId);
 
             var utcNow = DateTime.UtcNow;
@@ -50,7 +50,7 @@ namespace com.Service
                     {
                         c.Link,
                     })
-                    .Select(gd => new LinkActivityInfoForReturn
+                    .Select(gd => new LinkStatisticsForReturn
                     {
                         LinkReferenceId = gd.Key.Link.ReferenceId,
                         ProviderName = gd.Key.Link.Provider.Name,
@@ -62,7 +62,7 @@ namespace com.Service
                         LastActivityDate = gd.ToList().OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.CreatedDate,
                         ActivityDayInfo = getActivityDayInfo(gd.ToList(), startOfToday),
                     }).ToList();
-            var finalResult = new SearchResult<LinkActivityInfoForReturn>()
+            var finalResult = new SearchResult<LinkStatisticsForReturn>()
             {
                 Result = groupedResults,
                 TotalCount = groupedResults.Count
@@ -70,10 +70,9 @@ namespace com.Service
 
             return mapper.Map<SearchResult<TReturn>>(finalResult);
         }
-
-        private ActivityDayInfo getActivityDayInfo(List<LinkActivity> list, DateTime startOfToday)
+        private ActivityDayInfoForReturn getActivityDayInfo(List<LinkActivity> list, DateTime startOfToday)
         {
-            return new ActivityDayInfo()
+            return new ActivityDayInfoForReturn()
             {
                 Count = list.Count,
                 TimeFrame = startOfToday,
@@ -81,17 +80,45 @@ namespace com.Service
             };
         }
 
-        private List<ActivityDayStatusCount> getActivityDayStatusCount(List<LinkActivity> list)
+        private List<ActivityDayStatusCountForReturn> getActivityDayStatusCount(List<LinkActivity> list)
         {
             return list.GroupBy(c => new
             {
                 c.Status,
             })
-            .Select(gd => new ActivityDayStatusCount
+            .Select(gd => new ActivityDayStatusCountForReturn
             {
                 Status = gd.Key.Status.ToString(),
                 Count = gd.ToList().Count,
             }).ToList();
+        }
+
+        public async Task<SearchResult<LinkStatisticsForReturn>> GetReportedLinksStatisticsForSpecificDay(SearchCriteria searchCriteria)
+        {
+            if (searchCriteria?.DayFilter == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
+
+            var dayFilter = searchCriteria.DayFilter.Value;
+            var startOfDayFilter = new DateTime(dayFilter.Year, dayFilter.Month, dayFilter.Day);
+            var endOfDayFilter = new DateTime(dayFilter.Year, dayFilter.Month, dayFilter.Day, 23, 59, 59);
+
+            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take);
+            return new SearchResult<LinkStatisticsForReturn>()
+            {
+                Result = mapResult(result),
+                TotalCount = result.Count
+            };
+        }
+
+        private List<LinkStatisticsForReturn> mapResult(List<LinkStatistics> result)
+        {
+            List<LinkStatisticsForReturn> resForReturn = new List<LinkStatisticsForReturn>();
+            foreach (var resItem in result)
+            {
+                var resItemForReturn = mapper.Map<LinkStatisticsForReturn>(resItem);
+                resForReturn.Add(resItemForReturn);
+            }
+            return resForReturn;
         }
     }
 }
