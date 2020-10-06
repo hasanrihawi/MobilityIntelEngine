@@ -20,6 +20,7 @@ namespace Service.DataAccess.Repository
         private Hashtable _readRepositories;
         private Hashtable _sqlCommandRepositories;
 
+        public ApplicationDbContext Context { get { return _context; } }
         public UnitOfWork(ApplicationDbContext context, IHttpContextAccessor accessor, ICurrentRequestData currentRequestData)
         {
             _context = context;
