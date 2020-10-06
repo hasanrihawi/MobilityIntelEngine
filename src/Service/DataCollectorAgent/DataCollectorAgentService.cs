@@ -216,7 +216,7 @@ namespace com.Service.DataCollectorAgent
                 }
             }
 
-            if (links.Any())
+            if (links.Any() && DateTime.UtcNow.Hour != market.OpenAT.Hours)
             {
                 var avgLatency = links.Average(c => c.Latency.TotalSeconds);
                 await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, avgLatency);

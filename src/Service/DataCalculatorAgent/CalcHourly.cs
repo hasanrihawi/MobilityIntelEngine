@@ -158,7 +158,7 @@ namespace com.Service.DataCalculatorAgent
                         entity.Highest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate).Average(c => c.Max), 2);
 
 
-                    if (rows.Any(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Avg > 0))
+                    if (rows.Any(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Min > 0))
                         entity.Lowest = Math.Round(rows.Where(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Min > 0).Average(c => c.Min), 2);
 
                     if (rows.Any(c => c.EditionId == item.Key.EditionId && c.Date == lastRecordOfDate && c.Open > 0))
