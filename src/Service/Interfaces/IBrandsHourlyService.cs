@@ -9,7 +9,7 @@ namespace com.Service.Interfaces
 {
     public interface IBrandsHourlyService : IBaseService
     {
-        public Task<List<BrandsDailyForReturn>> GetByIds(DateTime? dayDateTime);
+        public Task<List<BrandsDailyForReturn>> GetLastBrandRatio(DateTime? dayDateTime);
 
         Task AddRang(List<BrandHourly> objs);
         DateTime? GetLastDate();

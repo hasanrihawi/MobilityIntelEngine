@@ -20,7 +20,7 @@ namespace com.Service
 
         }
 
-        public async Task<List<BrandsDailyForReturn>> GetByIds(DateTime? dayDateTime)
+        public async Task<List<BrandsDailyForReturn>> GetLastBrandRatio(DateTime? dayDateTime)
         {
             if (dayDateTime == null)
                 dayDateTime = DateTime.UtcNow;
@@ -29,6 +29,7 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.AddInclude(x => x.Brand);
             spec.ApplyOrderBy(x => x.TimeFrame);
+            dayDateTime = dayDateTime.Value.AddDays(-1);
             spec.AddCriteria(x => x.TimeFrame >= new DateTime(dayDateTime.Value.Year, dayDateTime.Value.Month, dayDateTime.Value.Day));
             var nextdayDateTime = dayDateTime.Value.AddDays(1);
             spec.AddCriteria(x => x.TimeFrame < new DateTime(nextdayDateTime.Year, nextdayDateTime.Month, nextdayDateTime.Day));
@@ -45,7 +46,7 @@ namespace com.Service
                     {
                         BrandReferenceId = gd.Key.ReferenceId,
                         BrandName = gd.Key.Name,
-                        Ratio = Math.Round(gd.Average(c => c.Ratio), 2),
+                        Ratio = gd.OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.Ratio ?? 0
                     });
 
             foreach (var res in groupedResults)
