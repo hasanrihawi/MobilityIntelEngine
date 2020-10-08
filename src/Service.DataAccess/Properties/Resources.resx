@@ -355,6 +355,7 @@ GROUP BY Year(m.date), Month(m.date),  m.id;</value>
 Set @To = {1};
 Set @Skip = {2};
 Set @Take = {3};
+Set @SpecificationReferenceId = {4};
 
 PREPARE LinksStatisticsQuery FROM 'SELECT linAc.ReferenceId as LinkReferenceId, prov.Name as ProviderName, link.URL, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, count(*) Total,
 SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) Success,
@@ -371,10 +372,10 @@ FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
-WHERE linAc.CreatedDate &gt;= ? AND linAc.CreatedDate&lt;= ?
+WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate &gt;= ? AND linAc.CreatedDate&lt;= ?
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
-EXECUTE LinksStatisticsQuery USING @From, @To, @Skip, @Take;</value>
+EXECUTE LinksStatisticsQuery USING @SpecificationReferenceId,@SpecificationReferenceId,@From, @To, @Skip, @Take;</value>
   </data>
 </root>

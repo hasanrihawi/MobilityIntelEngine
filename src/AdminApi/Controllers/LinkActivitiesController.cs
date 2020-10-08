@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
@@ -30,13 +31,17 @@ namespace com.API.Controllers
         public async Task<ActionResult<SearchResult<LinkStatisticsForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            if (searchCriteria?.SpecificationReferenceId != null)
-                return await linkActivitiesService.GetSpecificationLinksWithCurrentDayActivitiesInfo<LinkStatisticsForReturn>(searchCriteria);
+            if (searchCriteria?.DayFilter == null)
+                searchCriteria.DayFilter = DateTime.UtcNow.Date;
 
-            if (searchCriteria?.DayFilter != null)
-                return await linkActivitiesService.GetReportedLinksStatisticsForSpecificDay(searchCriteria);
-            return BadRequest();
+            var result = await linkActivitiesService.GetLinksStatistics(searchCriteria);
+            if (result.TotalCount == 0)
+            {
+                searchCriteria.DayFilter = DateTime.UtcNow.AddDays(-1);
+                return await linkActivitiesService.GetLinksStatistics(searchCriteria);
+            }
+            else
+                return result;
         }
-
     }
 }
