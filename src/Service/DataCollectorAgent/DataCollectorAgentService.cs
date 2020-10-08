@@ -216,15 +216,16 @@ namespace com.Service.DataCollectorAgent
                 }
             }
 
-            if (links.Any() && DateTime.UtcNow.Hour != market.OpenAT.Hours)
-            {
-                var avgLatency = links.Average(c => c.Latency.TotalSeconds);
-                await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, avgLatency);
-            }
-            else
-            {
-                await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, 0);
-            }
+            if (DateTime.UtcNow.Hour != market.OpenAT.Hours)
+                if (links.Any())
+                {
+                    var avgLatency = links.Average(c => c.Latency.TotalSeconds);
+                    await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, avgLatency);
+                }
+                else
+                {
+                    await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, 0);
+                }
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");
             return links;
