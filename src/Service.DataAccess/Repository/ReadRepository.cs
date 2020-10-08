@@ -38,9 +38,9 @@ namespace Service.DataAccess.Repository
             return await _context.Set<RawPriceBrandHourly>().FromSqlRaw(Resources.RawPriceSummaryBrandHourly, from, to).ToListAsync();
         }
 
-        public async Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take)
+        public async Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null)
         {
-            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, skip, take).ToListAsync();
+            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, skip, take, specificationReferenceId).ToListAsync();
         }
 
     }

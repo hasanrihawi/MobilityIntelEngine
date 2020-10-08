@@ -160,12 +160,13 @@ namespace Service.DataAccess.Properties {
         ///Set @To = {1};
         ///Set @Skip = {2};
         ///Set @Take = {3};
+        ///Set @SpecificationReferenceId = {4};
         ///
         ///PREPARE LinksStatisticsQuery FROM &apos;SELECT linAc.ReferenceId as LinkReferenceId, prov.Name as ProviderName, link.URL, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, count(*) Total,
         ///SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) Success,
         ///SUM(CASE WHEN Status != 1 THEN 1 ELSE 0 END) Failed,
         ///SUM(CASE WHEN Status = 2 THEN 1 ELSE 0 END) Failed_PriceNotFound,
-        ///SUM(CASE WHEN Status = 3 THEN 1 ELSE 0 END) Failed_PageNotFound [rest of string was truncated]&quot;;.
+        ///SUM(CASE WHEN St [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatistics {
             get {
