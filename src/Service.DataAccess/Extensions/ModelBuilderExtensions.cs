@@ -78,6 +78,9 @@ namespace Service.DataAccess.Extensions
             ///Manay-to-manay
             modelBuilder.Entity<WatchListEditions>().HasKey(t => new { t.WatchListId, t.EditionId});
 
+            modelBuilder.Entity<PostTopic>().HasKey(t => new { t.PostId, t.TopicId });
+            modelBuilder.Entity<UserTopic>().HasKey(t => new { t.UserId, t.TopicId });
+            
         }
 
 

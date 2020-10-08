@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace Service.DataAccess.Model
 {
@@ -18,5 +17,15 @@ namespace Service.DataAccess.Model
         public bool EmailVerified { get; set; }
         public string PhoneNumber { get; set; }
         public bool PhoneNumberVerified { get; set; }
+        public List<UserTopic> Topics { get; set; }
+    }
+
+    public class UserTopic
+    {
+        public long UserId { get; set; }
+        public User User { get; set; }
+        public long TopicId { get; set; }
+        public Topic Topic { get; set; }
+        public int Sort { get; set; }
     }
 }
