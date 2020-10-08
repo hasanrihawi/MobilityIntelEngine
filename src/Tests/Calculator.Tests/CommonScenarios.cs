@@ -113,7 +113,7 @@ namespace Calculator.Tests
             DateTime.Parse("2020/09/01 20:10").SetCurrent();
 
             var brandsHourlyService = serviceScope.ServiceProvider.GetRequiredService<IBrandsHourlyService>();
-            var result = await brandsHourlyService.GetByIds(DateTime.Parse("2020/09/01 20:10"));
+            var result = await brandsHourlyService.GetLastBrandRatio(DateTime.Parse("2020/09/01 20:10"));
             var appleRatio = result.FirstOrDefault();
 
             Assert.AreEqual(1.57, appleRatio.Ratio, "Ratio-1 Value");

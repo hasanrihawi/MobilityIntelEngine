@@ -27,7 +27,7 @@ namespace com.API.Controllers
         [HttpGet]
         public async Task<ActionResult<List<BrandsDailyForReturn>>> GetBrandsInfoByDay([FromQuery] DateTime? dayDateTime)
         {
-            return await brandsDailyService.GetByIds(dayDateTime);
+            return await brandsDailyService.GetLastBrandRatio(dayDateTime);
         }
 
     }
