@@ -109,13 +109,15 @@ namespace com.Service.DataCollectorAgent
                                 addError(agentResult.ProviderBlocked, result.Key);
                                 break;
                         }
+
+                        if (!CanRunNow())
+                            break;
                     }
                     catch (Exception ex)
                     {
                         this.Log().LogError(ex, $"Error linkId: {result.Key.Id}");
                     }
                 }
-
             } while (links.Any());
 
             return agentResult;
