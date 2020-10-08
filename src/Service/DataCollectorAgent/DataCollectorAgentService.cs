@@ -110,7 +110,7 @@ namespace com.Service.DataCollectorAgent
                                 break;
                         }
 
-                        if (!CanRunNow())
+                        if (!CanRunNow()|| hasMaxErrors(agentResult.ProviderBlocked))
                             break;
                     }
                     catch (Exception ex)
@@ -192,6 +192,11 @@ namespace com.Service.DataCollectorAgent
             {
                 errors.Add(link.ProviderName, 1);
             }
+        }
+
+        private bool hasMaxErrors(Dictionary<string, int> errors)
+        {
+            return errors.Any(c => c.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider);
         }
 
         private async Task<List<LinkForAgent>> getLinkToProcess()
