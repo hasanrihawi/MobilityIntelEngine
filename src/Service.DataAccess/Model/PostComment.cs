@@ -8,7 +8,7 @@ namespace Service.DataAccess.Model
 {
     public class PostComment : BaseEntity
     {
-        public long PostId { get; set; }
+        public long PostId { get; set; }  
         public Post Post { get; set; }
         public string Description { get; set; }
     }

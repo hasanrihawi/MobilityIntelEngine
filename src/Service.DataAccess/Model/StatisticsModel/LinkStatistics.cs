@@ -10,7 +10,8 @@ namespace Service.DataAccess.Model
         public string Url { get; set; }
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }
-
+        public bool IsActive { get; set; }
+        public DateTime CreatedDate { get; set; }
         public int Total { get; set; }
         public int Success { get; set; }
         public int Failed { get; set; }

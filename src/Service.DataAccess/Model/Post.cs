@@ -11,4 +11,12 @@ namespace Service.DataAccess.Model
         public List<PostComment> Comments { get; set; }
         public List<PostTopic> Topics { get; set; }
     }
+
+    public class PostTopic
+    {
+        public long PostId { get; set; }
+        public Post Post { get; set; }
+        public long TopicId { get; set; }
+        public Topic Topic { get; set; }
+    }
 }

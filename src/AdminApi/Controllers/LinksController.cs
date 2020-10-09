@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
@@ -41,6 +42,15 @@ namespace com.API.Controllers
         {
             currentRequestData.Set(authorization);
             return await linksService.Add(linkForAdd);
+        }
+
+        // Delete api/Links/5
+        [HttpDelete("{referenceId}")]
+        [Authorize(Permissions.DeleteLink)]
+        public async Task Delete(Guid referenceId, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            await linksService.Delete(referenceId);
         }
     }
 }
