@@ -39,7 +39,9 @@ namespace com.API.BackgroundTasks
             _timer.Start();
 
 
-            //await DoWorkAsync();
+#if DEBUG
+            DoWorkAsync();
+#endif
 
             return Task.CompletedTask;
         }
@@ -47,7 +49,7 @@ namespace com.API.BackgroundTasks
         private async Task DoWorkAsync()
         {
             _timer.Stop();
-            
+
             using var scope = _services.CreateScope();
 
             try

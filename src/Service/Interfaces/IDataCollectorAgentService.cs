@@ -11,5 +11,6 @@ namespace com.Service.Interfaces
     {
         bool CanRunNow();
         Task<DataCollectorAgentResult> Process();
+        Task<FetchPriceResult> ProcessLinkByReferenceId(string refId);
     }
 }
