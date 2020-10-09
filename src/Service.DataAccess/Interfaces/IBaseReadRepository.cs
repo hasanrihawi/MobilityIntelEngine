@@ -19,5 +19,7 @@ namespace Service.DataAccess.Interfaces
 
         Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null);
 
+        Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null);
+
     }
 }

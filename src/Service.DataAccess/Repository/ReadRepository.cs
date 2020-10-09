@@ -43,5 +43,10 @@ namespace Service.DataAccess.Repository
             return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, skip, take, specificationReferenceId).ToListAsync();
         }
 
+        public async Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null)
+        {
+            var res = await _context.Set<CountResult>().FromSqlRaw(Resources.ReportedLinksStatisticsCount, from, to, specificationReferenceId).ToListAsync();
+            return res[0].Count;
+        }
     }
 }

@@ -37,10 +37,11 @@ namespace com.Service
             var endOfDayFilter = new DateTime(dayFilter.Year, dayFilter.Month, dayFilter.Day, 23, 59, 59);
 
             var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId);
+            var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId);
             return new SearchResult<LinkStatisticsForReturn>()
             {
                 Result = mapResult(result),
-                TotalCount = result.Count
+                TotalCount = resultCount
             };
         }
 

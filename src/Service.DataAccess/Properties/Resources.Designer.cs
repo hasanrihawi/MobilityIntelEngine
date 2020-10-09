@@ -172,5 +172,26 @@ namespace Service.DataAccess.Properties {
                 return ResourceManager.GetString("ReportedLinksStatistics", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set @From = {0};
+        ///Set @To = {1};
+        ///Set @SpecificationReferenceId = {2};
+        ///
+        ///select count(*) as count from
+        ///(
+        ///	SELECT linAc.ReferenceId
+        ///	FROM LinkActivities linAc
+        ///	inner join Links link  on link.Id = linAc.LinkId
+        ///	inner join Specifications spec on spec.Id = link.SpecificationId
+        ///	WHERE (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And linAc.CreatedDate &gt;= @From AND linAc.CreatedDate&lt;= @To
+        ///	GROUP BY linAc.LinkId, spec.Name
+        ///) count.
+        /// </summary>
+        internal static string ReportedLinksStatisticsCount {
+            get {
+                return ResourceManager.GetString("ReportedLinksStatisticsCount", resourceCulture);
+            }
+        }
     }
 }

@@ -91,6 +91,7 @@ namespace Service.DataAccess.Extensions
             modelBuilder.Entity<RawPriceSpecMonthly>().HasNoKey().ToView(nameof(RawPriceSpecMonthly));
             modelBuilder.Entity<RawPriceBrandHourly>().HasNoKey().ToView(nameof(RawPriceBrandHourly));
             modelBuilder.Entity<LinkStatistics>().HasNoKey().ToView(nameof(LinkStatistics));
+            modelBuilder.Entity<CountResult>().HasNoKey().ToView(nameof(CountResult));
         }
     }
 }
