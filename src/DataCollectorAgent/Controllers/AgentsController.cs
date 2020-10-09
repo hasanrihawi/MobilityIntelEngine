@@ -37,5 +37,16 @@ namespace com.API.Controllers
             Statistics.IncrementHitDataAgent();
             return Ok();
         }
+
+        [HttpPost("{referenceId}")]
+        //[Route("api/Agents/{id}")]
+        public async Task<ActionResult> ProcessLinkByReferenceId(string referenceId)
+        {
+            var agentResult = await agentService.ProcessLinkByReferenceId(referenceId);
+
+            
+            return Ok(agentResult);
+        }
+
     }
 }

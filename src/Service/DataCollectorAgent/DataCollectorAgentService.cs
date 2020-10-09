@@ -65,13 +65,20 @@ namespace com.Service.DataCollectorAgent
                 links = await getLinkToProcess();
                 ConcurrentDictionary<LinkForAgent, FetchPriceResult> linkResults = new ConcurrentDictionary<LinkForAgent, FetchPriceResult>();
 
+#if DEBUG
+                foreach (var link in links)
+                {
+                    var linkResult = await FetchRawPrice.Process(link);
+                    linkResults.TryAdd(link, linkResult);
+                }
+#else
                 Parallel.ForEach(links, async link =>
                 {
                     // this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}");
                     var linkResult = await FetchRawPrice.Process(link);
                     linkResults.TryAdd(link, linkResult);
                 });
-
+#endif
 
                 foreach (var result in linkResults)
                 {
@@ -110,7 +117,7 @@ namespace com.Service.DataCollectorAgent
                                 break;
                         }
 
-                        if (!CanRunNow()|| hasMaxErrors(agentResult.ProviderBlocked))
+                        if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
                             break;
                     }
                     catch (Exception ex)
@@ -236,6 +243,16 @@ namespace com.Service.DataCollectorAgent
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");
             return links;
+        }
+
+        //99ea13ae-2e16-4aca-b399-75cc45e4f962
+        public async Task<FetchPriceResult> ProcessLinkByReferenceId(string refId)
+        {
+
+            var link = await linksService.GetLinkByRefId<LinkForAgent>(Guid.Parse(refId));
+            var linkResult = await FetchRawPrice.Process(link);
+
+            return linkResult;
         }
     }
 }

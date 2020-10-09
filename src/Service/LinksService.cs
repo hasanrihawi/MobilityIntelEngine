@@ -111,6 +111,18 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        public async Task<TReturn> GetLinkByRefId<TReturn>(Guid id)
+        {
+            var spec = new SearchCriteriaSpec<Link>();
+            spec.AddCriteria(o => o.ReferenceId == id);
+            spec.AddInclude(c => c.Provider.Templates);
 
+            var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
+
+            if (result.TotalCount == 0)
+                return default;
+            
+            return mapper.Map<TReturn>(result.Result.FirstOrDefault());
+        }
     }
 }
