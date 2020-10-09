@@ -5,6 +5,7 @@ namespace com.API.Models
 {
     public class LinkForReturn
     {
+        public Guid ReferenceId { get; set; }
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }
         public Guid ProviderReferenceId { get; set; }

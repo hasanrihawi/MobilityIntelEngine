@@ -26,6 +26,7 @@
 
 		public const string GetLink = "get:Link";
 		public const string WriteLink = "write:Link";
+		public const string DeleteLink = "delete:Link";
 
 
 		public const string GetProduct = "get:Product";

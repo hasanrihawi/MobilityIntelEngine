@@ -88,6 +88,7 @@ namespace com.API
 
                     options.AddPolicy(Permissions.GetLink, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetLink));
                     options.AddPolicy(Permissions.WriteLink, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteLink));
+                    options.AddPolicy(Permissions.DeleteLink, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteLink));
 
                     options.AddPolicy(Permissions.GetProduct, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetProduct));
                     options.AddPolicy(Permissions.WriteProduct, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteProduct));
