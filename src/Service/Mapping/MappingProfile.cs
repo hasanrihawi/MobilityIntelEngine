@@ -150,6 +150,10 @@ namespace com.Service.Mapping
                 .ForMember(q => q.ActivityDayInfo, option => option.MapFrom(q => getActivityInfo(q)))
                 ;
 
+            CreateMap<Topic, TopicForReturn>();
+            CreateMap<TopicForReturn, Topic>();
+            CreateMap<SearchResult<Topic>, SearchResult<TopicForReturn>>();
+
         }
 
         private ActivityDayInfoForReturn getActivityInfo(LinkStatistics q)

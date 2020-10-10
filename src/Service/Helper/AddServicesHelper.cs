@@ -42,6 +42,7 @@ namespace com.Service
             services.AddScoped<IWatchChartsService, WatchChartsService>();
             services.AddScoped<IProvidersService, ProvidersService>();
             services.AddScoped<ITopicsService, TopicsService>();
+            services.AddScoped<IUserTopicsService, UserTopicsService>();
 
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
