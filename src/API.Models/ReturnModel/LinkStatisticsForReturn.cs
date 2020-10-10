@@ -7,6 +7,9 @@ namespace com.API.Models
     {
         public Guid LinkReferenceId { get; set; }
         public string ProviderName { get; set; }
+        public string ProductName { get; set; }
+        public string BrandName { get; set; }
+        public string CategoryName { get; set; }
         public string Url { get; set; }
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }

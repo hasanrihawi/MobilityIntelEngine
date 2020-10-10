@@ -162,10 +162,10 @@ namespace Service.DataAccess.Properties {
         ///Set @Take = {3};
         ///Set @SpecificationReferenceId = {4};
         ///
-        ///PREPARE LinksStatisticsQuery FROM &apos;SELECT linAc.ReferenceId as LinkReferenceId, prov.Name as ProviderName, link.URL, link.IsActive, link.CreatedDate, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, count(*) Total,
-        ///SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) Success,
-        ///SUM(CASE WHEN Status != 1 THEN 1 ELSE 0 END) Failed,
-        ///SUM(CASE WHEN Status = 2 THEN 1 ELSE 0 END) Failed [rest of string was truncated]&quot;;.
+        ///PREPARE LinksStatisticsQuery FROM &apos;
+        ///SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
+        ///(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) productName,
+        ///(select brd.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Brands brd on brd.Id = prod.BrandId where ed.Id = spec.Edi [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatistics {
             get {

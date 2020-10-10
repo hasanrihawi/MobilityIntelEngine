@@ -82,7 +82,7 @@ namespace Service.DataAccess.Repository
             return query;
         }
 
-        public Task<T> GetByIdAsync(int id, bool eager = true)
+        public Task<T> GetByIdAsync(long id, bool eager = true)
         {
             var query = _context.Set<T>().AsQueryable();
             if (eager)
