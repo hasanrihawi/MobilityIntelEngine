@@ -44,6 +44,9 @@ namespace com.Service
             services.AddScoped<ITopicsService, TopicsService>();
             services.AddScoped<IUserTopicsService, UserTopicsService>();
 
+            services.AddScoped<IPostsService, PostsService>();
+
+
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();

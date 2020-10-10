@@ -16,7 +16,7 @@ namespace com.Shared.Core
         public Guid CorrelationId { get; private set; }
         public string Authorization { get; set; }
         public DateTime RequestStartDate { get; set; }
-        public int? UserId { get; set; }
+        public long? UserId { get; set; }
         public Guid? UserReferenceId { get; set; }
         public string UserExternalReferenceId { get; set; }
 
