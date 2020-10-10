@@ -21,7 +21,7 @@ namespace Service.DataAccess.Repository
     {
         protected readonly DbContext _context;
         protected readonly ICurrentRequestData currentRequestData;
-        protected readonly int currentUser = 1;
+        protected readonly long currentUser = 1;
 
         public AppRepository(DbContext context, IHttpContextAccessor accessor, ICurrentRequestData currentRequestData)
         {
@@ -127,6 +127,8 @@ namespace Service.DataAccess.Repository
         public async Task DeleteByReferenceIdAsync(Guid referenceId)
         {
             var itemToDelete = await GetByReferenceIdAsync(referenceId, false);
+            if (itemToDelete == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
             await DeleteAsync(itemToDelete);
         }
 

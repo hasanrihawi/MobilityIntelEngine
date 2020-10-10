@@ -150,6 +150,24 @@ namespace com.Service.Mapping
                 .ForMember(q => q.ActivityDayInfo, option => option.MapFrom(q => getActivityInfo(q)))
                 ;
 
+
+            CreateMap<Post, PostForReturn>();
+            CreateMap<PostForAdd, Post>()
+                .ForMember(q => q.Topics, option => option.Ignore())
+
+                ;
+            CreateMap<PostForReturn, Post>();
+            CreateMap<SearchResult<Post>, SearchResult<PostForReturn>>();
+
+            CreateMap<PostComment, CommentForReturn>();
+            CreateMap<CommentForAdd, PostComment>();
+            CreateMap<CommentForReturn, PostComment>();
+
+            CreateMap<PostTopic, TopicForReturn>();
+            //CreateMap<TopicForAdd, PostTopic>()
+            //    .ForMember(q => q.Topic, option => option.Ignore())
+            //    ;
+            CreateMap<TopicForReturn, PostTopic>();
         }
 
         private ActivityDayInfoForReturn getActivityInfo(LinkStatistics q)

@@ -1,0 +1,63 @@
+﻿using AutoMapper;
+using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using LinqKit;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
+using System;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
+
+namespace com.Service
+{
+    public class PostsService : BaseService<Post>, IPostsService
+    {
+        public PostsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+            : base(currentRequestData, unitOfWork, mapper)
+        {
+
+        }
+
+        public async Task<PostForReturn> Add(PostForAdd objFoAdd)
+        {
+            var entity = mapper.Map<Post>(objFoAdd);
+            entity.UserId = currentRequestData.UserId.Value;
+            foreach (var topic in objFoAdd.Topics)
+            {
+                var spec = new SearchCriteriaSpec<Topic>();
+                spec.AddCriteria(x => x.Name == topic.Name);
+                var existTopicResult = await unitOfWork.Repository<Topic>().SearchAsync(spec);
+                Topic topicToAdd = null;
+                if (existTopicResult.TotalCount > 0)
+                    topicToAdd = existTopicResult.Result[0];
+                else
+                {
+                    topicToAdd = await unitOfWork.Repository<Topic>().AddAsync(new Topic()
+                    {
+                        Name = topic.Name,
+                    });
+                    await unitOfWork.CompleteAsync();
+                }
+                entity.Topics.Add(new PostTopic()
+                {
+                    TopicId = topicToAdd.Id,
+                });
+            }
+            var result = await unitOfWork.Repository<Post>().AddAsync(entity);
+            await unitOfWork.CompleteAsync();
+            return mapper.Map<PostForReturn>(result);
+        }
+
+        public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            var spec = new SearchCriteriaSpec<Post>();
+            spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
+            var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
+            return mapper.Map<SearchResult<TReturn>>(result);
+        }
+
+    }
+}
