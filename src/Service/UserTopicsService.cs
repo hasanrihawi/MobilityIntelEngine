@@ -1,0 +1,82 @@
+﻿using AutoMapper;
+using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using LinqKit;
+using Service.DataAccess.Interfaces;
+using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
+
+namespace com.Service
+{
+    public class UserTopicsService : BaseService<Brand>, IUserTopicsService
+    {
+        public UserTopicsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+            : base(currentRequestData, unitOfWork, mapper)
+        {
+
+        }
+
+        public async Task AddTopic(Guid referenceId)
+        {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+
+            var userInfo = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
+
+            var topicInfo = await unitOfWork.Repository<Topic>().GetByReferenceIdAsync(referenceId);
+
+            if (!userInfo.Topics.Any(c => c.TopicId == topicInfo.Id))
+            {
+                userInfo.Topics.Add(new UserTopic() { TopicId = topicInfo.Id, UserId = userInfo.Id, Sort = 0 });
+
+                await unitOfWork.Repository<User>().UpdateAsync(userInfo);
+
+                await unitOfWork.CompleteAsync();
+            }
+        }
+
+        public async Task DeleteTopic(Guid referenceId)
+        {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new ArgumentNullException("currentRequestData.UserId");
+
+            var userInfo = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
+
+            var topicInfo = await unitOfWork.Repository<Topic>().GetByReferenceIdAsync(referenceId);
+
+            userInfo.Topics = userInfo.Topics.Where(c => c.TopicId != topicInfo.Id).ToList();
+
+            await unitOfWork.Repository<User>().UpdateAsync(userInfo);
+
+            await unitOfWork.CompleteAsync();
+        }
+
+        public override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<List<TopicForReturn>> GetTopicsCurrentUser()
+        {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+
+            SearchCriteriaSpec<User> spec = new SearchCriteriaSpec<User>();
+            spec.AddCriteria(c => c.Id == currentRequestData.UserId.Value);
+            spec.AddInclude("Topics.Topic");
+
+            var users = await unitOfWork.Repository<User>().SearchAsync(spec);
+            var user = users.Result.FirstOrDefault();
+
+
+            return mapper.Map<List<TopicForReturn>>(user.Topics.Select(c => c.Topic));
+
+        }
+    }
+}

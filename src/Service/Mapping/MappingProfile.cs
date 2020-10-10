@@ -168,6 +168,10 @@ namespace com.Service.Mapping
             //    .ForMember(q => q.Topic, option => option.Ignore())
             //    ;
             CreateMap<TopicForReturn, PostTopic>();
+            CreateMap<Topic, TopicForReturn>();
+            CreateMap<TopicForReturn, Topic>();
+            CreateMap<SearchResult<Topic>, SearchResult<TopicForReturn>>();
+
         }
 
         private ActivityDayInfoForReturn getActivityInfo(LinkStatistics q)
