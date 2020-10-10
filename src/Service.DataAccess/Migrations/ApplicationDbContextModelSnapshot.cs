@@ -3280,11 +3280,11 @@ namespace Service.DataAccess.Migrations
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             EndText = "</span>",
                             IsDeleted = false,
-                            PriceExpressions = "\\d+.\\d\\d",
+                            PriceExpressions = "\\d+\\.\\d\\d",
                             ProviderId = 5L,
                             ReferenceId = new Guid("153998ff-8ec4-492b-999a-e56137e6ab64"),
                             Sort = 0,
-                            StartText = "product-price-386_clone",
+                            StartText = "product-options-bottom",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         },
                         new
