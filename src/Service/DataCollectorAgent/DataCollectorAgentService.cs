@@ -267,7 +267,7 @@ namespace com.Service.DataCollectorAgent
 
             foreach (var provider in providers.Result)
             {
-                if(url.Contains(provider.Name))
+                if (url.Contains(provider.Name, StringComparison.InvariantCultureIgnoreCase))
                 {
                     linkForAgent = new LinkForAgent();
                     linkForAgent.URL = url;
@@ -277,7 +277,7 @@ namespace com.Service.DataCollectorAgent
                 }
             }
 
-            if(linkForAgent == null)
+            if (linkForAgent == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 
             var linkResult = await FetchRawPrice.Process(linkForAgent);
