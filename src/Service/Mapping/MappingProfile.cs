@@ -163,7 +163,10 @@ namespace com.Service.Mapping
             CreateMap<CommentForAdd, PostComment>();
             CreateMap<CommentForReturn, PostComment>();
 
-            CreateMap<PostTopic, TopicForReturn>();
+            CreateMap<PostTopic, TopicForReturn>()
+                .ForMember(q => q.Name, option => option.MapFrom(q => q.Topic.Name))
+                .ForMember(q => q.ReferenceId, option => option.MapFrom(q => q.Topic.ReferenceId))
+                ;
             //CreateMap<TopicForAdd, PostTopic>()
             //    .ForMember(q => q.Topic, option => option.Ignore())
             //    ;

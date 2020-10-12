@@ -1,0 +1,31 @@
+﻿Set @From = {0};
+Set @To = {1};
+Set @Skip = {2};
+Set @Take = {3};
+Set @SpecificationReferenceId = {4};
+
+PREPARE LinksStatisticsQuery FROM '
+SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
+(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) productName,
+(select brd.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Brands brd on brd.Id = prod.BrandId where ed.Id = spec.EditionId limit 1) brandName,
+(select categ.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Categories categ on categ.Id = prod.CategoryId where ed.Id = spec.EditionId limit 1) categoryName
+, link.URL, link.IsActive, link.CreatedDate, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, count(*) Total,
+SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) Success,
+SUM(CASE WHEN Status != 1 THEN 1 ELSE 0 END) Failed,
+SUM(CASE WHEN Status = 2 THEN 1 ELSE 0 END) Failed_PriceNotFound,
+SUM(CASE WHEN Status = 3 THEN 1 ELSE 0 END) Failed_PageNotFound,
+SUM(CASE WHEN Status = 4 THEN 1 ELSE 0 END) Failed_PriceNotMatchRule,
+SUM(CASE WHEN Status = 5 THEN 1 ELSE 0 END) Failed_LinkBlocked,
+SUM(CASE WHEN Status = 6 THEN 1 ELSE 0 END) Failed_UnexpectedError,
+SUM(CASE WHEN Status = 7 THEN 1 ELSE 0 END) Failed_ServerUnavailable,
+max(linAc.CreatedDate) LastActivityDate,
+(SELECT Status FROM LinkActivities la where la.LinkId = link.id ORDER BY la.CreatedDate desc Limit 1) lastActivityStatus
+FROM LinkActivities linAc
+inner join Links link  on link.Id = linAc.LinkId
+inner join Specifications spec on spec.Id = link.SpecificationId
+inner join Providers prov on prov.Id = link.ProviderId
+WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And Status != 1
+GROUP BY linAc.LinkId, spec.Name
+ORDER BY Failed DESC
+Limit ?,?';
+EXECUTE LinksStatisticsQuery USING @SpecificationReferenceId,@SpecificationReferenceId,@From, @To, @Skip, @Take;
