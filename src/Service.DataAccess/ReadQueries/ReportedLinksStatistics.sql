@@ -9,8 +9,9 @@ SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
 (select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) productName,
 (select brd.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Brands brd on brd.Id = prod.BrandId where ed.Id = spec.EditionId limit 1) brandName,
 (select categ.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Categories categ on categ.Id = prod.CategoryId where ed.Id = spec.EditionId limit 1) categoryName
-, link.URL, link.IsActive, link.CreatedDate, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, count(*) Total,
-SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) Success,
+, link.URL, link.IsActive, link.CreatedDate, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, 
+(SELECT Count(*) FROM LinkActivities la where la.LinkId = link.id And la.CreatedDate >= ? AND la.CreatedDate<= ?) Total,
+(SELECT Count(*) FROM LinkActivities la where la.LinkId = link.id And la.CreatedDate >= ? AND la.CreatedDate<= ? And Status = 1) Success,
 SUM(CASE WHEN Status != 1 THEN 1 ELSE 0 END) Failed,
 SUM(CASE WHEN Status = 2 THEN 1 ELSE 0 END) Failed_PriceNotFound,
 SUM(CASE WHEN Status = 3 THEN 1 ELSE 0 END) Failed_PageNotFound,
@@ -28,4 +29,4 @@ WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.C
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
-EXECUTE LinksStatisticsQuery USING @SpecificationReferenceId,@SpecificationReferenceId,@From, @To, @Skip, @Take;
+EXECUTE LinksStatisticsQuery USING @From, @To,@From, @To,@SpecificationReferenceId,@SpecificationReferenceId,@From, @To, @Skip, @Take;
