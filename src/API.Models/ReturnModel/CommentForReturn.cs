@@ -7,6 +7,7 @@ namespace com.API.Models
 {
     public class CommentForReturn
     {
+        public string ReferenceId { get; set; }
         public string Description { get; set; }
     }
 }

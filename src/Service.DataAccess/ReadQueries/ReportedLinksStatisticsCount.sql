@@ -1,0 +1,13 @@
+﻿Set @From = {0};
+Set @To = {1};
+Set @SpecificationReferenceId = {2};
+
+select count(*) as count from
+(
+	SELECT linAc.ReferenceId
+	FROM LinkActivities linAc
+	inner join Links link  on link.Id = linAc.LinkId
+	inner join Specifications spec on spec.Id = link.SpecificationId
+	WHERE (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And Status != 1 And linAc.CreatedDate >= @From AND linAc.CreatedDate<= @To
+	GROUP BY linAc.LinkId, spec.Name
+) count

@@ -54,6 +54,8 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Post>();
+            spec.AddInclude("Topics.Topic");
+            spec.AddInclude(x => x.Comments);
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
