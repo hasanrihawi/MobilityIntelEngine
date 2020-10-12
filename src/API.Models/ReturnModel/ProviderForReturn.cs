@@ -9,5 +9,12 @@ namespace com.API.Models
         public Guid ReferenceId { get; set; }
 
         public string Name { get; set; }
+
+        public List<ProcessingTemplateForAgent> Templates { get; set; }
+
+        public ProviderForReturn()
+        {
+            Templates = new List<ProcessingTemplateForAgent>();
+        }
     }
 }

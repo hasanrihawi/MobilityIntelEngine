@@ -24,6 +24,7 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Provider>();
+            spec.AddInclude(c => c.Templates);
             var result = await unitOfWork.Repository<Provider>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }

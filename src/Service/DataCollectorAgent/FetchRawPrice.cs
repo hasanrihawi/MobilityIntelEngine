@@ -130,6 +130,7 @@ namespace com.Service.DataCollectorAgent
         {
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_LinkBlocked, ResponseStatusCode = responseStatusCode };
         }
+
         private static FetchPriceResult unavailableError(HttpStatusCode responseStatusCode)
         {
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_ServerUnavailable, ResponseStatusCode = responseStatusCode };
@@ -139,7 +140,11 @@ namespace com.Service.DataCollectorAgent
     public class FetchPriceResult
     {
         public double Price { get; set; }
+
         public HttpStatusCode ResponseStatusCode { get; set; }
+
         public LinkActivityStatus Status { get; set; }
+
+        public string StatusDescription { get { return this.Status.ToString(); } }
     }
 }

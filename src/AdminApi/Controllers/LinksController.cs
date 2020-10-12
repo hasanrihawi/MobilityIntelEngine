@@ -17,11 +17,13 @@ namespace com.API.Controllers
     //[Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class LinksController : ControllerBase
     {
+        private readonly IDataCollectorAgentService agentService;
         private readonly ILinksService linksService;
         private readonly ICurrentRequestData currentRequestData;
         
-        public LinksController(ILinksService linksService, ICurrentRequestData currentRequestData)
+        public LinksController(IDataCollectorAgentService agentService,ILinksService linksService, ICurrentRequestData currentRequestData)
         {
+            this.agentService = agentService;
             this.linksService = linksService;
             this.currentRequestData = currentRequestData;
         }
@@ -51,6 +53,24 @@ namespace com.API.Controllers
         {
             currentRequestData.Set(authorization);
             await linksService.Delete(referenceId);
+        }
+
+        [HttpPost("{referenceId}")]
+        public async Task<ActionResult> ProcessLinkByReferenceId(string referenceId)
+        {
+            var agentResult = await agentService.ProcessLinkByReferenceId(referenceId);
+
+
+            return Ok(agentResult);
+        }
+
+
+        [HttpPut("{url}")]
+        public async Task<ActionResult> ProcessURl(string url)
+        {
+            var agentResult = await agentService.ProcessURL(System.Web.HttpUtility.UrlDecode(url));
+
+            return Ok(agentResult);
         }
     }
 }

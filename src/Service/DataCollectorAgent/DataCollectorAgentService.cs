@@ -26,6 +26,7 @@ namespace com.Service.DataCollectorAgent
         public readonly ILinksService linksService;
         private readonly IWebHostEnvironment env;
         private readonly IAmazonCloudWatch amazonCloudWatch;
+        private readonly IProvidersService providersService;
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
@@ -37,12 +38,14 @@ namespace com.Service.DataCollectorAgent
             IMarketService marketService,
             IWebHostEnvironment env,
             IAmazonCloudWatch _amazonCloudWatch,
+            IProvidersService providersService,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
             this.linksService = linksService;
             this.env = env;
             amazonCloudWatch = _amazonCloudWatch;
+            this.providersService = providersService;
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
 
@@ -251,6 +254,33 @@ namespace com.Service.DataCollectorAgent
 
             var link = await linksService.GetLinkByRefId<LinkForAgent>(Guid.Parse(refId));
             var linkResult = await FetchRawPrice.Process(link);
+
+            return linkResult;
+        }
+
+
+        public async Task<FetchPriceResult> ProcessURL(string url)
+        {
+            LinkForAgent linkForAgent = null;
+
+            var providers = await providersService.Find<ProviderForReturn>();
+
+            foreach (var provider in providers.Result)
+            {
+                if (url.Contains(provider.Name, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    linkForAgent = new LinkForAgent();
+                    linkForAgent.URL = url;
+                    linkForAgent.ProviderName = provider.Name;
+                    linkForAgent.ProviderTemplates = provider.Templates;
+                    break;
+                }
+            }
+
+            if (linkForAgent == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            var linkResult = await FetchRawPrice.Process(linkForAgent);
 
             return linkResult;
         }

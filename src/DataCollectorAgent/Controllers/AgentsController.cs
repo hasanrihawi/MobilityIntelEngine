@@ -39,12 +39,20 @@ namespace com.API.Controllers
         }
 
         [HttpPost("{referenceId}")]
-        //[Route("api/Agents/{id}")]
         public async Task<ActionResult> ProcessLinkByReferenceId(string referenceId)
         {
             var agentResult = await agentService.ProcessLinkByReferenceId(referenceId);
 
-            
+
+            return Ok(agentResult);
+        }
+
+
+        [HttpPut("{url}")]
+        public async Task<ActionResult> ProcessURl(string url)
+        {
+            var agentResult = await agentService.ProcessURL(System.Web.HttpUtility.UrlDecode(url));
+
             return Ok(agentResult);
         }
 

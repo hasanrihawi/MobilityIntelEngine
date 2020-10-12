@@ -10,7 +10,11 @@ namespace com.Service.Interfaces
     public interface IDataCollectorAgentService
     {
         bool CanRunNow();
+
         Task<DataCollectorAgentResult> Process();
+
         Task<FetchPriceResult> ProcessLinkByReferenceId(string refId);
+
+        Task<FetchPriceResult> ProcessURL(string url);
     }
 }
