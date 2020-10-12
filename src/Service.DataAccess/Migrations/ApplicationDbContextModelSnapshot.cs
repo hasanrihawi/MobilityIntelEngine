@@ -3351,6 +3351,19 @@ namespace Service.DataAccess.Migrations
                             Sort = 1,
                             StartText = "mm-saleDscPrc",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 1L,
+                            ReferenceId = new Guid("cab8910b-7b97-47dd-ac48-189eb36bdfcd"),
+                            Sort = 1,
+                            StartText = "qa-price-block-our-price",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 

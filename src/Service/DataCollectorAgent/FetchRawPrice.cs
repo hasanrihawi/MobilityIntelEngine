@@ -57,7 +57,7 @@ namespace com.Service.DataCollectorAgent
                             if (isBlocked(contentPage))
                                 return blockedError(response.StatusCode);
                             else
-                                return priceNotFound(response.StatusCode);
+                                continue;
                         }
 
 
@@ -76,7 +76,6 @@ namespace com.Service.DataCollectorAgent
 
                     if (isBlocked(contentPage))
                         return blockedError(response.StatusCode);
-
                 }
 
                 return priceNotFound(response.StatusCode);
