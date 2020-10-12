@@ -32,7 +32,7 @@ namespace com.Service
             dayDateTime = dayDateTime.Value.AddDays(-1);
             spec.AddCriteria(x => x.TimeFrame >= new DateTime(dayDateTime.Value.Year, dayDateTime.Value.Month, dayDateTime.Value.Day));
             var nextdayDateTime = dayDateTime.Value.AddDays(1);
-            spec.AddCriteria(x => x.TimeFrame < new DateTime(nextdayDateTime.Year, nextdayDateTime.Month, nextdayDateTime.Day));
+            spec.AddCriteria(x => x.TimeFrame < new DateTime(nextdayDateTime.Year, nextdayDateTime.Month, nextdayDateTime.Day, 23, 59, 59));
 
             var queryResult = await unitOfWork.Repository<BrandHourly>().SearchAsync(spec);
             var groupedResults =
@@ -46,7 +46,7 @@ namespace com.Service
                     {
                         BrandReferenceId = gd.Key.ReferenceId,
                         BrandName = gd.Key.Name,
-                        Ratio = gd.OrderByDescending(x => x.CreatedDate).FirstOrDefault()?.Ratio ?? 0
+                        Ratio = gd.OrderByDescending(x => x.TimeFrame).FirstOrDefault()?.Ratio ?? 200
                     });
 
             foreach (var res in groupedResults)
