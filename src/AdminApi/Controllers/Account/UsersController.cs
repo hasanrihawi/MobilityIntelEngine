@@ -2,7 +2,6 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -34,7 +33,7 @@ namespace com.API.Controllers
 
         // GET: api/Users
         [HttpGet]
-        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+        [Authorize]
         public async Task<ActionResult<UserForReturn>> GetUser([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
