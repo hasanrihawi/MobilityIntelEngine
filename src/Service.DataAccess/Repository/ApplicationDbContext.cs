@@ -50,7 +50,7 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<RawPriceSpecHourly> RawPriceSummaries { get; set; }
 
         public virtual DbSet<Post> Posts { get; set; }
-        public virtual DbSet<PostComment> PostComments { get; set; }
+        public virtual DbSet<Comment> Comments { get; set; }
         public virtual DbSet<Topic> Topics { get; set; }
         
 

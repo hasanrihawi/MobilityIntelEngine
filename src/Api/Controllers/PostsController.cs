@@ -27,16 +27,10 @@ namespace com.API.Controllers
 
         // GET: api/Posts
         [HttpGet]
-        public async Task<ActionResult<SearchResult<PostForReturn>>> Get()
+        public async Task<ActionResult<SearchResult<PostForReturn>>> Get([FromHeader] string authorization)
         {
+            currentRequestData.Set(authorization);
             return await postsService.Find<PostForReturn>();
-        }
-
-        // GET api/Posts/5
-        [HttpGet("{referenceId}")]
-        public async Task<ActionResult<PostForReturn>> GetByReferenceId(Guid referenceId)
-        {
-            return await postsService.GetByReferenceId<PostForReturn>(referenceId);
         }
 
         // GET: api/Posts

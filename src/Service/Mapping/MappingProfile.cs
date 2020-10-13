@@ -159,9 +159,9 @@ namespace com.Service.Mapping
             CreateMap<PostForReturn, Post>();
             CreateMap<SearchResult<Post>, SearchResult<PostForReturn>>();
 
-            CreateMap<PostComment, CommentForReturn>();
-            CreateMap<CommentForAdd, PostComment>();
-            CreateMap<CommentForReturn, PostComment>();
+            CreateMap<Comment, CommentForReturn>();
+            CreateMap<CommentForAdd, Comment>();
+            CreateMap<CommentForReturn, Comment>();
 
             CreateMap<PostTopic, TopicForReturn>()
                 .ForMember(q => q.Name, option => option.MapFrom(q => q.Topic.Name))

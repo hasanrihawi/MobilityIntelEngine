@@ -5,6 +5,7 @@ namespace com.API.Models
 {
     public class PostForReturn
     {
+        public Guid ReferenceId { get; set; }
         public Guid UserReferenceId { get; set; }
         public string UserName { get; set; }
         public string Title { get; set; }

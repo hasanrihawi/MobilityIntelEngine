@@ -8,7 +8,7 @@ namespace Service.DataAccess.Model
         public User User { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
-        public List<PostComment> Comments { get; set; } = new List<PostComment>();
+        public List<Comment> Comments { get; set; } = new List<Comment>();
         public List<PostTopic> Topics { get; set; } = new List<PostTopic>();
     }
 
