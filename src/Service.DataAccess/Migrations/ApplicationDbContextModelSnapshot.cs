@@ -3364,6 +3364,19 @@ namespace Service.DataAccess.Migrations
                             Sort = 1,
                             StartText = "qa-price-block-our-price",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\d+.\\d\\d",
+                            ProviderId = 10L,
+                            ReferenceId = new Guid("ec1c8472-5374-4473-a416-3332dafdaeac"),
+                            Sort = 0,
+                            StartText = "price display-inline-block arrange-fit price price--stylized",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 
@@ -3565,6 +3578,17 @@ namespace Service.DataAccess.Migrations
                             IterationPeriodByMinutes = 30,
                             Name = "Ecrater",
                             ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"),
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsMixedIterations = false,
+                            IterationPeriodByMinutes = 30,
+                            Name = "Walmart",
+                            ReferenceId = new Guid("1084c6f8-ddf4-4e0d-acf0-1bab55a117db"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
