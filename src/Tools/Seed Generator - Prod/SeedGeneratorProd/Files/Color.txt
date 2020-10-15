@@ -1,0 +1,46 @@
+﻿1	Aura Black
+2	Aura Glow
+3	Aura Red
+4	Black
+5	Black and Grey
+6	Black and White
+7	Blue
+8	Blue Arctic
+9	brown
+10	Coral
+11	Cyan
+12	Dazzling White
+13	Gold
+14	Gray
+15	Green
+16	Grey
+17	Jet Black
+18	lavender
+19	Martian Pink
+20	Matt Black
+21	Metalic Cooper
+22	Metallic Black
+23	Metallic Gray
+24	Metallic Gray and White
+25	Midnight Black 
+26	Navy Blue
+27	Ocean Blue
+28	Orchid Gray
+29	Pearl White
+30	Perl
+31	Pink
+32	Prism Crush Black
+33	Prism Crush Green
+34	Prism Crush White
+35	Red
+36	Rose Gold
+37	Silver
+38	Smoky Blue
+39	Smoky Titanium
+40	Space Gray 
+41	Titanium Bronze
+42	Titanium Green
+43	Vitality Blue
+44	White
+45	White/Silver
+46	Yellow

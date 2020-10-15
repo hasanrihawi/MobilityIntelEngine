@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
 
 namespace com.Service
 {
@@ -25,17 +24,14 @@ namespace com.Service
         {
             if (dayDateTime == null)
                 dayDateTime = DateTime.UtcNow;
-            this.Log().LogInformation($"GetLastBrandRatio dayDateTime {dayDateTime}");
 
             var finalResults = new List<BrandsDailyForReturn>();
             var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.AddInclude(x => x.Brand);
             spec.ApplyOrderBy(x => x.TimeFrame);
             var startDayDateTime = dayDateTime.Value.AddDays(-1).Date;
-            this.Log().LogInformation($"GetLastBrandRatio parameter startDayDateTime {startDayDateTime}");
             spec.AddCriteria(x => x.TimeFrame >= startDayDateTime);
             var endDayDateTime = new DateTime(dayDateTime.Value.Year, dayDateTime.Value.Month, dayDateTime.Value.Day, 23, 59, 59);
-            this.Log().LogInformation($"GetLastBrandRatio parameter endDayDateTime {endDayDateTime}");
             spec.AddCriteria(x => x.TimeFrame < endDayDateTime);
 
             var queryResult = await unitOfWork.Repository<BrandHourly>().SearchAsync(spec);
