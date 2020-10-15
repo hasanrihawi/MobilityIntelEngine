@@ -57,11 +57,13 @@ namespace com.API
                 services.AddHttpClient();
                 services.AddCorsPolicy();
 
+#if DEBUG
                 services.AddSwaggerGen(c =>
                 {
                     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Data Collector Agent API", Version = "v1" });
                     c.EnableAnnotations();
-                });
+                }); 
+#endif
 
                 var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
                 services.AddAuthorization(options =>
@@ -118,10 +120,12 @@ namespace com.API
             app.UseMiddleware<ExceptionMiddleware>();
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
+#if DEBUG
             app.UseSwagger();
 
             // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
-            app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Data Collector Agent API V1"));
+            app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Data Collector Agent API V1")); 
+#endif
 
             app.UseHttpsRedirection();
 
