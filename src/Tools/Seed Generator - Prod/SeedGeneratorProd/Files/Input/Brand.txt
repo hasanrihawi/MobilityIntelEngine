@@ -1,0 +1,6 @@
+﻿1	Apple
+2	Samsung
+3	LG
+4	SONY
+5	Huawei
+6	Google

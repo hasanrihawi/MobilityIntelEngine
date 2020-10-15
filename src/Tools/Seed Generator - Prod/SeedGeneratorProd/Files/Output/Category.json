@@ -1,0 +1,94 @@
+﻿[
+    {
+        "Sort": "1",
+        "Name": "Phone",
+        "MandatoryAttributes": [
+            "Capacity"
+        ],
+        "OptionalAttributes": [
+            "MobileNetwork",
+            "Color",
+            "Grade",
+            "Spec"
+        ]
+    },
+    {
+        "Sort": "2",
+        "Name": "Tablet",
+        "MandatoryAttributes": [
+            "Capacity",
+            "Network"
+        ],
+        "OptionalAttributes": [
+            "Color",
+            "Grade",
+            "Spec"
+        ]
+    },
+    {
+        "Sort": "3",
+        "Name": "Laptop",
+        "MandatoryAttributes": [
+            "CPU",
+            "Gen",
+            "HDD",
+            "LaptopScreen",
+            "Memory",
+            "Graphic",
+            "TouchScreen"
+        ],
+        "OptionalAttributes": [
+            "Color",
+            "Grade",
+            "OS"
+        ]
+    },
+    {
+        "Sort": "4",
+        "Name": "Desktop",
+        "MandatoryAttributes": [
+
+        ],
+        "OptionalAttributes": [
+
+        ]
+    },
+    {
+        "Sort": "5",
+        "Name": "SmartWatch",
+        "MandatoryAttributes": [
+            "Capacity",
+            "Network",
+            "WatchSize",
+            "GPS"
+        ],
+        "OptionalAttributes": [
+            "Color",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "6",
+        "Name": "Headphone",
+        "MandatoryAttributes": [
+            "ChargingType"
+        ],
+        "OptionalAttributes": [
+            "HeadphonesConnection",
+            "HeadphonesType",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "7",
+        "Name": "TV Box",
+        "MandatoryAttributes": [
+            "RAM",
+            "ROM",
+            "Resolution"
+        ],
+        "OptionalAttributes": [
+            "Grade"
+        ]
+    }
+]

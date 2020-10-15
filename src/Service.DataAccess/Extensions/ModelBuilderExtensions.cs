@@ -9,16 +9,16 @@ namespace Service.DataAccess.Extensions
         {
             modelBuilder.Entity<Business>().HasData(SeedData.Businesses);
             modelBuilder.Entity<User>().HasData(SeedData.Users);
-            modelBuilder.Entity<Brand>().HasData(SeedData.Brands);
-            modelBuilder.Entity<AttributeName>().HasData(SeedData.AttributeNames);
-            modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);
-            modelBuilder.Entity<Category>().HasData(SeedData.Categories);
-            modelBuilder.Entity<CategoryAttribute>().HasData(SeedData.CategoryAttributes);
+            //modelBuilder.Entity<Brand>().HasData(SeedData.Brands);
+           // modelBuilder.Entity<AttributeName>().HasData(SeedData.AttributeNames);
+            //modelBuilder.Entity<AttributeValue>().HasData(SeedData.AttributeValues);
+            //modelBuilder.Entity<Category>().HasData(SeedData.Categories);
+            //modelBuilder.Entity<CategoryAttribute>().HasData(SeedData.CategoryAttributes);
 
             modelBuilder.Entity<Provider>().HasData(SeedData.Providers);
             modelBuilder.Entity<ProcessingTemplate>().HasData(SeedData.Templates);
 
-            modelBuilder.Entity<Product>().HasData(SeedData.Products);
+            //modelBuilder.Entity<Product>().HasData(SeedData.Products);
             modelBuilder.Entity<Market>().HasData(SeedData.Markets);
         }
 

@@ -1,0 +1,46 @@
+﻿[
+    {
+        "Sort": "1",
+        "Name": "2GB"
+    },
+    {
+        "Sort": "2",
+        "Name": "4GB"
+    },
+    {
+        "Sort": "3",
+        "Name": "8GB"
+    },
+    {
+        "Sort": "4",
+        "Name": "16GB"
+    },
+    {
+        "Sort": "5",
+        "Name": "32GB"
+    },
+    {
+        "Sort": "6",
+        "Name": "64GB"
+    },
+    {
+        "Sort": "7",
+        "Name": "128GB"
+    },
+    {
+        "Sort": "8",
+        "Name": "256GB"
+    },
+    {
+        "Sort": "9",
+        "Name": "512GB"
+    },
+    {
+        "Sort": "10",
+        "Name": "1TB"
+    },
+    {
+        "Sort": "11",
+        "Name": "2TB"
+    }
+]
