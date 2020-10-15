@@ -57,11 +57,13 @@ namespace com.API
                 services.AddHttpClient();
                 services.AddCorsPolicy();
 
+#if DEBUG
                 services.AddSwaggerGen(c =>
                 {
                     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Data Collector Agent API", Version = "v1" });
                     c.EnableAnnotations();
-                });
+                }); 
+#endif
 
                 var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
                 services.AddAuthorization(options =>
