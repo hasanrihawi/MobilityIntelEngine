@@ -9,7 +9,8 @@
             "Connection",
             "Network Tech",
             "Spec",
-            "Pen"
+            "Pen",
+            "Year"
         ]
     },
     {
@@ -22,7 +23,8 @@
         "OptionalAttributes": [
             "Network Tech",
             "Spec",
-            "Pen"
+            "Pen",
+            "Year"
         ]
     },
     {
@@ -40,9 +42,7 @@
             "OS"
         ],
         "OptionalAttributes": [
-            "Color",
-            "Grade",
-            "OS"
+            "Year"
         ]
     },
     {
@@ -56,7 +56,7 @@
             "Graphic"
         ],
         "OptionalAttributes": [
-
+            "Year"
         ]
     },
     {
@@ -70,7 +70,7 @@
             "Spec"
         ],
         "OptionalAttributes": [
-
+            "Year"
         ]
     },
     {
@@ -81,7 +81,8 @@
             "Charging Case"
         ],
         "OptionalAttributes": [
-            "Bluetooth"
+            "Bluetooth",
+            "Year"
         ]
     },
     {
@@ -93,7 +94,7 @@
             "Resolution"
         ],
         "OptionalAttributes": [
-
+            "Year"
         ]
     }
 ]
