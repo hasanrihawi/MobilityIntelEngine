@@ -1,0 +1,2 @@
+﻿1	TouchScreen
+2	N/A

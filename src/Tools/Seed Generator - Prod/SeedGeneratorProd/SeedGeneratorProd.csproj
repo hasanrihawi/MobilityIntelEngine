@@ -11,15 +11,47 @@
     <None Remove="Files\Color.txt" />
     <None Remove="Files\Input\Brand.txt" />
     <None Remove="Files\Input\Connection.txt" />
+    <None Remove="Files\Input\CPU.txt" />
+    <None Remove="Files\Input\GEN.txt" />
     <None Remove="Files\Input\Grade.txt" />
+    <None Remove="Files\Input\Graphic.txt" />
+    <None Remove="Files\Input\HDD.txt" />
+    <None Remove="Files\Input\Memory.txt" />
     <None Remove="Files\Input\Network Tech.txt" />
     <None Remove="Files\Input\Network.txt" />
     <None Remove="Files\Input\Pen.txt" />
+    <None Remove="Files\Input\Screen.txt" />
     <None Remove="Files\Input\Spec.txt" />
+    <None Remove="Files\Input\Storage.txt" />
+    <None Remove="Files\Input\TouchScreen.txt" />
     <None Remove="Files\Input\Year.txt" />
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Files\Input\GEN.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\Storage.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\TouchScreen.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\HDD.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\CPU.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\Memory.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\Graphic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\Screen.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\Brand.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>

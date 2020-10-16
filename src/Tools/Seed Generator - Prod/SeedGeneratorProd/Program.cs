@@ -1,9 +1,6 @@
-﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using System.Text.Json;
 
 namespace SeedGeneratorProd
 {
@@ -11,26 +8,41 @@ namespace SeedGeneratorProd
     {
         static void Main(string[] args)
         {
-            //DirectoryInfo d = new DirectoryInfo(@"Files\Input");//Assuming Test is your Folder
-            //FileInfo[] Files = d.GetFiles("*.txt"); //Getting Text files
-            //foreach (FileInfo file in Files)
-            //{
-            //    List<Attribute> Attributes = NewMethod(file.Name);
-            //    string json = JsonConvert.SerializeObject(Attributes.ToArray());
-            //    File.WriteAllText($"Files/{file.Name.Replace(".txt", ".json")}", json);
-            //}
-
+            string schemaName = "mobilityIntelDev";
 
             StringBuilder productsBuilder = new StringBuilder();
-            var brands = ReadStringFile("Brand.txt");
+            var brands = ReadStringFile("Brand");
 
+            for (int i = 0; i < brands.Count; i++)
+            {
+                var brand = brands[i];
+                brand.Id = i + 1;
+                productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Brands` " +
+                $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) " +
+                $" VALUES " +
+                $"('{brand.Id}', uuid(), '0', curdate(), curdate(), '{brand.Name}', '1');");
+            }
 
+            var attName = "Capacity";
+            var capacities = ReadStringFile(attName);
+            for (int i = 0; i < capacities.Count; i++)
+            {
+                var capacity = capacities[i];
+                capacity.Id = i + 1;
+           
+                productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeNames` " +
+                $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) " +
+                $" VALUES " +
+                $"('{capacity.Id}', uuid(), '0', curdate(), curdate(), '{capacity.Name}', '1');");
+
+                //att values
+            }
 
         }
 
         private static List<Attribute> ReadStringFile(string fileName)
         {
-            var text = File.ReadAllLines($"Files/Input/{fileName}");
+            var text = File.ReadAllLines($"Files/Input/{fileName}.txt");
             List<Attribute> Attributes = new List<Attribute>();
             foreach (var line in text)
             {

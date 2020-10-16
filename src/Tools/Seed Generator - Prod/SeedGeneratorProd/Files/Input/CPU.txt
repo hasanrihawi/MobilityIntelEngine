@@ -1,0 +1,55 @@
+﻿1	Intel Celeron
+2	Intel Core2 Duo / 2.0GHz
+3	Intel Core2 Duo / 2.16GHz
+4	Intel Core2 Duo / 2.33GHz
+5	Intel Core2 Duo / 2.66GHz
+6	Intel Core2 Duo / 2.8GHz
+7	Intel Core2 Duo / 3.06GHz
+8	Intel Core2 Duo / 3.33GHz
+9	Intel Core I3 / 3.06GHz
+10	Intel Core I3 / 3.1GHz
+11	Intel Core I3 / 3.2GHz
+12	Intel Core I3 / 3.6GHz
+13	Intel Core I5 / 1.4GHz
+14	Intel Core I5 / 1.6GHz
+15	Intel Core I5 / 2.3GHz
+16	Intel Core I5 / 2.5GHz
+17	Intel Core I5 / 2.7GHz
+18	Intel Core I5 / 2.8GHz
+19	Intel Core I5 / 2.9GHz
+20	Intel Core I5 / 3.0GHz
+21	Intel Core I5 / 3.1GHz
+22	Intel Core I5 / 3.2GHz
+23	Intel Core I5 / 3.3GHz
+24	Intel Core I5 / 3.4GHz
+25	Intel Core I5 / 3.5GHz
+26	Intel Core I5 / 3.6GHz
+27	Intel Core I5 / 3.7GHz
+28	Intel Core I5 / 3.8GHz
+29	Intel Core I7 / 2.8GHz
+30	Intel Core I7 / 2.93GHz
+31	Intel Core I7 / 3.1GHz
+32	Intel Core I7 / 3.2GHz
+33	Intel Core I7 / 3.3GHz
+34	Intel Core I7 / 3.4GHz
+35	Intel Core I7 / 3.5GHz
+36	Intel Core I7 / 3.6GHz
+37	Intel Core I7 / 3.8GHz
+38	Intel Core I7 / 4.0GHz
+39	Intel Core I7 / 4.2GHz
+40	Intel Core I9 / 3.1GHz
+41	Intel Core I9 / 3.3GHz
+42	Intel Core I9 / 3.6GHz
+43	Intel Core I9 / 3.8GHz
+44	AMD Ryzen 3
+45	AMD Ryzen 5
+46	AMD Ryzen 7
+47	AMD Ryzen 9
+48	AMD A6
+49	AMD A8
+50	AMD A9
+51	AMD A10
+52	Intel Xeon 8-Cores / 3.2GHz
+53	Intel Xeon 10-Cores / 3.0GHz
+54	Intel Xeon 14-Cores / 2.5GHz
+55	Intel Xeon 18-Cores / 2.3GHz

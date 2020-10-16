@@ -47,7 +47,11 @@
         "Sort": "4",
         "Name": "Desktop",
         "MandatoryAttributes": [
-
+            "CPU",
+            "Gen",
+            "Screen",
+            "TouchScreen",
+            "Graphic"
         ],
         "OptionalAttributes": [
 
@@ -83,12 +87,12 @@
         "Sort": "7",
         "Name": "TV Box",
         "MandatoryAttributes": [
-            "RAM",
-            "ROM",
+            "Generation",
+            "Storage",
             "Resolution"
         ],
         "OptionalAttributes": [
-            "Grade"
+
         ]
     }
 ]
