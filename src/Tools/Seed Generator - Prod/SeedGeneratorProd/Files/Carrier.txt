@@ -1,0 +1,10 @@
+﻿1	AT&T
+2	T-Mobile
+3	Sprint
+4	Verizon
+5	Simple Mobile
+6	Cricket
+7	All Carriers
+8	GSM Carriers
+9	CDMA Carriers
+10	N/A

@@ -1,0 +1,10 @@
+﻿1	US
+2	CHINA
+3	EUROP
+4	JAPAN
+5	KOREA
+6	Asia
+7	Gulf
+8	Australia
+9	Canada
+10	GLOBAL
