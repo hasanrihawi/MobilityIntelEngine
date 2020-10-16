@@ -1,11 +1,17 @@
 ﻿1	Intel Celeron
+2	Intel Core2 Duo / 1.4GHz
+2	Intel Core2 Duo / 1.6GHz
+2	Intel Core2 Duo / 1.86GHz
 2	Intel Core2 Duo / 2.0GHz
+3	Intel Core2 Duo / 2.13GHz
 3	Intel Core2 Duo / 2.16GHz
 4	Intel Core2 Duo / 2.33GHz
+4	Intel Core2 Duo / 2.4GHz
 5	Intel Core2 Duo / 2.66GHz
 6	Intel Core2 Duo / 2.8GHz
 7	Intel Core2 Duo / 3.06GHz
 8	Intel Core2 Duo / 3.33GHz
+9	Intel Core I3 / 1.1GHz
 9	Intel Core I3 / 3.06GHz
 10	Intel Core I3 / 3.1GHz
 11	Intel Core I3 / 3.2GHz
