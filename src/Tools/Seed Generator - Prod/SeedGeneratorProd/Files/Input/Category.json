@@ -77,12 +77,11 @@
         "Sort": "6",
         "Name": "Headphone",
         "MandatoryAttributes": [
-            "ChargingType"
+            "Gen",
+            "Charging Case"
         ],
         "OptionalAttributes": [
-            "HeadphonesConnection",
-            "HeadphonesType",
-            "Grade"
+            "Bluetooth"
         ]
     },
     {

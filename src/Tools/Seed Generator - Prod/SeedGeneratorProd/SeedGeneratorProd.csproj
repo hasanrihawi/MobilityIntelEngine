@@ -9,7 +9,9 @@
     <None Remove="Files\Capacity.txt" />
     <None Remove="Files\Carrier.txt" />
     <None Remove="Files\Color.txt" />
+    <None Remove="Files\Input\Bluetooth.txt" />
     <None Remove="Files\Input\Brand.txt" />
+    <None Remove="Files\Input\Charging Case.txt" />
     <None Remove="Files\Input\Connection.txt" />
     <None Remove="Files\Input\CPU.txt" />
     <None Remove="Files\Input\Gen.txt" />
@@ -26,11 +28,17 @@
     <None Remove="Files\Input\Size.txt" />
     <None Remove="Files\Input\Spec.txt" />
     <None Remove="Files\Input\Storage.txt" />
-    <None Remove="Files\Input\TouchScreen.txt" />
+    <None Remove="Files\Input\Touch Screen.txt" />
     <None Remove="Files\Input\Year.txt" />
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Files\Input\Bluetooth.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\Charging Case.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\Gen.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
@@ -46,7 +54,7 @@
     <EmbeddedResource Include="Files\Input\Storage.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\TouchScreen.txt">
+    <EmbeddedResource Include="Files\Input\Touch Screen.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\HDD.txt">
