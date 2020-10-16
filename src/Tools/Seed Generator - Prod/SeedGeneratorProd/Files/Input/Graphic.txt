@@ -1,6 +1,8 @@
 ﻿1	Shared
 2	256MB
+2	384MB
 3	512MB
+4	750MB
 4	1GB
 5	2GB
 6	3GB

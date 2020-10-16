@@ -31,11 +31,13 @@
         "MandatoryAttributes": [
             "CPU",
             "Gen",
-            "HDD",
-            "LaptopScreen",
-            "Memory",
+            "Screen",
             "Graphic",
-            "TouchScreen"
+            "TouchScreen",
+            "Connection",
+            "Network",
+            "Spec",
+            "OS"
         ],
         "OptionalAttributes": [
             "Color",
