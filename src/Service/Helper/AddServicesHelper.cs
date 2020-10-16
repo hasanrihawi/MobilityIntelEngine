@@ -45,7 +45,7 @@ namespace com.Service
             services.AddScoped<IUserTopicsService, UserTopicsService>();
 
             services.AddScoped<IPostsService, PostsService>();
-
+            services.AddScoped<ICommentsService, CommentsService>();
 
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
