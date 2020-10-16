@@ -6,10 +6,10 @@
             "Capacity"
         ],
         "OptionalAttributes": [
-            "MobileNetwork",
-            "Color",
-            "Grade",
-            "Spec"
+            "Connection",
+            "Network Tech",
+            "Spec",
+            "Pen"
         ]
     },
     {
@@ -17,12 +17,12 @@
         "Name": "Tablet",
         "MandatoryAttributes": [
             "Capacity",
-            "Network"
+            "Connection"
         ],
         "OptionalAttributes": [
-            "Color",
-            "Grade",
-            "Spec"
+            "Network Tech",
+            "Spec",
+            "Pen"
         ]
     },
     {
@@ -62,13 +62,13 @@
         "Name": "SmartWatch",
         "MandatoryAttributes": [
             "Capacity",
-            "Network",
-            "WatchSize",
-            "GPS"
+            "Size",
+            "Connection",
+            "GPS",
+            "Spec"
         ],
         "OptionalAttributes": [
-            "Color",
-            "Grade"
+
         ]
     },
     {
@@ -87,7 +87,7 @@
         "Sort": "7",
         "Name": "TV Box",
         "MandatoryAttributes": [
-            "Generation",
+            "Gen",
             "Storage",
             "Resolution"
         ],
