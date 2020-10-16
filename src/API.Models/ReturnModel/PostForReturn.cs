@@ -7,7 +7,7 @@ namespace com.API.Models
     {
         public Guid ReferenceId { get; set; }
         public Guid UserReferenceId { get; set; }
-        public string UserName { get; set; }
+        public string UserFullName { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
         public List<CommentForReturn> Comments { get; set; }
