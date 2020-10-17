@@ -35,7 +35,7 @@
             "Gen",
             "Screen",
             "Graphic",
-            "TouchScreen",
+            "Touch Screen",
             "Connection",
             "Network",
             "Spec",
@@ -52,7 +52,7 @@
             "CPU",
             "Gen",
             "Screen",
-            "TouchScreen",
+            "Touch Screen",
             "Graphic"
         ],
         "OptionalAttributes": [
