@@ -7,8 +7,10 @@ namespace SeedGeneratorProd
 {
     public class Attribute
     {
-        public int Id { get; set; }
         public string Sort { get; set; }
         public string Name { get; set; }
+        public List<string> MandatoryAttributes { get; set; }
+        public List<string> OptionalAttributes { get; set; }
+
     }
 }
