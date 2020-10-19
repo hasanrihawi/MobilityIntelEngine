@@ -46,6 +46,9 @@ namespace com.Service.Mapping
             CreateMap<User, UserForReturn>();
             CreateMap<UserForAdd, User>();
             CreateMap<UserForReturn, User>();
+
+            CreateMap<User, UserSummaryForReturn>();
+
             CreateMap<UserForUpdate, User>();
             CreateMap<User, UserForUpdate>();
 
