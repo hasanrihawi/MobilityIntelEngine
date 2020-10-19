@@ -24,7 +24,7 @@ namespace SeedGeneratorProd
                 productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Brands` " +
                 $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) " +
                 $" VALUES " +
-                $"('{brandId}', uuid(), '0', curdate(), curdate(), '{brand.Name}', '1');");
+                $"('{brandId}', uuid(), '0', curdate(), curdate(), '{brand.Name.Trim()}', '1');");
                 brandId++;
             }
 
@@ -34,20 +34,24 @@ namespace SeedGeneratorProd
             int attValueId = 1;
             foreach (var file in fileArray)
             {
+                var attributeName = file.Name.Replace(".txt", string.Empty).Trim();
                 // insert attribute name
                 productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeNames` " +
                 $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) " +
                 $" VALUES " +
-                $"('{attNameId}', uuid(), '0', curdate(), curdate(), '{file.Name.Replace(".txt", string.Empty)}', '1');");
+                $"('{attNameId}', uuid(), '0', curdate(), curdate(), '{attributeName}', '1');");
 
                 // insert attribute values
                 var attributesValues = ReadStringFile(file.FullName);
                 foreach (var attributeValue in attributesValues)
                 {
+                    string attributeValue_Name = attributeValue.Name.Trim();
+                    if (attributeValue.Name == "N/A")
+                        attributeValue_Name = $"{attributeName}(N/A)";
                     productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeValues` " +
                     $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `AttributeNameId`, `Value`, `CreatedById`, `Sort`)" +
                     $" VALUES " +
-                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeValue.Name}', '1', '{attributeValue.Sort}');");
+                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeValue_Name}', '1', '{attributeValue.Sort}');");
                     attValueId++;
                 }
                 attNameId++;
@@ -65,22 +69,22 @@ namespace SeedGeneratorProd
                 productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Categories` " +
                 $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`)" +
                 $" VALUES " +
-                $"('{categoryId}', uuid(), '0', curdate(), curdate(), '{category.Name}', '1');");
+                $"('{categoryId}', uuid(), '0', curdate(), curdate(), '{category.Name.Trim()}', '1');");
 
                 foreach (var categoryMandatoryAttributeName in category.MandatoryAttributes)
                 {
                     productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`CategoryAttributes` " +
                     $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `AttributeNameId`, `IsEditionAttribute`)" +
                     $" VALUES " +
-                    $"('{categoryAttributeId}', uuid(), '0', curdate(), curdate(), '{categoryId}', (select Id from AttributeNames where Name = '{categoryMandatoryAttributeName}' limit 1) , '1'); ");
+                    $"('{categoryAttributeId}', uuid(), '0', curdate(), curdate(), '{categoryId}', (select Id from AttributeNames where Name = '{categoryMandatoryAttributeName.Trim()}' limit 1) , '1'); ");
                     categoryAttributeId++;
                 }
-                foreach (var categoryMandatoryAttributeName in category.OptionalAttributes)
+                foreach (var categoryOptionalAttributeName in category.OptionalAttributes)
                 {
                     productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`CategoryAttributes` " +
                     $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `AttributeNameId`, `IsEditionAttribute`)" +
                     $" VALUES " +
-                    $"('{categoryAttributeId}', uuid(), '0', curdate(), curdate(), '{categoryId}', (select Id from AttributeNames where Name = '{categoryMandatoryAttributeName}' limit 1) , '0'); ");
+                    $"('{categoryAttributeId}', uuid(), '0', curdate(), curdate(), '{categoryId}', (select Id from AttributeNames where Name = '{categoryOptionalAttributeName.Trim()}' limit 1) , '0'); ");
                     categoryAttributeId++;
                 }
                 categoryId++;
