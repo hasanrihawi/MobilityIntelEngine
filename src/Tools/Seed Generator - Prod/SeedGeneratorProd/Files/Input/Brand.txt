@@ -1,0 +1,12 @@
+﻿1	Apple
+2	Samsung
+3	LG
+4	SONY
+5	Huawei
+6	Google
+7	HP
+8	DELL
+9	LENOVO
+10	ASUS
+11	ACER
+12	TOSHIBA

@@ -1,0 +1,100 @@
+﻿[
+    {
+        "Sort": "1",
+        "Name": "Phone",
+        "MandatoryAttributes": [
+            "Capacity"
+        ],
+        "OptionalAttributes": [
+            "Connection",
+            "Network Tech",
+            "Spec",
+            "Pen",
+            "Year"
+        ]
+    },
+    {
+        "Sort": "2",
+        "Name": "Tablet",
+        "MandatoryAttributes": [
+            "Capacity",
+            "Connection"
+        ],
+        "OptionalAttributes": [
+            "Network Tech",
+            "Spec",
+            "Pen",
+            "Year"
+        ]
+    },
+    {
+        "Sort": "3",
+        "Name": "Laptop",
+        "MandatoryAttributes": [
+            "CPU",
+            "Gen",
+            "Screen",
+            "Graphic",
+            "Touch Screen",
+            "Connection",
+            "Network",
+            "Spec",
+            "OS"
+        ],
+        "OptionalAttributes": [
+            "Year"
+        ]
+    },
+    {
+        "Sort": "4",
+        "Name": "Desktop",
+        "MandatoryAttributes": [
+            "CPU",
+            "Gen",
+            "Screen",
+            "Touch Screen",
+            "Graphic"
+        ],
+        "OptionalAttributes": [
+            "Year"
+        ]
+    },
+    {
+        "Sort": "5",
+        "Name": "SmartWatch",
+        "MandatoryAttributes": [
+            "Capacity",
+            "Size",
+            "Connection",
+            "GPS",
+            "Spec"
+        ],
+        "OptionalAttributes": [
+            "Year"
+        ]
+    },
+    {
+        "Sort": "6",
+        "Name": "Headphone",
+        "MandatoryAttributes": [
+            "Gen",
+            "Charging Case"
+        ],
+        "OptionalAttributes": [
+            "Bluetooth",
+            "Year"
+        ]
+    },
+    {
+        "Sort": "7",
+        "Name": "TV Box",
+        "MandatoryAttributes": [
+            "Gen",
+            "Storage",
+            "Resolution"
+        ],
+        "OptionalAttributes": [
+            "Year"
+        ]
+    }
+]

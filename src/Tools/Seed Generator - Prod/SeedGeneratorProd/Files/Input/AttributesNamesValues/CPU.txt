@@ -1,0 +1,87 @@
+﻿1	Intel Celeron
+2	Intel Core2 Duo / 1.4GHz
+3	Intel Core2 Duo / 1.6GHz
+4	Intel Core2 Duo / 1.86GHz
+5	Intel Core2 Duo / 2.0GHz
+6	Intel Core2 Duo / 2.13GHz
+7	Intel Core2 Duo / 2.16GHz
+8	Intel Core2 Duo / 2.33GHz
+9	Intel Core2 Duo / 2.4GHz
+10	Intel Core2 Duo / 2.66GHz
+11	Intel Core2 Duo / 2.8GHz
+12	Intel Core2 Duo / 3.06GHz
+13	Intel Core2 Duo / 3.33GHz
+14	Intel Core I3 / 1.1GHz
+15	Intel Core I3 / 3.06GHz
+16	Intel Core I3 / 3.1GHz
+17	Intel Core I3 / 3.2GHz
+18	Intel Core I3 / 3.6GHz
+19	Intel Core I5 / 1.1GHz
+20	Intel Core I5 / 1.3GHz
+21	Intel Core I5 / 1.4GHz
+22	Intel Core I5 / 1.6GHz
+23	Intel Core I5 / 1.7GHz
+24	Intel Core I5 / 1.8GHz
+25	Intel Core I5 / 2.0GHz
+26	Intel Core I5 / 2.3GHz
+27	Intel Core I5 / 2.4Hz
+28	Intel Core I5 / 2.5GHz
+29	Intel Core I5 / 2.53GHz
+30	Intel Core I5 / 2.6GHz
+31	Intel Core I5 / 2.66GHz
+32	Intel Core I5 / 2.7GHz
+33	Intel Core I5 / 2.8GHz
+34	Intel Core I5 / 2.9GHz
+35	Intel Core I5 / 3.0GHz
+36	Intel Core I5 / 3.1GHz
+37	Intel Core I5 / 3.2GHz
+38	Intel Core I5 / 3.3GHz
+39	Intel Core I5 / 3.4GHz
+40	Intel Core I5 / 3.5GHz
+41	Intel Core I5 / 3.6GHz
+42	Intel Core I5 / 3.7GHz
+43	Intel Core I5 / 3.8GHz
+44	Intel Core I7 / 1.2GHz
+45	Intel Core I7 / 1.7GHz
+46	Intel Core I7 / 1.8GHz
+47	Intel Core I7 / 2.0GHz
+48	Intel Core I7 / 2.2GHz
+49	Intel Core I7 / 2.3GHz
+50	Intel Core I7 / 2.4GHz
+51	Intel Core I7 / 2.5GHz
+52	Intel Core I7 / 2.6GHz
+53	Intel Core I7 / 2.66GHz
+54	Intel Core I7 / 2.7GHz
+55	Intel Core I7 / 2.8GHz
+56	Intel Core I7 / 2.9GHz
+57	Intel Core I7 / 2.93GHz
+58	Intel Core I7 / 3.0GHz
+59	Intel Core I7 / 3.1GHz
+60	Intel Core I7 / 3.2GHz
+61	Intel Core I7 / 3.3GHz
+62	Intel Core I7 / 3.4GHz
+63	Intel Core I7 / 3.5GHz
+64	Intel Core I7 / 3.6GHz
+65	Intel Core I7 / 3.8GHz
+66	Intel Core I7 / 4.0GHz
+67	Intel Core I7 / 4.2GHz
+68	Intel Core I9 / 2.3GHz
+69	Intel Core I9 / 2.4GHz
+70	Intel Core I9 / 2.9GHz
+71	Intel Core I9 / 3.1GHz
+72	Intel Core I9 / 3.3GHz
+73	Intel Core I9 / 3.6GHz
+74	Intel Core I9 / 3.8GHz
+75	AMD Ryzen 3
+76	AMD Ryzen 5
+77	AMD Ryzen 7
+78	AMD Ryzen 9
+79	AMD A6
+80	AMD A8
+81	AMD A9
+82	AMD A10
+83	Intel Xeon / 3.2GHz
+84	Intel Xeon 8-Cores / 3.2GHz
+85	Intel Xeon 10-Cores / 3.0GHz
+86	Intel Xeon 14-Cores / 2.5GHz
+87	Intel Xeon 18-Cores / 2.3GHz

@@ -43,3 +43,12 @@ delete  from `mobilityintedbcluster`.`Editions`;
 delete  from `mobilityintedbcluster`.`Specifications`;
 delete  from `mobilityintedbcluster`.`EditionHourly`;
 delete  from `mobilityintedbcluster`.`EditionDaily`;
+
+
+-- Clean seed data
+-------------------------------------------------------
+DELETE FROM Brands;
+DELETE FROM AttributeNames;
+DELETE FROM AttributeValues;
+DELETE FROM Categories;
+DELETE FROM CategoryAttributes;

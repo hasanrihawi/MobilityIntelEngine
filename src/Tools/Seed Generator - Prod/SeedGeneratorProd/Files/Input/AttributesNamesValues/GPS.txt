@@ -1,0 +1,2 @@
+﻿1	GPS
+2	Without GPS

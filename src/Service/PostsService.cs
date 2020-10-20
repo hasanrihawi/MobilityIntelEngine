@@ -2,13 +2,9 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
-using System;
-using System.Linq;
-using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -55,7 +51,7 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Post>();
             spec.AddInclude("Topics.Topic");
-            spec.AddInclude("Comments.User");
+            spec.AddInclude("Comments.User.Business");
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);

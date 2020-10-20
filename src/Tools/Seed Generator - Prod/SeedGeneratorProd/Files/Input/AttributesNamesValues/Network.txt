@@ -1,0 +1,7 @@
+﻿1	Fully Unlocked
+2	GSM Unlocked
+3	CDMA Unlocked
+4	GSM Locked
+5	CDMA Locked
+6	GLOBAL
+7	N/A
