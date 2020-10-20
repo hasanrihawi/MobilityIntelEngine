@@ -3,6 +3,7 @@ Set @To = {1};
 Set @Skip = {2};
 Set @Take = {3};
 Set @SpecificationReferenceId = {4};
+Set @IgnoreFullySucessLinks = {5};
 
 PREPARE LinksStatisticsQuery FROM '
 SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
@@ -25,8 +26,8 @@ FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
-WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And Status != 1
+WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And (? = false OR Status != 1)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
-EXECUTE LinksStatisticsQuery USING @From, @To,@From, @To,@SpecificationReferenceId,@SpecificationReferenceId,@From, @To, @Skip, @Take;
+EXECUTE LinksStatisticsQuery USING @From, @To,@From, @To,@SpecificationReferenceId,@SpecificationReferenceId,@From, @To,@IgnoreFullySucessLinks ,@Skip, @Take;
