@@ -7,7 +7,7 @@ namespace com.API.Models
 {
     public class CommentForAdd
     {
-        public long PostId { get; set; }
+        public Guid PostReferenceId { get; set; }
         public string Description { get; set; }
     }
 }

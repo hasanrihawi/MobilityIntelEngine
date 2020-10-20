@@ -26,8 +26,18 @@ namespace com.Service
             if (currentRequestData == null || currentRequestData.UserId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
 
+            var spec = new SearchCriteriaSpec<Post>();
+            spec.AddCriteria(x => x.ReferenceId == objFoAdd.PostReferenceId);
+            var existPostResult = await unitOfWork.Repository<Post>().SearchAsync(spec);
+
+            if (existPostResult.TotalCount == 0)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            var existPost = existPostResult.Result[0];
+
             var entity = mapper.Map<Comment>(objFoAdd);
             entity.UserId = currentRequestData.UserId.Value;
+            entity.Post = existPost;
 
             var commentToAdd = await unitOfWork.Repository<Comment>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
