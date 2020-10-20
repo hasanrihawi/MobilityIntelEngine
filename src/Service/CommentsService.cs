@@ -2,13 +2,10 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
-using System.Linq;
-using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service

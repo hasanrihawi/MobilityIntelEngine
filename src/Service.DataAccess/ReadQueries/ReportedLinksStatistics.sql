@@ -19,7 +19,7 @@ SUM(CASE WHEN Status = 4 THEN 1 ELSE 0 END) Failed_PriceNotMatchRule,
 SUM(CASE WHEN Status = 5 THEN 1 ELSE 0 END) Failed_LinkBlocked,
 SUM(CASE WHEN Status = 6 THEN 1 ELSE 0 END) Failed_UnexpectedError,
 SUM(CASE WHEN Status = 7 THEN 1 ELSE 0 END) Failed_ServerUnavailable,
-max(linAc.CreatedDate) LastActivityDate,
+(SELECT CreatedDate FROM LinkActivities la where la.LinkId = link.id ORDER BY la.CreatedDate desc Limit 1) LastActivityDate,
 (SELECT Status FROM LinkActivities la where la.LinkId = link.id ORDER BY la.CreatedDate desc Limit 1) lastActivityStatus
 FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
