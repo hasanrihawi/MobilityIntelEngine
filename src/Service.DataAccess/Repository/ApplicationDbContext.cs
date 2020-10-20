@@ -128,5 +128,15 @@ namespace Service.DataAccess.Repository
             }
         }
 
+
+        public override void Dispose()
+        {
+            base.Dispose();
+        }
+
+        public override ValueTask DisposeAsync()
+        {
+            return base.DisposeAsync();
+        }
     }
 }
