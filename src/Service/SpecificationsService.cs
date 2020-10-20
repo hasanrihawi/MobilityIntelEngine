@@ -39,11 +39,7 @@ namespace com.Service
             var categorySpecificationAtt = product.Category.CategoryAttributes
                 .Where(x => x.IsEditionAttribute == false).Select(x => x.AttributeName).ToList();
 
-            List<AttributeItem> attributesForAdd_All = objFoAdd.Attributes.Select(x => new AttributeItem
-            {
-                AttributeName = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult(),
-                AttributeValue = unitOfWork.Repository<AttributeValue>().SingleOrDefaultAsync(y => y.Value == x.AttributeValue).GetAwaiter().GetResult(),
-            }).ToList();
+            List<AttributeItem> attributesForAdd_All = objFoAdd.Attributes.Select(x => retrieveAttributeItem(x)).ToList();
 
             var attributesForAdd_Edition = attributesForAdd_All.Where(o => categoryEditionAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
             var attributesForAdd_Specification = attributesForAdd_All.Where(o => categorySpecificationAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
@@ -86,12 +82,24 @@ namespace com.Service
                 if (existSpecification != null)
                     throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
 
-                var specification = Specification.Create(product, attributesForAdd_Edition, attributesForAdd_Specification);
+                var specification = Specification.Create(product, attributesForAdd_Edition, attributesForAdd_Specification, existEdtion);
 
                 var result = await unitOfWork.Repository<Specification>().AddAsync(specification);
                 await unitOfWork.CompleteAsync();
                 return mapper.Map<SpecificationForReturn>(result);
             }
+        }
+
+        private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x)
+        {
+            var attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+            var value = attribute.AttributeValues.SingleOrDefault(c => c.Value == x.AttributeValue);
+
+            return new AttributeItem
+            {
+                AttributeName = attribute,
+                AttributeValue = value,
+            };
         }
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)

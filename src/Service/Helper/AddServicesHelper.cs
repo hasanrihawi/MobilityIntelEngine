@@ -47,6 +47,8 @@ namespace com.Service
             services.AddScoped<IPostsService, PostsService>();
             services.AddScoped<ICommentsService, CommentsService>();
 
+            services.AddScoped<IImportService, ImportService>();
+
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();

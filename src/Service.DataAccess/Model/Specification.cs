@@ -22,11 +22,12 @@ namespace Service.DataAccess.Model
 
         public List<SpecificationAttribute> Attributes { get; set; } = new List<SpecificationAttribute>();
 
-        public static Specification Create(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification)
+        public static Specification Create(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification, Edition existEdtion = null)
         {
             var specification = new Specification()
             {
                 Name = $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))} {string.Join(' ', attributesForAdd_Specification.Select(x => x.AttributeValue.Value))}",
+                Edition = existEdtion,
             };
             specification.Attributes.AddRange(attributesForAdd_Edition.Select(x => new SpecificationAttribute()
             {
