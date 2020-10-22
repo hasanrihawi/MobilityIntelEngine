@@ -93,7 +93,10 @@ namespace com.Service
         private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x)
         {
             var attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
-            var value = attribute.AttributeValues.SingleOrDefault(c => c.Value == x.AttributeValue);
+            var value = attribute.AttributeValues.SingleOrDefault(c => c.Value.ToLower() == x.AttributeValue.ToLower());
+
+            if (value == null)
+                value = attribute.AttributeValues.SingleOrDefault(c => c.Value.Replace(" ", "") == x.AttributeValue.Replace(" ", ""));
 
             return new AttributeItem
             {

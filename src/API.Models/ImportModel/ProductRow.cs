@@ -36,5 +36,27 @@ namespace com.API.Models.ImportModel
 
             return attributeValue_Name;
         }
+
+
+        public void FixCommonIssues()
+        {
+            if (Category == "HeadPhone")
+                Category = "Headphone";
+        }
+
+
+        protected string normalizeGen(string value)
+        {
+            if (value.Contains("1st generation", StringComparison.InvariantCultureIgnoreCase))
+                return "1st";
+
+            if (value.Contains("2nd generation", StringComparison.InvariantCultureIgnoreCase))
+                return "2nd";
+
+            if (value.Contains("3rd generation", StringComparison.InvariantCultureIgnoreCase))
+                return "3rd";
+
+            return value;
+        }
     }
 }

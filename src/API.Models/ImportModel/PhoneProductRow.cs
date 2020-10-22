@@ -36,6 +36,12 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
+                AttributeName = "Year",
+                AttributeValue = GetAttributeValue(Year, "Year")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
                 AttributeName = "Capacity",
                 AttributeValue = GetAttributeValue(Capacity, "Capacity")
             });
