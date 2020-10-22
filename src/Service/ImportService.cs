@@ -24,6 +24,7 @@ namespace com.Service
         private readonly ISpecificationsService specificationsService;
         private readonly IMapper mapper;
 
+       // Dictionary<string, Type> csvMapper = new Dictionary<string, ProductRow>();
         public ImportService(ICurrentRequestData currentRequestData,
             IUnitOfWork unitOfWork,
             IProductsService productsService,
@@ -35,6 +36,8 @@ namespace com.Service
             this.productsService = productsService;
             this.specificationsService = specificationsService;
             this.mapper = mapper;
+
+            //csvMapper.Add("Laptop", typeof(LaptopProductRow));
         }
 
         public async Task<ImportForReturn> Import(Stream stream, string categoryName)
@@ -46,8 +49,11 @@ namespace com.Service
             csv.Configuration.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim;
 
             var records = csv.GetRecords<ProductRow>().ToList();
+            
             result.RowCount = records.Count();
             Dictionary<string, string> prodacuts = await products(result, records);
+
+
 
             switch (categoryName)
             {
@@ -63,6 +69,18 @@ namespace com.Service
                     await importSpecifications<SmartWatchProductRow>(result, prodacuts, reader);
                     break;
 
+                case "Laptop":
+                    await importSpecifications<LaptopProductRow>(result, prodacuts, reader);
+                    break;
+
+                case "Headphone":
+                    await importSpecifications<HeadphoneProductRow>(result, prodacuts, reader);
+                    break;
+
+                case "TV Box":
+                    await importSpecifications<TVBoxProductRow>(result, prodacuts, reader);
+                    break;
+
                 default:
                     throw new Exception("Category name is not supported");
             }
@@ -72,6 +90,9 @@ namespace com.Service
 
         private async Task<Dictionary<string, string>> products(ImportForReturn result, List<ProductRow> records)
         {
+            foreach (var row in records)
+                row.FixCommonIssues();
+
             Dictionary<string, string> prodacuts = new Dictionary<string, string>();
             var products = records.GroupBy(c => new { c.Product, c.Category, c.Brand });
 
