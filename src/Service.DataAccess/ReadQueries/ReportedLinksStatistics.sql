@@ -3,6 +3,7 @@ Set @To = {1};
 Set @Skip = {2};
 Set @Take = {3};
 Set @SpecificationReferenceId = {4};
+Set @IgnoreFullySucessLinks = {5};
 
 PREPARE LinksStatisticsQuery FROM '
 SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
@@ -19,14 +20,14 @@ SUM(CASE WHEN Status = 4 THEN 1 ELSE 0 END) Failed_PriceNotMatchRule,
 SUM(CASE WHEN Status = 5 THEN 1 ELSE 0 END) Failed_LinkBlocked,
 SUM(CASE WHEN Status = 6 THEN 1 ELSE 0 END) Failed_UnexpectedError,
 SUM(CASE WHEN Status = 7 THEN 1 ELSE 0 END) Failed_ServerUnavailable,
-max(linAc.CreatedDate) LastActivityDate,
+(SELECT CreatedDate FROM LinkActivities la where la.LinkId = link.id ORDER BY la.CreatedDate desc Limit 1) LastActivityDate,
 (SELECT Status FROM LinkActivities la where la.LinkId = link.id ORDER BY la.CreatedDate desc Limit 1) lastActivityStatus
 FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
-WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And Status != 1
+WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And (? = false OR Status != 1)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
-EXECUTE LinksStatisticsQuery USING @From, @To,@From, @To,@SpecificationReferenceId,@SpecificationReferenceId,@From, @To, @Skip, @Take;
+EXECUTE LinksStatisticsQuery USING @From, @To,@From, @To,@SpecificationReferenceId,@SpecificationReferenceId,@From, @To,@IgnoreFullySucessLinks ,@Skip, @Take;

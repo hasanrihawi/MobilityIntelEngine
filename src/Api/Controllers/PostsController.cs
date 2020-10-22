@@ -33,6 +33,13 @@ namespace com.API.Controllers
             return await postsService.Find<PostForReturn>();
         }
 
+        // GET api/Posts/5
+        [HttpGet("{referenceId}")]
+        public async Task<ActionResult<PostForReturn>> GetByReferenceId(Guid referenceId)
+        {
+            return await postsService.GetByReferenceId<PostForReturn>(referenceId);
+        }
+
         // GET: api/Posts
         [HttpPost]
         public async Task<ActionResult<SearchResult<PostForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
