@@ -34,11 +34,12 @@ namespace com.API.Models.ImportModel
         {
             List<SpecificationAttributeForAdd> spec = new List<SpecificationAttributeForAdd>();
 
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "Year",
-                AttributeValue = GetAttributeValue(Year, "Year")
-            });
+            if (!string.IsNullOrEmpty(Year))
+                spec.Add(new API.Models.SpecificationAttributeForAdd()
+                {
+                    AttributeName = "Year",
+                    AttributeValue = GetAttributeValue(Year, "Year")
+                });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
