@@ -76,6 +76,8 @@ namespace com.API
                 services.AddAuthorization(options =>
                 {
                     var apiAccessRequiredPermissions = appSettings.AuthenticationSettings.RequiredPermissions;
+                    options.AddPolicy(Permissions.GetUser, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetUser));
+
                     options.AddPolicy(Permissions.GetBrand, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetBrand));
                     options.AddPolicy(Permissions.WriteBrand, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteBrand));
                     options.AddPolicy(Permissions.DeleteBrand, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteBrand));
