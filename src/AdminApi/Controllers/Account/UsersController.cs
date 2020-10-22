@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +12,6 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class UsersController : ControllerBase
     {
         private readonly IUsersService usersService;
@@ -25,6 +25,7 @@ namespace com.API.Controllers
 
         // Put: api/Users
         [HttpPut]
+        [Authorize(Permissions.WriteUser)]
         public async Task<ActionResult<UserForUpdate>> UpdateUser(UserForUpdate userForUpdate, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
@@ -33,7 +34,7 @@ namespace com.API.Controllers
 
         // GET: api/Users
         [HttpGet]
-        [Authorize]
+        [Authorize(Permissions.GetUser)]
         public async Task<ActionResult<UserForReturn>> GetUser([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);

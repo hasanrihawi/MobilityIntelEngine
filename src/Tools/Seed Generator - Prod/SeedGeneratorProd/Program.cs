@@ -9,7 +9,7 @@ namespace SeedGeneratorProd
     {
         static void Main(string[] args)
         {
-            string schemaName = "TestActivitiesDB";
+            string schemaName = "mobilityIntelProd";
 
             StringBuilder productsBuilder = new StringBuilder();
 

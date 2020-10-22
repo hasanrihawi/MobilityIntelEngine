@@ -14,6 +14,9 @@
 		public const string accessExperienceapi = "access:experienceapi";
 		public const string accessAdminapi = "access:adminapi";
 
+		public const string GetUser = "get:user";
+		public const string WriteUser = "write:user";
+
 		public const string GetBrand = "get:brand";
 		public const string WriteBrand = "write:brand";
 		public const string DeleteBrand = "delete:brand";
