@@ -5,7 +5,7 @@ using System.Text;
 
 namespace com.API.Models.ImportModel
 {
-    public class PhoneProductRow : ProductRow
+    public class SmartWatchRow : BaseRow
     {
         [Name("Year")]
         public string Year { get; set; }
@@ -13,21 +13,21 @@ namespace com.API.Models.ImportModel
         [Name("Capacity")]
         public string Capacity { get; set; }
 
+        [Name("Size")]
+        public string Size { get; set; }
+
         [Name("Connection")]
         public string Connection { get; set; }
 
-        [Name("Network Tech")]
-        public string NetworkTech { get; set; }
+        [Name("GPS")]
+        public string GPS { get; set; }
 
         [Name("Spec")]
         public string Spec { get; set; }
 
-        [Name("Pen")]
-        public string Pen { get; set; }
-
         public override string ToString()
         {
-            return base.ToString() + $" {Year}-{Capacity}-{Connection}-{NetworkTech}-{Spec}-{Pen}";
+            return base.ToString() + $" {Year}-{Capacity}-{Connection}-{Size}-{GPS}-{Spec}";
         }
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
@@ -43,7 +43,13 @@ namespace com.API.Models.ImportModel
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "Capacity",
-                AttributeValue = GetAttributeValue(Capacity, "Capacity")
+                AttributeValue = GetAttributeValue(Capacity.Replace(" ",""), "Capacity")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Size",
+                AttributeValue = GetAttributeValue(Size, "Size")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -54,20 +60,14 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Network Tech",
-                AttributeValue = GetAttributeValue(NetworkTech, "Network Tech")
+                AttributeName = "GPS",
+                AttributeValue = GetAttributeValue(GPS, "GPS")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "Spec",
                 AttributeValue = GetAttributeValue(Spec, "Spec")
-            });
-
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "Pen",
-                AttributeValue = GetAttributeValue(Pen, "Pen")
             });
 
             return spec;

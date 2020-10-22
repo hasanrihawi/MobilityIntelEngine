@@ -5,26 +5,30 @@ using System.Text;
 
 namespace com.API.Models.ImportModel
 {
-    public class TabletProductRow : ProductRow
+    public class DesktopRow : BaseRow
     {
         [Name("Year")]
         public string Year { get; set; }
 
-        [Name("Capacity")]
-        public string Capacity { get; set; }
+        [Name("CPU")]
+        public string CPU { get; set; }
 
-        [Name("Connection")]
-        public string Connection { get; set; }
+        [Name("GEN")]
+        public string GEN { get; set; }
 
-        [Name("Network Tech")]
-        public string NetworkTech { get; set; }
+        [Name("Screen Size")]
+        public string Screen_Size { get; set; }
 
-        [Name("Spec")]
-        public string Spec { get; set; }
+        [Name("Touch Screen")]
+        public string Touch_Screen { get; set; }
 
-        [Name("Pen")]
-        public string Pen { get; set; }
+        [Name("Graphic")]
+        public string Graphic { get; set; }
 
+        public override string ToString()
+        {
+            return base.ToString() + $" {Year}-{CPU}-{GEN}-{Screen_Size}-{Graphic}";
+        }
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
         {
@@ -38,32 +42,32 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Capacity",
-                AttributeValue = GetAttributeValue(Capacity, "Capacity")
+                AttributeName = "CPU",
+                AttributeValue = GetAttributeValue(normalizeGen(CPU), "CPU")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Connection",
-                AttributeValue = GetAttributeValue(Connection, "Connection")
+                AttributeName = "GEN",
+                AttributeValue = GetAttributeValue(normalizeGen(GEN), "GEN")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Network Tech",
-                AttributeValue = GetAttributeValue(NetworkTech, "Network Tech")
+                AttributeName = "Screen",
+                AttributeValue = GetAttributeValue(Screen_Size, "Screen Size")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Spec",
-                AttributeValue = GetAttributeValue(Spec, "Spec")
+                AttributeName = "Touch Screen",
+                AttributeValue = GetAttributeValue(Touch_Screen, "Touch Screen")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Pen",
-                AttributeValue = GetAttributeValue(Pen, "Pen")
+                AttributeName = "Graphic",
+                AttributeValue = GetAttributeValue(Graphic, "Graphic")
             });
 
             return spec;

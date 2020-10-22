@@ -48,7 +48,7 @@ namespace com.Service
             using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
             csv.Configuration.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim;
 
-            var records = csv.GetRecords<ProductRow>().ToList();
+            var records = csv.GetRecords<BaseRow>().ToList();
             
             result.RowCount = records.Count();
             Dictionary<string, string> prodacuts = await products(result, records);
@@ -58,27 +58,31 @@ namespace com.Service
             switch (categoryName)
             {
                 case "Phone":
-                    await importSpecifications<PhoneProductRow>(result, prodacuts, reader);
+                    await importSpecifications<PhoneRow>(result, prodacuts, reader);
                     break;
 
                 case "Tablet":
-                    await importSpecifications<TabletProductRow>(result, prodacuts, reader);
+                    await importSpecifications<TabletRow>(result, prodacuts, reader);
                     break;
 
                 case "SmartWatch":
-                    await importSpecifications<SmartWatchProductRow>(result, prodacuts, reader);
+                    await importSpecifications<SmartWatchRow>(result, prodacuts, reader);
                     break;
 
                 case "Laptop":
-                    await importSpecifications<LaptopProductRow>(result, prodacuts, reader);
+                    await importSpecifications<LaptopRow>(result, prodacuts, reader);
                     break;
 
                 case "Headphone":
-                    await importSpecifications<HeadphoneProductRow>(result, prodacuts, reader);
+                    await importSpecifications<HeadphoneRow>(result, prodacuts, reader);
                     break;
 
                 case "TV Box":
-                    await importSpecifications<TVBoxProductRow>(result, prodacuts, reader);
+                    await importSpecifications<TVBoxRow>(result, prodacuts, reader);
+                    break;
+
+                case "Desktop":
+                    await importSpecifications<DesktopRow>(result, prodacuts, reader);
                     break;
 
                 default:
@@ -88,7 +92,7 @@ namespace com.Service
             return result;
         }
 
-        private async Task<Dictionary<string, string>> products(ImportForReturn result, List<ProductRow> records)
+        private async Task<Dictionary<string, string>> products(ImportForReturn result, List<BaseRow> records)
         {
             foreach (var row in records)
                 row.FixCommonIssues();
@@ -121,7 +125,7 @@ namespace com.Service
             return prodacuts;
         }
 
-        private async Task importSpecifications<T>(ImportForReturn result, Dictionary<string, string> prodacuts, StreamReader reader) where T : ProductRow
+        private async Task importSpecifications<T>(ImportForReturn result, Dictionary<string, string> prodacuts, StreamReader reader) where T : BaseRow
         {
             reader.BaseStream.Position = 0;
             reader.DiscardBufferedData();

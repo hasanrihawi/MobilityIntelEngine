@@ -5,7 +5,7 @@ using System.Text;
 
 namespace com.API.Models.ImportModel
 {
-    public class ProductRow
+    public class BaseRow
     {
         [Name("Brand")]
         public string Brand { get; set; }
@@ -49,12 +49,15 @@ namespace com.API.Models.ImportModel
         {
             if (value.Contains("1st generation", StringComparison.InvariantCultureIgnoreCase))
                 return "1st";
-
-            if (value.Contains("2nd generation", StringComparison.InvariantCultureIgnoreCase))
+            else if (value.Contains("2nd generation", StringComparison.InvariantCultureIgnoreCase))
                 return "2nd";
-
-            if (value.Contains("3rd generation", StringComparison.InvariantCultureIgnoreCase))
+            else if (value.Contains("3rd generation", StringComparison.InvariantCultureIgnoreCase))
                 return "3rd";
+            else if (value.Contains("4th Generation", StringComparison.InvariantCultureIgnoreCase))
+                return "4th";
+            else if (value.Contains("5th Generation", StringComparison.InvariantCultureIgnoreCase))
+                return "5th";
+
 
             return value;
         }
