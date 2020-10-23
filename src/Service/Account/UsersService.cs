@@ -2,7 +2,6 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using com.Shared.Core.Consts;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;

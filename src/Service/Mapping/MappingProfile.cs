@@ -178,6 +178,10 @@ namespace com.Service.Mapping
             CreateMap<TopicForReturn, Topic>();
             CreateMap<SearchResult<Topic>, SearchResult<TopicForReturn>>();
 
+            CreateMap<AttendeeInfo, AttendeeInfoForReturn>();
+            CreateMap<AttendeeInfoForAdd, AttendeeInfo>();
+            CreateMap<SearchResult<AttendeeInfo>, SearchResult<AttendeeInfoForReturn>>();
+            CreateMap<AttendeeInfoForReturn, AttendeeInfo>();
         }
 
         private ActivityDayInfoForReturn getActivityInfo(LinkStatistics q)

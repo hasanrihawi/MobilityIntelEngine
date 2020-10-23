@@ -52,7 +52,8 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<Post> Posts { get; set; }
         public virtual DbSet<Comment> Comments { get; set; }
         public virtual DbSet<Topic> Topics { get; set; }
-        
+
+        public virtual DbSet<AttendeeInfo> AttendeeInfos { get; set; }
 
         #endregion
 

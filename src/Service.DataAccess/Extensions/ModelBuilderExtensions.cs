@@ -80,7 +80,9 @@ namespace Service.DataAccess.Extensions
 
             modelBuilder.Entity<PostTopic>().HasKey(t => new { t.PostId, t.TopicId });
             modelBuilder.Entity<UserTopic>().HasKey(t => new { t.UserId, t.TopicId });
-            
+
+            modelBuilder.Entity<AttendeeInfo>().HasIndex(c => c.ReferenceId).IsUnique();
+
         }
 
 

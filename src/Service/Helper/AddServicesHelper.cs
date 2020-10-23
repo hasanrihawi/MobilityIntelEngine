@@ -63,6 +63,8 @@ namespace com.Service
             services.AddDefaultAWSOptions(configuration.GetAWSOptions());
             services.AddAWSService<IAmazonCloudWatch>();
 
+            services.AddScoped<IAttendeeService, AttendeeService>();
+
         }
 
         public static void AddDbContext(this IServiceCollection services)
