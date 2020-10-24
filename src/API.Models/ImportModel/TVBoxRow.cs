@@ -5,7 +5,7 @@ using System.Text;
 
 namespace com.API.Models.ImportModel
 {
-    public class HeadphoneProductRow : ProductRow
+    public class TVBoxRow : BaseRow
     {
         [Name("Year")]
         public string Year { get; set; }
@@ -13,16 +13,11 @@ namespace com.API.Models.ImportModel
         [Name("Generation")]
         public string Generation { get; set; }
 
-        [Name("Charging Case")]
-        public string Charging_Case { get; set; }
+        [Name("Capacity")]
+        public string Capacity { get; set; }
 
-        [Name("Bluetooth")]
-        public string Bluetooth { get; set; }
-
-        public override string ToString()
-        {
-            return base.ToString() + $" {Year}-{Charging_Case}-{Generation}-{Bluetooth}";
-        }
+        [Name("Resolution")]
+        public string Resolution { get; set; }
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
         {
@@ -36,26 +31,23 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "GEN",
-                AttributeValue = GetAttributeValue(normalizeGen(Generation), "GEN")
+                AttributeName = "Gen",
+                AttributeValue = GetAttributeValue(normalizeGen(Generation), "Gen")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Charging Case",
-                AttributeValue = GetAttributeValue(Charging_Case, "Charging Case")
+                AttributeName = "Storage",
+                AttributeValue = GetAttributeValue(Capacity, "Capacity")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Bluetooth",
-                AttributeValue = GetAttributeValue(Bluetooth, "Bluetooth")
+                AttributeName = "Resolution",
+                AttributeValue = GetAttributeValue(Resolution, "Resolution")
             });
 
             return spec;
         }
-
-
-       
     }
 }

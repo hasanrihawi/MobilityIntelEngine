@@ -5,7 +5,7 @@ using System.Text;
 
 namespace com.API.Models.ImportModel
 {
-    public class SmartWatchProductRow : ProductRow
+    public class TabletRow : BaseRow
     {
         [Name("Year")]
         public string Year { get; set; }
@@ -13,22 +13,18 @@ namespace com.API.Models.ImportModel
         [Name("Capacity")]
         public string Capacity { get; set; }
 
-        [Name("Size")]
-        public string Size { get; set; }
-
         [Name("Connection")]
         public string Connection { get; set; }
 
-        [Name("GPS")]
-        public string GPS { get; set; }
+        [Name("Network Tech")]
+        public string NetworkTech { get; set; }
 
         [Name("Spec")]
         public string Spec { get; set; }
 
-        public override string ToString()
-        {
-            return base.ToString() + $" {Year}-{Capacity}-{Connection}-{Size}-{GPS}-{Spec}";
-        }
+        [Name("Pen")]
+        public string Pen { get; set; }
+
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
         {
@@ -43,13 +39,7 @@ namespace com.API.Models.ImportModel
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "Capacity",
-                AttributeValue = GetAttributeValue(Capacity.Replace(" ",""), "Capacity")
-            });
-
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "Size",
-                AttributeValue = GetAttributeValue(Size, "Size")
+                AttributeValue = GetAttributeValue(Capacity, "Capacity")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -60,8 +50,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "GPS",
-                AttributeValue = GetAttributeValue(GPS, "GPS")
+                AttributeName = "Network Tech",
+                AttributeValue = GetAttributeValue(NetworkTech, "Network Tech")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -70,8 +60,13 @@ namespace com.API.Models.ImportModel
                 AttributeValue = GetAttributeValue(Spec, "Spec")
             });
 
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Pen",
+                AttributeValue = GetAttributeValue(Pen, "Pen")
+            });
+
             return spec;
         }
-
     }
 }

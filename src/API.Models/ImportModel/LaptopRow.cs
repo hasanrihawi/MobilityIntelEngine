@@ -5,7 +5,7 @@ using System.Text;
 
 namespace com.API.Models.ImportModel
 {
-    public class LaptopProductRow : ProductRow
+    public class LaptopRow : BaseRow
     {
         [Name("Year")]
         public string Year { get; set; }
