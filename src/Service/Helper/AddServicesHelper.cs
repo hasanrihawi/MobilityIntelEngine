@@ -64,6 +64,7 @@ namespace com.Service
             services.AddAWSService<IAmazonCloudWatch>();
 
             services.AddScoped<IAttendeeService, AttendeeService>();
+            services.AddScoped<IMailer, Mailer>();
 
         }
 

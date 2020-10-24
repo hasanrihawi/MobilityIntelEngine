@@ -24,7 +24,7 @@ namespace com.API.Controllers
         [HttpPut]
         public async Task<ActionResult<AttendeeInfoForReturn>> Add(AttendeeInfoForAdd AttendeeInfoForAdd)
         {
-            return await attendeeService.Add<AttendeeInfoForReturn, AttendeeInfoForAdd>(AttendeeInfoForAdd);
+            return await attendeeService.Add(AttendeeInfoForAdd);
         }
 
         // GET: api/AttendeeInfos

@@ -19,5 +19,6 @@ namespace com.Shared.Core.AppSettings
         public DataCollectorAgentSettings DataCollectorAgentSettings { get; set; }
 
         public DataCalculatorAgentSettings DataCalculatorAgentSettings { get; set; }
+        public SmtpSettings SmtpSettings { get; set; }
     }
 }
