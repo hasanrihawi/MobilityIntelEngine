@@ -48,7 +48,7 @@ namespace SeedGeneratorProd
                     productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeValues` " +
                     $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `AttributeNameId`, `Value`, `CreatedById`, `Sort`)" +
                     $" VALUES " +
-                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeName}', '1', '{attributeValue.Sort}');");
+                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeValue.Name.Trim()}', '1', '{attributeValue.Sort}');");
                     attValueId++;
                 }
                 attNameId++;
