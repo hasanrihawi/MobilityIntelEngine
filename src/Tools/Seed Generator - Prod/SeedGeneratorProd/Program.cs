@@ -45,13 +45,10 @@ namespace SeedGeneratorProd
                 var attributesValues = ReadStringFile(file.FullName);
                 foreach (var attributeValue in attributesValues)
                 {
-                    string attributeValue_Name = attributeValue.Name.Trim();
-                    if (attributeValue.Name == "N/A")
-                        attributeValue_Name = $"{attributeName}(N/A)";
                     productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeValues` " +
                     $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `AttributeNameId`, `Value`, `CreatedById`, `Sort`)" +
                     $" VALUES " +
-                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeValue_Name}', '1', '{attributeValue.Sort}');");
+                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeName}', '1', '{attributeValue.Sort}');");
                     attValueId++;
                 }
                 attNameId++;

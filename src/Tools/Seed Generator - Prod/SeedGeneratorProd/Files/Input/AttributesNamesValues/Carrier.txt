@@ -7,4 +7,4 @@
 7	All Carriers
 8	GSM Carriers
 9	CDMA Carriers
-10	N/A
+10	Carrier(N/A)

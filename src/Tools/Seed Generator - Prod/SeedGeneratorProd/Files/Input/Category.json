@@ -10,7 +10,11 @@
             "Network Tech",
             "Spec",
             "Pen",
-            "Year"
+            "Year",
+            "Color",
+            "Network",
+            "Carrier",
+            "Grade"
         ]
     },
     {
@@ -24,7 +28,11 @@
             "Network Tech",
             "Spec",
             "Pen",
-            "Year"
+            "Year",
+            "Color",
+            "Network",
+            "Carrier",
+            "Grade"
         ]
     },
     {
@@ -42,7 +50,11 @@
             "OS"
         ],
         "OptionalAttributes": [
-            "Year"
+            "Year",
+            "Color",
+            "Memory",
+            "HDD",
+            "Grade"
         ]
     },
     {
@@ -56,7 +68,10 @@
             "Graphic"
         ],
         "OptionalAttributes": [
-            "Year"
+            "Year",
+            "Memory",
+            "HDD",
+            "Grade"
         ]
     },
     {
@@ -70,7 +85,9 @@
             "Spec"
         ],
         "OptionalAttributes": [
-            "Year"
+            "Year",
+            "Color",
+            "Grade"
         ]
     },
     {
@@ -82,7 +99,9 @@
         ],
         "OptionalAttributes": [
             "Bluetooth",
-            "Year"
+            "Year",
+            "Color",
+            "Grade"
         ]
     },
     {
@@ -94,7 +113,8 @@
             "Resolution"
         ],
         "OptionalAttributes": [
-            "Year"
+            "Year",
+            "Grade"
         ]
     }
 ]
