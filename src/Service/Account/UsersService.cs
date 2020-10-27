@@ -59,7 +59,7 @@ namespace com.Service
         {
             var existUser = await unitOfWork.Repository<User>().SingleOrDefaultAsync(x => x.Id == currentRequestData.UserId.Value);
             if (existUser == null)
-                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
             return mapper.Map<UserForReturn>(existUser);
         }
     }
