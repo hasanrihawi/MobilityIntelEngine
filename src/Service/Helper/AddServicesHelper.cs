@@ -65,6 +65,7 @@ namespace com.Service
 
             services.AddScoped<IAttendeeService, AttendeeService>();
             services.AddScoped<IMailer, Mailer>();
+            services.AddScoped<ITagsService, TagsService>();
 
         }
 
