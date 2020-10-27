@@ -19,6 +19,8 @@ namespace com.API.Models
 
         public double CurrentAverage { get; set; }
 
+        public List<string> GradeAverage { get; set; }
+
         public double Ratio { get; set; }
         public string BrandName { get; set; }
         public string CategoryName { get; set; }

@@ -106,6 +106,7 @@ namespace com.Service.Mapping
                 .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Product.Category.Name))
                 .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Attributes))
                 .ForMember(q => q.IsExistInWatchList, option => option.MapFrom(q => q.IsExistInWatchList))
+                .ForMember(q => q.GradeAverage, option => option.MapFrom(q => getGrades(q.CurrentAverage)))
                 ;
             CreateMap<EditionAttribute, EditionAttributeForReturn>()
                 .ForMember(q => q.AttributeName, option => option.MapFrom(q => q.AttributeName.Name))
@@ -182,6 +183,28 @@ namespace com.Service.Mapping
             CreateMap<AttendeeInfoForAdd, AttendeeInfo>();
             CreateMap<SearchResult<AttendeeInfo>, SearchResult<AttendeeInfoForReturn>>();
             CreateMap<AttendeeInfoForReturn, AttendeeInfo>();
+        }
+
+        private List<string> getGrades(double currentAverage)
+        {
+            if (currentAverage >= 1 & currentAverage <= 99)
+                return new List<string>() {
+                    $"{Math.Round(currentAverage * 93 / 100,2)}",
+                    $"{Math.Round(currentAverage * 86 / 100,2)}",
+                    $"{Math.Round(currentAverage * 72 / 100,2)}",
+                };
+            else if (currentAverage >= 100 & currentAverage <= 500)
+                return new List<string>() {
+                    $"{Math.Round(currentAverage * 89 / 100,2)}",
+                    $"{Math.Round(currentAverage * 78 / 100,2)}",
+                    $"{Math.Round(currentAverage * 67 / 100,2)}",
+                };
+            else
+                return new List<string>() {
+                    $"{Math.Round(currentAverage * 94 / 100,2)}",
+                    $"{Math.Round(currentAverage * 88 / 100,2)}",
+                    $"{Math.Round(currentAverage * 80 / 100,2)}",
+                };
         }
 
         private ActivityDayInfoForReturn getActivityInfo(LinkStatistics q)

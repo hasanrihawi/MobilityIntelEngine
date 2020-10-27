@@ -53,7 +53,7 @@ namespace com.API
                 services.AddJsonSettings();
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
-
+                services.AddMemoryCache();
                 services.AddCorsPolicy();
 
                 services.AddSwaggerGen(options =>
