@@ -35,9 +35,12 @@ namespace com.API
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration)
+        private readonly IWebHostEnvironment env;
+
+        public Startup(IConfiguration configuration, IWebHostEnvironment env)
         {
             Configuration = configuration;
+            this.env = env;
         }
 
         public IConfiguration Configuration { get; }
@@ -53,12 +56,12 @@ namespace com.API
                 services.AddJsonSettings();
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
-
+                services.AddMemoryCache();
                 services.AddCors();
 
                 services.AddSwaggerGen(options =>
                 {
-                    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Admin API", Version = "v1" });
+                    options.SwaggerDoc("v1", new OpenApiInfo { Title = env.EnvironmentName + " - Admin API", Version = "v1" });
                     options.EnableAnnotations();
 
                     options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
