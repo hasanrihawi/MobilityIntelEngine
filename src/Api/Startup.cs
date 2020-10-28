@@ -35,9 +35,12 @@ namespace com.API
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration)
+        private readonly IWebHostEnvironment env;
+
+        public Startup(IConfiguration configuration, IWebHostEnvironment env)
         {
             Configuration = configuration;
+            this.env = env;
         }
 
         public IConfiguration Configuration { get; }
@@ -58,7 +61,7 @@ namespace com.API
 
                 services.AddSwaggerGen(options =>
                 {
-                    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Experience API", Version = "v1" });
+                    options.SwaggerDoc("v1", new OpenApiInfo { Title = env.EnvironmentName + " - Experience API", Version = "v1" });
                     options.EnableAnnotations();
 
                     options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
