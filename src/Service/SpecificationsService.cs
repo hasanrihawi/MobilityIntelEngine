@@ -27,7 +27,8 @@ namespace com.Service
             productSpec.AddInclude("Category.CategoryAttributes.AttributeName");
             productSpec.AddInclude("Editions.Attributes.AttributeName");
             productSpec.AddInclude("Editions.Attributes.AttributeValue");
-            productSpec.AddInclude("Editions.Specifications.Attributes");
+            productSpec.AddInclude("Editions.Specifications.Attributes.AttributeName");
+            productSpec.AddInclude("Editions.Specifications.Attributes.AttributeValue");
             var products = await unitOfWork.Repository<Product>().SearchAsync(productSpec);
             if (products.Result.Count == 0)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
@@ -72,7 +73,7 @@ namespace com.Service
                 Specification existSpecification = null;
                 foreach (var spec in existEdtion.Specifications)
                 {
-                    var att = spec.Attributes.Where(o => attributesForAdd_All.Select(x => x.AttributeValue.ReferenceId).Contains(o.AttributeValue.ReferenceId));
+                    var att = spec.Attributes.Where(o => attributesForAdd_All.Select(x => x.AttributeValue.ReferenceId).Contains(o.AttributeValue.ReferenceId)).ToList();
                     if (att.Count() > 0 && att.Count() == spec.Attributes.Count())
                     {
                         existSpecification = spec;

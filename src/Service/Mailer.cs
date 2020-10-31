@@ -10,6 +10,8 @@ using MimeKit;
 using MimeKit.Text;
 using System;
 using System.IO;
+using System.Net.Security;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -47,23 +49,22 @@ namespace com.Service
                     };
                 }
 
-                using (var client = new SmtpClient())
+                using var client = new SmtpClient
                 {
-                    client.ServerCertificateValidationCallback = (s, c, h, e) => true;
+                    ServerCertificateValidationCallback = (s, c, h, e) => true
+                };
 
-                    if (_env.IsDevelopment())
-                    {
-                        await client.ConnectAsync(_smtpSettings.Server, _smtpSettings.Port, true);
-                    }
-                    else
-                    {
-                        await client.ConnectAsync(_smtpSettings.Server);
-                    }
+                client.CheckCertificateRevocation = false;
+                client.ServerCertificateValidationCallback = (object sender,
+                       X509Certificate certificate,
+                       X509Chain chain,
+                       SslPolicyErrors sslPolicyErrors) => true;
 
-                    await client.AuthenticateAsync(_smtpSettings.Username, _smtpSettings.Password);
-                    await client.SendAsync(message);
-                    await client.DisconnectAsync(true);
-                }
+                await client.ConnectAsync(_smtpSettings.Server, _smtpSettings.Port, false);
+
+                await client.AuthenticateAsync(_smtpSettings.Username, _smtpSettings.Password);
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
             }
             catch (Exception e)
             {
