@@ -44,7 +44,7 @@ namespace com.API.Middleware
                 DateTime end = DateTime.UtcNow;
                 var timeTaken = (end - start).Milliseconds;
                 LogHelper.SetContextValue(LogAdditionalKeys.TimeTaken, timeTaken);
-                this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
+                //this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
             }
         }
 
