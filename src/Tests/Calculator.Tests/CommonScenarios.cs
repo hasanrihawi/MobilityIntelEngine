@@ -59,6 +59,11 @@ namespace Calculator.Tests
             context.Database.EnsureDeleted();
             context.Database.EnsureCreated();
 
+            var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
+
+            var SeedQuery = System.IO.File.ReadAllText("SeedQuery.sql");
+            var res = await seedService.ExecuteSqlCommandAsync(new CommandForExecute() { CommandText = SeedQuery });
+
             await Seeding();
             await RunCalc();
         }
