@@ -59,6 +59,11 @@ namespace Calculator.Tests
             context.Database.EnsureDeleted();
             context.Database.EnsureCreated();
 
+            var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
+
+            var SeedQuery = System.IO.File.ReadAllText("SeedQuery.sql");
+            var res = await seedService.ExecuteSqlCommandAsync(new CommandForExecute() { CommandText = SeedQuery });
+
             await Seeding();
             await RunCalc();
         }
@@ -114,7 +119,7 @@ namespace Calculator.Tests
 
             var brandsHourlyService = serviceScope.ServiceProvider.GetRequiredService<IBrandsHourlyService>();
             var result = await brandsHourlyService.GetLastBrandRatio(DateTime.Parse("2020/09/01 20:10"));
-            var appleRatio = result.FirstOrDefault();
+            var appleRatio = result.FirstOrDefault(c => c.BrandName == "Apple");
 
             Assert.AreEqual(2.36, appleRatio.Ratio, "Ratio-1 Value");
         }
