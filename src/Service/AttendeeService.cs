@@ -24,7 +24,8 @@ namespace com.Service
             var entity = mapper.Map<AttendeeInfo>(objFoAdd);
             var result = await unitOfWork.Repository<AttendeeInfo>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
-            await _mailer.SendEmailAsync(objFoAdd.Email, "Mobility Intel Event Registration Confirmation");
+            if (objFoAdd.FullName != "Subscriber_Registration")
+                await _mailer.SendEmailAsync(objFoAdd.Email, "Mobility Intel Event Registration Confirmation");
             return mapper.Map<AttendeeInfoForReturn>(result);
         }
 
