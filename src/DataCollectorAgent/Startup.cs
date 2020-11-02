@@ -55,6 +55,7 @@ namespace com.API
                 services.AddAppSettings(Configuration);
                 services.RegisterAppComponents();
                 services.AddHttpClient();
+                services.AddMemoryCache();
                 services.AddCorsPolicy();
 
 #if DEBUG
