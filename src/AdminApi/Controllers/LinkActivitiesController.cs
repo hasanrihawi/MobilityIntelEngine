@@ -59,7 +59,7 @@ namespace com.API.Controllers
                                        CreatedDate = linAcItem == null ? link.CreatedDate : linAcItem.CreatedDate,
                                        Status = linAcItem == null ? "N/A" : linAcItem.Status,
                                        ResponseStatus = linAcItem?.ResponseStatus,
-                                       LastActivityDate = linAcItem?.LastActivityDate,
+                                       LastActivityDate = linAcItem == null ? new DateTime() : linAcItem.LastActivityDate,
                                        ActivityDayInfo = linAcItem == null ? new ActivityDayInfoForReturn()
                                        {
                                            Count = 0,
