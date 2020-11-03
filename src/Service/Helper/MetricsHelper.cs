@@ -1,6 +1,7 @@
 ﻿using Amazon.CloudWatch;
 using Amazon.CloudWatch.Model;
 using com.Shared.Core;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -15,9 +16,10 @@ namespace com.Service.Helper
         {
             try
             {
+                var envName = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
                 await _amazonCloudWatch.PutMetricDataAsync(new PutMetricDataRequest
                 {
-                    Namespace = StringsConsts.Metrics.Namespace,
+                    Namespace = $"{envName}-{StringsConsts.Metrics.Namespace}",
                     MetricData = new List<MetricDatum>
                     {
                         new MetricDatum
