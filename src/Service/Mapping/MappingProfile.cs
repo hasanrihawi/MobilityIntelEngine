@@ -146,7 +146,11 @@ namespace com.Service.Mapping
             CreateMap<LinkForAdd, Link>()
                 .ForMember(q => q.URL, option => option.MapFrom(q => q.Urls))
                 ;
-            CreateMap<Link, LinkForReturn>();
+            CreateMap<Link, LinkForReturn>()
+                .ForMember(q => q.ProductName, option => option.MapFrom(q => q.Specification.Edition.Product.Name))
+                .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Specification.Edition.Product.Brand.Name))
+                .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Specification.Edition.Product.Category.Name))
+                ;
             CreateMap<SearchResult<Link>, SearchResult<LinkForReturn>>();
 
             CreateMap<LinkStatistics, LinkStatisticsForReturn>()

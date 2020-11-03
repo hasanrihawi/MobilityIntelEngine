@@ -46,7 +46,8 @@ namespace com.Service
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<Link>();
-            spec.AddInclude(x => x.Specification);
+            spec.AddInclude(x => x.Specification.Edition.Product.Category);
+            spec.AddInclude(x => x.Specification.Edition.Product.Brand);
             spec.AddInclude(x => x.Provider);
             if (searchCriteria?.SpecificationReferenceId != null)
                 spec.AddCriteria(x => x.Specification.ReferenceId == searchCriteria.SpecificationReferenceId);
