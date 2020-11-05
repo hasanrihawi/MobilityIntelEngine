@@ -37,7 +37,7 @@ namespace com.API.Controllers
             if (searchCriteria?.DayFilter == null)
                 searchCriteria.DayFilter = DateTime.UtcNow.Date;
 
-            if (searchCriteria?.SpecificationReferenceId.Value != null)
+            if (searchCriteria?.SpecificationReferenceId != null && searchCriteria.SpecificationReferenceId.HasValue)
             {
                 var specLinkActivities = await linkActivitiesService.GetLinksStatistics(searchCriteria);
                 var specLinks = await linksService.Find<LinkForReturn>(searchCriteria);
