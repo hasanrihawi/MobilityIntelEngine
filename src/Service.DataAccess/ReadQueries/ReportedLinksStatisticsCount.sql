@@ -8,6 +8,6 @@ select count(*) as count from
 	FROM LinkActivities linAc
 	inner join Links link  on link.Id = linAc.LinkId
 	inner join Specifications spec on spec.Id = link.SpecificationId
-	WHERE (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And Status != 1 And linAc.CreatedDate >= @From AND linAc.CreatedDate<= @To
+	WHERE (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And link.IsDeleted=false And Status != 1 And linAc.CreatedDate >= @From AND linAc.CreatedDate<= @To
 	GROUP BY linAc.LinkId, spec.Name
 ) count

@@ -32,6 +32,8 @@ namespace com.Service
             var results = new List<Link>();
             foreach (var url in objFoAdd.Urls)
             {
+                if (string.IsNullOrWhiteSpace(url))
+                    continue;
                 var entity = mapper.Map<Link>(objFoAdd);
                 entity.Specification = specification;
                 entity.Provider = provider;

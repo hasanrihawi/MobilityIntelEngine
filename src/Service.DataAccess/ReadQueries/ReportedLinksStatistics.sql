@@ -26,7 +26,7 @@ FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
-WHERE (spec.ReferenceId = ? OR ? is null) And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And (? = false OR Status != 1)
+WHERE (spec.ReferenceId = ? OR ? is null) And link.IsDeleted=false And linAc.CreatedDate >= ? AND linAc.CreatedDate<= ? And (? = false OR Status != 1)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
