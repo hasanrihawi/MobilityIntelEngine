@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
@@ -18,11 +19,13 @@ namespace com.API.Controllers
     {
         private readonly ILinkActivitiesService linkActivitiesService;
         private readonly ICurrentRequestData currentRequestData;
+        private readonly ILinksService linksService;
 
-        public LinkActivitiesController(ILinkActivitiesService linkActivitiesService, ICurrentRequestData currentRequestData)
+        public LinkActivitiesController(ILinkActivitiesService linkActivitiesService, ILinksService linksService, ICurrentRequestData currentRequestData)
         {
             this.linkActivitiesService = linkActivitiesService;
             this.currentRequestData = currentRequestData;
+            this.linksService = linksService;
         }
 
         // Post: api/LinkActivities
@@ -33,6 +36,49 @@ namespace com.API.Controllers
             currentRequestData.Set(authorization);
             if (searchCriteria?.DayFilter == null)
                 searchCriteria.DayFilter = DateTime.UtcNow.Date;
+
+            if (searchCriteria?.SpecificationReferenceId != null && searchCriteria.SpecificationReferenceId.HasValue)
+            {
+                var specLinkActivities = await linkActivitiesService.GetLinksStatistics(searchCriteria);
+                var specLinks = await linksService.Find<LinkForReturn>(searchCriteria);
+                var resultsFinal = from link in specLinks.Result
+                                   join linAc in specLinkActivities.Result
+                                   on link.ReferenceId equals linAc.LinkReferenceId into temp
+                                   from linAcItem in temp.DefaultIfEmpty()
+                                   select new LinkStatisticsForReturn
+                                   {
+                                       LinkReferenceId = link.ReferenceId,
+                                       ProviderName = link.ProviderName,
+                                       ProductName = linAcItem == null ? link.ProductName : linAcItem.ProductName,
+                                       BrandName = linAcItem == null ? link.BrandName : linAcItem.BrandName,
+                                       CategoryName = linAcItem == null ? link.CategoryName : linAcItem.CategoryName,
+                                       Url = link.Url,
+                                       SpecificationReferenceId = link.SpecificationReferenceId,
+                                       SpecificationName = link.SpecificationName,
+                                       IsActive = linAcItem == null ? false : linAcItem.IsActive,
+                                       CreatedDate = linAcItem == null ? link.CreatedDate : linAcItem.CreatedDate,
+                                       Status = linAcItem == null ? "N/A" : linAcItem.Status,
+                                       ResponseStatus = linAcItem?.ResponseStatus,
+                                       LastActivityDate = linAcItem == null ? new DateTime() : linAcItem.LastActivityDate,
+                                       ActivityDayInfo = linAcItem == null ? new ActivityDayInfoForReturn()
+                                       {
+                                           Count = 0,
+                                           ActivityDayByStatus = new System.Collections.Generic.List<ActivityDayStatusCountForReturn>()
+                                           {
+                                               new ActivityDayStatusCountForReturn()
+                                               {
+                                                   Count=0,
+                                                   Status= "N/A"
+                                               }
+                                           }
+                                       } : linAcItem.ActivityDayInfo,
+                                   };
+                return new SearchResult<LinkStatisticsForReturn>()
+                {
+                    Result = resultsFinal.ToList(),
+                    TotalCount = specLinks.TotalCount,
+                };
+            }
 
             var result = await linkActivitiesService.GetLinksStatistics(searchCriteria);
             if (result.TotalCount == 0)
