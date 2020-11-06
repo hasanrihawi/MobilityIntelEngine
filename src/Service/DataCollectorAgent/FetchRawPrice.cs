@@ -86,7 +86,7 @@ namespace com.Service.DataCollectorAgent
 
                 if (response != null)
                 {
-                    if (response.StatusCode == HttpStatusCode.NotFound || response.StatusCode == HttpStatusCode.BadRequest)
+                    if (response.StatusCode == HttpStatusCode.NotFound || response.StatusCode == HttpStatusCode.BadRequest || response.StatusCode == HttpStatusCode.Gone)
                         return pageNotFound();
 
                     else if (response != null && response.StatusCode == HttpStatusCode.ServiceUnavailable)
