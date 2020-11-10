@@ -1,3 +1,4 @@
 ﻿1	macOS
-2	WINDOWS
-3	OS(N/A)
+2	Chrome OS
+3	WINDOWS
+4	OS(N/A)

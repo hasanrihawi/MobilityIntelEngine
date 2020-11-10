@@ -1,3 +1,4 @@
-﻿1	Pen
+﻿1	Active Pen
 2	S Pen
-3	Pen(N/A)
+3	Pen
+4	Pen(N/A)
