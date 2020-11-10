@@ -61,5 +61,14 @@ namespace com.API.Models.ImportModel
 
             return value;
         }
+
+        protected string normalizeResolution(string value)
+        {
+            if (value.Contains("4K UHD", StringComparison.InvariantCultureIgnoreCase))
+                return "4K";
+            else if (value.Contains("FHD", StringComparison.InvariantCultureIgnoreCase))
+                return "FULL HD";
+            return value;
+        }
     }
 }

@@ -99,6 +99,9 @@ namespace com.Service
             if (value == null)
                 value = attribute.AttributeValues.SingleOrDefault(c => c.Value.Replace(" ", "") == x.AttributeValue.Replace(" ", ""));
 
+            if (value == null)
+                throw new Exception($"Sepc value is not found {x.AttributeName} : {x.AttributeValue}");
+
             return new AttributeItem
             {
                 AttributeName = attribute,

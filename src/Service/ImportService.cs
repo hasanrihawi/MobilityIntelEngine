@@ -22,22 +22,16 @@ namespace com.Service
         private readonly IUnitOfWork unitOfWork;
         private readonly IProductsService productsService;
         private readonly ISpecificationsService specificationsService;
-        private readonly IMapper mapper;
 
-       // Dictionary<string, Type> csvMapper = new Dictionary<string, ProductRow>();
         public ImportService(ICurrentRequestData currentRequestData,
             IUnitOfWork unitOfWork,
             IProductsService productsService,
-            ISpecificationsService specificationsService,
-            IMapper mapper)
+            ISpecificationsService specificationsService)
         {
             this.currentRequestData = currentRequestData;
             this.unitOfWork = unitOfWork;
             this.productsService = productsService;
             this.specificationsService = specificationsService;
-            this.mapper = mapper;
-
-            //csvMapper.Add("Laptop", typeof(LaptopProductRow));
         }
 
         public async Task<ImportForReturn> Import(Stream stream, string categoryName)
@@ -47,12 +41,11 @@ namespace com.Service
             using var reader = new StreamReader(stream);
             using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
             csv.Configuration.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim;
-
-            var records = csv.GetRecords<BaseRow>().ToList();
             
+            var records = csv.GetRecords<BaseRow>().ToList();
+
             result.RowCount = records.Count();
             Dictionary<string, string> prodacuts = await products(result, records);
-
 
 
             switch (categoryName)
@@ -81,6 +74,10 @@ namespace com.Service
                     await importSpecifications<TVBoxRow>(result, prodacuts, reader);
                     break;
 
+                case "Television":
+                    await importSpecifications<TelevisionRow>(result, prodacuts, reader);
+                    break;
+
                 case "Desktop":
                     await importSpecifications<DesktopRow>(result, prodacuts, reader);
                     break;
@@ -97,8 +94,8 @@ namespace com.Service
             foreach (var row in records)
                 row.FixCommonIssues();
 
-            Dictionary<string, string> prodacuts = new Dictionary<string, string>();
-            var products = records.GroupBy(c => new { c.Product, c.Category, c.Brand });
+            Dictionary<string, string> finalProducts = new Dictionary<string, string>();
+            var products = records.GroupBy(c => new { Product = c.Product.ToLower(), Category = c.Category.ToLower(), Brand = c.Brand.ToLower() });
 
             foreach (var item in products)
             {
@@ -107,12 +104,12 @@ namespace com.Service
                     var product = await unitOfWork.Repository<Product>().SingleOrDefaultAsync(x => x.Name.ToLower() == item.Key.Product.ToLower(), false);
                     if (product != null)
                     {
-                        prodacuts.Add(item.Key.Product, product.ReferenceId.ToString());
+                        finalProducts.Add(item.Key.Product, product.ReferenceId.ToString());
                     }
                     else
                     {
                         var productResult = await productsService.Add(new API.Models.ProductForAdd() { Name = item.Key.Product, CategoryName = item.Key.Category, BrandName = item.Key.Brand });
-                        prodacuts.Add(item.Key.Product, productResult.ReferenceId);
+                        finalProducts.Add(item.Key.Product, productResult.ReferenceId);
                     }
                 }
                 catch (Exception ex)
@@ -122,7 +119,7 @@ namespace com.Service
                 }
             }
 
-            return prodacuts;
+            return finalProducts;
         }
 
         private async Task importSpecifications<T>(ImportForReturn result, Dictionary<string, string> prodacuts, StreamReader reader) where T : BaseRow
@@ -141,7 +138,7 @@ namespace com.Service
                 {
                     var spec = new API.Models.SpecificationForAdd()
                     {
-                        ProductReferenceId = Guid.Parse(prodacuts[item.Product])
+                        ProductReferenceId = Guid.Parse(prodacuts[item.Product.ToLower()])
                     };
 
                     spec.Attributes = item.GenerateAttributes();
@@ -170,6 +167,24 @@ namespace com.Service
                 }
             }
         }
-       
+
+
+        private static string RemoveDiacritics(string text)
+        {
+            var normalizedString = text.Normalize(NormalizationForm.FormD);
+            var stringBuilder = new StringBuilder();
+
+            foreach (var c in normalizedString)
+            {
+                var unicodeCategory = CharUnicodeInfo.GetUnicodeCategory(c);
+                if (unicodeCategory != UnicodeCategory.NonSpacingMark)
+                {
+                    stringBuilder.Append(c);
+                }
+            }
+
+            return stringBuilder.ToString().Normalize(NormalizationForm.FormC);
+        }
+
     }
 }

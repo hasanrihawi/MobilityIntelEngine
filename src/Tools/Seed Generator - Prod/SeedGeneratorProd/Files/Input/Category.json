@@ -105,16 +105,31 @@
         ]
     },
     {
-        "Sort": "7",
-        "Name": "TV Box",
-        "MandatoryAttributes": [
-            "Gen",
-            "Storage",
-            "Resolution"
-        ],
-        "OptionalAttributes": [
-            "Year",
-            "Grade"
-        ]
+      "Sort": "7",
+      "Name": "TV Box",
+      "MandatoryAttributes": [
+        "Gen",
+        "Storage",
+        "Resolution"
+      ],
+      "OptionalAttributes": [
+        "Year",
+        "Grade"
+      ]
+    },
+    {
+      "Sort": "8",
+      "Name": "Television",
+      "MandatoryAttributes": [
+        "Smart",
+        "TVTechnology",
+        "Resolution",
+        "TVSize"
+      ],
+      "OptionalAttributes": [
+        "Year",
+        "TVDesign",
+        "Grade"
+      ]
     }
 ]

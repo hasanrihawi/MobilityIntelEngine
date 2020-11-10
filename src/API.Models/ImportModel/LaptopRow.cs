@@ -40,12 +40,13 @@ namespace com.API.Models.ImportModel
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
         {
             List<SpecificationAttributeForAdd> spec = new List<SpecificationAttributeForAdd>();
-
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "Year",
-                AttributeValue = GetAttributeValue(Year, "Year")
-            });
+            
+            if (!string.IsNullOrEmpty(Year))
+                spec.Add(new API.Models.SpecificationAttributeForAdd()
+                {
+                    AttributeName = "Year",
+                    AttributeValue = GetAttributeValue(Year, "Year")
+                });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
@@ -58,7 +59,7 @@ namespace com.API.Models.ImportModel
                 AttributeName = "GEN",
                 AttributeValue = GetAttributeValue(CPU_GEN, "GEN")
             });
-            
+
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "Screen",

@@ -10,6 +10,10 @@
     <None Remove="Files\Carrier.txt" />
     <None Remove="Files\Color.txt" />
     <None Remove="Files\Input\AttributesNamesValues\Resolution.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Smart.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\TVDesign.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\TVSize.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\TVTechnology.txt" />
     <None Remove="Files\Input\Bluetooth.txt" />
     <None Remove="Files\Input\Brand.txt" />
     <None Remove="Files\Input\Category.json" />
@@ -35,6 +39,18 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TVDesign.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TVTechnology.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TVSize.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Smart.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Resolution.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>

@@ -7,10 +7,10 @@ namespace com.API.Models.ImportModel
 {
     public class HeadphoneRow : BaseRow
     {
-        [Name("Year")]
+        [Name("Year"), Optional]
         public string Year { get; set; }
 
-        [Name("Generation")]
+        [Name("Generation"), Optional]
         public string Generation { get; set; }
 
         [Name("Charging Case")]
@@ -28,17 +28,19 @@ namespace com.API.Models.ImportModel
         {
             List<SpecificationAttributeForAdd> spec = new List<SpecificationAttributeForAdd>();
 
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "Year",
-                AttributeValue = GetAttributeValue(Year, "Year")
-            });
+            if (!string.IsNullOrEmpty(Year))
+                spec.Add(new API.Models.SpecificationAttributeForAdd()
+                {
+                    AttributeName = "Year",
+                    AttributeValue = GetAttributeValue(Year, "Year")
+                });
 
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "GEN",
-                AttributeValue = GetAttributeValue(normalizeGen(Generation), "GEN")
-            });
+            if (!string.IsNullOrEmpty(Generation))
+                spec.Add(new API.Models.SpecificationAttributeForAdd()
+                {
+                    AttributeName = "GEN",
+                    AttributeValue = GetAttributeValue(normalizeGen(Generation), "GEN")
+                });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
@@ -54,8 +56,5 @@ namespace com.API.Models.ImportModel
 
             return spec;
         }
-
-
-       
     }
 }

@@ -10,7 +10,7 @@ namespace com.API.Models.ImportModel
         [Name("Year")]
         public string Year { get; set; }
 
-        [Name("Capacity")]
+        [Name("Capacity"), Optional]
         public string Capacity { get; set; }
 
         [Name("Size")]
@@ -40,11 +40,12 @@ namespace com.API.Models.ImportModel
                 AttributeValue = GetAttributeValue(Year, "Year")
             });
 
-            spec.Add(new API.Models.SpecificationAttributeForAdd()
-            {
-                AttributeName = "Capacity",
-                AttributeValue = GetAttributeValue(Capacity.Replace(" ",""), "Capacity")
-            });
+            if (!string.IsNullOrEmpty(Capacity))
+                spec.Add(new API.Models.SpecificationAttributeForAdd()
+                {
+                    AttributeName = "Capacity",
+                    AttributeValue = GetAttributeValue(Capacity.Replace(" ", ""), "Capacity")
+                });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {

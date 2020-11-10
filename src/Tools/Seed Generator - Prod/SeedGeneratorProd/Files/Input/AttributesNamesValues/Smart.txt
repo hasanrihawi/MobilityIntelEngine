@@ -1,0 +1,2 @@
+﻿1	Smart TV
+2	Smart(N/A)

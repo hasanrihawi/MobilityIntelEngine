@@ -1,0 +1,2 @@
+﻿1	Flat
+2	Curved
