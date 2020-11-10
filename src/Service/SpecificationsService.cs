@@ -73,8 +73,10 @@ namespace com.Service
                 Specification existSpecification = null;
                 foreach (var spec in existEdtion.Specifications)
                 {
-                    var att = spec.Attributes.Where(o => attributesForAdd_All.Select(x => x.AttributeValue.ReferenceId).Contains(o.AttributeValue.ReferenceId)).ToList();
-                    if (att.Count() > 0 && att.Count() == spec.Attributes.Count())
+                    if (spec.Attributes.Count() != attributesForAdd_All.Count())
+                        continue;
+                    var matchedAtt = spec.Attributes.Where(o => attributesForAdd_All.Select(x => x.AttributeValue.ReferenceId).Contains(o.AttributeValue.ReferenceId)).ToList();
+                    if (matchedAtt.Count() > 0 && matchedAtt.Count() == spec.Attributes.Count() && matchedAtt.Count() == attributesForAdd_All.Count())
                     {
                         existSpecification = spec;
                         break;

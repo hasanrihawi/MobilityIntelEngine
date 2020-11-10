@@ -9,82 +9,130 @@ namespace SeedGeneratorProd
     {
         static void Main(string[] args)
         {
-            string schemaName = "mobilityIntelProd";
-
             StringBuilder productsBuilder = new StringBuilder();
 
-            string currentDirectory = $"{Directory.GetCurrentDirectory()}\\Files\\Input";
+            #region StoredProcedures
+
+            productsBuilder.AppendLine(@"DELIMITER $$
+                            DROP PROCEDURE IF EXISTS `InsertBrands`$$
+                            CREATE PROCEDURE InsertBrands(
+                                IN BrandName VARCHAR(255)
+                            )
+                            BEGIN
+                                IF NOT EXISTS (SELECT 1 FROM Brands WHERE Name=BrandName) Then
+		                            INSERT INTO Brands (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`)  
+			                            VALUES (uuid(), '0', curdate(), curdate(), BrandName, '1');
+                                END IF;
+                            END $$
+                            DELIMITER ;");
+
+            productsBuilder.AppendLine(@"DELIMITER $$
+                            DROP PROCEDURE IF EXISTS `InsertAttributeNames`$$
+                            CREATE PROCEDURE InsertAttributeNames(
+                                IN AttributeName VARCHAR(255)
+                            )
+                            BEGIN
+                                IF NOT EXISTS (SELECT 1 FROM `AttributeNames` WHERE Name=AttributeName) Then
+		                             INSERT INTO `AttributeNames` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`)  
+			                            VALUES (uuid(), '0', curdate(), curdate(), AttributeName, '1');
+                                END IF;
+                            END $$
+                            DELIMITER ;");
+
+            productsBuilder.AppendLine(@"DELIMITER $$
+                    DROP PROCEDURE IF EXISTS `InsertAttributeValues`$$
+                    CREATE PROCEDURE InsertAttributeValues(
+                        IN ValueParam VARCHAR(255),
+                        IN SortParam int,
+                        IN AttributeName VARCHAR(255)
+                    )
+                    BEGIN
+                        set @AttributeNameId = (select Id from AttributeNames where Name = AttributeName limit 1);
+                                    IF EXISTS(SELECT 1 FROM `AttributeValues` WHERE Value = ValueParam AND AttributeNameId = @AttributeNameId) Then
+                                               UPDATE `AttributeValues` SET `Sort`= SortParam WHERE Value = ValueParam AND AttributeNameId = @AttributeNameId;
+                                    ELSE
+                                        INSERT INTO `AttributeValues` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `AttributeNameId`, `Value`, `CreatedById`, `Sort`)
+                                VALUES(uuid(), '0', curdate(), curdate(), @AttributeNameId, ValueParam, '1', SortParam);
+                                    END IF;
+                                    END $$
+                    DELIMITER; ");
+
+            productsBuilder.AppendLine(@"DELIMITER $$
+            DROP PROCEDURE IF EXISTS `InsertCategories`$$
+            CREATE PROCEDURE InsertCategories(
+                IN CategoryName VARCHAR(255)
+            )
+            BEGIN
+                IF NOT EXISTS (SELECT 1 FROM Categories WHERE Name=CategoryName) Then
+		            INSERT INTO `Categories` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) 
+			            VALUES (uuid(), '0', curdate(), curdate(), CategoryName, '1');
+                END IF;
+            END $$
+            DELIMITER ;");
+
+
+            productsBuilder.AppendLine(@"DELIMITER $$
+            DROP PROCEDURE IF EXISTS `InsertCategoryAttributes`$$
+            CREATE PROCEDURE InsertCategoryAttributes(
+	            IN CategoryName VARCHAR(255),
+                IN AttributeName VARCHAR(255),
+                IN IsEditionAttribute bool
+            )
+            BEGIN
+	            set @CategoryId=(select Id from Categories where Name = CategoryName limit 1);
+                set @AttributeNameId=(select Id from AttributeNames where `Name` = AttributeName limit 1);
+                IF NOT EXISTS (SELECT 1 FROM CategoryAttributes WHERE CategoryId=@CategoryId AND AttributeNameId=@AttributeNameId) Then
+		            select @AttributeNameId;
+		            INSERT INTO `CategoryAttributes` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `AttributeNameId`, `IsEditionAttribute`) 
+			            VALUES (uuid(), '0', curdate(), curdate(), @CategoryId, @AttributeNameId , IsEditionAttribute); 
+                END IF;
+            END $$
+            DELIMITER ;");
+
+            #endregion
+
+            string currentDirectory = $"{ Directory.GetCurrentDirectory()}\\Files\\Input";
 
             string brandFullPath = Directory.GetFiles(currentDirectory, @"Brand.txt", SearchOption.AllDirectories)[0];
             var brands = ReadStringFile(brandFullPath);
 
-            int brandId = 1;
             foreach (var brand in brands)
-            {
-                productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Brands` " +
-                $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) " +
-                $" VALUES " +
-                $"('{brandId}', uuid(), '0', curdate(), curdate(), '{brand.Name.Trim()}', '1');");
-                brandId++;
-            }
+                productsBuilder.AppendLine($"call InsertBrands('{brand.Name.Trim()}');");
+
+            
 
             FileInfo[] fileArray = new DirectoryInfo("Files/Input/AttributesNamesValues/").GetFiles("*.txt");
 
-            int attNameId = 1;
             int attValueId = 1;
             foreach (var file in fileArray)
             {
                 var attributeName = file.Name.Replace(".txt", string.Empty).Trim();
                 // insert attribute name
-                productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeNames` " +
-                $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`) " +
-                $" VALUES " +
-                $"('{attNameId}', uuid(), '0', curdate(), curdate(), '{attributeName}', '1');");
+                productsBuilder.AppendLine($"call InsertAttributeNames('{attributeName}');");
 
                 // insert attribute values
                 var attributesValues = ReadStringFile(file.FullName);
                 foreach (var attributeValue in attributesValues)
                 {
-                    productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`AttributeValues` " +
-                    $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `AttributeNameId`, `Value`, `CreatedById`, `Sort`)" +
-                    $" VALUES " +
-                    $"('{attValueId}', uuid(), '0', curdate(), curdate(), '{attNameId}', '{attributeValue.Name.Trim()}', '1', '{attributeValue.Sort}');");
+                    productsBuilder.AppendLine($"call InsertAttributeValues('{attributeValue.Name.Trim()}','{attributeValue.Sort}','{attributeName}');");
                     attValueId++;
                 }
-                attNameId++;
             }
 
 
             string categoryFullPath = Directory.GetFiles(currentDirectory, @"Category.json", SearchOption.AllDirectories)[0];
             var categories = ReadJsonFile(categoryFullPath);
 
-            int categoryId = 1;
-            int categoryAttributeId = 1;
             foreach (var category in categories)
             {
                 // insert category
-                productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`Categories` " +
-                $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `Name`, `CreatedById`)" +
-                $" VALUES " +
-                $"('{categoryId}', uuid(), '0', curdate(), curdate(), '{category.Name.Trim()}', '1');");
+                productsBuilder.AppendLine($"call InsertCategories('{category.Name.Trim()}');");
 
+                // insert category Attributes
                 foreach (var categoryMandatoryAttributeName in category.MandatoryAttributes)
-                {
-                    productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`CategoryAttributes` " +
-                    $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `AttributeNameId`, `IsEditionAttribute`)" +
-                    $" VALUES " +
-                    $"('{categoryAttributeId}', uuid(), '0', curdate(), curdate(), '{categoryId}', (select Id from AttributeNames where Name = '{categoryMandatoryAttributeName.Trim()}' limit 1) , '1'); ");
-                    categoryAttributeId++;
-                }
+                    productsBuilder.AppendLine($"call InsertCategoryAttributes('{category.Name}','{categoryMandatoryAttributeName.Trim()}',true);");
                 foreach (var categoryOptionalAttributeName in category.OptionalAttributes)
-                {
-                    productsBuilder.AppendLine($" INSERT INTO `{schemaName}`.`CategoryAttributes` " +
-                    $"(`Id`, `ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `AttributeNameId`, `IsEditionAttribute`)" +
-                    $" VALUES " +
-                    $"('{categoryAttributeId}', uuid(), '0', curdate(), curdate(), '{categoryId}', (select Id from AttributeNames where Name = '{categoryOptionalAttributeName.Trim()}' limit 1) , '0'); ");
-                    categoryAttributeId++;
-                }
-                categoryId++;
+                    productsBuilder.AppendLine($"call InsertCategoryAttributes('{category.Name}','{categoryOptionalAttributeName.Trim()}',false);");
             }
             var sqlSeedQuery = productsBuilder.ToString();
         }

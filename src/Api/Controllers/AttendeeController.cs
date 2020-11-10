@@ -29,8 +29,10 @@ namespace com.API.Controllers
 
         // GET: api/AttendeeInfos
         [HttpGet]
-        public async Task<ActionResult<SearchResult<AttendeeInfoForReturn>>> Get()
+        public async Task<ActionResult<SearchResult<AttendeeInfoForReturn>>> Get([FromQuery] string token)
         {
+            if (token!= "f8a561df001149baa7000e56924faf11")
+                return NotFound();
             return await attendeeService.Find<AttendeeInfoForReturn>();
         }
 
