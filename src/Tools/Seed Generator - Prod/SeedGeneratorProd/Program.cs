@@ -82,7 +82,6 @@ namespace SeedGeneratorProd
 	            set @CategoryId=(select Id from Categories where Name = CategoryName limit 1);
                 set @AttributeNameId=(select Id from AttributeNames where `Name` = AttributeName limit 1);
                 IF NOT EXISTS (SELECT 1 FROM CategoryAttributes WHERE CategoryId=@CategoryId AND AttributeNameId=@AttributeNameId) Then
-		            select @AttributeNameId;
 		            INSERT INTO `CategoryAttributes` (`ReferenceId`, `IsDeleted`, `CreatedDate`, `UpdatedDate`, `CategoryId`, `AttributeNameId`, `IsEditionAttribute`) 
 			            VALUES (uuid(), '0', curdate(), curdate(), @CategoryId, @AttributeNameId , IsEditionAttribute); 
                 END IF;
