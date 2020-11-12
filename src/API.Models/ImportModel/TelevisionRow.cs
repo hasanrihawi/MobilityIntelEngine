@@ -49,13 +49,13 @@ namespace com.API.Models.ImportModel
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "TVTechnology",
-                AttributeValue = GetAttributeValue(normalizeResolution(Technology), "TVTechnology")
+                AttributeValue = GetAttributeValue(Technology, "TVTechnology")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "Resolution",
-                AttributeValue = GetAttributeValue(Resolution, "Resolution")
+                AttributeValue = GetAttributeValue(normalizeResolution(Resolution), "Resolution")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
