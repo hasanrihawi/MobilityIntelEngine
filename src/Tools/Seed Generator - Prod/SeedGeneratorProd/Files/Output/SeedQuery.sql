@@ -540,7 +540,7 @@ call InsertCategoryAttributes('Laptop','Screen',true);
 call InsertCategoryAttributes('Laptop','Graphic',true);
 call InsertCategoryAttributes('Laptop','Touch Screen',true);
 call InsertCategoryAttributes('Laptop','Connection',true);
-call InsertCategoryAttributes('Laptop','Network',true);
+call InsertCategoryAttributes('Laptop','Network Tech',true);
 call InsertCategoryAttributes('Laptop','Spec',true);
 call InsertCategoryAttributes('Laptop','OS',true);
 call InsertCategoryAttributes('Laptop','Year',false);
