@@ -21,6 +21,7 @@ namespace com.API.Middleware
         {
             public string Path;
             public string Verb;
+            public long UserId;
         }
         public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
@@ -28,8 +29,10 @@ namespace com.API.Middleware
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             //Set log level on each request to support run time config update
             LogHelper.SetLogLevel(minLogLevel);
-            this.Log().LogDebug("Setting Logs Configs");
-            this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
+
+            //this.Log().LogDebug("Setting Logs Configs");
+            //this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
+
             DateTime start = DateTime.UtcNow;
 
             registerContextValue(httpContext, start, logSettings, currentRequestData);
@@ -44,7 +47,8 @@ namespace com.API.Middleware
                 DateTime end = DateTime.UtcNow;
                 var timeTaken = (end - start).Milliseconds;
                 LogHelper.SetContextValue(LogAdditionalKeys.TimeTaken, timeTaken);
-                //this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
+
+                this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
             }
         }
 
@@ -53,6 +57,8 @@ namespace com.API.Middleware
         {
             var operation = new LogOperation() { Path = httpContext.Request.Path, Verb = httpContext.Request.Method };
             LogHelper.SetContextValue(LogAdditionalKeys.Operation, JsonConvert.SerializeObject(operation));
+
+            LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
 
             // inject correlation id in the log context if exist
             var requestHeaders = httpContext.Request.Headers;
@@ -70,8 +76,8 @@ namespace com.API.Middleware
             {
                 LogHelper.SetContextValue(LogAdditionalKeys.CorrelationId, currentRequestData.CorrelationId);
             }
-         
-         
+
+
 
         }
     }
