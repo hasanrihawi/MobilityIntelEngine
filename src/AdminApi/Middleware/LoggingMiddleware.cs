@@ -48,7 +48,9 @@ namespace com.API.Middleware
                 var timeTaken = (end - start).Milliseconds;
                 LogHelper.SetContextValue(LogAdditionalKeys.TimeTaken, timeTaken);
 
-                this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
+                string userid = currentRequestData.UserId?.ToString() ?? "Anonymous";
+
+                this.Log().LogInformation($"Request {userid}, TimeTaken(ms):{timeTaken},Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
             }
         }
 
