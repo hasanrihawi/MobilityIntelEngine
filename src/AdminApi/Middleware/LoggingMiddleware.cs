@@ -50,7 +50,7 @@ namespace com.API.Middleware
 
                 string userid = currentRequestData.UserId?.ToString() ?? "Anonymous";
 
-                this.Log().LogTrace($"Request {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+                this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
             }
         }
 
