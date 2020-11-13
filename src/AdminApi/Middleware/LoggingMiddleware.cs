@@ -7,6 +7,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using Newtonsoft.Json;
+using System.IO;
+using System.Text;
 
 namespace com.API.Middleware
 {
@@ -26,9 +28,9 @@ namespace com.API.Middleware
         public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
 
-
-
+            httpContext.Request.EnableBuffering();
             //httpContext.Request.ReadFormAsync();
+
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             //Set log level on each request to support run time config update
             LogHelper.SetLogLevel(minLogLevel);
@@ -68,7 +70,14 @@ namespace com.API.Middleware
 
             LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
 
-            LogHelper.SetContextValue(LogAdditionalKeys.Payload, httpContext.Request.Body);
+
+
+            var buffer = new byte[Convert.ToInt32(httpContext.Request.ContentLength)];
+            httpContext.Request.Body.ReadAsync(buffer, 0, buffer.Length);
+            var bodyAsText = Encoding.UTF8.GetString(buffer);
+
+            httpContext.Request.Body.Position = 0;
+            LogHelper.SetContextValue(LogAdditionalKeys.Payload, bodyAsText);
 
             // inject correlation id in the log context if exist
             var requestHeaders = httpContext.Request.Headers;
