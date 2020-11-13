@@ -50,7 +50,7 @@ namespace com.API.Middleware
 
                 string userid = currentRequestData.UserId?.ToString() ?? "Anonymous";
 
-                this.Log().LogInformation($"Request {userid}, TimeTaken(ms):{timeTaken},Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+                this.Log().LogTrace($"Request {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
             }
         }
 
@@ -61,6 +61,8 @@ namespace com.API.Middleware
             LogHelper.SetContextValue(LogAdditionalKeys.Operation, JsonConvert.SerializeObject(operation));
 
             LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
+
+            LogHelper.SetContextValue(LogAdditionalKeys.Payload, httpContext.Request.Body);
 
             // inject correlation id in the log context if exist
             var requestHeaders = httpContext.Request.Headers;
