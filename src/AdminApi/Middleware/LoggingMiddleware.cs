@@ -25,6 +25,9 @@ namespace com.API.Middleware
         }
         public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
+
+
+
             //httpContext.Request.ReadFormAsync();
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             //Set log level on each request to support run time config update
@@ -50,7 +53,10 @@ namespace com.API.Middleware
 
                 string userid = currentRequestData.UserId?.ToString() ?? "Anonymous";
 
-                this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+                if (!httpContext.Request.Path.Value.Contains("/health", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+                }
             }
         }
 
