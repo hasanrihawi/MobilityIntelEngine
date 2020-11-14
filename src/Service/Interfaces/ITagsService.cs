@@ -9,7 +9,7 @@ namespace com.Service.Interfaces
 {
     public interface ITagsService
     {
-        Task<List<string>> Find(SearchCriteria searchCriteria = null);
+        Task<List<string>> GetByTagName(string tagName);
 
     }
 }
