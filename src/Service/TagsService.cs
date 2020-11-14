@@ -27,7 +27,7 @@ namespace com.Service
             this.memoryCache = memoryCache;
         }
 
-        public async Task<List<string>> Find(SearchCriteria searchCriteria = null)
+        public async Task<List<string>> GetByTagName(string tagName)
         {
             List<string> cachedTags =  memoryCache.GetOrCreate("tags",  entry  => 
             {
@@ -44,7 +44,7 @@ namespace com.Service
 
                 return tagsResult;
             });
-            var tagsForReturn = cachedTags.Where(c => c.ToLower().StartsWith(searchCriteria.TagName.ToLower())).Take(6);
+            var tagsForReturn = cachedTags.Where(c => c.ToLower().StartsWith(tagName.ToLower())).Take(6);
             return tagsForReturn.ToList();
         }
     }

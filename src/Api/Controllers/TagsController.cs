@@ -22,10 +22,10 @@ namespace Api.Controllers
         }
 
         // GET: api/Topics
-        [HttpPost]
-        public async Task<ActionResult<List<string>>> Get(SearchCriteria searchCriteria)
+        [HttpGet]
+        public async Task<ActionResult<List<string>>> Get(string tagName)
         {
-            return await tagsService.Find(searchCriteria);
+            return await tagsService.GetByTagName(tagName);
         }
     }
 }
