@@ -54,7 +54,7 @@ namespace com.API.Middleware
                 if (!httpContext.Request.Path.Value.Contains("/health", StringComparison.InvariantCultureIgnoreCase) &&
                     !httpContext.Request.Path.Value.Contains("/import", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path.Value.Replace("/", "//")} ");
+                    this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
                 }
             }
         }
