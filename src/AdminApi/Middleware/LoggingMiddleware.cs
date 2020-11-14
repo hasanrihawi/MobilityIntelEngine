@@ -7,6 +7,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using Newtonsoft.Json;
+using System.IO;
+using System.Text;
 
 namespace com.API.Middleware
 {
@@ -21,15 +23,21 @@ namespace com.API.Middleware
         {
             public string Path;
             public string Verb;
+            public long UserId;
         }
         public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
+
+            httpContext.Request.EnableBuffering();
             //httpContext.Request.ReadFormAsync();
+
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             //Set log level on each request to support run time config update
             LogHelper.SetLogLevel(minLogLevel);
-            this.Log().LogDebug("Setting Logs Configs");
-            this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
+
+            //this.Log().LogDebug("Setting Logs Configs");
+            //this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
+
             DateTime start = DateTime.UtcNow;
 
             registerContextValue(httpContext, start, logSettings, currentRequestData);
@@ -44,7 +52,13 @@ namespace com.API.Middleware
                 DateTime end = DateTime.UtcNow;
                 var timeTaken = (end - start).Milliseconds;
                 LogHelper.SetContextValue(LogAdditionalKeys.TimeTaken, timeTaken);
-                //this.Log().LogInformation($"Request has been processed, TimeTaken(ms):{timeTaken}");
+
+                string userid = currentRequestData.UserId?.ToString() ?? "Anonymous";
+
+                if (!httpContext.Request.Path.Value.Contains("/health", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+                }
             }
         }
 
@@ -53,6 +67,17 @@ namespace com.API.Middleware
         {
             var operation = new LogOperation() { Path = httpContext.Request.Path, Verb = httpContext.Request.Method };
             LogHelper.SetContextValue(LogAdditionalKeys.Operation, JsonConvert.SerializeObject(operation));
+
+            LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
+
+
+
+            var buffer = new byte[Convert.ToInt32(httpContext.Request.ContentLength)];
+            httpContext.Request.Body.ReadAsync(buffer, 0, buffer.Length);
+            var bodyAsText = Encoding.UTF8.GetString(buffer);
+
+            httpContext.Request.Body.Position = 0;
+            LogHelper.SetContextValue(LogAdditionalKeys.Payload, bodyAsText);
 
             // inject correlation id in the log context if exist
             var requestHeaders = httpContext.Request.Headers;
@@ -70,8 +95,8 @@ namespace com.API.Middleware
             {
                 LogHelper.SetContextValue(LogAdditionalKeys.CorrelationId, currentRequestData.CorrelationId);
             }
-         
-         
+
+
 
         }
     }

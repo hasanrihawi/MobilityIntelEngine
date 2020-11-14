@@ -41,7 +41,7 @@ namespace com.Service
             using var reader = new StreamReader(stream);
             using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
             csv.Configuration.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim;
-            
+
             var records = csv.GetRecords<BaseRow>().ToList();
 
             result.RowCount = records.Count();
@@ -95,7 +95,7 @@ namespace com.Service
                 row.FixCommonIssues();
 
             Dictionary<string, string> finalProducts = new Dictionary<string, string>();
-            var products = records.GroupBy(c => new { Product = c.Product.ToLower(), Category = c.Category.ToLower(), Brand = c.Brand.ToLower() });
+            var products = records.GroupBy(c => new { Product = c.Product, Category = c.Category, Brand = c.Brand });
 
             foreach (var item in products)
             {
@@ -138,7 +138,7 @@ namespace com.Service
                 {
                     var spec = new API.Models.SpecificationForAdd()
                     {
-                        ProductReferenceId = Guid.Parse(prodacuts[item.Product.ToLower()])
+                        ProductReferenceId = Guid.Parse(prodacuts[item.Product])
                     };
 
                     spec.Attributes = item.GenerateAttributes();

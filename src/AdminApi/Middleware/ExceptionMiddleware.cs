@@ -33,6 +33,8 @@ namespace com.API.Middleware
             catch (Exception ex)
             {
                 var exception = cheekAggregateException(ex);
+                LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
+
                 this.Log().LogError(exception, $"ExceptionMiddleware caught exception.");
                 await HandleExceptionAsync(httpContext, exception);
             }
