@@ -13,5 +13,6 @@
         public const string Operation = "Operation";
         public const string Payload = "Payload";
         public const string UserId = "UserId";
+        public const string UserName = "UserName";
     }
 }

@@ -9,6 +9,7 @@ using Microsoft.Extensions.Primitives;
 using Newtonsoft.Json;
 using System.IO;
 using System.Text;
+using System.Linq;
 
 namespace com.API.Middleware
 {
@@ -27,16 +28,11 @@ namespace com.API.Middleware
         }
         public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
-
             httpContext.Request.EnableBuffering();
             //httpContext.Request.ReadFormAsync();
 
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
-            //Set log level on each request to support run time config update
             LogHelper.SetLogLevel(minLogLevel);
-
-            //this.Log().LogDebug("Setting Logs Configs");
-            //this.Log().LogTrace($"Minimum log level has been set to {minLogLevel}");
 
             DateTime start = DateTime.UtcNow;
 
@@ -66,6 +62,22 @@ namespace com.API.Middleware
 
         private void registerContextValue(HttpContext httpContext, DateTime start, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
         {
+            var requestHeaders = httpContext.Request.Headers;
+
+            if (httpContext.User.Identity.IsAuthenticated)
+            {
+                LogHelper.SetContextValue(LogAdditionalKeys.UserName, httpContext.User.Identity.Name);
+            }
+
+            if (string.IsNullOrEmpty(currentRequestData.Authorization))
+            {
+                requestHeaders.TryGetValue("authorization", out StringValues authorization);
+                var auth = authorization.FirstOrDefault();
+
+                if (auth != null)
+                    currentRequestData.Set(auth);
+            }
+
             var operation = new LogOperation() { Path = httpContext.Request.Path, Verb = httpContext.Request.Method };
             LogHelper.SetContextValue(LogAdditionalKeys.Operation, JsonConvert.SerializeObject(operation));
 
@@ -80,8 +92,6 @@ namespace com.API.Middleware
             httpContext.Request.Body.Position = 0;
             LogHelper.SetContextValue(LogAdditionalKeys.Payload, bodyAsText);
 
-            // inject correlation id in the log context if exist
-            var requestHeaders = httpContext.Request.Headers;
             // correlation-id
             requestHeaders.TryGetValue("correlation-id", out StringValues correlationIdValues);
             if (correlationIdValues.Count > 0)
@@ -96,9 +106,6 @@ namespace com.API.Middleware
             {
                 LogHelper.SetContextValue(LogAdditionalKeys.CorrelationId, currentRequestData.CorrelationId);
             }
-
-
-
         }
     }
 
