@@ -55,9 +55,10 @@ namespace com.API.Middleware
 
                 string userid = currentRequestData.UserId?.ToString() ?? "Anonymous";
 
-                if (!httpContext.Request.Path.Value.Contains("/health", StringComparison.InvariantCultureIgnoreCase))
+                if (!httpContext.Request.Path.Value.Contains("/health", StringComparison.InvariantCultureIgnoreCase) &&
+                    !httpContext.Request.Path.Value.Contains("/import", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+                    this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path.Value.Replace("/", "//")} ");
                 }
             }
         }
@@ -71,8 +72,8 @@ namespace com.API.Middleware
             LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
 
 
-
             var buffer = new byte[Convert.ToInt32(httpContext.Request.ContentLength)];
+
             httpContext.Request.Body.ReadAsync(buffer, 0, buffer.Length);
             var bodyAsText = Encoding.UTF8.GetString(buffer);
 
