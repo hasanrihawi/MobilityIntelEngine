@@ -55,6 +55,8 @@ namespace com.Service
                 entityToAdd.UserId = currentRequestData.UserId.Value;
 
                 var edition = await unitOfWork.Repository<Edition>().SingleOrDefaultAsync(x => x.ReferenceId == editionReferenceId);
+                if (edition == null)
+                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
                 entityToAdd.Editions.Add(new WatchListEditions()
                 {
                     EditionId = edition.Id,

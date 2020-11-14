@@ -90,6 +90,7 @@ namespace com.Service.Mapping
                 .ForMember(q => q.Highest, option => option.MapFrom(q => q.Edition.Highest))
                 .ForMember(q => q.Lowest, option => option.MapFrom(q => q.Edition.Lowest))
                 .ForMember(q => q.CurrentAverage, option => option.MapFrom(q => q.Edition.CurrentAverage))
+                .ForMember(q => q.GradeAverage, option => option.MapFrom(q => getGrades(q.Edition.CurrentAverage)))
                 .ForMember(q => q.Ratio, option => option.MapFrom(q => q.Edition.Ratio))
                 .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Edition.Product.Brand.Name))
                 .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Edition.Product.Category.Name))
