@@ -29,23 +29,27 @@ namespace com.Service
 
         public async Task<List<string>> GetByTagName(string tagName)
         {
-            List<string> cachedTags =  memoryCache.GetOrCreate("tags",  entry  => 
-            {
-                entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
+            List<string> cachedTags = memoryCache.GetOrCreate("tags", entry =>
+          {
+              entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
 
-                var brandsResult = unitOfWork.Repository<Brand>().SearchAsync(new SearchCriteriaSpec<Brand>()).GetAwaiter().GetResult();
-                var categorysResult = unitOfWork.Repository<Category>().SearchAsync(new SearchCriteriaSpec<Category>()).GetAwaiter().GetResult();
-                var productsResult = unitOfWork.Repository<Product>().SearchAsync(new SearchCriteriaSpec<Product>()).GetAwaiter().GetResult();
+              var brandsResult = unitOfWork.Repository<Brand>().SearchAsync(new SearchCriteriaSpec<Brand>()).GetAwaiter().GetResult();
+              var categorysResult = unitOfWork.Repository<Category>().SearchAsync(new SearchCriteriaSpec<Category>()).GetAwaiter().GetResult();
+              var productsResult = unitOfWork.Repository<Product>().SearchAsync(new SearchCriteriaSpec<Product>()).GetAwaiter().GetResult();
 
-                var tagsResult = new List<string>();
-                tagsResult.AddRange(brandsResult.Result.Select(x => x.Name));
-                tagsResult.AddRange(categorysResult.Result.Select(x => x.Name));
-                tagsResult.AddRange(productsResult.Result.Select(x => x.Name));
+              var tagsResult = new List<string>();
+              tagsResult.AddRange(brandsResult.Result.Select(x => x.Name));
+              tagsResult.AddRange(categorysResult.Result.Select(x => x.Name));
+              tagsResult.AddRange(productsResult.Result.Select(x => x.Name));
 
-                return tagsResult;
-            });
-            var tagsForReturn = cachedTags.Where(c => c.ToLower().StartsWith(tagName.ToLower())).Take(6);
-            return tagsForReturn.ToList();
+              return tagsResult;
+          });
+            List<string> tagsForReturn;
+            if (!string.IsNullOrWhiteSpace(tagName))
+                tagsForReturn = cachedTags.Where(c => c.ToLower().StartsWith(tagName?.ToLower())).Take(6).ToList();
+            else
+                tagsForReturn = cachedTags.Take(6).ToList();
+            return tagsForReturn;
         }
     }
 }
