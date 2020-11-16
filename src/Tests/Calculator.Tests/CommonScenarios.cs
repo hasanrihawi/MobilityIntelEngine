@@ -62,6 +62,7 @@ namespace Calculator.Tests
             var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
 
             var SeedQuery = System.IO.File.ReadAllText("SeedQuery.sql");
+            SeedQuery = MySqlHelper.Normalize(SeedQuery);
             var res = await seedService.ExecuteSqlCommandAsync(new CommandForExecute() { CommandText = SeedQuery });
 
             await Seeding();
