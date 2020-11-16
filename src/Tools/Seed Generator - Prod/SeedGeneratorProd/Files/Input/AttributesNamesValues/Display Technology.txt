@@ -1,0 +1,25 @@
+﻿1	ADS w/LED Backlight
+2	AHVA w/LED Backlight
+3	AWVA+ w/LED Backlight
+4	CCFL, Back-Lit 
+5	CRYSTAL
+6	IPS w/LCD
+7	IPS w/LED Backlight
+8	IPS w/LED Edge-Lit
+9	LCD
+10	LED
+11	LED, Back-Lit
+12	LED, Direct-Lit
+13	LED, Edge-Lit
+14	LED, Full Array
+15	NANO CELL
+16	OLED
+17	PLASMA
+18	PLS w/LED Backlight
+19	QLED
+20	QLED Backlight
+21	TN
+22	TN w/LED Backlight
+23	VA w/LED Backlight
+24	WLED
+25	WLED Edge-Lit

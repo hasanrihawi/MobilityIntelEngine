@@ -6,32 +6,34 @@
             "Capacity"
         ],
         "OptionalAttributes": [
+            "Network Status",
+            "Carrier",
             "Connection",
             "Network Tech",
             "Spec",
-            "Pen",
-            "Year",
             "Color",
-            "Network",
-            "Carrier",
-            "Grade"
+            "Pen",
+            "Grade",
+            "Year"
         ]
     },
     {
         "Sort": "2",
         "Name": "Tablet",
         "MandatoryAttributes": [
+            "Connection",
+            "Screen Size",
             "Capacity",
-            "Connection"
+            "Keyboard"
         ],
         "OptionalAttributes": [
             "Network Tech",
             "Spec",
             "Pen",
-            "Year",
             "Color",
-            "Network",
+            "Network Status",
             "Carrier",
+            "Year",
             "Grade"
         ]
     },
@@ -40,22 +42,22 @@
         "Name": "Laptop",
         "MandatoryAttributes": [
             "CPU",
-            "Gen",
-            "Screen",
-            "Graphic",
-            "Touch Screen",
-            "Connection",
-            "Network Tech",
-            "Spec",
-            "OS"
-        ],
-        "OptionalAttributes": [
-            "Year",
-            "Color",
+            "CPU Generation",
+            "Screen Size",
             "Memory",
             "HDD",
-            "Grade",
-            "Pen"
+            "Graphic Memory",
+            "Connection"
+        ],
+        "OptionalAttributes": [
+            "Touch Screen",
+            "Network Tech",
+            "Operating System",
+            "Color",
+            "Spec",
+            "Pen",
+            "Year",
+            "Grade"
         ]
     },
     {
@@ -63,15 +65,17 @@
         "Name": "Desktop",
         "MandatoryAttributes": [
             "CPU",
-            "Gen",
-            "Screen",
-            "Touch Screen",
-            "Graphic"
-        ],
-        "OptionalAttributes": [
-            "Year",
+            "CPU Generation",
             "Memory",
             "HDD",
+            "Screen Size",
+            "Graphic Memory"
+        ],
+        "OptionalAttributes": [
+            "Touch Screen",
+            "Operating System",
+            "Pen",
+            "Year",
             "Grade"
         ]
     },
@@ -80,14 +84,14 @@
         "Name": "SmartWatch",
         "MandatoryAttributes": [
             "Capacity",
-            "Size",
+            "Display Size",
             "Connection",
-            "GPS",
-            "Spec"
+            "GPS"
         ],
         "OptionalAttributes": [
-            "Year",
             "Color",
+            "Spec",
+            "Year",
             "Grade"
         ]
     },
@@ -95,42 +99,112 @@
         "Sort": "6",
         "Name": "Headphone",
         "MandatoryAttributes": [
-            "Gen",
+            "Headphone Connection",
             "Charging Case"
         ],
         "OptionalAttributes": [
-            "Bluetooth",
-            "Year",
+            "Style",
+            "Bluetooth Ver",
             "Color",
+            "Year",
             "Grade"
         ]
     },
     {
-      "Sort": "7",
-      "Name": "TV Box",
-      "MandatoryAttributes": [
-        "Gen",
-        "Storage",
-        "Resolution"
-      ],
-      "OptionalAttributes": [
-        "Year",
-        "Grade"
-      ]
+        "Sort": "7",
+        "Name": "TV Box",
+        "MandatoryAttributes": [
+            "CPU",
+            "Storage",
+            "Display Resolution",
+            "Bluetooth Ver"
+        ],
+        "OptionalAttributes": [
+            "Year",
+            "Grade"
+        ]
     },
     {
-      "Sort": "8",
-      "Name": "Television",
-      "MandatoryAttributes": [
-        "Smart",
-        "TVTechnology",
-        "Resolution",
-        "TVSize"
-      ],
-      "OptionalAttributes": [
-        "Year",
-        "TVDesign",
-        "Grade"
-      ]
+        "Sort": "8",
+        "Name": "Television",
+        "MandatoryAttributes": [
+            "Design",
+            "Display Resolution",
+            "Screen Size"
+        ],
+        "OptionalAttributes": [
+            "Smart",
+            "Remote Control",
+            "Display Technology",
+            "Year",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "9",
+        "Name": "Gaming Console",
+        "MandatoryAttributes": [
+            "Storage",
+            "Edition",
+            "Display Resolution"
+        ],
+        "OptionalAttributes": [
+            "Color",
+            "Year",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "10",
+        "Name": "Photocopier",
+        "MandatoryAttributes": [
+            "Connectivity",
+            "Device Type"
+        ],
+        "OptionalAttributes": [
+            "Color",
+            "Year",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "11",
+        "Name": "Streaming Player",
+        "MandatoryAttributes": [
+            "Display Resolution"
+        ],
+        "OptionalAttributes": [
+            "Year",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "12",
+        "Name": "Printer",
+        "MandatoryAttributes": [
+            "Connectivity",
+            "Device Type"
+        ],
+        "OptionalAttributes": [
+            "Color",
+            "Year",
+            "Grade"
+        ]
+    },
+    {
+        "Sort": "13",
+        "Name": "Monitor",
+        "MandatoryAttributes": [
+            "Design",
+            "Display Resolution",
+            "Screen Size"
+        ],
+        "Design": null,
+        "OptionalAttributes": [
+            "Display Technology",
+            "Touch Screen",
+            "Year",
+            "Grade"
+        ]
     }
 ]

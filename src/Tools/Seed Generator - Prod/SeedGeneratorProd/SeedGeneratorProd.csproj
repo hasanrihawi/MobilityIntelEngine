@@ -9,11 +9,17 @@
     <None Remove="Files\Capacity.txt" />
     <None Remove="Files\Carrier.txt" />
     <None Remove="Files\Color.txt" />
-    <None Remove="Files\Input\AttributesNamesValues\Resolution.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Connectivity.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Design.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Device Type.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Display Resolution.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Display Technology.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Edition.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Headphone Connection.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Keyboard.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Remote Control.txt" />
     <None Remove="Files\Input\AttributesNamesValues\Smart.txt" />
-    <None Remove="Files\Input\AttributesNamesValues\TVDesign.txt" />
-    <None Remove="Files\Input\AttributesNamesValues\TVSize.txt" />
-    <None Remove="Files\Input\AttributesNamesValues\TVTechnology.txt" />
+    <None Remove="Files\Input\AttributesNamesValues\Style.txt" />
     <None Remove="Files\Input\Bluetooth.txt" />
     <None Remove="Files\Input\Brand.txt" />
     <None Remove="Files\Input\Category.json" />
@@ -39,37 +45,55 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TVDesign.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Keyboard.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TVTechnology.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Display Technology.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TVSize.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Remote Control.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Design.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Device Type.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Connectivity.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Edition.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Headphone Connection.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Style.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Smart.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Resolution.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Display Resolution.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Bluetooth.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Bluetooth Ver.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Charging Case.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Gen.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\CPU Generation.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\GPS.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\OS.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Operating System.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Size.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Display Size.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Storage.txt">
@@ -87,10 +111,10 @@
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Memory.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Graphic.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Graphic Memory.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Screen.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Screen Size.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\Brand.txt">
@@ -114,7 +138,7 @@
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Network Tech.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Network.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Network Status.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Pen.txt">

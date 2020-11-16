@@ -1,0 +1,11 @@
+﻿1	3D
+2	Color Ink Jet
+3	Mono Laser 
+4	Color Laser 
+5	Mono Thermal Transfer 
+6	Mono Direct Thermal 
+7	Hybrid Multifunction Color
+8	Hybrid Multifunction Mono
+9	Multifunction Color Laser
+10	Multifunction Mono Laser
+11	Multifunction Ink Jet

@@ -1,0 +1,4 @@
+﻿1	RF Wireless
+2	Wireless
+3	Wired
+4	Wired + Wireless
