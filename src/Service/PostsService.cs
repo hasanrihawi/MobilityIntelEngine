@@ -5,6 +5,7 @@ using com.Shared.Core;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -55,9 +56,45 @@ namespace com.Service
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
+
+            applySorting(searchCriteria, spec);
+
+ 
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
 
             return mapper.Map<SearchResult<TReturn>>(result);
+        }
+
+        private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Post> spec)
+        {
+            switch (searchCriteria.OrderByCriteria?.Keyword)
+            {
+                case KeywordEnum.CommentsCount:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(p => p.Comments.Count);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(p => p.Comments.Count);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.None:
+                default:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(p => p.CreatedDate);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(p => p.CreatedDate);
+                            break;
+                    }
+                    break;
+            }
         }
 
     }

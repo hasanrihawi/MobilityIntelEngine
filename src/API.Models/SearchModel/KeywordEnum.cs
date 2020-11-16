@@ -10,5 +10,6 @@ namespace com.API.Models
         CurrentAverage,
         Ratio,
         Name,
+        CommentsCount,
     }
 }
