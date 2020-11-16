@@ -85,12 +85,12 @@ namespace com.Service
                 default:
                     switch (searchCriteria.OrderByCriteria.SortType)
                     {
-                        case SortTypeEnum.DESC:
-                            spec.ApplyOrderByDescending(p => p.CreatedDate);
-                            break;
                         case SortTypeEnum.ASC:
-                        default:
                             spec.ApplyOrderBy(p => p.CreatedDate);
+                            break;
+                        case SortTypeEnum.DESC:
+                        default:
+                            spec.ApplyOrderByDescending(p => p.CreatedDate);
                             break;
                     }
                     break;
