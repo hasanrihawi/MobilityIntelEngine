@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models.ReturnModel;
@@ -30,7 +31,7 @@ namespace AdminApi.Controllers
 
 
                 var fileStream = file.OpenReadStream();
-                var fileName = file.FileName.Split('-')[0];
+                var fileName = Path.GetFileNameWithoutExtension(file.FileName);
                 var result = await importService.Import(fileStream, fileName);
 
                 return Ok(result);

@@ -22,9 +22,23 @@ namespace com.API.Models.ImportModel
         [Name("Touch Screen")]
         public string Touch_Screen { get; set; }
 
-        [Name("Graphic")]
+        [Name("Graphic Memory")]
         public string Graphic { get; set; }
 
+        [Name("Operating System")]
+        public string OperatingSystem { get; set; }
+
+        [Name("Pen")]
+        public string Pen { get; set; }
+
+        [Name("HDD")]
+        public string HDD { get; set; }
+
+        [Name("Memory")]
+        public string Memory { get; set; }
+
+        [Name("Grade")]
+        public string Grade { get; set; }
         public override string ToString()
         {
             return base.ToString() + $" {Year}-{CPU}-{GEN}-{Screen_Size}-{Graphic}";
@@ -43,7 +57,7 @@ namespace com.API.Models.ImportModel
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "CPU",
-                AttributeValue = GetAttributeValue(normalizeGen(CPU), "CPU")
+                AttributeValue = GetAttributeValue(CPU, "CPU")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -54,7 +68,7 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Screen",
+                AttributeName = "Screen Size",
                 AttributeValue = GetAttributeValue(Screen_Size, "Screen Size")
             });
 
@@ -66,8 +80,38 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Graphic",
-                AttributeValue = GetAttributeValue(Graphic, "Graphic")
+                AttributeName = "Graphic Memory",
+                AttributeValue = GetAttributeValue(Graphic, "Graphic Memory")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Operating System",
+                AttributeValue = GetAttributeValue(OperatingSystem, "Operating System")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Pen",
+                AttributeValue = GetAttributeValue(Pen, "Pen")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "HDD",
+                AttributeValue = GetAttributeValue(HDD, "HDD")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Memory",
+                AttributeValue = GetAttributeValue(Memory, "Memory")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Grade",
+                AttributeValue = GetAttributeValue(Grade, "Grade")
             });
 
             return spec;

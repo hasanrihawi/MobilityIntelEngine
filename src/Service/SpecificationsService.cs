@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Microsoft.Extensions.Logging;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -96,6 +97,14 @@ namespace com.Service
         private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x)
         {
             var attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+
+            if(attribute == null)
+            {
+                //this.Log().LogError($"Attribute Name is not fount {x.AttributeName}");
+                throw new Exception($"Attribute Name is not found {x.AttributeName}");
+            }
+
+
             var value = attribute.AttributeValues.SingleOrDefault(c => c.Value.ToLower() == x.AttributeValue.ToLower());
 
             if (value == null)

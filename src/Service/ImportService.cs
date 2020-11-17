@@ -1,9 +1,13 @@
 ﻿using AutoMapper;
+using com.API.Models;
 using com.API.Models.ImportModel;
 using com.API.Models.ReturnModel;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using CsvHelper;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using System;
@@ -11,6 +15,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -22,16 +27,19 @@ namespace com.Service
         private readonly IUnitOfWork unitOfWork;
         private readonly IProductsService productsService;
         private readonly ISpecificationsService specificationsService;
-
+        private static List<CategoryInfo> categories;
         public ImportService(ICurrentRequestData currentRequestData,
             IUnitOfWork unitOfWork,
             IProductsService productsService,
+            IHostingEnvironment hostingEnvironment,
             ISpecificationsService specificationsService)
         {
             this.currentRequestData = currentRequestData;
             this.unitOfWork = unitOfWork;
             this.productsService = productsService;
             this.specificationsService = specificationsService;
+
+            ReadJsonFile();
         }
 
         public async Task<ImportForReturn> Import(Stream stream, string categoryName)
@@ -114,6 +122,7 @@ namespace com.Service
                 }
                 catch (Exception ex)
                 {
+                    this.Log().LogError(ex, $"adding product {item.Key.Product}");
                     result.Errors.Add(ex.ToString());
                     continue;
                 }
@@ -143,6 +152,24 @@ namespace com.Service
 
                     spec.Attributes = item.GenerateAttributes();
 
+                    var cat = categories.FirstOrDefault(c => c.Name == item.Category);
+
+                    var attributeForAdds = new List<SpecificationAttributeForAdd>();
+
+                    foreach (var attribute in spec.Attributes)
+                    {
+                        if (cat.MandatoryAttributes.Contains(attribute.AttributeName))
+                        {
+                            attributeForAdds.Add(attribute);
+                        }
+                        else if (!attribute.AttributeValue.Contains("N/A"))
+                        {
+                            attributeForAdds.Add(attribute);
+                        }
+                    }
+
+                    spec.Attributes = attributeForAdds;
+
                     await specificationsService.Add(spec);
 
                     result.SpecificationAdded += 1;
@@ -157,34 +184,43 @@ namespace com.Service
                     else
                     {
                         result.Errors.Add(ex.ToString());
+                        this.Log().LogError(ex, $"Row Number {item.ID} has error");
                     }
                     continue;
                 }
                 catch (Exception ex)
                 {
+                    this.Log().LogError(ex, $"Row Number {item.ID} has error");
                     result.Errors.Add(ex.ToString());
                     continue;
                 }
             }
         }
 
-
-        private static string RemoveDiacritics(string text)
+        private static void ReadJsonFile()
         {
-            var normalizedString = text.Normalize(NormalizationForm.FormD);
-            var stringBuilder = new StringBuilder();
 
-            foreach (var c in normalizedString)
+            if (categories != null)
+                return;
+
+            var dir = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
+            string categoryFullPath = Path.Combine(dir, "Category.json");
+
+
+            using (StreamReader r = new StreamReader(categoryFullPath))
             {
-                var unicodeCategory = CharUnicodeInfo.GetUnicodeCategory(c);
-                if (unicodeCategory != UnicodeCategory.NonSpacingMark)
-                {
-                    stringBuilder.Append(c);
-                }
+                string json = r.ReadToEnd();
+                categories = JsonConvert.DeserializeObject<List<CategoryInfo>>(json);
             }
-
-            return stringBuilder.ToString().Normalize(NormalizationForm.FormC);
         }
+    }
+
+    public class CategoryInfo
+    {
+        public string Sort { get; set; }
+        public string Name { get; set; }
+        public List<string> MandatoryAttributes { get; set; }
+        public List<string> OptionalAttributes { get; set; }
 
     }
 }

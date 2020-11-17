@@ -25,6 +25,20 @@ namespace com.API.Models.ImportModel
         [Name("Pen")]
         public string Pen { get; set; }
 
+        [Name("Color")]
+        public string Color { get; set; }
+
+        [Name("Network Status")]
+        public string NetworkStatus { get; set; }
+
+        [Name("Carrier")]
+        public string Carrier { get; set; }
+
+        [Name("Grade")]
+        public string Grade { get; set; }
+
+
+
         public override string ToString()
         {
             return base.ToString() + $" {Year}-{Capacity}-{Connection}-{NetworkTech}-{Spec}-{Pen}";
@@ -69,6 +83,33 @@ namespace com.API.Models.ImportModel
             {
                 AttributeName = "Pen",
                 AttributeValue = GetAttributeValue(Pen, "Pen")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Pen",
+                AttributeValue = GetAttributeValue(Pen, "Pen")
+            });
+
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Network Status",
+                AttributeValue = GetAttributeValue(NetworkStatus, "Network Status")
+            });
+
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Carrier",
+                AttributeValue = GetAttributeValue(Carrier, "Carrier")
+            });
+
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Grade",
+                AttributeValue = GetAttributeValue(Grade, "Grade")
             });
 
             return spec;

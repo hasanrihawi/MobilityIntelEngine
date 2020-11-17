@@ -7,6 +7,10 @@ namespace com.API.Models.ImportModel
 {
     public class BaseRow
     {
+        [Index(0)]
+        public string ID { get; set; }
+
+
         [Name("Brand")]
         public string Brand { get; set; }
 
@@ -29,12 +33,12 @@ namespace com.API.Models.ImportModel
 
         protected string GetAttributeValue(string value, string name)
         {
-            string attributeValue_Name = value.Trim();
+            string attributeValue_Value = value.Trim();
 
-            if (attributeValue_Name == "N/A")
-                attributeValue_Name = $"{name}(N/A)";
+            if (attributeValue_Value == "N/A" || string.IsNullOrEmpty(attributeValue_Value))
+                attributeValue_Value = $"{name}(N/A)";
 
-            return attributeValue_Name;
+            return attributeValue_Value;
         }
 
 
