@@ -87,8 +87,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Pen",
-                AttributeValue = GetAttributeValue(Pen, "Pen")
+                AttributeName = "Color",
+                AttributeValue = GetAttributeValue(Color, "Color")
             });
 
 
