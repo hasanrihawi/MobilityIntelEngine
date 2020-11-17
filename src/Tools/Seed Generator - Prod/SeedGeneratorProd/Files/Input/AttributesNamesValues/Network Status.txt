@@ -1,7 +1,7 @@
-﻿1	Fully Unlocked
-2	GSM Unlocked
-3	CDMA Unlocked
+﻿1	CDMA Locked
+2	CDMA Unlocked
+3	Fully Unlocked
 4	GSM Locked
-5	CDMA Locked
+5	GSM Unlocked
 6	GLOBAL
-7	Network(N/A)
+7	Network Status(N/A)

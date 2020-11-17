@@ -4,4 +4,4 @@
 4	4G
 5	5G
 6	6G
-9	Network Tech(N/A)
+7	Network Tech(N/A)
