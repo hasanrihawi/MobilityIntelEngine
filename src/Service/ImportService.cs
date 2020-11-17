@@ -156,19 +156,25 @@ namespace com.Service
 
                     var attributeForAdds = new List<SpecificationAttributeForAdd>();
 
-                    foreach (var attribute in spec.Attributes)
+                    if (cat != null)
                     {
-                        if (cat.MandatoryAttributes.Contains(attribute.AttributeName))
+                        foreach (var attribute in spec.Attributes)
                         {
-                            attributeForAdds.Add(attribute);
+                            if (cat.MandatoryAttributes.Contains(attribute.AttributeName))
+                            {
+                                attributeForAdds.Add(attribute);
+                            }
+                            else if (!attribute.AttributeValue.Contains("N/A"))
+                            {
+                                attributeForAdds.Add(attribute);
+                            }
                         }
-                        else if (!attribute.AttributeValue.Contains("N/A"))
-                        {
-                            attributeForAdds.Add(attribute);
-                        }
-                    }
 
-                    spec.Attributes = attributeForAdds;
+                        spec.Attributes = attributeForAdds;
+                    }
+                    else
+                        throw new Exception("cat is null");
+
 
                     await specificationsService.Add(spec);
 
