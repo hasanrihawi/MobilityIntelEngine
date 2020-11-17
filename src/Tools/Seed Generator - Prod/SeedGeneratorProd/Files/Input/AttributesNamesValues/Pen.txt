@@ -1,4 +1,12 @@
 ﻿1	Active Pen
-2	S Pen
-3	Pen
-4	Pen(N/A)
+2	Chrome Pen
+3	Digital Pen
+4	E-color Pen
+5	HP Pen
+6	Pen
+7	Pen Pro
+8	S Pen
+9	Stylus Pen
+10	USI Pen
+11	ThinkPad Pen Pro
+12	Pen(N/A)

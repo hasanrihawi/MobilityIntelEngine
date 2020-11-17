@@ -1,2 +1,2 @@
 ﻿1	Keyboard
-2	N/A
+2	Keyboard(N/A)
