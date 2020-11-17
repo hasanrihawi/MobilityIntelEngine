@@ -99,7 +99,7 @@
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\Storage.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Files\Input\AttributesNamesValues\Touch Screen.txt">
+    <EmbeddedResource Include="Files\Input\AttributesNamesValues\TouchScreen.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Files\Input\AttributesNamesValues\HDD.txt">

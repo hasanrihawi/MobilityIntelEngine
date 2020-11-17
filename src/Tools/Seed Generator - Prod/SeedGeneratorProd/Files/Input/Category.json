@@ -50,7 +50,7 @@
             "Connection"
         ],
         "OptionalAttributes": [
-            "Touch Screen",
+            "TouchScreen",
             "Network Tech",
             "Operating System",
             "Color",
@@ -72,7 +72,7 @@
             "Graphic Memory"
         ],
         "OptionalAttributes": [
-            "Touch Screen",
+            "TouchScreen",
             "Operating System",
             "Pen",
             "Year",
@@ -202,7 +202,7 @@
         "Design": null,
         "OptionalAttributes": [
             "Display Technology",
-            "Touch Screen",
+            "TouchScreen",
             "Year",
             "Grade"
         ]
