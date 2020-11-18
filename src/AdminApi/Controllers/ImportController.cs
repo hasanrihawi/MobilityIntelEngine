@@ -32,6 +32,7 @@ namespace AdminApi.Controllers
 
                 var fileStream = file.OpenReadStream();
                 var fileName = Path.GetFileNameWithoutExtension(file.FileName);
+                fileName = fileName.Split('_')[0];
                 var result = await importService.Import(fileStream, fileName);
 
                 return Ok(result);
