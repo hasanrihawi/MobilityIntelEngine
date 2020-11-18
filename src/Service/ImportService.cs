@@ -192,11 +192,6 @@ namespace com.Service
                         result.Errors.Add(ex.ToString());
                         this.Log().LogError(ex, $"Row Number {item.ID} MandatoryFieldsNotProvided");
                     }
-                    else if (ex.LocationCodePairs.Value == ErrorCodes.MandatoryFieldsNotProvided)
-                    {
-                        result.Errors.Add(ex.ToString());
-                        this.Log().LogError(ex, $"Row Number {item.ID} MandatoryFieldsNotProvided");
-                    }
                     else
                     {
                         result.Errors.Add(ex.ToString());
