@@ -7,6 +7,8 @@ namespace com.API.Models
     {
         public Guid ProductReferenceId { get; set; }
         public List<SpecificationAttributeForAdd> Attributes { get; set; }
+
+
     }
 
     public class SpecificationAttributeForAdd
@@ -14,5 +16,10 @@ namespace com.API.Models
         public string AttributeName { get; set; }
 
         public string AttributeValue { get; set; }
+
+        public override string ToString()
+        {
+            return $"{AttributeName} : {AttributeValue}";
+        }
     }
 }

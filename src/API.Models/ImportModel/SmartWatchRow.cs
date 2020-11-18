@@ -13,11 +13,11 @@ namespace com.API.Models.ImportModel
         [Name("Capacity"), Optional]
         public string Capacity { get; set; }
 
-        [Name("Size")]
+        [Name("Display Size")]
         public string Size { get; set; }
 
-        [Name("Connection")]
-        public string Connection { get; set; }
+        [Name("Bluetooth Ver")]
+        public string Bluetooth { get; set; }
 
         [Name("GPS")]
         public string GPS { get; set; }
@@ -25,9 +25,14 @@ namespace com.API.Models.ImportModel
         [Name("Spec")]
         public string Spec { get; set; }
 
+        [Name("Color")]
+        public string Color { get; set; }
+
+        [Name("Grade")]
+        public string Grade { get; set; }
         public override string ToString()
         {
-            return base.ToString() + $" {Year}-{Capacity}-{Connection}-{Size}-{GPS}-{Spec}";
+            return base.ToString() + $" {Year}-{Capacity}-{Bluetooth}-{Size}-{GPS}-{Spec}";
         }
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
@@ -49,14 +54,14 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Size",
-                AttributeValue = GetAttributeValue(Size, "Size")
+                AttributeName = "Display Size",
+                AttributeValue = GetAttributeValue(Size, "Display Size")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Connection",
-                AttributeValue = GetAttributeValue(Connection, "Connection")
+                AttributeName = "Bluetooth Ver",
+                AttributeValue = GetAttributeValue(Bluetooth , "Bluetooth Ver")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -69,6 +74,18 @@ namespace com.API.Models.ImportModel
             {
                 AttributeName = "Spec",
                 AttributeValue = GetAttributeValue(Spec, "Spec")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Color",
+                AttributeValue = GetAttributeValue(Color, "Color")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Grade",
+                AttributeValue = GetAttributeValue(Grade, "Grade")
             });
 
             return spec;

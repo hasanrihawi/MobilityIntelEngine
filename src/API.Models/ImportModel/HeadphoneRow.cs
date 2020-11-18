@@ -10,18 +10,27 @@ namespace com.API.Models.ImportModel
         [Name("Year"), Optional]
         public string Year { get; set; }
 
-        [Name("Generation"), Optional]
-        public string Generation { get; set; }
+        [Name("Style"), Optional]
+        public string Style { get; set; }
+
+        [Name("Headphone Connection")]
+        public string Headphone_Connection { get; set; }
+
+        [Name("Bluetooth Ver")]
+        public string Bluetooth { get; set; }
 
         [Name("Charging Case")]
         public string Charging_Case { get; set; }
 
-        [Name("Bluetooth")]
-        public string Bluetooth { get; set; }
+        [Name("Color")]
+        public string Color { get; set; }
+
+        [Name("Grade")]
+        public string Grade { get; set; }
 
         public override string ToString()
         {
-            return base.ToString() + $" {Year}-{Charging_Case}-{Generation}-{Bluetooth}";
+            return base.ToString() + $" {Year}-{Charging_Case}-{Color}-{Bluetooth}";
         }
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
@@ -35,12 +44,25 @@ namespace com.API.Models.ImportModel
                     AttributeValue = GetAttributeValue(Year, "Year")
                 });
 
-            if (!string.IsNullOrEmpty(Generation))
+            if (!string.IsNullOrEmpty(Style))
                 spec.Add(new API.Models.SpecificationAttributeForAdd()
                 {
-                    AttributeName = "GEN",
-                    AttributeValue = GetAttributeValue(normalizeGen(Generation), "GEN")
+                    AttributeName = "Style",
+                    AttributeValue = GetAttributeValue(Style, "Style")
                 });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Headphone Connection",
+                AttributeValue = GetAttributeValue(Headphone_Connection, "Headphone Connection")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Bluetooth Ver",
+                AttributeValue = GetAttributeValue(Bluetooth, "Bluetooth Ver")
+            });
+
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
@@ -50,8 +72,14 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Bluetooth",
-                AttributeValue = GetAttributeValue(Bluetooth, "Bluetooth")
+                AttributeName = "Color",
+                AttributeValue = GetAttributeValue(Color, "Color")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Grade",
+                AttributeValue = GetAttributeValue(Grade, "Grade")
             });
 
             return spec;

@@ -20,7 +20,6 @@ namespace com.API.Middleware
         {
             _next = next;
             this.errorsInformation = errorsInformation;
-           
         }
 
         public async Task InvokeAsync(HttpContext httpContext)
@@ -33,10 +32,11 @@ namespace com.API.Middleware
             catch (Exception ex)
             {
                 var exception = cheekAggregateException(ex);
-                LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
+                
 
                 this.Log().LogError(exception, $"ExceptionMiddleware caught exception.");
                 await HandleExceptionAsync(httpContext, exception);
+                
             }
         }
         private Exception cheekAggregateException(Exception exception)
@@ -47,6 +47,8 @@ namespace com.API.Middleware
         {
             context.Response.ContentType = "application/json";
             currentRequestData = (ICurrentRequestData)context.RequestServices.GetService(typeof(ICurrentRequestData));
+            LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
+
             var errorDetails = prepareErrorDetails(exception);
 
             context.Response.StatusCode = errorDetails.httpStatusCode ?? setSuitableStatusCode(exception);
