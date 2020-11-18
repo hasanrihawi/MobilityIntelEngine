@@ -13,7 +13,7 @@ namespace com.API.Models.ImportModel
         [Name("CPU")]
         public string CPU { get; set; }
 
-        [Name("GEN")]
+        [Name("CPU Generation")]
         public string GEN { get; set; }
 
         [Name("Screen Size")]
@@ -62,8 +62,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "GEN",
-                AttributeValue = GetAttributeValue(normalizeGen(GEN), "GEN")
+                AttributeName = "CPU Generation",
+                AttributeValue = GetAttributeValue(normalizeGen(GEN), "CPU Generation")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()

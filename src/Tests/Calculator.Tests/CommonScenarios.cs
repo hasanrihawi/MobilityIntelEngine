@@ -57,7 +57,8 @@ namespace Calculator.Tests
             using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             context.Database.EnsureDeleted();
-            context.Database.EnsureCreated();
+            context.Database.Migrate();
+            //context.Database.EnsureCreated();
 
             var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
 

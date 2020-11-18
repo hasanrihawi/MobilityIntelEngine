@@ -187,6 +187,11 @@ namespace com.Service
                     {
                         result.SpecificationAlreadyAdded += 1;
                     }
+                    else if (ex.LocationCodePairs.Value == ErrorCodes.MandatoryFieldsNotProvided)
+                    {
+                        result.Errors.Add(ex.ToString());
+                        this.Log().LogError(ex, $"Row Number {item.ID} MandatoryFieldsNotProvided");
+                    }
                     else
                     {
                         result.Errors.Add(ex.ToString());
