@@ -83,14 +83,15 @@ namespace com.API.Middleware
 
             LogHelper.SetContextValue(LogAdditionalKeys.UserId, currentRequestData.UserId ?? 0);
 
+            if (!httpContext.Request.Path.Value.Contains("/import", StringComparison.InvariantCultureIgnoreCase))
+            {
+                var buffer = new byte[Convert.ToInt32(httpContext.Request.ContentLength)];
+                httpContext.Request.Body.ReadAsync(buffer, 0, buffer.Length);
+                var bodyAsText = Encoding.UTF8.GetString(buffer);
 
-            var buffer = new byte[Convert.ToInt32(httpContext.Request.ContentLength)];
-
-            httpContext.Request.Body.ReadAsync(buffer, 0, buffer.Length);
-            var bodyAsText = Encoding.UTF8.GetString(buffer);
-
-            httpContext.Request.Body.Position = 0;
-            LogHelper.SetContextValue(LogAdditionalKeys.Payload, bodyAsText);
+                httpContext.Request.Body.Position = 0;
+                LogHelper.SetContextValue(LogAdditionalKeys.Payload, bodyAsText);
+            }
 
             // correlation-id
             requestHeaders.TryGetValue("correlation-id", out StringValues correlationIdValues);
