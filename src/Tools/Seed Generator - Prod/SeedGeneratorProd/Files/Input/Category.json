@@ -89,6 +89,7 @@
             "GPS"
         ],
         "OptionalAttributes": [
+            "Bluetooth Ver",
             "Color",
             "Spec",
             "Year",
