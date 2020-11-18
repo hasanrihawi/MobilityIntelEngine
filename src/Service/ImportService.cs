@@ -152,7 +152,7 @@ namespace com.Service
 
                     spec.Attributes = item.GenerateAttributes();
 
-                    var cat = categories.FirstOrDefault(c => c.Name == item.Category);
+                    var cat = categories.FirstOrDefault(c => c.Name.ToLower() == item.Category.ToLower());
 
                     var attributeForAdds = new List<SpecificationAttributeForAdd>();
 

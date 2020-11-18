@@ -13,7 +13,7 @@ namespace com.API.Models.ImportModel
         [Name("Capacity")]
         public string Capacity { get; set; }
 
-        [Name("Display Size")]
+        [Name("Screen Size")]
         public string Size { get; set; }
 
         [Name("Pen")]
@@ -61,8 +61,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Display Size",
-                AttributeValue = GetAttributeValue(Size, "Display Size")
+                AttributeName = "Screen Size",
+                AttributeValue = GetAttributeValue(Size, "Screen Size")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
