@@ -1,0 +1,321 @@
+ID,Model,Model Identifier,Model Number,Year,Brand,Category,CPU,CPU Generation,Screen Size,Graphic Memory,Pen,Touch Screen,Connection,Network Tech,Spec,Operating System,HDD,Memory,Color,Grade
+1,"MacBook Pro (13-inch, Mid 2010)","MacBookPro7,1",A1278 (EMC 2351),2010,APPLE,Laptop,Intel Core2 Duo / 2.4GHz,N/A,13.3-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Space Gray ,A
+2,"MacBook Pro (13-inch, Mid 2010)","MacBookPro7,1",A1278 (EMC 2351),2010,APPLE,Laptop,Intel Core2 Duo / 2.66GHz,N/A,13.3-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,320GB HDD,4GB,Silver,A
+3,"MacBook Pro (15-inch, Mid 2010)","MacBookPro6,2",A1286 (EMC 2353),2010,APPLE,Laptop,Intel Core I5 / 2.4GHz,1st,15.4-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+4,"MacBook Pro (15-inch, Mid 2010)","MacBookPro6,2",A1286 (EMC 2353),2010,APPLE,Laptop,Intel Core I5 / 2.4GHz,1st,15.4-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+5,"MacBook Pro (15-inch, Mid 2010)","MacBookPro6,2",A1286 (EMC 2353),2010,APPLE,Laptop,Intel Core I5 / 2.53GHz,1st,15.4-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+6,"MacBook Pro (15-inch, Mid 2010)","MacBookPro6,2",A1286 (EMC 2353),2010,APPLE,Laptop,Intel Core I7 / 2.66GHz,1st,15.4-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+7,"MacBook Pro (15-inch, Mid 2010)","MacBookPro6,2",A1286 (EMC 2353),2010,APPLE,Laptop,Intel Core I7 / 2.66GHz,1st,15.4-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+8,"MacBook Pro (17-inch, Mid 2010)","MacBookPro6,1",A1297 (EMC 2352),2010,APPLE,Laptop,Intel Core I5 / 2.53GHz,1st,17-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Silver,A
+9,"MacBook Pro (17-inch, Mid 2010)","MacBookPro6,1",A1297 (EMC 2352),2010,APPLE,Laptop,Intel Core I7 / 2.66GHz,1st,17-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Gray,B
+10,"MacBook Pro (17-inch, Mid 2010)","MacBookPro6,1",A1297 (EMC 2352),2010,APPLE,Laptop,Intel Core I7 / 2.66GHz,1st,17-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Silver,B
+11,"MacBook Pro (17-inch, Mid 2010)","MacBookPro6,1",A1297 (EMC 2352),2010,APPLE,Laptop,Intel Core I7 / 2.66GHz,1st,17-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Silver,B
+12,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,4GB,Aluminium,A
+13,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,320GB SATA,2GB,Aluminium,A
+14,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,320GB SATA,8GB,Aluminium,A
+15,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,320GB SATA,4GB,Aluminium,A
+16,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB HDD,4GB,Aluminium,A
+17,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+18,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+19,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I5 / 2.3GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,320GB SATA,4GB,Silver,A
+20,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I7 / 2.7GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,8GB,Gray,A
+21,"MacBook Pro (13-inch, Early 2011)","MacBookPro8,1",A1278 (EMC 2419),2011,APPLE,Laptop,Intel Core I7 / 2.7GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Gray,A
+22,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,4GB,Aluminium,A
+23,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,A
+24,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+25,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB HDD,4GB,Silver,A
+26,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,A
+27,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,B
+28,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,B
+29,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,C
+30,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,C
+31,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,A
+32,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+33,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+34,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,C
+35,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB HDD,4GB,Aluminium,A
+36,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I5 / 2.4GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB HDD,4GB,Aluminium,A
+37,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I7 / 2.8GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Aluminium,A
+38,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I7 / 2.8GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Aluminium,B
+39,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I7 / 2.8GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Aluminium,B
+40,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I7 / 2.8GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Aluminium,C
+41,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I7 / 2.8GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB SATA,4GB,Aluminium,A
+42,"MacBook Pro (13-inch, Late 2011)","MacBookPro8,1",A1278 (EMC 2555),2011,APPLE,Laptop,Intel Core I7 / 2.8GHz,2nd,13.3-In,384MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Silver,A
+43,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.0GHz,2nd,15.4-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,A
+44,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.0GHz,2nd,15.4-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Aluminium,A
+45,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,A
+46,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+47,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+48,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,C
+49,"MacBook Pro (15-inch, Early 2011)","MacBookPro8,2",A1286 (EMC 2353-1),2011,APPLE,Laptop,Intel Core I7 / 2.3GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Silver,A
+50,"MacBook Pro (15-inch, Late 2011)","MacBookPro8,2",A1286 (EMC 2563),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,15.4-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,16GB,Silver,A
+51,"MacBook Pro (15-inch, Late 2011)","MacBookPro8,2",A1286 (EMC 2563),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,15.4-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,4GB,Aluminium,A
+52,"MacBook Pro (15-inch, Late 2011)","MacBookPro8,2",A1286 (EMC 2563),2011,APPLE,Laptop,Intel Core I7 / 2.4GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB SATA,4GB,Silver,A
+53,"MacBook Pro (15-inch, Late 2011)","MacBookPro8,2",A1286 (EMC 2563),2011,APPLE,Laptop,Intel Core I7 / 2.5GHz,2nd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Gray,A
+54,"MacBook Pro (17-inch, Early 2011)","MacBookPro8,3",A1297 (EMC 2352-1),2011,APPLE,Laptop,Intel Core I7 / 2.2GHz,2nd,17-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+55,"MacBook Pro (17-inch, Early 2011)","MacBookPro8,3",A1297 (EMC 2352-1),2011,APPLE,Laptop,Intel Core I7 / 2.3GHz,2nd,17-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,4GB,Gray,B
+56,"MacBook Pro (17-inch, Late 2011)","MacBookPro8,3",A1297 (EMC 2564),2011,APPLE,Laptop,Intel Core I7 / 2.4GHz,2nd,17-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB SATA,4GB,Silver,A
+57,"MacBook Pro (17-inch, Late 2011)","MacBookPro8,3",A1297 (EMC 2564),2011,APPLE,Laptop,Intel Core I7 / 2.5GHz,2nd,17-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,,,,
+58,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,8GB,Aluminium,A
+59,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,4GB,Silver,A
+60,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,120GB SSD,8GB,Silver,A
+61,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,16GB,Silver,A
+62,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+63,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+64,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,4GB,,A
+65,"MacBook Pro (13-inch, Mid 2012)","MacBookPro9,2",A1278 (EMC 2554),2012,APPLE,Laptop,Intel Core I7 / 2.9GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB SATA,8GB,Silver,A
+66,"MacBook Pro (15-inch, Mid 2012)","MacBookPro 9,1",A1286 (EMC 2556),2012,APPLE,Laptop,Intel Core I7 / 2.3GHz,3rd,15.4-In,512MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+67,"MacBook Pro (15-inch, Mid 2012)","MacBookPro 9,1",A1286 (EMC 2556),2012,APPLE,Laptop,Intel Core I7 / 2.6GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+68,"MacBook Pro (15-inch, Mid 2012)","MacBookPro 9,1",A1286 (EMC 2556),2012,APPLE,Laptop,Intel Core I7 / 2.6GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB HDD,8GB,Silver,A
+69,"MacBook Pro (Retina, 15-inch, Mid 2012)","MacBookPro10,1",A1398 (EMC 2512),2012,APPLE,Laptop,Intel Core I7 / 2.3GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,8GB,Silver,A
+70,"MacBook Pro (Retina, 15-inch, Mid 2012)","MacBookPro10,1",A1398 (EMC 2512),2012,APPLE,Laptop,Intel Core I7 / 2.6GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,8GB,Gray,A
+71,"MacBook Pro (Retina, 15-inch, Mid 2012)","MacBookPro10,1",A1398 (EMC 2512),2012,APPLE,Laptop,Intel Core I7 / 2.6GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Gray,B
+72,"MacBook Pro (Retina, 13-inch, Late 2012)","MacBookPro10,2",A1425 (EMC 2557),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+73,"MacBook Pro (Retina, 13-inch, Late 2012)","MacBookPro10,2",A1425 (EMC 2557),2012,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,4GB,Silver,A
+74,"MacBook Pro (Retina, 13-inch, Late 2012)","MacBookPro10,2",A1425 (EMC 2557),2012,APPLE,Laptop,Intel Core I7 / 2.9GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,750GB SATA,8GB,Gray,A
+75,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I5 / 2.5GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SATA,8GB,Silver,A
+76,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+77,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+78,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+79,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+80,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+81,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I7 / 2.9GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,,,,
+82,"MacBook Pro (Retina, 13-inch, Early 2013)","MacBookPro10,2",A1425 (EMC 2672),2013,APPLE,Laptop,Intel Core I7 / 3.0GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+83,"MacBook Pro (Retina, 15-inch, Early 2013)","MacBookPro10,1",A1398 (EMC 2673),2013,APPLE,Laptop,Intel Core I7 / 2.4GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+84,"MacBook Pro (Retina, 15-inch, Early 2013)","MacBookPro10,1",A1398 (EMC 2673),2013,APPLE,Laptop,Intel Core I7 / 2.7GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SATA,16GB,Silver,A
+85,"MacBook Pro (Retina, 15-inch, Early 2013)","MacBookPro10,1",A1398 (EMC 2673),2013,APPLE,Laptop,Intel Core I7 / 2.8GHz,3rd,15.4-In,1GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,768GB SSD,16GB,Aluminium,A
+86,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.4GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Aluminium,A
+87,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.4GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+88,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.4GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+89,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,A
+90,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+91,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+92,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,C
+93,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,C
+94,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I7 / 2.8GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,16GB,Gray,B
+95,"MacBook Pro (Retina, 13-inch, Late 2013)","MacBookPro11,1",A1502 (EMC 2678),2013,APPLE,Laptop,Intel Core I7 / 2.8GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Gray,A
+96,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,2",A1398 (EMC 2674),2013,APPLE,Laptop,Intel Core I7 / 2.0GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+97,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,2",A1398 (EMC 2674),2013,APPLE,Laptop,Intel Core I7 / 2.3GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Aluminium,A
+98,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,2",A1398 (EMC 2674),2013,APPLE,Laptop,Intel Core I7 / 2.6GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+99,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,3",A1398 (EMC 2745),2013,APPLE,Laptop,Intel Core I7 / 2.0GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+100,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,3",A1398 (EMC 2745),2013,APPLE,Laptop,Intel Core I7 / 2.0GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,A
+101,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,3",A1398 (EMC 2745),2013,APPLE,Laptop,Intel Core I7 / 2.3GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+102,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,3",A1398 (EMC 2745),2013,APPLE,Laptop,Intel Core I7 / 2.6GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Gray,A
+103,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,3",A1398 (EMC 2745),2013,APPLE,Laptop,Intel Core I7 / 2.6GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,16GB,Silver,A
+104,"MacBook Pro (Retina, 15-inch, Late 2013)","MacBookPro11,3",A1398 (EMC 2745),2013,APPLE,Laptop,Intel Core I7 / 2.6GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Silver,C
+105,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,A
+106,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,A
+107,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I5 / 2.6GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+108,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I5 / 2.8GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,8GB,Aluminium,B
+109,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I5 / 2.8GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,C
+110,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I5 / 2.8GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+111,"MacBook Pro (Retina, 13-inch, Mid 2014)","MacBookPro11,1",A1502 (EMC 2875),2014,APPLE,Laptop,Intel Core I7 / 3.0GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,C
+112,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.2GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Aluminium,B
+113,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.2GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,B
+114,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.2GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,16GB,Aluminium,C
+115,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,A
+116,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,B
+117,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,B
+118,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,C
+119,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,C
+120,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,3",A1398 (EMC 2881),2014,APPLE,Laptop,Intel Core I7 / 2.8GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SATA,16GB,Aluminium,B
+121,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,2",A1398 (EMC 2876),2014,APPLE,Laptop,Intel Core I7 / 2.2GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,B
+122,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,2",A1398 (EMC 2876),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,A
+123,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,2",A1398 (EMC 2876),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+124,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,2",A1398 (EMC 2876),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+125,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,2",A1398 (EMC 2876),2014,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+126,"MacBook Pro (Retina, 15-inch, Mid 2014)","MacBookPro11,2",A1398 (EMC 2876),2014,APPLE,Laptop,Intel Core I7 / 2.8GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SATA,16GB,Aluminium,B
+127,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,A
+128,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,A
+129,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+130,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+131,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+132,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+133,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I5 / 2.7GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,8GB,Silver,A
+134,"MacBook Pro (Retina, 13-inch, Early 2015)","MacBookPro 12,1",A1502 (EMC 2835),2015,APPLE,Laptop,Intel Core I7 / 3.1GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,A
+135,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,4",A1398 (EMC 2909),2015,APPLE,Laptop,Intel Core I7 / 2.2GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Aluminium,A
+136,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,4",A1398 (EMC 2909),2015,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,A
+137,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,4",A1398 (EMC 2909),2015,APPLE,Laptop,Intel Core I7 / 2.8GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+138,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,5",A1398 (EMC 2910),2015,APPLE,Laptop,Intel Core I7 / 2.2GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Silver,A
+139,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,5",A1398 (EMC 2910),2015,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,A
+140,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,5",A1398 (EMC 2910),2015,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,A
+141,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,5",A1398 (EMC 2910),2015,APPLE,Laptop,Intel Core I7 / 2.5GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Aluminium,A
+142,"MacBook Pro (Retina, 15-inch, Mid 2015)","MacBookPro11,5",A1398 (EMC 2910),2015,APPLE,Laptop,Intel Core I7 / 2.8GHz,4th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+143,"MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)","MacBookPro13,1",A1708 (EMC 2978),2016,APPLE,Laptop,Intel Core I5 / 2.0GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+144,"MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)","MacBookPro13,1",A1708 (EMC 2978),2016,APPLE,Laptop,Intel Core I5 / 2.0GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,B
+145,"MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)","MacBookPro13,1",A1708 (EMC 2978),2016,APPLE,Laptop,Intel Core I5 / 2.0GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,C
+146,"MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)","MacBookPro13,1",A1708 (EMC 2978),2016,APPLE,Laptop,Intel Core I5 / 2.0GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,C
+147,"MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)","MacBookPro13,1",A1708 (EMC 2978),2016,APPLE,Laptop,Intel Core I5 / 2.0GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+148,"MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)","MacBookPro13,1",A1708 (EMC 2978),2016,APPLE,Laptop,Intel Core I7 / 2.4GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Space Gray ,B
+149,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+150,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB,8GB,Silver,A
+151,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Space Gray ,A
+152,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB,8GB,Space Gray ,A
+153,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+154,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+155,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,B
+156,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,B
+157,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 2.9GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,C
+158,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I5 / 3.1GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,B
+159,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I7 / 3.3GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+160,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I7 / 3.3GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,B
+161,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I7 / 3.3GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Silver,A
+162,"MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)","MacBookPro13,2",A1706 (EMC 3071),2016,APPLE,Laptop,Intel Core I7 / 3.3GHz,6th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,,A
+163,"MacBook Pro (15-inch, 2016)","MacBookPro13,3",A1707 (EMC 3072),2016,APPLE,Laptop,Intel Core I7 / 2.6GHz,6th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,,A
+164,"MacBook Pro (15-inch, 2016)","MacBookPro13,3",A1707 (EMC 3072),2016,APPLE,Laptop,Intel Core I7 / 2.7GHz,6th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+165,"MacBook Pro (15-inch, 2016)","MacBookPro13,3",A1707 (EMC 3072),2016,APPLE,Laptop,Intel Core I7 / 2.9GHz,6th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Silver,A
+166,"MacBook Pro (15-inch, 2016)","MacBookPro13,3",A1707 (EMC 3072),2016,APPLE,Laptop,Intel Core I7 / 2.9GHz,6th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,2TB SSD,16GB,Space Gray ,A
+167,"MacBook Pro (15-inch, 2016)","MacBookPro13,3",A1707 (EMC 3072),2016,APPLE,Laptop,Intel Core I7 / 2.9GHz,6th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Gray,A
+168,"MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)","MacBookPro13,3",A1708 (EMC 3164),2017,APPLE,Laptop,Intel Core I5 / 2.3GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+169,"MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)","MacBookPro13,3",A1708 (EMC 3164),2017,APPLE,Laptop,Intel Core I5 / 2.3GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,64GB SSD,8GB,Space Gray ,A
+170,"MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)","MacBookPro13,3",A1708 (EMC 3164),2017,APPLE,Laptop,Intel Core I5 / 2.3GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+171,"MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)","MacBookPro13,3",A1708 (EMC 3164),2017,APPLE,Laptop,Intel Core I5 / 2.3GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+172,"MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)","MacBookPro13,3",A1708 (EMC 3164),2017,APPLE,Laptop,Intel Core I7 / 2.5GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Space Gray ,C
+173,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+174,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,B
+175,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,B
+176,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,C
+177,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,C
+178,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+179,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+180,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+181,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+182,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.1GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+183,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I5 / 3.3GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+184,"MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)","MacBookPro13,3",A1706 (EMC 3163),2017,APPLE,Laptop,Intel Core I7 / 3.5GHz,7th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,B
+185,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.8GHz,7th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+186,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.8GHz,7th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SATA,16GB,Silver,A
+187,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.9GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+188,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.9GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,16GB,Space Gray ,A
+189,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.9GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+190,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.9GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+191,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 2.9GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Silver,A
+192,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 3.1GHz,7th,15.4-In,2GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+193,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 3.1GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,C
+194,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 3.1GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+195,"MacBook Pro (15-inch, 2017)","MacBookPro14,3",A1707 (EMC 3162),2017,APPLE,Laptop,Intel Core I7 / 3.1GHz,7th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+196,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I7 / 2.2GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Silver,A
+197,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I7 / 2.2GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Space Gray ,A
+198,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I7 / 2.6GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+199,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I7 / 2.6GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,2TB SSD,32GB,Space Gray ,A
+200,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I9 / 2.9GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+201,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I9 / 2.9GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+202,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I9 / 2.9GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,32GB,Space Gray ,A
+203,"MacBook Pro (15-inch, 2018)","MacBookPro15,1",A1990 (EMC 3215),2018,APPLE,Laptop,Intel Core I9 / 2.9GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,16GB,Space Gray ,A
+204,"MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3214),2018,APPLE,Laptop,Intel Core I5 / 2.3GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Space Gray ,A
+205,"MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3214),2018,APPLE,Laptop,Intel Core I5 / 2.3GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+206,"MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3214),2018,APPLE,Laptop,Intel Core I7 / 2.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,2TB SSD,16GB,Space Gray ,A
+207,"MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3214),2018,APPLE,Laptop,Intel Core I7 / 2.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+208,"MacBook Pro (13-inch, 2018, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3214),2018,APPLE,Laptop,Intel Core I7 / 2.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,2TB SSD,16GB,Space Gray ,A
+209,"MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3358),2019,APPLE,Laptop,Intel Core I5 / 2.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+210,"MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3358),2019,APPLE,Laptop,Intel Core I5 / 2.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+211,"MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3358),2019,APPLE,Laptop,Intel Core I7 / 2.8GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+212,"MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports)","MacBookPro15,2",A1989 (EMC 3358),2019,APPLE,Laptop,Intel Core I7 / 2.8GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Space Gray ,A
+213,"MacBook Pro (15-inch, 2019)","MacBookPro15,3",A1990 (EMC 3215),2019,APPLE,Laptop,Intel Core I7 / 2.6GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Space Gray ,A
+214,"MacBook Pro (15-inch, 2019)","MacBookPro15,3",A1990 (EMC 3215),2019,APPLE,Laptop,Intel Core I9 / 2.3GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+215,"MacBook Pro (15-inch, 2019)","MacBookPro15,3",A1990 (EMC 3215),2019,APPLE,Laptop,Intel Core I9 / 2.4GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,2TB SSD,32GB,Space Gray ,A
+216,"MacBook Pro (15-inch, 2019)","MacBookPro15,3",A1990 (EMC 3215),2019,APPLE,Laptop,Intel Core I9 / 2.9GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,3TB SSD,32GB,Space Gray ,B
+217,"MacBook Pro (15-inch, 2019)","MacBookPro15,1",A1990 (EMC 3359),2019,APPLE,Laptop,Intel Core I7 / 2.6GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Space Gray ,B
+218,"MacBook Pro (15-inch, 2019)","MacBookPro15,1",A1990 (EMC 3359),2019,APPLE,Laptop,Intel Core I9 / 2.3GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+219,"MacBook Pro (15-inch, 2019)","MacBookPro15,1",A1990 (EMC 3359),2019,APPLE,Laptop,Intel Core I9 / 2.3GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+220,"MacBook Pro (15-inch, 2019)","MacBookPro15,1",A1990 (EMC 3359),2019,APPLE,Laptop,Intel Core I9 / 2.4GHz,8th,15.4-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,B
+221,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,
+222,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,
+223,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,16GB,Space Gray ,
+224,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,
+225,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Gray,
+226,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Space Gray ,
+227,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I7 / 1.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+228,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I7 / 1.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+229,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I7 / 1.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+230,"MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)","MacBookPro15,4",A2159 (EMC 3301),2019,APPLE,Laptop,Intel Core I7 / 1.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+231,"MacBook Pro (16-inch, 2019)","MacBookPro16,1",A2141 (EMC 3347),2019,APPLE,Laptop,Intel Core I7 / 2.6GHz,9th,16-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+232,"MacBook Pro (16-inch, 2019)","MacBookPro16,1",A2141 (EMC 3347),2019,APPLE,Laptop,Intel Core I9 / 2.3GHz,9th,16-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Silver,A
+233,"MacBook Pro (16-inch, 2019)","MacBookPro16,1",A2141 (EMC 3347),2019,APPLE,Laptop,Intel Core I9 / 2.3GHz,9th,16-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+234,"MacBook Pro (16-inch, 2019)","MacBookPro16,1",A2141 (EMC 3347),2019,APPLE,Laptop,Intel Core I9 / 2.4GHz,9th,16-In,4GB,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD + 24GB HDD,16GB,Space Gray ,A
+235,"MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)","MacBookPro16,2",A2251 (EMC 3348),2020,APPLE,Laptop,Intel Core I5 / 2.0GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+236,"MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)","MacBookPro16,2",A2251 (EMC 3348),2020,APPLE,Laptop,Intel Core I5 / 2.0GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+237,"MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)","MacBookPro16,2",A2251 (EMC 3348),2020,APPLE,Laptop,Intel Core I7 / 2.3GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,32GB,Space Gray ,A
+238,"MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)","MacBookPro16,3",A2289 (EMC 3456),2020,APPLE,Laptop,Intel Core I5 / 1.4GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+239,"MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)","MacBookPro16,3",A2289 (EMC 3456),2020,APPLE,Laptop,Intel Core I7 / 1.7GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,B
+240,"MacBook Air (11-inch, Late 2010)","MacBookAir3,1",A1370 (EMC 2393),2010,APPLE,Laptop,Intel Core2 Duo / 1.4GHz,N/A,11.6-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,64GB SSD,2GB,Aluminium,C
+241,"MacBook Air (11-inch, Late 2010)","MacBookAir3,1",A1370 (EMC 2393),2010,APPLE,Laptop,Intel Core2 Duo / 1.6GHz,N/A,11.6-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Aluminium,C
+242,"MacBook Air (13-inch, Late 2010)","MacBookAir3,2",A1369 (EMC 2392),2010,APPLE,Laptop,Intel Core2 Duo / 1.86GHz,N/A,13.3-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,2GB,Silver,B
+243,"MacBook Air (13-inch, Late 2010)","MacBookAir3,2",A1369 (EMC 2392),2010,APPLE,Laptop,Intel Core2 Duo / 2.13GHz,N/A,13.3-In,256MB,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,4GB,Silver,B
+244,"MacBook Air (11-inch, Mid 2011)","MacBookAir4,1",A1370 (EMC 2471),2011,APPLE,Laptop,Intel Core I5 / 1.6GHz,2nd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,64GB SSD,2GB,Aluminium,A
+245,"MacBook Air (11-inch, Mid 2011)","MacBookAir4,1",A1370 (EMC 2471),2011,APPLE,Laptop,Intel Core I7 / 1.8GHz,2nd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,4GB,Silver,B
+246,"MacBook Air (13-inch, Mid 2011)","MacBookAir4,2",A1369 (EMC 2469),2011,APPLE,Laptop,Intel Core I5 / 1.7GHz,2nd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Silver,A
+247,"MacBook Air (13-inch, Mid 2011)","MacBookAir4,2",A1369 (EMC 2469),2011,APPLE,Laptop,Intel Core I7 / 1.8GHz,2nd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,4GB,Aluminium,A
+248,"MacBook Air (11-inch, Mid 2012)","MacBookAir5,1",A1465 (EMC 2558),2012,APPLE,Laptop,Intel Core I5 / 1.7GHz,3rd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,64GB,4GB,Aluminium,A
+249,"MacBook Air (11-inch, Mid 2012)","MacBookAir5,1",A1465 (EMC 2558),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,64GB SSD,4GB,Aluminium,A
+250,"MacBook Air (11-inch, Mid 2012)","MacBookAir5,1",A1465 (EMC 2558),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Aluminium,A
+251,"MacBook Air (11-inch, Mid 2012)","MacBookAir5,1",A1465 (EMC 2558),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,4GB,Aluminium,A
+252,"MacBook Air (11-inch, Mid 2012)","MacBookAir5,1",A1465 (EMC 2558),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,4GB,Aluminium,A
+253,"MacBook Air (11-inch, Mid 2012)","MacBookAir5,1",A1465 (EMC 2558),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,4GB,Aluminium,A
+254,"MacBook Air (13-inch, Mid 2012)","MacBookAir5,2",A1466 (EMC 2529),2012,APPLE,Laptop,Intel Core I5 / 1.8GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Aluminium,A
+255,"MacBook Air (13-inch, Mid 2012)","MacBookAir5,2",A1466 (EMC 2529),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,500GB SSD,8GB,Aluminium,C
+256,"MacBook Air (13-inch, Mid 2012)","MacBookAir5,2",A1466 (EMC 2529),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+257,"MacBook Air (13-inch, Mid 2012)","MacBookAir5,2",A1466 (EMC 2529),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Aluminium,B
+258,"MacBook Air (13-inch, Mid 2012)","MacBookAir5,2",A1466 (EMC 2529),2012,APPLE,Laptop,Intel Core I7 / 2.0GHz,3rd,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Aluminium,B
+259,"MacBook Air (11-inch, Mid 2013)","MacBookAir6,1",A1465 (EMC 2631),2013,APPLE,Laptop,Intel Core I5 / 1.3GHz,4th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Silver,A
+260,"MacBook Air (11-inch, Mid 2013)","MacBookAir6,1",A1465 (EMC 2631),2013,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+261,"MacBook Air (11-inch, Mid 2013)","MacBookAir6,1",A1465 (EMC 2631),2013,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,B
+262,"MacBook Air (13-inch, Mid 2013)","MacBookAir6,2",A1466 (EMC 2632),2013,APPLE,Laptop,Intel Core I5 / 1.3GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Silver,B
+263,"MacBook Air (13-inch, Mid 2013)","MacBookAir6,2",A1466 (EMC 2632),2013,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+264,"MacBook Air (11-inch, Early 2014)","MacBookAir6,1",A1465 (EMC 2631),2014,APPLE,Laptop,Intel Core I5 / 1.4GHz,4th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,A
+265,"MacBook Air (11-inch, Early 2014)","MacBookAir6,1",A1465 (EMC 2631),2014,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Silver,A
+266,"MacBook Air (13-inch, Early 2014)","MacBookAir6,2",A1466 (EMC 2632),2014,APPLE,Laptop,Intel Core I5 / 1.4GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Aluminium,A
+267,"MacBook Air (13-inch, Early 2014)","MacBookAir6,2",A1466 (EMC 2632),2014,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+268,"MacBook Air (13-inch, Early 2014)","MacBookAir6,2",A1466 (EMC 2632),2014,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+269,"MacBook Air (13-inch, Early 2014)","MacBookAir6,2",A1466 (EMC 2632),2014,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,B
+270,"MacBook Air (13-inch, Early 2014)","MacBookAir6,2",A1466 (EMC 2632),2014,APPLE,Laptop,Intel Core I7 / 1.7GHz,4th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+271,"MacBook Air (11-inch, Early 2015)","MacBookAir7,1",A1465 (EMC 2924),2015,APPLE,Laptop,Intel Core I5 / 1.6GHz,5th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,64GB,2GB,Aluminium,A
+272,"MacBook Air (11-inch, Early 2015)","MacBookAir7,1",A1465 (EMC 2924),2015,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,11.6-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+273,"MacBook Air (13-inch, Early 2015)","MacBookAir7,2",A1466 (EMC 2925),2015,APPLE,Laptop,Intel Core I5 / 1.6GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Silver,A
+274,"MacBook Air (13-inch, Early 2015)","MacBookAir7,2",A1466 (EMC 2925),2015,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+275,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,A
+276,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Aluminium,A
+277,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,4GB,Silver,A
+278,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+279,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD + 256GB SSD,8GB,Silver,A
+280,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+281,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I5 / 1.8GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+282,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,A
+283,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,B
+284,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,B
+285,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Aluminium,C
+286,"MacBook Air (13-inch, 2017)","MacBookAir7,2",A1466 (EMC 3178),2017,APPLE,Laptop,Intel Core I7 / 2.2GHz,5th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+287,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I7 / 2.2GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Space Gray ,A
+288,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I7 / 2.2GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Space Gray ,A
+289,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I7 / 2.2GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+290,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I7 / 2.2GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+291,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Space Gray ,A
+292,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Gold,A
+293,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Gold,A
+294,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+295,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+296,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+297,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Space Gray ,A
+298,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Gold,A
+299,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Gold,A
+300,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+301,"MacBook Air (Retina, 13-inch, 2018)","MacBookAir8,1",A1932 (EMC 3184),2018,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Gold,A
+302,"MacBook Air (Retina, 13-inch, 2019)","MacBookAir8,2",A1932 (EMC 3184),2019,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Gold,A
+303,"MacBook Air (Retina, 13-inch, 2019)","MacBookAir8,2",A1932 (EMC 3184),2019,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Silver,A
+304,"MacBook Air (Retina, 13-inch, 2019)","MacBookAir8,2",A1932 (EMC 3184),2019,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,128GB SSD,8GB,Space Gray ,A
+305,"MacBook Air (Retina, 13-inch, 2019)","MacBookAir8,2",A1932 (EMC 3184),2019,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+306,"MacBook Air (Retina, 13-inch, 2019)","MacBookAir8,2",A1932 (EMC 3184),2019,APPLE,Laptop,Intel Core I5 / 1.6GHz,8th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+307,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+308,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+309,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Silver,A
+310,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,A
+311,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,B
+312,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Space Gray ,B
+313,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Gold,A
+314,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Gold,A
+315,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I3 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,8GB,Gray,A
+316,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I5 / 1.1GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,8GB,Silver,A
+317,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I7 / 1.2GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,1TB SSD,16GB,Space Gray ,A
+318,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I7 / 1.2GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,256GB SSD,16GB,Gray,A
+319,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I7 / 1.2GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,12GB,Gold,A
+320,"MacBook Air (Retina, 13-inch, 2020)","MacBookAir9,1",A2179 (EMC 3302),2020,APPLE,Laptop,Intel Core I7 / 1.2GHz,10th,13.3-In,Shared,N/A,N/A,Wi-Fi,N/A,Global,macOS,512GB SSD,16GB,Gray,A

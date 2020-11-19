@@ -1154,6 +1154,7 @@ call InsertAttributeValues('48GB','12','Memory');
 call InsertAttributeValues('64GB','13','Memory');
 call InsertAttributeValues('128GB','14','Memory');
 call InsertAttributeValues('256GB','15','Memory');
+call InsertAttributeValues('Memory(N/A)','16','Memory');
 call InsertAttributeNames('Network Status');
 call InsertAttributeValues('CDMA Locked','1','Network Status');
 call InsertAttributeValues('CDMA Unlocked','2','Network Status');
