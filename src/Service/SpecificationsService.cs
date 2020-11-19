@@ -133,6 +133,8 @@ namespace com.Service
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
 
             var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
+            foreach (var res in result.Result)
+                res.Attributes = res.Attributes.OrderBy(x => x.AttributeName.Name).ToList();
             return mapper.Map<SearchResult<TReturn>>(result);
         }
     }
