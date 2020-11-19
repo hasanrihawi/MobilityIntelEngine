@@ -13,13 +13,13 @@ namespace com.API.Models.ImportModel
         [Name("Storage")]
         public string Storage { get; set; }
 
-        [Name("Resolution")]
+        [Name("Display Resolution")]
         public string Resolution { get; set; }
 
         [Name("CPU")]
         public string CPU { get; set; }
 
-        [Name("Bluetooth")]
+        [Name("Bluetooth Ver")]
         public string Bluetooth { get; set; }
 
         [Name("Grade")]
@@ -43,8 +43,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Resolution",
-                AttributeValue = GetAttributeValue(Resolution, "Resolution")
+                AttributeName = "Display Resolution",
+                AttributeValue = GetAttributeValue(Resolution, "Display Resolution")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -55,8 +55,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Bluetooth",
-                AttributeValue = GetAttributeValue(Bluetooth, "Bluetooth")
+                AttributeName = "Bluetooth Ver",
+                AttributeValue = GetAttributeValue(Bluetooth, "Bluetooth Ver")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
