@@ -31,14 +31,14 @@ namespace com.API.Models.ImportModel
         [Name("Connection")]
         public string Connection { get; set; }
 
-        [Name("Network")]
-        public string Network { get; set; }
+        [Name("Network Tech")]
+        public string NetworkTech { get; set; }
 
         [Name("Spec")]
         public string Spec { get; set; }
 
-        [Name("OS")]
-        public string OS { get; set; }
+        [Name("Operating System")]
+        public string OperatingSystem { get; set; }
 
         [Name("HDD")]
         public string HDD { get; set; }
@@ -71,7 +71,7 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "GCPU GenerationEN",
+                AttributeName = "CPU Generation",
                 AttributeValue = GetAttributeValue(CPU_GEN, "CPU Generation")
             });
 
@@ -107,8 +107,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Network",
-                AttributeValue = GetAttributeValue(Network, "Network")
+                AttributeName = "Network Tech",
+                AttributeValue = GetAttributeValue(NetworkTech, "Network Tech")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -119,8 +119,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "OS",
-                AttributeValue = GetAttributeValue(OS, "OS")
+                AttributeName = "Operating System",
+                AttributeValue = GetAttributeValue(OperatingSystem, "Operating System")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
