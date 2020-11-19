@@ -16,6 +16,9 @@ namespace com.API.Models.ImportModel
         [Name("Display Size")]
         public string Size { get; set; }
 
+        [Name("Connection")]
+        public string Connection { get; set; }
+
         [Name("Bluetooth Ver")]
         public string Bluetooth { get; set; }
 
@@ -61,7 +64,13 @@ namespace com.API.Models.ImportModel
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
                 AttributeName = "Bluetooth Ver",
-                AttributeValue = GetAttributeValue(Bluetooth , "Bluetooth Ver")
+                AttributeValue = GetAttributeValue(Bluetooth, "Bluetooth Ver")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Connection",
+                AttributeValue = GetAttributeValue(Connection, "Connection")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
