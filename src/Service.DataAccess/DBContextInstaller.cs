@@ -22,9 +22,9 @@ namespace Service.DataAccess
             services.AddDbContextPool<ApplicationDbContext>((serviceProvider, optionsBuilder) =>
             {
                 optionsBuilder.UseMySql(appSettings.ConnectionStrings.DefaultConnection)/*.UseLoggerFactory(_myLoggerFactory)*/;
-#if DEBUG
+
                 optionsBuilder.EnableSensitiveDataLogging(true);
-#endif
+
             });
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
