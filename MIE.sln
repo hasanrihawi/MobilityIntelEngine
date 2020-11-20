@@ -85,7 +85,20 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Calculator.Tests", "src\Tes
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Seed Generator - Prod", "Seed Generator - Prod", "{3E5B5F5F-DD67-4843-8121-57A23FD2BF1D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeedGeneratorProd", "src\Tools\Seed Generator - Prod\SeedGeneratorProd\SeedGeneratorProd.csproj", "{10C2A59D-D6E6-40E8-BD92-0CBD3297DA85}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SeedGeneratorProd", "src\Tools\Seed Generator - Prod\SeedGeneratorProd\SeedGeneratorProd.csproj", "{10C2A59D-D6E6-40E8-BD92-0CBD3297DA85}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CsvFiles", "CsvFiles", "{D86A89C7-E5A8-4B77-B01C-6402289C5057}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Apple", "Apple", "{718C9182-283D-407F-BF09-9F0F94921BF7}"
+	ProjectSection(SolutionItems) = preProject
+		src\Tools\CsvFiles\Apple\Desktop.csv = src\Tools\CsvFiles\Apple\Desktop.csv
+		src\Tools\CsvFiles\Apple\Headphone.csv = src\Tools\CsvFiles\Apple\Headphone.csv
+		src\Tools\CsvFiles\Apple\Laptop.csv = src\Tools\CsvFiles\Apple\Laptop.csv
+		src\Tools\CsvFiles\Apple\Phone.csv = src\Tools\CsvFiles\Apple\Phone.csv
+		src\Tools\CsvFiles\Apple\SmartWatch.csv = src\Tools\CsvFiles\Apple\SmartWatch.csv
+		src\Tools\CsvFiles\Apple\Tablet.csv = src\Tools\CsvFiles\Apple\Tablet.csv
+		src\Tools\CsvFiles\Apple\TV Box.csv = src\Tools\CsvFiles\Apple\TV Box.csv
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -178,6 +191,8 @@ Global
 		{FD45D067-1AF8-4E94-A055-D82CF3E016C7} = {99965208-D771-47EE-81FC-F058D8800784}
 		{3E5B5F5F-DD67-4843-8121-57A23FD2BF1D} = {7613BCD4-5B48-4BE3-9CB7-847BE5B394D8}
 		{10C2A59D-D6E6-40E8-BD92-0CBD3297DA85} = {3E5B5F5F-DD67-4843-8121-57A23FD2BF1D}
+		{D86A89C7-E5A8-4B77-B01C-6402289C5057} = {7613BCD4-5B48-4BE3-9CB7-847BE5B394D8}
+		{718C9182-283D-407F-BF09-9F0F94921BF7} = {D86A89C7-E5A8-4B77-B01C-6402289C5057}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {76C9F8C8-4980-4C73-A763-B48E81159238}

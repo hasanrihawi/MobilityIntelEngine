@@ -1,0 +1,391 @@
+ID,Model,Model Identifier ,Model Number,Year,Brand,Category,CPU,CPU Generation,Screen Size,Touch Screen,Graphic Memory,Operating System,Pen,HDD,Memory,Grade
+1,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB SATA,8GB,A
+2,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+3,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+4,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+5,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+6,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,750GB HDD,8GB,A
+7,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,8GB,A
+8,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+9,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,512GB SSD,4GB,A
+10,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+11,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,6GB,A
+12,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+13,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,1TB HDD,16GB,A
+14,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,1TB HDD,8GB,A
+15,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,1TB HDD,8GB,A
+16,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+17,"iMac (21.5-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,512GB SSD,8GB,A
+18,"iMac (21.5-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,4GB,A
+19,"iMac (21.5-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,500GB HDD,8GB,A
+20,"iMac (21.5-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I3 / 3.06GHz,1st,21.5-In,N/A,256MB,macOS,N/A,1TB HDD,8GB,A
+21,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I3 / 3.2GHz,1st,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+22,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I5 / 3.6GHz,1st,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+23,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I5 / 3.6GHz,1st,21.5-In,N/A,512MB,macOS,N/A,256GB SSD,16GB,A
+24,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I5 / 3.6GHz,1st,21.5-In,N/A,512MB,macOS,N/A,2TB HDD,4GB,A
+25,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I5 / 3.6GHz,1st,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+26,"iMac (21.5-inch, Mid 2010)","iMac11,2",A1311,2010,APPLE,Desktop,Intel Core I5 / 3.6GHz,1st,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+27,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I3 / 3.2GHz,1st,27-In,N/A,512MB,macOS,N/A,1TB HDD,12GB,A
+28,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I5 / 2.8GHz,1st,27-In,N/A,1GB,macOS,N/A,3TB HDD,16GB,A
+29,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,1TB HDD,4GB,A
+30,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,2TB SSD,16GB,A
+31,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+32,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,256GB SSD + 1TB HDD,4GB,A
+33,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,1TB SSD,8GB,A
+34,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,1TB SSD,32GB,A
+35,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+36,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,1TB SSD,32GB,A
+37,"iMac (27-inch, Mid 2010)","iMac11,3",A1312,2010,APPLE,Desktop,Intel Core I7 / 2.93GHz,1st,27-In,N/A,1GB,macOS,N/A,250GB SATA,8GB,A
+38,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+39,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+40,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+41,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,2TB SSD + 500GB HDD,8GB,A
+42,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,3TB HDD,8GB,A
+43,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+44,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+45,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB SSD + 1TB HDD,16GB,A
+46,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,256GB SSD + 4TB HDD,8GB,A
+47,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+48,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,256GB SSD + 2TB HDD,24GB,A
+49,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,16GB,A
+50,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+51,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+52,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,12GB,A
+53,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+54,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,2TB SSD,8GB,A
+55,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,16GB,A
+56,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+57,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+58,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+59,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+60,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+61,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+62,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+63,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+64,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+65,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+66,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+67,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,16GB,A
+68,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+69,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+70,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,24GB,A
+71,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB SATA,8GB,A
+72,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+73,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB SATA,4GB,A
+74,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.5GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,512GB SSD + 1TB HDD,16GB,A
+75,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+76,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+77,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB SSD + 1TB HDD,4GB,A
+78,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB SATA,4GB,A
+79,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+80,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,2TB HDD,8GB,A
+81,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,4TB HDD,12GB,A
+82,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+83,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+84,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+85,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I7 / 2.8GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+86,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I7 / 2.8GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,4GB,A
+87,"iMac (21.5-inch, Mid 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I7 / 2.8GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,256GB SSD + 500GB HDD,24GB,A
+88,"iMac (21.5-inch, Late 2011)","iMac12,1",A1311,2011,APPLE,Desktop,Intel Core I3 / 3.1GHz,2nd,21.5-In,N/A,512MB,macOS,N/A,256GB SATA,8GB,A
+89,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SSD + 1TB HDD,16GB,A
+90,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+91,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SATA,12GB,A
+92,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+93,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SSD,16GB,A
+94,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+95,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SSD,16GB,A
+96,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+97,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+98,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SSD,16GB,A
+99,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+100,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SATA,16GB,A
+101,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SATA,4GB,A
+102,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SATA,4GB,A
+103,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 2.7GHz,2nd,27-In,N/A,512MB,macOS,N/A,1TB SATA,16GB,A
+104,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 3.1GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB SSD,32GB,A
+105,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 3.1GHz,2nd,27-In,N/A,1GB,macOS,N/A,256GB SSD,8GB,A
+106,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 3.1GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+107,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 3.1GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+108,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 3.1GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+109,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I5 / 3.1GHz,2nd,27-In,N/A,1GB,macOS,N/A,256GB SSD,4GB,A
+110,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+111,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,4TB HDD,32GB,A
+112,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+113,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,2TB HDD,16GB,A
+114,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+115,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+116,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB SATA,4GB,A
+117,"iMac (27-inch, Mid 2011)","iMac12,2",A1312,2011,APPLE,Desktop,Intel Core I7 / 3.4GHz,2nd,27-In,N/A,1GB,macOS,N/A,1TB SATA,4GB,A
+118,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB SATA,16GB,A
+119,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB SATA,8GB,A
+120,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,500GB SATA,4GB,A
+121,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,256GB SSD,8GB,A
+122,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB SATA,4GB,A
+123,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,500GB SATA,8GB,A
+124,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB SSD,8GB,A
+125,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+126,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+127,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+128,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+129,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+130,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+131,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+132,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+133,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,4GB,A
+134,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB SATA,8GB,A
+135,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+136,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.7GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+137,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB SATA,8GB,A
+138,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+139,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+140,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,500GB HDD,8GB,A
+141,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I7 / 3.1GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+142,"iMac Tapered edge (21.5-inch, Late 2012)","iMac13,1",A1418,2012,APPLE,Desktop,Intel Core I7 / 3.1GHz,3rd,21.5-In,N/A,512MB,macOS,N/A,1TB HDD,8GB,A
+143,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,27-In,N/A,512MB,macOS,N/A,1TB HDD,32GB,A
+144,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,27-In,N/A,512MB,macOS,N/A,500GB SSD,16GB,A
+145,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 2.9GHz,3rd,27-In,N/A,512MB,macOS,N/A,1TB HDD,16GB,A
+146,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+147,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,512GB SSD + 1TB HDD,32GB,A
+148,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+149,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+150,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+151,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB SSD,32GB,A
+152,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,480GB SSD,16GB,A
+153,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB SSD,32GB,A
+154,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+155,"iMac Tapered edge (27-inch, Late 2012)","iMac13,2",A1419,2012,APPLE,Desktop,Intel Core I5 / 3.2GHz,3rd,27-In,N/A,1GB,macOS,N/A,128GB SSD + 1TB HDD,24GB,A
+156,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,128GB SSD + 1TB HDD,8GB,A
+157,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,8GB,A
+158,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,8GB,A
+159,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+160,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+161,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+162,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+163,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,500GB SSD,8GB,A
+164,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+165,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,500GB SSD,8GB,A
+166,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,500GB SSD,16GB,A
+167,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+168,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+169,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+170,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+171,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.7GHz,4th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,16GB,A
+172,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB SATA,8GB,A
+173,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+174,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,480GB SSD,8GB,A
+175,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+176,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+177,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+178,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+179,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+180,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+181,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+182,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+183,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+184,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I5 / 2.9GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+185,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I7 / 3.1GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+186,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I7 / 3.1GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+187,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I7 / 3.1GHz,4th,21.5-In,N/A,1GB,macOS,N/A,500GB SSD,16GB,A
+188,"iMac (21.5-inch, Late 2013)","iMac14,1",A1418,2013,APPLE,Desktop,Intel Core I7 / 3.1GHz,4th,21.5-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+189,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,128GB SSD + 1TB HDD,8GB,A
+190,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+191,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+192,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+193,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+194,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+195,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB SSD,16GB,A
+196,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB SSD,16GB,A
+197,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+198,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,16GB,A
+199,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+200,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,32GB,A
+201,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.2GHz,4th,27-In,N/A,1GB,macOS,N/A,1TB HDD,8GB,A
+202,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.4GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,16GB,A
+203,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.4GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+204,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I5 / 3.4GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+205,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,16GB,A
+206,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,3TB HDD,32GB,A
+207,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB SSD,32GB,A
+208,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+209,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,512GB SSD,32GB,A
+210,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB SSD,32GB,A
+211,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,2TB SSD,24GB,A
+212,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,16GB,A
+213,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+214,"iMac (27-inch, Late 2013)","iMac14,2",A1419,2013,APPLE,Desktop,Intel Core I7 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,16GB,A
+215,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB SATA,8GB,A
+216,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB SATA,8GB,A
+217,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,A
+218,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB HDD,8GB,A
+219,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+220,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB HDD,8GB,A
+221,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB HDD,8GB,A
+222,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB HDD,8GB,A
+223,"iMac (21.5-inch, Mid 2014)","iMac14,4",A1418,2014,APPLE,Desktop,Intel Core I5 / 1.4GHz,4th,21.5-In,N/A,2GB,macOS,N/A,500GB HDD,8GB,A
+224,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I5 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,32GB,A
+225,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I5 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,8GB,A
+226,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I5 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,8GB,A
+227,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I5 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,8GB,A
+228,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I5 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,3TB HDD,16GB,A
+229,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I5 / 3.5GHz,4th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 3TB HDD,16GB,A
+230,"iMac (Retina 5K, 27-inch, Late 2014)","iMac15,1",A1419,2014,APPLE,Desktop,Intel Core I7 / 4.0GHz,4th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,24GB,A
+231,"iMac (Retina 5K, 27-inch, Mid 2015)","iMac15,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.3GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+232,"iMac (Retina 5K, 27-inch, Mid 2015)","iMac15,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.3GHz,4th,27-In,N/A,2GB,macOS,N/A,1TB HDD,16GB,A
+233,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,8GB,A
+234,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+235,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+236,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,500GB HDD,8GB,A
+237,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+238,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+239,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+240,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 1.6GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+241,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,8GB,A
+242,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,8GB,A
+243,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,4GB,A
+244,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,500GB SATA,8GB,A
+245,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+246,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+247,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SSD,8GB,A
+248,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+249,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SSD,8GB,A
+250,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+251,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB SATA,8GB,A
+252,"iMac (21.5-inch, Late 2015)","iMac16,1",A1418,2015,APPLE,Desktop,Intel Core I5 / 2.8GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+253,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,256GB SSD,16GB,A
+254,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+255,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+256,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+257,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+258,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+259,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+260,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I5 / 3.1GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+261,"iMac (Retina 4K, 21.5-inch, Late 2015)","iMac16,2",A1418,2015,APPLE,Desktop,Intel Core I7 / 3.3GHz,5th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,16GB,A
+262,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.2GHz,6th,27-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,A
+263,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.2GHz,6th,27-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,A
+264,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.2GHz,6th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+265,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.2GHz,6th,27-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,A
+266,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I5 / 3.3GHz,6th,27-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+267,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I7 / 4.0GHz,6th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,16GB,A
+268,"iMac (Retina 5K, 27-inch, Late 2015)","iMac17,1",A1419,2015,APPLE,Desktop,Intel Core I7 / 4.0GHz,6th,27-In,N/A,2GB,macOS,N/A,128GB SSD + 1TB HDD,8GB,A
+269,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+270,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,B
+271,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+272,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,B
+273,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+274,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,B
+275,"iMac (21.5-inch, 2017)","iMac18,1",A1418,2017,APPLE,Desktop,Intel Core I5 / 2.3GHz,7th,21.5-In,N/A,Shared,macOS,N/A,1TB HDD,8GB,A
+276,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,A
+277,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,B
+278,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,B
+279,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB SATA,8GB,C
+280,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+281,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+282,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+283,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.0GHz,7th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+284,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,21.5-In,N/A,4GB,macOS,N/A,500GB SSD,16GB,A
+285,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,21.5-In,N/A,4GB,macOS,N/A,32GB SSD,8GB,A
+286,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,21.5-In,N/A,4GB,macOS,N/A,32GB SSD,8GB,A
+287,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I7 / 3.6GHz,7th,21.5-In,N/A,2GB,macOS,N/A,500GB SSD,32GB,A
+288,"iMac (Retina 4K, 21.5-inch, 2017)","iMac18,2",A1418,2017,APPLE,Desktop,Intel Core I7 / 3.6GHz,7th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,16GB,B
+289,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SATA,8GB,A
+290,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,2TB HDD,8GB,A
+291,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,3TB HDD,8GB,A
+292,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 4TB HDD,8GB,A
+293,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 2TB HDD,8GB,A
+294,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 3TB HDD,8GB,A
+295,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 2TB HDD,8GB,A
+296,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB HDD,16GB,A
+297,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 1TB HDD,16GB,A
+298,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 2TB HDD,16GB,A
+299,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 3TB HDD,16GB,A
+300,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 4TB HDD,16GB,A
+301,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 3TB HDD,16GB,A
+302,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 3TB HDD,16GB,A
+303,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 5TB HDD,16GB,A
+304,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB HDD,24GB,A
+305,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,2TB HDD,24GB,A
+306,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 1TB HDD,24GB,A
+307,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 3TB HDD,24GB,A
+308,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 2TB HDD,24GB,A
+309,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 3TB HDD,24GB,A
+310,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 4TB HDD,24GB,A
+311,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 4TB HDD,24GB,A
+312,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 5TB HDD,24GB,A
+313,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 4TB HDD,24GB,A
+314,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 6TB HDD,24GB,A
+315,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 6TB HDD,32GB,A
+316,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 6TB HDD,32GB,A
+317,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 1TB HDD,32GB,A
+318,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 4TB HDD,32GB,A
+319,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD,32GB,A
+320,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,4TB HDD,48GB,A
+321,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 2TB HDD,48GB,A
+322,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 3TB HDD,48GB,A
+323,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 6TB HDD,48GB,A
+324,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 2TB HDD,48GB,A
+325,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 3TB HDD,48GB,A
+326,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 6TB HDD,48GB,A
+327,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 3TB HDD,48GB,A
+328,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 6TB HDD,48GB,A
+329,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,2TB HDD,64GB,A
+330,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,3TB HDD,64GB,A
+331,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,4TB SSD,64GB,A
+332,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,6TB SSD,64GB,A
+333,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,256GB SSD + 2TB HDD,64GB,A
+334,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,128GB SSD + 6TB HDD,64GB,A
+335,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD,64GB,A
+336,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 3TB HDD,64GB,A
+337,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,1TB SSD + 3TB HDD,64GB,A
+338,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.4GHz,7th,27-In,N/A,4GB,macOS,N/A,512GB SSD + 6TB HDD,64GB,A
+339,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.5GHz,7th,27-In,N/A,4GB,macOS,N/A,2TB SATA,8GB,A
+340,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I5 / 3.8GHz,7th,27-In,N/A,8GB,macOS,N/A,2TB SATA,8GB,A
+341,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I7 / 4.2GHz,7th,27-In,N/A,4GB,macOS,N/A,500GB SSD,32GB,A
+342,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I7 / 4.2GHz,7th,27-In,N/A,8GB,macOS,N/A,2TB SSD + 2TB HDD,64GB,B
+343,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I7 / 4.2GHz,7th,27-In,N/A,8GB,macOS,N/A,2TB HDD,32GB,A
+344,"iMac (Retina 5K, 27-inch, 2017)","iMac18,3",A1419,2017,APPLE,Desktop,Intel Core I7 / 4.2GHz,7th,27-In,N/A,8GB,macOS,N/A,3TB + 32GB SSD,64GB,A
+345,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,8GB,macOS,N/A,1TB SSD,32GB,A
+346,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,8GB,macOS,N/A,1TB SSD,32GB,A
+347,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,8GB,macOS,N/A,1TB SSD,32GB,A
+348,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,8GB,macOS,N/A,2TB SSD,32GB,A
+349,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,8GB,macOS,N/A,1TB SSD,32GB,A
+350,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 10-Cores / 3.0GHz,N/A,27-In,N/A,8GB,macOS,N/A,1TB SSD,128GB,B
+351,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 10-Cores / 3.0GHz,N/A,27-In,N/A,8GB,macOS,N/A,9TB SSD,128GB,A
+352,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 14-Cores / 2.5GHz,N/A,27-In,N/A,8GB,macOS,N/A,2TB SSD,32GB,B
+353,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 18-Cores / 2.3GHz,N/A,27-In,N/A,8GB,macOS,N/A,1TB SSD,128GB,B
+354,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,16GB,macOS,N/A,1TB SSD,64GB,A
+355,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 8-Cores / 3.2GHz,N/A,27-In,N/A,16GB,macOS,N/A,2TB SSD,64GB,A
+356,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 10-Cores / 3.0GHz,N/A,27-In,N/A,16GB,macOS,N/A,1TB SSD,64GB,A
+357,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 10-Cores / 3.0GHz,N/A,27-In,N/A,16GB,macOS,N/A,10TB SSD,256GB,A
+358,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 10-Cores / 3.0GHz,N/A,27-In,N/A,16GB,macOS,N/A,10TB SSD,128GB,A
+359,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 14-Cores / 2.5GHz,N/A,27-In,N/A,16GB,macOS,N/A,2TB SSD,128GB,A
+360,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 18-Cores / 2.3GHz,N/A,27-In,N/A,16GB,macOS,N/A,1TB SSD,128GB,A
+361,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 18-Cores / 2.3GHz,N/A,27-In,N/A,16GB,macOS,N/A,2TB SSD,128GB,A
+362,iMac Pro (2017),"iMacPro1,1",A1862,2017,APPLE,Desktop,Intel Xeon 18-Cores / 2.3GHz,N/A,27-In,N/A,16GB,macOS,N/A,1TB SSD,128GB,A
+363,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+364,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,B
+365,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,B
+366,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+367,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+368,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,8GB,A
+369,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB HDD,16GB,A
+370,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,2TB SSD,16GB,A
+371,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I3 / 3.6GHz,8th,21.5-In,N/A,2GB,macOS,N/A,1TB SSD,32GB,A
+372,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB SATA,8GB,A
+373,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB SATA,8GB,B
+374,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB SATA,8GB,C
+375,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,8GB,A
+376,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,8GB,A
+377,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,8GB,A
+378,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,8GB,B
+379,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,8GB,A
+380,"iMac (Retina 4K, 21.5-inch, 2019)","iMac19,2",A2116,2019,APPLE,Desktop,Intel Core I7 / 3.2GHz,8th,21.5-In,N/A,4GB,macOS,N/A,1TB HDD,32GB,A
+381,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,27-In,N/A,4GB,macOS,N/A,1TB SATA,32GB,A
+382,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,27-In,N/A,4GB,macOS,N/A,1TB SATA,8GB,A
+383,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I5 / 3.0GHz,8th,27-In,N/A,4GB,macOS,N/A,1TB SSD,8GB,A
+384,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I5 / 3.1GHz,8th,27-In,N/A,4GB,macOS,N/A,32GB SSD + 1TB SATA,8GB,A
+385,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I5 / 3.1GHz,8th,27-In,N/A,4GB,macOS,N/A,32GB SSD + 1TB SATA,8GB,B
+386,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I5 / 3.7GHz,9th,27-In,N/A,8GB,macOS,N/A,128GB SSD + 2TB HDD,32GB,A
+387,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I9 / 3.6GHz,9th,27-In,N/A,4GB,macOS,N/A,1TB SSD,16GB,A
+388,"iMac (Retina 5K, 27-inch, 2019)","iMac19,1",A2115,2019,APPLE,Desktop,Intel Core I9 / 3.6GHz,9th,27-In,N/A,8GB,macOS,N/A,2TB SSD,32GB,A
+389,"iMac (Retina 5K, 27-inch, 2020)","iMac20,1, iMac20.2",A2116,2020,APPLE,Desktop,Intel Core I5 / 3.1GHz,10th,27-In,N/A,4GB,macOS,N/A,256GB SSD,32GB,A
+392,"iMac (Retina 5K, 27-inch, 2020)","iMac20,1, iMac20.2",A2116,2020,APPLE,Desktop,Intel Core I9 / 3.6GHz,10th,27-In,N/A,4GB,macOS,N/A,256GB SSD,64GB,A
