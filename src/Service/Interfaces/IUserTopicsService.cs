@@ -11,7 +11,7 @@ namespace com.Service.Interfaces
 
         Task<List<TopicForReturn>> GetTopicsCurrentUser();
 
-        Task AddTopic(Guid referenceId);
+        Task AddTopic(string topicName);
 
         Task DeleteTopic(Guid referenceId);
     }

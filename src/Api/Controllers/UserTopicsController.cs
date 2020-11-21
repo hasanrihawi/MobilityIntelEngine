@@ -24,11 +24,11 @@ namespace Api.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        [HttpPut("{referenceId}")]
-        public async Task Add(Guid referenceId, [FromHeader] string authorization)
+        [HttpPut]
+        public async Task Add(string topicName, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            await userTopicsService.AddTopic(referenceId);
+            await userTopicsService.AddTopic(topicName);
         }
 
         [HttpDelete("{referenceId}")]
