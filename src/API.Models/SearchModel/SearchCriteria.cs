@@ -15,7 +15,7 @@ namespace com.API.Models
         private int _take;
         public int Take
         {
-            set => _take = value > 100 ? 100 : value;
+            set => _take = value;
             get { return _take; }
         }
         public int Skip { get; set; }
