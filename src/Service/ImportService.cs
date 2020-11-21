@@ -55,7 +55,6 @@ namespace com.Service
             result.RowCount = records.Count();
             Dictionary<string, string> prodacuts = await products(result, records);
 
-
             switch (categoryName)
             {
                 case "Phone":
@@ -90,8 +89,28 @@ namespace com.Service
                     await importSpecifications<DesktopRow>(result, prodacuts, reader);
                     break;
 
+                case "Monitor":
+                    await importSpecifications<MonitorRow>(result, prodacuts, reader);
+                    break;
+
+                case "Printer":
+                    await importSpecifications<PrinterRow>(result, prodacuts, reader);
+                    break;
+
+                case "Gaming Console":
+                    await importSpecifications<GamingConsoleRow>(result, prodacuts, reader);
+                    break;
+
+                case "Photocopier":
+                    await importSpecifications<PhotocopierRow>(result, prodacuts, reader);
+                    break;
+
+                case "Streaming Player":
+                    await importSpecifications<StreamingPlayerRow>(result, prodacuts, reader);
+                    break;
+
                 default:
-                    throw new Exception("Category name is not supported");
+                    throw new Exception("Category name is not supported, ensure CSV file name has correct category name");
             }
 
             return result;
@@ -173,7 +192,7 @@ namespace com.Service
                         spec.Attributes = attributeForAdds;
                     }
                     else
-                        throw new Exception("cat is null");
+                        throw new Exception("Category is null, not found in Category.json");
 
 
                     await specificationsService.Add(spec);

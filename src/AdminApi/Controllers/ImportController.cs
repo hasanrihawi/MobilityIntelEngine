@@ -5,6 +5,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using com.API.Models.ReturnModel;
 using com.Service.Interfaces;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,6 +24,7 @@ namespace AdminApi.Controllers
         }
 
         [HttpPost]
+        [Authorize(Permissions.WriteSpecification)]
         public async Task<ActionResult<ImportForReturn>> Execute(IFormFile file)
         {
             try
