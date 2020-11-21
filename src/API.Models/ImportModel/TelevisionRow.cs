@@ -15,14 +15,20 @@ namespace com.API.Models.ImportModel
         [Name("Smart")]
         public string Smart { get; set; }
 
-        [Name("Technology")]
+        [Name("Remote Control")]
+        public string RemoteControl { get; set; }
+
+        [Name("Display Technology")]
         public string Technology { get; set; }
 
-        [Name("Resolution")]
+        [Name("Display Resolution")]
         public string Resolution { get; set; }
 
-        [Name("Size")]
+        [Name("Screen Size")]
         public string Size { get; set; }
+
+        [Name("Grade")]
+        public string Grade { get; set; }
 
         public override List<SpecificationAttributeForAdd> GenerateAttributes()
         {
@@ -36,8 +42,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "TVDesign",
-                AttributeValue = GetAttributeValue(Design, "TVDesign")
+                AttributeName = "Design",
+                AttributeValue = GetAttributeValue(Design, "Design")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
@@ -48,20 +54,32 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "TVTechnology",
-                AttributeValue = GetAttributeValue(Technology, "TVTechnology")
+                AttributeName = "Remote Control",
+                AttributeValue = GetAttributeValue(RemoteControl, "Remote Control")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Resolution",
-                AttributeValue = GetAttributeValue(normalizeResolution(Resolution), "Resolution")
+                AttributeName = "Display Technology",
+                AttributeValue = GetAttributeValue(Technology, "Display Technology")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "TVSize",
-                AttributeValue = GetAttributeValue(Size, "TVSize")
+                AttributeName = "Display Resolution",
+                AttributeValue = GetAttributeValue(normalizeResolution(Resolution), "Display Resolution")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Screen Size",
+                AttributeValue = GetAttributeValue(Size, "Screen Size")
+            });
+
+            spec.Add(new API.Models.SpecificationAttributeForAdd()
+            {
+                AttributeName = "Grade",
+                AttributeValue = GetAttributeValue(Grade, "Grade")
             });
 
             return spec;

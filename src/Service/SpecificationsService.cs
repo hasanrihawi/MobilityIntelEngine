@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
@@ -15,10 +16,12 @@ namespace com.Service
 {
     public class SpecificationsService : BaseService<Specification>, ISpecificationsService
     {
-        public SpecificationsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IMemoryCache memoryCache;
+
+        public SpecificationsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.memoryCache = memoryCache;
         }
 
         public async Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd)
@@ -96,9 +99,16 @@ namespace com.Service
 
         private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x)
         {
-            var attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+            var attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName}", entry =>
+            {
+                entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(5));
 
-            if(attribute == null)
+                var result = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+
+                return result;
+            });
+
+            if (attribute == null)
             {
                 //this.Log().LogError($"Attribute Name is not fount {x.AttributeName}");
                 throw new Exception($"Attribute Name is not found {x.AttributeName}");
