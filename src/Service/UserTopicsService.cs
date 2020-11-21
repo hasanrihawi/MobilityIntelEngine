@@ -22,14 +22,18 @@ namespace com.Service
 
         }
 
-        public async Task AddTopic(Guid referenceId)
+        public async Task AddTopic(string topicName)
         {
             if (currentRequestData == null || currentRequestData.UserId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
 
             var userInfo = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
 
-            var topicInfo = await unitOfWork.Repository<Topic>().GetByReferenceIdAsync(referenceId);
+            var spec = new SearchCriteriaSpec<Topic>();
+            spec.AddCriteria(x => x.Name.ToLower().Contains(topicName.ToLower()));
+
+            var result = await unitOfWork.Repository<Topic>().SearchAsync(spec);
+            var topicInfo = result.Result[0];
 
             if (!userInfo.Topics.Any(c => c.TopicId == topicInfo.Id))
             {
