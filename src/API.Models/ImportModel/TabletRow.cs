@@ -31,7 +31,7 @@ namespace com.API.Models.ImportModel
         [Name("Spec")]
         public string Spec { get; set; }
 
-        [Name("Colors")]
+        [Name("Color")]
         public string Colors { get; set; }
 
         [Name("Network Status")]
