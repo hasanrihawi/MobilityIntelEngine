@@ -43,6 +43,8 @@ namespace Calculator.Tests
             serviceCollection.AddServices(configuration);
             serviceCollection.RegisterAppComponents();
 
+            serviceCollection.AddMemoryCache();
+
             var mappingConfig = new MapperConfiguration(mc =>
             {
                 mc.AddProfile(new MappingProfile());

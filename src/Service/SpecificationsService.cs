@@ -99,15 +99,16 @@ namespace com.Service
 
         private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x)
         {
-            var attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName}", entry =>
-            {
-                entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(5));
+            //var attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName}", entry =>
+            //{
+            //    entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(5));
+                
+            //    var result = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
 
-                var result = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+            //    return result;
+            //});
 
-                return result;
-            });
-
+            var attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
             if (attribute == null)
             {
                 //this.Log().LogError($"Attribute Name is not fount {x.AttributeName}");
