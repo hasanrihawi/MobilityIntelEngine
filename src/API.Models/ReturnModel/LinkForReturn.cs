@@ -15,7 +15,8 @@ namespace com.API.Models
         public Guid ProviderReferenceId { get; set; }
         public string ProviderName { get; set; }
         public string Url { get; set; }
-        
+        public bool IsActive { get; set; }
+
         //public long CreatedById { get; set; }
 
         //public User CreatedBy { get; set; }

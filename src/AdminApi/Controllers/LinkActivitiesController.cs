@@ -55,7 +55,7 @@ namespace com.API.Controllers
                                        Url = link.Url,
                                        SpecificationReferenceId = link.SpecificationReferenceId,
                                        SpecificationName = link.SpecificationName,
-                                       IsActive = linAcItem == null ? false : linAcItem.IsActive,
+                                       IsActive = linAcItem == null ? link.IsActive : linAcItem.IsActive,
                                        CreatedDate = linAcItem == null ? link.CreatedDate : linAcItem.CreatedDate,
                                        Status = linAcItem == null ? "N/A" : linAcItem.Status,
                                        ResponseStatus = linAcItem?.ResponseStatus,
