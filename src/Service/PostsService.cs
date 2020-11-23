@@ -5,7 +5,6 @@ using com.Shared.Core;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -48,7 +47,7 @@ namespace com.Service
             return mapper.Map<PostForReturn>(result);
         }
 
-        public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        public async Task<SearchResult<PostForReturn>> GetUserPosts()
         {
             var spec = new SearchCriteriaSpec<Post>();
             spec.AddInclude("Topics.Topic");
@@ -57,17 +56,27 @@ namespace com.Service
             spec.AddInclude(x => x.User);
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
 
-            applySorting(searchCriteria, spec);
+            var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
+            return mapper.Map<SearchResult<PostForReturn>>(result);
+        }
 
+        public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
+        {
+            var spec = new SearchCriteriaSpec<Post>();
+            spec.AddInclude("Topics.Topic");
+            spec.AddInclude("Comments.User.Business");
+            spec.AddInclude(x => x.Comments);
+            spec.AddInclude(x => x.User);
+
+            applySorting(searchCriteria, spec);
  
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
-
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
         private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Post> spec)
         {
-            switch (searchCriteria.OrderByCriteria?.Keyword)
+            switch (searchCriteria?.OrderByCriteria?.Keyword)
             {
                 case KeywordEnum.CommentsCount:
                     switch (searchCriteria.OrderByCriteria.SortType)

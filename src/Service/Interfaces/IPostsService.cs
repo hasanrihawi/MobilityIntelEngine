@@ -6,6 +6,7 @@ namespace com.Service.Interfaces
 {
     public interface IPostsService : IBaseService
     {
+        Task<SearchResult<PostForReturn>> GetUserPosts();
         Task<PostForReturn> Add(PostForAdd objFoAdd);
     }
 }

@@ -30,14 +30,23 @@ namespace com.Service
             var userInfo = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
 
             var spec = new SearchCriteriaSpec<Topic>();
-            spec.AddCriteria(x => x.Name.ToLower().Contains(topicName.ToLower()));
-
-            var result = await unitOfWork.Repository<Topic>().SearchAsync(spec);
-            var topicInfo = result.Result[0];
-
-            if (!userInfo.Topics.Any(c => c.TopicId == topicInfo.Id))
+            spec.AddCriteria(x => x.Name == topicName);
+            var existTopicResult = await unitOfWork.Repository<Topic>().SearchAsync(spec);
+            Topic topicToAdd = null;
+            if (existTopicResult.TotalCount > 0)
+                topicToAdd = existTopicResult.Result[0];
+            else
             {
-                userInfo.Topics.Add(new UserTopic() { TopicId = topicInfo.Id, UserId = userInfo.Id, Sort = 0 });
+                topicToAdd = await unitOfWork.Repository<Topic>().AddAsync(new Topic()
+                {
+                    Name = topicName,
+                });
+                await unitOfWork.CompleteAsync();
+            }
+
+            if (!userInfo.Topics.Any(c => c.TopicId == topicToAdd.Id))
+            {
+                userInfo.Topics.Add(new UserTopic() { TopicId = topicToAdd.Id, UserId = userInfo.Id, Sort = 0 });
 
                 await unitOfWork.Repository<User>().UpdateAsync(userInfo);
 
@@ -78,8 +87,7 @@ namespace com.Service
             var users = await unitOfWork.Repository<User>().SearchAsync(spec);
             var user = users.Result.FirstOrDefault();
 
-
-            return mapper.Map<List<TopicForReturn>>(user.Topics.Select(c => c.Topic));
+            return mapper.Map<List<TopicForReturn>>(user.Topics.Select(c => c.Topic).OrderBy(x => x.Name));
 
         }
     }

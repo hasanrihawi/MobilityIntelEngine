@@ -30,7 +30,7 @@ namespace com.API.Controllers
         public async Task<ActionResult<SearchResult<PostForReturn>>> Get([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await postsService.Find<PostForReturn>();
+            return await postsService.GetUserPosts();
         }
 
         // GET api/Posts/5
