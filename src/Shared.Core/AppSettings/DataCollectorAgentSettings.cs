@@ -17,5 +17,7 @@ namespace com.Shared.Core.AppSettings
         public double PriceNotFoundIterationFactor { get; set; }
 
         public double PageNotFoundIterationFactor { get; set; }
+
+        public double UnexpectedErrorIterationFactor { get; set; }
     }
 }
