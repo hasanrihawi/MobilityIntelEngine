@@ -12,12 +12,7 @@ namespace com.API.Models
             AttributeCriteria = new List<AttributeCriteria>();
         }
 
-        private int _take;
-        public int Take
-        {
-            set => _take = value;
-            get { return _take; }
-        }
+        public int Take { set; get; }
         public int Skip { get; set; }
 
         public string[] BrandNames { get; set; }
@@ -43,13 +38,21 @@ namespace com.API.Models
         /// <summary>
         /// This filter will affect the query results to be only related to the selected day only.
         /// </summary>
-        public DateTime? DayFilter { get; set; }
-
+        public TimeFrameEnum TimeFrameEnum { get; set; }
     }
 
     public class AttributeCriteria
     {
         public string AttributeKey { get; set; }
         public List<string> AttributeValues { get; set; }
+    }
+
+    public enum TimeFrameEnum
+    {
+        TwoHours,
+        SixHours,
+        Day,
+        TwoDays,
+        FiveDays,
     }
 }

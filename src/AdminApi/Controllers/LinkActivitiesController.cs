@@ -34,11 +34,9 @@ namespace com.API.Controllers
         public async Task<ActionResult<SearchResult<LinkStatisticsForReturn>>> Find(SearchCriteria searchCriteria, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            if (searchCriteria?.DayFilter == null)
-                searchCriteria.DayFilter = DateTime.UtcNow.Date;
-
             if (searchCriteria?.SpecificationReferenceId != null && searchCriteria.SpecificationReferenceId.HasValue)
             {
+                searchCriteria.TimeFrameEnum = TimeFrameEnum.Day;
                 var specLinkActivities = await linkActivitiesService.GetLinksStatistics(searchCriteria);
                 var specLinks = await linksService.Find<LinkForReturn>(searchCriteria);
                 var resultsFinal = from link in specLinks.Result
@@ -80,14 +78,7 @@ namespace com.API.Controllers
                 };
             }
 
-            var result = await linkActivitiesService.GetLinksStatistics(searchCriteria);
-            if (result.TotalCount == 0)
-            {
-                searchCriteria.DayFilter = DateTime.UtcNow.AddDays(-1);
-                return await linkActivitiesService.GetLinksStatistics(searchCriteria);
-            }
-            else
-                return result;
+            return await linkActivitiesService.GetLinksStatistics(searchCriteria);
         }
     }
 }
