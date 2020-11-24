@@ -116,6 +116,7 @@ namespace com.Service.DataCollectorAgent
                             case LinkActivityStatus.Failed_UnexpectedError:
                             case LinkActivityStatus.Failed_ServerUnavailable:
                             case LinkActivityStatus.Failed_LinkBlocked:
+                                await setNextTime(result.Key, result.Value.Status);
                                 addError(agentResult.ProviderBlocked, result.Key);
                                 break;
                         }
@@ -163,6 +164,10 @@ namespace com.Service.DataCollectorAgent
             else if (status == LinkActivityStatus.Failed_PageNotFound)
             {
                 link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PageNotFoundIterationFactor);
+            }
+            else if (status == LinkActivityStatus.Failed_UnexpectedError)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
             }
             else
             {

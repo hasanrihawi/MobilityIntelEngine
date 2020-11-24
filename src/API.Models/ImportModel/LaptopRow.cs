@@ -25,7 +25,7 @@ namespace com.API.Models.ImportModel
         [Name("Pen")]
         public string Pen { get; set; }
 
-        [Name("Touch Screen")]
+        [Name("TouchScreen")]
         public string Touch_Screen { get; set; }
 
         [Name("Connection")]
@@ -95,8 +95,8 @@ namespace com.API.Models.ImportModel
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
             {
-                AttributeName = "Touch Screen",
-                AttributeValue = GetAttributeValue(Touch_Screen, "Touch Screen")
+                AttributeName = "TouchScreen",
+                AttributeValue = GetAttributeValue(Touch_Screen, "TouchScreen")
             });
 
             spec.Add(new API.Models.SpecificationAttributeForAdd()
