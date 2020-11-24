@@ -6,7 +6,7 @@ namespace com.API.Models
     public class LinkForAdd
     {
         public Guid SpecificationReferenceId { get; set; }
-        public Guid ProviderReferenceId { get; set; }
+        //public Guid ProviderReferenceId { get; set; }
         public List<string> Urls { get; set; }
 
         //public long CreatedById { get; set; }
