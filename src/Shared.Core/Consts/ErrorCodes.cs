@@ -22,6 +22,8 @@ namespace com.Shared.Core
         public const int ResourceNotFound = 2006;
         public const int DuplicatedEntry = 2100;
         public const int AddLimitReachedEntry = 2101;
+        public const int InvalidUrl = 2102;
+        public const int UnSupportedUrl = 2103;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -99,6 +101,22 @@ namespace com.Shared.Core
                     Code = ErrorCodes.AddLimitReachedEntry,
                     Problem = "You reached maximum allowed count for add",
                     Action = "Please remove items in order to add more!",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
+
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.InvalidUrl,
+                    Problem = "You are trying to add invalid url",
+                    Action = "Please make sure that all the url's are valid before adding!",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
+
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.UnSupportedUrl,
+                    Problem = "You are trying to add not supported url provider",
+                    Action = "Please make sure that all the url's providers are supported before adding!",
                     HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
 

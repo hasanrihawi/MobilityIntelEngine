@@ -4,6 +4,7 @@ using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -16,17 +17,25 @@ namespace com.Service
 {
     public class LinksService : BaseService<Link>, ILinksService
     {
-        public LinksService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IMemoryCache memoryCache;
+
+        public LinksService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.memoryCache = memoryCache;
         }
 
         public async Task<List<LinkForReturn>> Add(LinkForAdd objFoAdd)
         {
+            var spec = new SearchCriteriaSpec<Provider>();
+            List<Provider> cachedProviders = memoryCache.GetOrCreate("providers", entry =>
+            {
+                entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(10));
+                return unitOfWork.Repository<Provider>().SearchAsync(spec).GetAwaiter().GetResult().Result;
+            });
+
             var specification = await unitOfWork.Repository<Specification>().SingleOrDefaultAsync(x => x.ReferenceId == objFoAdd.SpecificationReferenceId);
-            var provider = await unitOfWork.Repository<Provider>().SingleOrDefaultAsync(x => x.ReferenceId == objFoAdd.ProviderReferenceId);
-            if (specification == null || provider == null)
+            if (specification == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 
             var results = new List<Link>();
@@ -34,9 +43,18 @@ namespace com.Service
             {
                 if (string.IsNullOrWhiteSpace(url))
                     continue;
+                bool isValidUrl = Uri.TryCreate(url, UriKind.Absolute, out var uriResult)
+                        && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+                if (!isValidUrl)
+                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.InvalidUrl);
+
+                var currentProvider = cachedProviders.Where(p => uriResult.Host.ToLower().Contains(p.Name.ToLower())).FirstOrDefault();
+                if (currentProvider == null)
+                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
                 var entity = mapper.Map<Link>(objFoAdd);
                 entity.Specification = specification;
-                entity.Provider = provider;
+                entity.ProviderId = currentProvider.Id;
                 entity.URL = url;
                 var result = await unitOfWork.Repository<Link>().AddAsync(entity);
                 results.Add(result);
@@ -124,7 +142,7 @@ namespace com.Service
 
             if (result.TotalCount == 0)
                 return default;
-            
+
             return mapper.Map<TReturn>(result.Result.FirstOrDefault());
         }
     }

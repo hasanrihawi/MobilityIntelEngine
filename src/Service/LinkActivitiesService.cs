@@ -29,13 +29,16 @@ namespace com.Service
 
         public async Task<SearchResult<LinkStatisticsForReturn>> GetLinksStatistics(SearchCriteria searchCriteria)
         {
-            if (searchCriteria?.DayFilter == null)
-                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.MandatoryFieldsNotProvided);
-
-            var dayFilter = searchCriteria.DayFilter.Value;
-            var startOfDayFilter = new DateTime(dayFilter.Year, dayFilter.Month, dayFilter.Day);
-            var endOfDayFilter = new DateTime(dayFilter.Year, dayFilter.Month, dayFilter.Day, 23, 59, 59);
-
+            var date = DateTime.UtcNow;
+            DateTime endOfDayFilter = new DateTime(date.Year, date.Month, date.Day, 23, 59, 59);
+            DateTime startOfDayFilter = searchCriteria.TimeFrameEnum switch
+            {
+                TimeFrameEnum.SixHours => date.AddHours(-6),
+                TimeFrameEnum.Day => date.AddDays(-1),
+                TimeFrameEnum.TwoDays => date.AddDays(-2),
+                TimeFrameEnum.FiveDays => date.AddDays(-5),
+                _ => date.AddHours(-2),
+            };
             var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId);
             var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId);
             return new SearchResult<LinkStatisticsForReturn>()
