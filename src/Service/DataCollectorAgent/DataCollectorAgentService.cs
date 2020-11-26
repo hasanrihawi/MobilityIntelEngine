@@ -97,6 +97,9 @@ namespace com.Service.DataCollectorAgent
                             ExecutionLatency = Convert.ToInt32((DateTime.UtcNow - result.Key.OriginalNextTime).TotalMinutes)
                         };
 
+                        if (result.Value.Status == LinkActivityStatus.Success)
+                            activityForAdd.Description = $"Raw Price was: {result.Value.Price}";
+
                         await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
 
                         switch (result.Value.Status)
@@ -142,32 +145,35 @@ namespace com.Service.DataCollectorAgent
 
         private async Task setNextTime(LinkForAgent link, LinkActivityStatus status)
         {
+            var nextTime = link.ProviderIterationPeriodByMinutes;
+
+            if (link.ProviderIsMixedIterations)
+            {
+                var min = link.ProviderIterationPeriodByMinutes / 2;
+                var max = link.ProviderIterationPeriodByMinutes;
+                nextTime = new Random().Next(min, max);
+            }
+
+
             if (status == LinkActivityStatus.Success)
             {
-                if (link.ProviderIsMixedIterations)
-                {
-                    var min = link.ProviderIterationPeriodByMinutes / 2;
-                    var max = link.ProviderIterationPeriodByMinutes;
-                    var iterationPeriodByMinutes = new Random().Next(min, max);
-
-                    link.NextTime = DateTime.UtcNow.AddMinutes(iterationPeriodByMinutes);
-                }
-                else
-                {
-                    link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes);
-                }
+                link.NextTime = DateTime.UtcNow.AddMinutes(nextTime);
             }
             else if (status == LinkActivityStatus.Failed_PriceNotFound)
             {
-                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PriceNotFoundIterationFactor);
+                link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.PriceNotFoundIterationFactor);
             }
             else if (status == LinkActivityStatus.Failed_PageNotFound)
             {
-                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.PageNotFoundIterationFactor);
+                link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.PageNotFoundIterationFactor);
             }
             else if (status == LinkActivityStatus.Failed_UnexpectedError)
             {
-                link.NextTime = DateTime.UtcNow.AddMinutes(link.ProviderIterationPeriodByMinutes * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
+                link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
+            }
+            else if (status == LinkActivityStatus.Failed_PriceNotMatchRule)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
             }
             else
             {
