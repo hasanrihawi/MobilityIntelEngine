@@ -54,6 +54,10 @@ namespace Service.DataAccess.Extensions
 
             /// amazon
             new ProcessingTemplate() {Id = 13, ProviderId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("0af414b3-b281-46cd-8ef5-573fa00dbc4a"), StartText="a-size-medium a-color-price priceBlockDealPriceString" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b", Sort = 2 },
+            new ProcessingTemplate() {Id = 14, ProviderId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("d67fade6-bac4-434f-be4e-78e2c90baebd"), StartText="a-size-base a-color-price offer-price a-text-normal" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b", Sort = 3 },
+
+            /// ebay new template Pre-owned: Lowest price
+            new ProcessingTemplate() {Id = 15, ProviderId = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("be203c94-16bd-40f6-a670-de3f2a3e3f37"), StartText="display-price" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b", Sort = 2 },
         };
 
 

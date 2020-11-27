@@ -66,6 +66,9 @@ namespace com.Service.DataCollectorAgent
 
                         if (match.Success)
                         {
+                            if (!pricePlace.Contains("$"))
+                                return priceNotMatchRuleError();
+
                             FetchPriceResult finalResult = new FetchPriceResult();
                             finalResult.Price = Convert.ToDouble(match.Value);
                             finalResult.Status = LinkActivityStatus.Success;
@@ -104,6 +107,7 @@ namespace com.Service.DataCollectorAgent
             }
         }
 
+        #region private Methods
         private static bool isBlocked(string contentPage)
         {
             return contentPage.Contains("Enter the characters you see below", StringComparison.InvariantCultureIgnoreCase) &&
@@ -120,6 +124,11 @@ namespace com.Service.DataCollectorAgent
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_UnexpectedError };
         }
 
+        private static FetchPriceResult priceNotMatchRuleError()
+        {
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotMatchRule };
+        }
+
         private static FetchPriceResult priceNotFound(HttpStatusCode responseStatusCode)
         {
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotFound, ResponseStatusCode = responseStatusCode };
@@ -134,6 +143,7 @@ namespace com.Service.DataCollectorAgent
         {
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_ServerUnavailable, ResponseStatusCode = responseStatusCode };
         }
+        #endregion
     }
 
     public class FetchPriceResult
