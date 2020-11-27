@@ -1047,6 +1047,19 @@ namespace Service.DataAccess.Migrations
                             Sort = 2,
                             StartText = "display-price",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",
+                            ProviderId = 2L,
+                            ReferenceId = new Guid("cc9818d1-123a-4973-845c-36bde7e0c434"),
+                            Sort = 3,
+                            StartText = "notranslate",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
 

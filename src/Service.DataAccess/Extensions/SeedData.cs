@@ -58,6 +58,7 @@ namespace Service.DataAccess.Extensions
 
             /// ebay new template Pre-owned: Lowest price
             new ProcessingTemplate() {Id = 15, ProviderId = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("be203c94-16bd-40f6-a670-de3f2a3e3f37"), StartText="display-price" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b", Sort = 2 },
+            new ProcessingTemplate() {Id = 16, ProviderId = 2, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("cc9818d1-123a-4973-845c-36bde7e0c434"), StartText="notranslate" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b", Sort = 3 },
         };
 
 
