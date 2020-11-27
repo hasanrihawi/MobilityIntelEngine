@@ -13,6 +13,6 @@ namespace com.Service.Interfaces
 
         Task AddTopic(string topicName);
 
-        Task DeleteTopic(Guid referenceId);
+        Task DeleteTopic(string topicName);
     }
 }

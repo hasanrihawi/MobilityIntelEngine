@@ -54,16 +54,18 @@ namespace com.Service
             }
         }
 
-        public async Task DeleteTopic(Guid referenceId)
+        public async Task DeleteTopic(string topicName)
         {
             if (currentRequestData == null || currentRequestData.UserId == null)
                 throw new ArgumentNullException("currentRequestData.UserId");
 
             var userInfo = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
 
-            var topicInfo = await unitOfWork.Repository<Topic>().GetByReferenceIdAsync(referenceId);
+            var spec = new SearchCriteriaSpec<Topic>();
+            spec.AddCriteria(x => x.Name == topicName);
+            var existTopicResult = await unitOfWork.Repository<Topic>().SearchAsync(spec);
 
-            userInfo.Topics = userInfo.Topics.Where(c => c.TopicId != topicInfo.Id).ToList();
+            userInfo.Topics = userInfo.Topics.Where(c => c.TopicId != existTopicResult.Result[0].Id).ToList();
 
             await unitOfWork.Repository<User>().UpdateAsync(userInfo);
 

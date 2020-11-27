@@ -31,11 +31,11 @@ namespace Api.Controllers
             await userTopicsService.AddTopic(topicName);
         }
 
-        [HttpDelete("{referenceId}")]
-        public async Task Delete(Guid referenceId, [FromHeader] string authorization)
+        [HttpDelete]
+        public async Task Delete(string topicName, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            await userTopicsService.DeleteTopic(referenceId);
+            await userTopicsService.DeleteTopic(topicName);
         }
 
 
