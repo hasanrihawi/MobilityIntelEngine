@@ -29,6 +29,8 @@ namespace com.Service
             spec.AddInclude(x => x.Product.Category);
             spec.AddInclude("Attributes.AttributeName");
             spec.AddInclude("Attributes.AttributeValue");
+            spec.AddInclude(x => x.CurrentAverage > 0);
+
             if (searchCriteria?.EditionName != null)
             {
                 var editionKeywords = searchCriteria?.EditionName.ToLower().Split(' ');
