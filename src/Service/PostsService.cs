@@ -5,6 +5,7 @@ using com.Shared.Core;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
+using System;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -47,6 +48,21 @@ namespace com.Service
             return mapper.Map<PostForReturn>(result);
         }
 
+        public async Task<PostForReturn> GetByReferenceId(Guid referenceId)
+        {
+            var spec = new SearchCriteriaSpec<Post>();
+            spec.AddInclude("Topics.Topic");
+            spec.AddInclude("Comments.User.Business");
+            spec.AddInclude(x => x.Comments);
+            spec.AddInclude(x => x.User);
+            spec.AddCriteria(x => x.ReferenceId == referenceId);
+
+            var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
+            if (result.TotalCount > 0)
+                return mapper.Map<PostForReturn>(result.Result[0]);
+            throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+        }
+
         public async Task<SearchResult<PostForReturn>> GetUserPosts()
         {
             var spec = new SearchCriteriaSpec<Post>();
@@ -69,7 +85,7 @@ namespace com.Service
             spec.AddInclude(x => x.User);
 
             applySorting(searchCriteria, spec);
- 
+
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
