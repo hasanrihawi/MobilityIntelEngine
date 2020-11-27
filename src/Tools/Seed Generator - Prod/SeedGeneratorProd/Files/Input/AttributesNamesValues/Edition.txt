@@ -1,4 +1,5 @@
 ﻿1	SLIM
 2	PRO
 3	LIMITED
-4	Edition(N/A)
+4	All-Digital
+5	Edition(N/A)
