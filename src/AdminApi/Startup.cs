@@ -105,6 +105,8 @@ namespace com.API
                     options.AddPolicy(Permissions.WriteSpecification, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteSpecification));
                     options.AddPolicy(Permissions.DeleteSpecification, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteSpecification));
 
+                    options.AddPolicy(Permissions.GetEdition, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetEdition));
+
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddDbContext();
