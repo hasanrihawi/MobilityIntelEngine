@@ -1,5 +1,6 @@
 ﻿
 using com.API.Models;
+using System;
 using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
@@ -8,5 +9,7 @@ namespace com.Service.Interfaces
     {
         Task<SearchResult<PostForReturn>> GetUserPosts();
         Task<PostForReturn> Add(PostForAdd objFoAdd);
+        Task<PostForReturn> GetByReferenceId(Guid referenceId);
+
     }
 }

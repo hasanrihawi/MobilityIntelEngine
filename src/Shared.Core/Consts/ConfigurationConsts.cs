@@ -42,6 +42,9 @@
 		public const string GetSpecification = "get:Specification";
 		public const string WriteSpecification = "write:Specification";
 		public const string DeleteSpecification = "delete:Specification";
+
+		public const string GetEdition = "get:Edition";
+
 	}
 
 	public class PoliciesConsts

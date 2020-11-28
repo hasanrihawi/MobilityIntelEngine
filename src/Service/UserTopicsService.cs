@@ -64,12 +64,14 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<Topic>();
             spec.AddCriteria(x => x.Name == topicName);
             var existTopicResult = await unitOfWork.Repository<Topic>().SearchAsync(spec);
+            if (existTopicResult.TotalCount > 0)
+            {
+                userInfo.Topics = userInfo.Topics.Where(c => c.TopicId != existTopicResult.Result[0].Id).ToList();
 
-            userInfo.Topics = userInfo.Topics.Where(c => c.TopicId != existTopicResult.Result[0].Id).ToList();
+                await unitOfWork.Repository<User>().UpdateAsync(userInfo);
 
-            await unitOfWork.Repository<User>().UpdateAsync(userInfo);
-
-            await unitOfWork.CompleteAsync();
+                await unitOfWork.CompleteAsync();
+            }
         }
 
         public override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
