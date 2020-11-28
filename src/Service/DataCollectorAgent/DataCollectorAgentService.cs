@@ -99,6 +99,8 @@ namespace com.Service.DataCollectorAgent
 
                         if (result.Value.Status == LinkActivityStatus.Success)
                             activityForAdd.Description = $"Raw Price was: {result.Value.Price}";
+                        else
+                            activityForAdd.Description = result.Value.Description;
 
                         await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
 
