@@ -25,11 +25,11 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Topic>();
 
-            if (searchCriteria?.TopicName != null)
-            {
-                var topic = searchCriteria?.TopicName.ToLower();
-                spec.AddCriteria(x => x.Name.ToLower().Contains(topic));
-            }
+            //if (searchCriteria?.TopicName != null)
+            //{
+            //    var topic = searchCriteria?.TopicName.ToLower();
+            //    spec.AddCriteria(x => x.Name.ToLower().Contains(topic));
+            //}
 
             var result = await unitOfWork.Repository<Topic>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);

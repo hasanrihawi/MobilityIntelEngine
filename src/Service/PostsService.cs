@@ -2,10 +2,13 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -84,6 +87,14 @@ namespace com.Service
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
 
+            if (searchCriteria?.TopicName != null && searchCriteria?.TopicName.Length > 0)
+            {
+                Expression<Func<Post, bool>> postsCondition = c => false;
+                foreach (var topicName in searchCriteria?.TopicName)
+                    postsCondition = postsCondition.Or(x => x.Topics.Any(x => x.Topic.Name.ToLower() == topicName.ToLower()));
+                spec.AddCriteria(postsCondition);
+            }
+
             applySorting(searchCriteria, spec);
 
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
@@ -108,7 +119,7 @@ namespace com.Service
                     break;
                 case KeywordEnum.None:
                 default:
-                    switch (searchCriteria.OrderByCriteria.SortType)
+                    switch (searchCriteria.OrderByCriteria?.SortType)
                     {
                         case SortTypeEnum.ASC:
                             spec.ApplyOrderBy(p => p.CreatedDate);
