@@ -10,59 +10,62 @@
 10	Blue
 11	Blue Arctic
 12	brown
-13	Burgundy Cobalt Blue
+13	Burgundy
 14	Ceramic White
 15	Cloud Blue
-16	Coral
-17	Cosmic black
-18	Cyan
-19	Dazzling White
-20	Gold
-21	Graphite Gold
-22	Gray
-23	Green
-24	Grey
-25	Ice Blue
-26	Jet Black
-27	lavender
-28	Light gray
-29	Martian Pink
-30	Matt Black
-31	Metalic Cooper
-32	Metallic Black
-33	Metallic Gray
-34	Metallic Gray and White
-35	Midnight Black
-36	Midnight Green 
-37	Navy Blue
-38	Ocean Blue
-39	Oh So Orange
-40	Orange
-41	Orchid Gray
-42	Pearl White
-43	Perl
-44	Pink
-45	Platinum
-46	Prism Crush Black
-47	Prism Crush Green
-48	Prism Crush White
-49	Purple
-50	Quite Mint
-51	Red
-52	Rose Gold
-53	Silver
-54	Smoky Blue
-55	Smoky Titanium
-56	Space Black
-57	Space Gray
-58	Stainless Steel
-59	Steel Black
-60	Titanium
-61	Titanium Bronze
-62	Titanium Green
-63	Turquoise Blue
-64	Vitality Blue
-65	White
-66	White / Silver
-67	White Ceramic
-68	Yellow
+16	Cobalt Blue
+17	Coral
+18	Cosmic black
+19	Cyan
+20	Dazzling White
+21	Gold
+22	Graphite Gold
+23	Gray
+24	Green
+25	Grey
+26	Ice Blue
+27	Jet Black
+28	lavender
+29	Light gray
+30	Martian Pink
+31	Matt Black
+32	Metalic Cooper
+33	Metallic Black
+34	Metallic Gray
+35	Metallic Gray and White
+36	Midnight Black
+37	Midnight blue
+38	Midnight Green 
+39	Navy Blue
+40	Ocean Blue
+41	Oh So Orange
+42	Orange
+43	Orchid Gray
+44	Pearl White
+45	Perl
+46	Pink
+47	Platinum
+48	Prism Crush Black
+49	Prism Crush Green
+50	Prism Crush White
+51	Purple
+52	Quite Mint
+53	Red
+54	Rose Gold
+55	Sandstone
+56	Silver
+57	Smoky Blue
+58	Smoky Titanium
+59	Space Black
+60	Space Gray
+61	Stainless Steel
+62	Steel Black
+63	Titanium
+64	Titanium Bronze
+65	Titanium Green
+66	Turquoise Blue
+67	Vitality Blue
+68	White
+69	White / Silver
+70	White Ceramic
+71	Yellow
