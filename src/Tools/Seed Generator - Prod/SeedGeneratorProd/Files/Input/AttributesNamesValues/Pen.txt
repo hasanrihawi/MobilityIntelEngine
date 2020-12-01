@@ -9,4 +9,5 @@
 9	Stylus Pen
 10	USI Pen
 11	ThinkPad Pen Pro
-12	Pen(N/A)
+12	VAIO Digitizer Pen
+13	Pen(N/A)
