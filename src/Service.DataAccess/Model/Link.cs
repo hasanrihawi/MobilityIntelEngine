@@ -19,7 +19,7 @@ namespace Service.DataAccess.Model
 
         public User CreatedBy { get; set; }
 
-        public DateTime NextTime { get; set; }
+        public DateTime NextTime { get; set; } = DateTime.UtcNow;
 
         [Timestamp]
         public DateTime Timestamp { get; set; }
