@@ -67,7 +67,7 @@ namespace com.Service.DataCollectorAgent
                         if (match.Success)
                         {
                             if (!pricePlace.Contains("$"))
-                                return priceNotMatchRuleError();
+                                return priceNotMatchRuleError("USD price not found");
 
                             FetchPriceResult finalResult = new FetchPriceResult();
                             finalResult.Price = Convert.ToDouble(match.Value);
@@ -116,7 +116,7 @@ namespace com.Service.DataCollectorAgent
 
         private static FetchPriceResult pageNotFound()
         {
-            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PageNotFound, ResponseStatusCode = HttpStatusCode.NotFound };
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PageNotFound, ResponseStatusCode = HttpStatusCode.NotFound, Description = "Please make sure the page not expired" };
         }
 
         private static FetchPriceResult unexpectedError()
@@ -124,14 +124,14 @@ namespace com.Service.DataCollectorAgent
             return new FetchPriceResult() { Status = LinkActivityStatus.Failed_UnexpectedError };
         }
 
-        private static FetchPriceResult priceNotMatchRuleError()
+        private static FetchPriceResult priceNotMatchRuleError(string description)
         {
-            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotMatchRule };
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotMatchRule, Description = description };
         }
 
         private static FetchPriceResult priceNotFound(HttpStatusCode responseStatusCode)
         {
-            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotFound, ResponseStatusCode = responseStatusCode };
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PriceNotFound, ResponseStatusCode = responseStatusCode, Description = "Please make sure that the link is still valid and has price" };
         }
 
         private static FetchPriceResult blockedError(HttpStatusCode responseStatusCode)
@@ -153,6 +153,7 @@ namespace com.Service.DataCollectorAgent
         public HttpStatusCode ResponseStatusCode { get; set; }
 
         public LinkActivityStatus Status { get; set; }
+        public string Description { get; set; }
 
         public string StatusDescription { get { return this.Status.ToString(); } }
     }
