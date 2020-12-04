@@ -119,9 +119,11 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Link>();
 
+            int sealt = new Random().Next(0, 10);
+
             spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
             spec.AddCriteria(o => o.IsActive);
-            spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page);
+            spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page * 4);
             spec.ApplyOrderBy(o => o.NextTime);
 
             spec.AddInclude(c => c.Provider.Templates);

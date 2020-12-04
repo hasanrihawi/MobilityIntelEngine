@@ -65,7 +65,7 @@ namespace com.Service.DataCollectorAgent
 
             do
             {
-                links = await getLinkToProcess();
+                links = await getLinksToProcess();
                 ConcurrentDictionary<LinkForAgent, FetchPriceResult> linkResults = new ConcurrentDictionary<LinkForAgent, FetchPriceResult>();
 
 #if DEBUG
@@ -222,18 +222,18 @@ namespace com.Service.DataCollectorAgent
             return errors.Any(c => c.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider);
         }
 
-        private async Task<List<LinkForAgent>> getLinkToProcess()
+        private async Task<List<LinkForAgent>> getLinksToProcess()
         {
             List<LinkForAgent> links = new List<LinkForAgent>();
+            SearchResult<LinkForAgent> LinkBag = new SearchResult<LinkForAgent>();
 
-            var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
+            LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
+
             foreach (var link in LinkBag.Result)
             {
                 link.OriginalNextTime = link.NextTime;
                 link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
                 var newLink = await linksService.BookingLink<LinkForAgent>(link);
-
-                //var isBooked = await linksService.BookingLink<LinkForAgent>(link);
 
                 if (newLink != null)
                 {
@@ -244,7 +244,11 @@ namespace com.Service.DataCollectorAgent
                 {
                     this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
                 }
+
+                if (links.Count >= appSettings.DataCollectorAgentSettings.Page)
+                    break;
             }
+
 
             if (DateTime.UtcNow.Hour != market.OpenAT.Hours)
                 if (links.Any())
