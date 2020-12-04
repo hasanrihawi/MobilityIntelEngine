@@ -1070,8 +1070,34 @@ namespace Service.DataAccess.Migrations
                             PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",
                             ProviderId = 1L,
                             ReferenceId = new Guid("fd9855b3-bbd9-45a9-87ef-38afea8f8882"),
-                            Sort = 0,
+                            Sort = 4,
                             StartText = "a-size-medium a-color-price priceBlockBuyingPriceString",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</span>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",
+                            ProviderId = 11L,
+                            ReferenceId = new Guid("2c3909b8-c292-4cb7-8c9d-1558e09af3f5"),
+                            Sort = 1,
+                            StartText = "pricing-price pricing-lib-price-8-2043-12 priceView-price",
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            EndText = "</strong>",
+                            IsDeleted = false,
+                            PriceExpressions = "\\b(\\d{0,3},)*\\d+",
+                            ProviderId = 12L,
+                            ReferenceId = new Guid("45df68dc-2cf1-4bf0-8c5b-e68fe5c9ec13"),
+                            Sort = 1,
+                            StartText = "product-price",
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });
@@ -1270,6 +1296,28 @@ namespace Service.DataAccess.Migrations
                             IterationPeriodByMinutes = 30,
                             Name = "Walmart",
                             ReferenceId = new Guid("1084c6f8-ddf4-4e0d-acf0-1bab55a117db"),
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsMixedIterations = false,
+                            IterationPeriodByMinutes = 30,
+                            Name = "Bestbuy",
+                            ReferenceId = new Guid("39b67102-83f1-458b-bb20-284f65ed8391"),
+                            UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
+                            IsDeleted = false,
+                            IsMixedIterations = false,
+                            IterationPeriodByMinutes = 30,
+                            Name = "Newegg",
+                            ReferenceId = new Guid("f28979fb-9937-4640-a367-5939c619cbca"),
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532)
                         });
                 });

@@ -29,6 +29,9 @@ namespace Service.DataAccess.Extensions
             new Provider() {Id = 8, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("898659df-034f-4f8e-bc33-72dc890cce51"), Name="Becextech", IsMixedIterations = false, IterationPeriodByMinutes = 30 },
             new Provider() {Id = 9, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1c2babbd-dbe8-4a6a-88a4-93ae8fdfe3a2"), Name="Ecrater", IsMixedIterations = false, IterationPeriodByMinutes = 30 },
             new Provider() {Id = 10, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("1084c6f8-ddf4-4e0d-acf0-1bab55a117db"), Name="Walmart", IsMixedIterations = false, IterationPeriodByMinutes = 30 },
+
+            new Provider() {Id = 11, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("39b67102-83f1-458b-bb20-284f65ed8391"), Name="Bestbuy", IsMixedIterations = false, IterationPeriodByMinutes = 30 },
+            new Provider() {Id = 12, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("f28979fb-9937-4640-a367-5939c619cbca"), Name="Newegg", IsMixedIterations = false, IterationPeriodByMinutes = 30 },
         };
 
         internal static readonly ProcessingTemplate[] Templates =
@@ -62,6 +65,12 @@ namespace Service.DataAccess.Extensions
 
             ///amazon
             new ProcessingTemplate() {Id = 17, ProviderId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("fd9855b3-bbd9-45a9-87ef-38afea8f8882"), StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",Sort = 4 },
+
+            /// Bestbuy
+            new ProcessingTemplate() {Id = 18, ProviderId = 11, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("2c3909b8-c292-4cb7-8c9d-1558e09af3f5"), StartText="pricing-price pricing-lib-price-8-2043-12 priceView-price" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",Sort = 1 },
+
+            /// Newegg
+            new ProcessingTemplate() {Id = 19, ProviderId = 12, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("45df68dc-2cf1-4bf0-8c5b-e68fe5c9ec13"), StartText="product-price" ,EndText ="</strong>", PriceExpressions = "\\b(\\d{0,3},)*\\d+", Sort = 1 },
         };
 
 

@@ -21,12 +21,9 @@ namespace com.Service.DataCollectorAgent
         {
             try
             {
+                normalizeUrl(link);
                 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(link.URL);
-                request.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36");
-                request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
-
-                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
-
+                SetHeaders(link, request);
                 using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
                 if (response.StatusCode == HttpStatusCode.NotFound)
                     return pageNotFound();
@@ -105,6 +102,24 @@ namespace com.Service.DataCollectorAgent
                 typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message}");
                 return unexpectedError();
             }
+        }
+
+        private static void SetHeaders(LinkForAgent link, HttpWebRequest request)
+        {
+            if (link.ProviderName.Equals("Bestbuy"))
+                request.Headers.Add("User-Agent", "PostmanRuntime/7.26.8");
+            else
+                request.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36");
+
+            request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
+
+            request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+        }
+
+        private static void normalizeUrl(LinkForAgent link)
+        {
+            if (link.ProviderName.Equals("Bestbuy"))
+                link.URL += "&intl=nosplash";
         }
 
         #region private Methods
