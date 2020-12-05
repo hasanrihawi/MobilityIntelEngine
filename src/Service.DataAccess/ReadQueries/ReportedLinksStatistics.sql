@@ -4,6 +4,7 @@ Set @Skip = {2};
 Set @Take = {3};
 Set @SpecificationReferenceId = {4};
 Set @IgnoreFullySucessLinks = {5};
+Set @Status = {6};
 
 Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate >= @From AND CreatedDate<= @To Limit 1);
 
@@ -23,13 +24,14 @@ SUM(CASE WHEN Status = 5 THEN 1 ELSE 0 END) Failed_LinkBlocked,
 SUM(CASE WHEN Status = 6 THEN 1 ELSE 0 END) Failed_UnexpectedError,
 SUM(CASE WHEN Status = 7 THEN 1 ELSE 0 END) Failed_ServerUnavailable,
 (SELECT CreatedDate FROM LinkActivities la where la.LinkId = link.id And la.id >= @ActivityIds  ORDER BY la.CreatedDate desc Limit 1) LastActivityDate,
-(SELECT Status FROM LinkActivities la where la.LinkId = link.id And la.id >= @ActivityIds  ORDER BY la.CreatedDate desc Limit 1) lastActivityStatus
+(SELECT Status FROM LinkActivities la where la.LinkId = link.id And la.id >= @ActivityIds  ORDER BY la.CreatedDate desc Limit 1) lastActivityStatus,
+linAc.Description lastActivityDescription
 FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
-WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= ?) AND (spec.ReferenceId = ? OR ? is null) And linAc.Id >= @ActivityIds And (? = false OR Status != 1)
+WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= ?) AND (spec.ReferenceId = ? OR ? is null) And linAc.Id >= ? And (? is null OR linAc.Status=?) And (? = false OR Status != 1)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
-EXECUTE LinksStatisticsQuery USING @From,@SpecificationReferenceId,@SpecificationReferenceId,@IgnoreFullySucessLinks ,@Skip, @Take;
+EXECUTE LinksStatisticsQuery USING @From,@SpecificationReferenceId,@SpecificationReferenceId,@ActivityIds,@Status,@Status,@IgnoreFullySucessLinks ,@Skip, @Take;

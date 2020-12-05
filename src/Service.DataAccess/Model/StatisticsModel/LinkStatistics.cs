@@ -26,6 +26,8 @@ namespace Service.DataAccess.Model
         public int Failed_ServerUnavailable { get; set; }
         public DateTime LastActivityDate { get; set; }
         public LinkActivityStatus LastActivityStatus { get; set; }
+        public string LastActivityDescription { get; set; }
+
     }
 
 }
