@@ -14,43 +14,51 @@ namespace SqlGeneratorApp
             string schemaName = "mobilityIntelDev";
             //string schemaName = "mobilityintedbcluster";
             StringBuilder productsBuilder = new StringBuilder();
-            int specCount = InsertProductEditionSpes(schemaName, productsBuilder);
+            //int specCount = InsertProductEditionSpes(schemaName, productsBuilder);
 
             //InsertEditionHourly(schemaName, productsBuilder);
 
             //InsertEditionDaily(schemaName, productsBuilder);
 
-            InsertLinks(schemaName, productsBuilder, specCount);
+            //InsertLinks(schemaName, productsBuilder, specCount);
+            InsertLinks(schemaName, productsBuilder, 50);
 
             File.WriteAllText("d:\\productQuery.txt", productsBuilder.ToString());
         }
 
         private static void InsertLinks(string schemaName, StringBuilder productsBuilder, int specCount)
         {
-            List<ProductWithLinksItem> realProductsWithLinks;
-            using (StreamReader r = new StreamReader("products.json"))
+            for (int i = 1; i < 350; i++)
             {
-                string json = r.ReadToEnd();
-                realProductsWithLinks = JsonConvert.DeserializeObject<List<ProductWithLinksItem>>(json);
+                string amazonquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+                                $"(uuid(), curdate(), curdate(), '{i}', 1, 1, 'https://www.amazon.com/Samsung-Factory-Unlocked-Storage-Compatible/dp/B08H8DH3RM/ref=sr_1_5?dchild=1&keywords=Galaxy+A51&qid=1600969716&refinements=p_36%3A14674876011&rnid=14674871011&s=wireless&sr=1-5', 1, curdate(), 0); ";
+                productsBuilder.AppendLine(amazonquery);
             }
-            for (int specId = 1; specId < specCount; specId++)
-            {
-                var currentRealProduct = realProductsWithLinks.ToArray()[random.Next(realProductsWithLinks.Count())];
 
-                foreach (var amazonLink in currentRealProduct.AmazonLinks)
-                {
-                    string amazonquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
-                    $"(uuid(), curdate(), curdate(), '{specId}', 1, 1, '{amazonLink}', 1, curdate(), 0); ";
-                    productsBuilder.AppendLine(amazonquery);
-                }
+            //List<ProductWithLinksItem> realProductsWithLinks;
+            //using (StreamReader r = new StreamReader("products.json"))
+            //{
+            //    string json = r.ReadToEnd();
+            //    realProductsWithLinks = JsonConvert.DeserializeObject<List<ProductWithLinksItem>>(json);
+            //}
+            //for (int specId = 1; specId < specCount; specId++)
+            //{
+            //    var currentRealProduct = realProductsWithLinks.ToArray()[random.Next(realProductsWithLinks.Count())];
 
-                foreach (var epayLink in currentRealProduct.EbayLinks)
-                {
-                    string epayquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
-                    $"(uuid(), curdate(), curdate(), '{specId}', 2, 1, '{epayLink}', 1, curdate(), 0); ";
-                    productsBuilder.AppendLine(epayquery);
-                }
-            }
+            //    foreach (var amazonLink in currentRealProduct.AmazonLinks)
+            //    {
+            //        string amazonquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+            //        $"(uuid(), curdate(), curdate(), '{specId}', 1, 1, '{amazonLink}', 1, curdate(), 0); ";
+            //        productsBuilder.AppendLine(amazonquery);
+            //    }
+
+            //    foreach (var epayLink in currentRealProduct.EbayLinks)
+            //    {
+            //        string epayquery = $"INSERT INTO `{schemaName}`.`Links` (`ReferenceId`,`CreatedDate`,`UpdatedDate`,`SpecificationId`,`ProviderId`,`IsActive`,`URL`,`CreatedById`,`NextTime`,`IsDeleted`) VALUES " +
+            //        $"(uuid(), curdate(), curdate(), '{specId}', 2, 1, '{epayLink}', 1, curdate(), 0); ";
+            //        productsBuilder.AppendLine(epayquery);
+            //    }
+            //}
         }
 
         private static void InsertEditionDaily(string schemaName, StringBuilder productsBuilder)
