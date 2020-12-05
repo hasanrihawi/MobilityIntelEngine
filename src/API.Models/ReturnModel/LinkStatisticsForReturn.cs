@@ -14,10 +14,12 @@ namespace com.API.Models
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }
         public bool IsActive { get; set; }
+        public string CreatedBy { get; set; }
         public DateTime CreatedDate { get; set; }
         public string Status { get; set; }
         public long? ResponseStatus { get; set; }
         public DateTime? LastActivityDate { get; set; }
+        public string LastActivityDescription { get; set; }
         public ActivityDayInfoForReturn ActivityDayInfo { get; set; }
     }
 

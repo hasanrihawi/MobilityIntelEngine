@@ -14,6 +14,7 @@ namespace Service.DataAccess.Model
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }
         public bool IsActive { get; set; }
+        public string CreatedBy { get; set; }
         public DateTime CreatedDate { get; set; }
         public int Total { get; set; }
         public int Success { get; set; }
