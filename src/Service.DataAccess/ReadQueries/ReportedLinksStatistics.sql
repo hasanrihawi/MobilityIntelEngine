@@ -13,7 +13,7 @@ SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
 (select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) productName,
 (select brd.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Brands brd on brd.Id = prod.BrandId where ed.Id = spec.EditionId limit 1) brandName,
 (select categ.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Categories categ on categ.Id = prod.CategoryId where ed.Id = spec.EditionId limit 1) categoryName
-, link.URL, link.IsActive, link.CreatedDate, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, 
+, link.URL, user.FullName as CreatedBy, link.IsActive, link.CreatedDate, spec.ReferenceId as SpecificationReferenceId,spec.Name as SpecificationName, 
 (SELECT Count(*) FROM LinkActivities la where la.LinkId = linAc.LinkId And la.id >= @ActivityIds  ) Total,
 (SELECT Count(*) FROM LinkActivities la where la.LinkId = linAc.LinkId And la.id >=@ActivityIds And Status = 1) Success,
 SUM(CASE WHEN Status != 1 THEN 1 ELSE 0 END) Failed,
@@ -30,6 +30,7 @@ FROM LinkActivities linAc
 inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
+inner join Users user on user.Id = link.CreatedById
 WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= ?) AND (spec.ReferenceId = ? OR ? is null) And linAc.Id >= ? And (? is null OR linAc.Status=?) And (? = false OR Status != 1)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
