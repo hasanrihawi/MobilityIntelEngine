@@ -123,7 +123,7 @@ namespace com.Service
 
             spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
             spec.AddCriteria(o => o.IsActive);
-            spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page * 4);
+            spec.ApplyPaging(0, appSettings.DataCollectorAgentSettings.Page * 6);
             spec.ApplyOrderBy(o => o.NextTime);
 
             spec.AddInclude(c => c.Provider.Templates);

@@ -87,22 +87,7 @@ namespace com.Service.DataCollectorAgent
                 {
                     try
                     {
-                        // this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
-
-                        var activityForAdd = new LinkActivityForAdd()
-                        {
-                            LinkId = result.Key.Id,
-                            Status = Convert.ToInt32(result.Value.Status),
-                            ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode),
-                            ExecutionLatency = Convert.ToInt32((DateTime.UtcNow - result.Key.OriginalNextTime).TotalMinutes)
-                        };
-
-                        if (result.Value.Status == LinkActivityStatus.Success)
-                            activityForAdd.Description = $"Raw Price was: {result.Value.Price}";
-                        else
-                            activityForAdd.Description = result.Value.Description;
-
-                        await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+                        await SaveActivity(result);
 
                         switch (result.Value.Status)
                         {
@@ -134,9 +119,33 @@ namespace com.Service.DataCollectorAgent
                         this.Log().LogError(ex, $"Error linkId: {result.Key.Id}");
                     }
                 }
+
+                if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
+                    break;
+
             } while (links.Any());
 
             return agentResult;
+        }
+
+        private async Task SaveActivity(KeyValuePair<LinkForAgent, FetchPriceResult> result)
+        {
+            // this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
+
+            var activityForAdd = new LinkActivityForAdd()
+            {
+                LinkId = result.Key.Id,
+                Status = Convert.ToInt32(result.Value.Status),
+                ResponseStatus = Convert.ToInt32(result.Value.ResponseStatusCode),
+                ExecutionLatency = Convert.ToInt32((DateTime.UtcNow - result.Key.OriginalNextTime).TotalMinutes)
+            };
+
+            if (result.Value.Status == LinkActivityStatus.Success)
+                activityForAdd.Description = $"Raw Price was: {result.Value.Price}";
+            else
+                activityForAdd.Description = result.Value.Description;
+
+            await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
         }
 
         public bool CanRunNow()
@@ -254,6 +263,7 @@ namespace com.Service.DataCollectorAgent
                 if (links.Any())
                 {
                     var avgLatency = links.Average(c => c.Latency.TotalSeconds);
+                    avgLatency = Math.Min(avgLatency, TimeSpan.FromDays(1).TotalSeconds);
                     await amazonCloudWatch.PushMetricsAsync(LinkBag.TotalCount, avgLatency);
                 }
                 else
