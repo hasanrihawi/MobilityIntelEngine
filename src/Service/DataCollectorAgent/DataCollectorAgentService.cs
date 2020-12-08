@@ -100,11 +100,10 @@ namespace com.Service.DataCollectorAgent
 
                                 break;
 
-                            case LinkActivityStatus.Failed_PriceNotMatchRule:
-                            case LinkActivityStatus.Failed_PriceNotFound:
-                            case LinkActivityStatus.Failed_PageNotFound:
-
-                                break;
+                            //case LinkActivityStatus.Failed_PriceNotMatchRule:
+                            //case LinkActivityStatus.Failed_PriceNotFound:
+                            //case LinkActivityStatus.Failed_PageNotFound:
+                            //    break;
 
                             case LinkActivityStatus.Failed_UnexpectedError:
                             case LinkActivityStatus.Failed_ServerUnavailable:
@@ -112,9 +111,6 @@ namespace com.Service.DataCollectorAgent
                                 addError(agentResult.ProviderBlocked, result.Key);
                                 break;
                         }
-
-                        if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
-                            break;
                     }
                     catch (Exception ex)
                     {
