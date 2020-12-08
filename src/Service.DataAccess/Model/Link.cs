@@ -21,6 +21,8 @@ namespace Service.DataAccess.Model
 
         public DateTime NextTime { get; set; } = DateTime.UtcNow;
 
+        public Guid BookSessionId { get; set; }
+
         [Timestamp]
         public DateTime Timestamp { get; set; }
     }

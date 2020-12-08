@@ -25,11 +25,12 @@ namespace com.Service
             this.mapper = mapper;
         }
 
-        public virtual async Task<TReturn> Add<TReturn, TInput>(TInput objFoAdd)
+        public virtual async Task<TReturn> Add<TReturn, TInput>(TInput objFoAdd, bool completeUnit = true)
         {
             var entity = mapper.Map<TEntity>(objFoAdd);
             var result = await unitOfWork.Repository<TEntity>().AddAsync(entity);
-            await unitOfWork.CompleteAsync();
+            if (completeUnit)
+                await unitOfWork.CompleteAsync();
             return mapper.Map<TReturn>(result);
         }
 
@@ -62,6 +63,6 @@ namespace com.Service
             await unitOfWork.CompleteAsync();
         }
 
-       
+
     }
 }

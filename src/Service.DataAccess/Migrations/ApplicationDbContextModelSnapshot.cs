@@ -624,6 +624,9 @@ namespace Service.DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint");
 
+                    b.Property<Guid>("BookSessionId")
+                        .HasColumnType("char(36)");
+
                     b.Property<long>("CreatedById")
                         .HasColumnType("bigint");
 

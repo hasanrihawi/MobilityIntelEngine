@@ -107,7 +107,7 @@ namespace com.Service
 
                 await unitOfWork.Repository<Link>().PatchAsync(originalEntity, p => p.NextTime);
 
-                await unitOfWork.CompleteAsync();
+                //await unitOfWork.CompleteAsync();
             }
             catch (DbUpdateConcurrencyException ex)
             {
@@ -119,7 +119,7 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Link>();
 
-            var skipping = new Random().Next(0, 3);
+            var skipping = new Random().Next(0, 8);
 
             spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
             spec.AddCriteria(o => o.IsActive);
