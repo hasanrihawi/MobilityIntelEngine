@@ -27,6 +27,7 @@ namespace com.Service.DataCollectorAgent
         private readonly IWebHostEnvironment env;
         private readonly IAmazonCloudWatch amazonCloudWatch;
         private readonly IProvidersService providersService;
+        private readonly IUnitOfWork unitOfWork;
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
@@ -39,6 +40,7 @@ namespace com.Service.DataCollectorAgent
             IWebHostEnvironment env,
             IAmazonCloudWatch _amazonCloudWatch,
             IProvidersService providersService,
+            IUnitOfWork unitOfWork,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
@@ -46,6 +48,7 @@ namespace com.Service.DataCollectorAgent
             this.env = env;
             amazonCloudWatch = _amazonCloudWatch;
             this.providersService = providersService;
+            this.unitOfWork = unitOfWork;
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
 
@@ -65,48 +68,47 @@ namespace com.Service.DataCollectorAgent
 
             do
             {
+                List<TimeSpan> times = new List<TimeSpan>();
+
+                var sw = Stopwatch.StartNew();
                 links = await getLinksToProcess();
+                sw.Stop();
+                times.Add(sw.Elapsed);
                 ConcurrentDictionary<LinkForAgent, FetchPriceResult> linkResults = new ConcurrentDictionary<LinkForAgent, FetchPriceResult>();
 
-#if DEBUG
-                foreach (var link in links)
-                {
-                    var linkResult = await FetchRawPrice.Process(link);
-                    linkResults.TryAdd(link, linkResult);
-                }
-#else
+                sw = Stopwatch.StartNew();
                 Parallel.ForEach(links, async link =>
                 {
-                    // this.Log().LogDebug($"Start Fetching Price for LinkId {link.Id}");
                     var linkResult = await FetchRawPrice.Process(link);
                     linkResults.TryAdd(link, linkResult);
                 });
-#endif
-
+                sw.Stop();
+                times.Add(sw.Elapsed);
+                sw = Stopwatch.StartNew();
                 foreach (var result in linkResults)
                 {
                     try
                     {
                         await SaveActivity(result);
+                        await setNextTime(result.Key, result.Value.Status);
 
                         switch (result.Value.Status)
                         {
                             case LinkActivityStatus.Success:
                                 addSuccess(agentResult.ProviderSuccess, result.Key);
                                 await addingRawPrice(result.Key, result.Value);
-                                await setNextTime(result.Key, result.Value.Status);
+
                                 break;
 
                             case LinkActivityStatus.Failed_PriceNotMatchRule:
                             case LinkActivityStatus.Failed_PriceNotFound:
                             case LinkActivityStatus.Failed_PageNotFound:
-                                await setNextTime(result.Key, result.Value.Status);
+
                                 break;
 
                             case LinkActivityStatus.Failed_UnexpectedError:
                             case LinkActivityStatus.Failed_ServerUnavailable:
                             case LinkActivityStatus.Failed_LinkBlocked:
-                                await setNextTime(result.Key, result.Value.Status);
                                 addError(agentResult.ProviderBlocked, result.Key);
                                 break;
                         }
@@ -120,6 +122,9 @@ namespace com.Service.DataCollectorAgent
                     }
                 }
 
+                await unitOfWork.CompleteAsync();
+                sw.Stop();
+                times.Add(sw.Elapsed);
                 if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
                     break;
 
@@ -145,7 +150,8 @@ namespace com.Service.DataCollectorAgent
             else
                 activityForAdd.Description = result.Value.Description;
 
-            await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd);
+            await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd, false);
+            await linkActivitiesService.AddLinkActivity(activityForAdd);
         }
 
         public bool CanRunNow()
@@ -199,7 +205,7 @@ namespace com.Service.DataCollectorAgent
         private async Task addingRawPrice(LinkForAgent link, FetchPriceResult linkResult)
         {
             var priceForAdd = new RawPriceForAdd() { LinkId = link.Id, SpecificationId = link.SpecificationId, Price = linkResult.Price };
-            var priceForReturn = await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(priceForAdd);
+            var priceForReturn = await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(priceForAdd, false);
         }
 
         private void addError(Dictionary<string, int> errors, LinkForAgent link)
