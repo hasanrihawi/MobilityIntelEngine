@@ -151,7 +151,6 @@ namespace com.Service.DataCollectorAgent
                 activityForAdd.Description = result.Value.Description;
 
             await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd, false);
-            await linkActivitiesService.AddLinkActivity(activityForAdd);
         }
 
         public bool CanRunNow()
