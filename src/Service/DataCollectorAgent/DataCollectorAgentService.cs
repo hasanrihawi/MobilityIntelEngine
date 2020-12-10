@@ -117,6 +117,8 @@ namespace com.Service.DataCollectorAgent
                                 addError(agentResult.ProviderBlocked, result.Key);
                                 break;
                         }
+                        await unitOfWork.CompleteAsync();
+
                     }
                     catch (Exception ex)
                     {
@@ -124,14 +126,7 @@ namespace com.Service.DataCollectorAgent
                     }
                 }
 
-                try
-                {
-                    await unitOfWork.CompleteAsync();
-                }
-                catch (Exception ex)
-                {
-                    this.Log().LogError(ex, $"Batch Update For Links Failed!");
-                }
+
                 sw.Stop();
                 times.Add(sw.Elapsed);
                 if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
