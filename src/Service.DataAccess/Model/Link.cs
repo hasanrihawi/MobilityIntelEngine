@@ -19,6 +19,8 @@ namespace Service.DataAccess.Model
 
         public User CreatedBy { get; set; }
 
+        public DateTime OriginalNextTime { get; set; }
+
         public DateTime NextTime { get; set; } = DateTime.UtcNow;
 
         public Guid BookSessionId { get; set; }

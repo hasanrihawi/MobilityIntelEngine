@@ -642,6 +642,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<DateTime>("NextTime")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime>("OriginalNextTime")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<long>("ProviderId")
                         .HasColumnType("bigint");
 

@@ -1,10 +1,12 @@
 ﻿using Amazon.CloudWatch;
+using AutoMapper;
 using com.API.Models;
 using com.Service.Helper;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Service.DataAccess.Interfaces;
@@ -14,8 +16,6 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace com.Service.DataCollectorAgent
@@ -28,6 +28,8 @@ namespace com.Service.DataCollectorAgent
         private readonly IAmazonCloudWatch amazonCloudWatch;
         private readonly IProvidersService providersService;
         private readonly IUnitOfWork unitOfWork;
+        private readonly IMemoryCache memoryCache;
+        private readonly IMapper mapper;
         public readonly IRawPricesService rawPricesService;
         public readonly ILinkActivitiesService linkActivitiesService;
 
@@ -41,6 +43,8 @@ namespace com.Service.DataCollectorAgent
             IAmazonCloudWatch _amazonCloudWatch,
             IProvidersService providersService,
             IUnitOfWork unitOfWork,
+            IMemoryCache memoryCache,
+            IMapper mapper,
             ILinkActivitiesService linkActivitiesService)
         {
             this.appSettings = options.Value;
@@ -49,6 +53,8 @@ namespace com.Service.DataCollectorAgent
             amazonCloudWatch = _amazonCloudWatch;
             this.providersService = providersService;
             this.unitOfWork = unitOfWork;
+            this.memoryCache = memoryCache;
+            this.mapper = mapper;
             this.rawPricesService = rawPricesService;
             this.linkActivitiesService = linkActivitiesService;
 
@@ -118,7 +124,14 @@ namespace com.Service.DataCollectorAgent
                     }
                 }
 
-                await unitOfWork.CompleteAsync();
+                try
+                {
+                    await unitOfWork.CompleteAsync();
+                }
+                catch (Exception ex)
+                {
+                    this.Log().LogError(ex, $"Batch Update For Links Failed!");
+                }
                 sw.Stop();
                 times.Add(sw.Elapsed);
                 if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
@@ -234,31 +247,30 @@ namespace com.Service.DataCollectorAgent
 
         private async Task<List<LinkForAgent>> getLinksToProcess()
         {
-            List<LinkForAgent> links = new List<LinkForAgent>();
-            SearchResult<LinkForAgent> LinkBag = new SearchResult<LinkForAgent>();
+            var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
 
-            LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
+            List<LinkForAgent> links = await linksService.BookLinks();
 
-            foreach (var link in LinkBag.Result)
+            var providers = await memoryCache.GetOrCreate($"ProvidersList", async entry =>
+           {
+               entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
+
+               var providersResult = await providersService.GetAll();
+               return providersResult.Result;
+           });
+
+
+
+
+            foreach (var link in links)
             {
-                link.OriginalNextTime = link.NextTime;
-                link.NextTime = DateTime.UtcNow.AddMinutes(appSettings.DataCollectorAgentSettings.TimeOutByMinutes);
-                var newLink = await linksService.BookingLink<LinkForAgent>(link);
+                var provider = providers.First(c => c.Id == link.ProviderId);
 
-                if (newLink != null)
-                {
-                    link.Timestamp = newLink.Timestamp;
-                    links.Add(link);
-                }
-                else
-                {
-                    this.Log().LogDebug($"Already link is booked LinkId: {link.Id}");
-                }
-
-                if (links.Count >= appSettings.DataCollectorAgentSettings.Page)
-                    break;
+                link.ProviderName = provider.Name;
+                link.ProviderIsMixedIterations = provider.IsMixedIterations;
+                link.ProviderIterationPeriodByMinutes = provider.IterationPeriodByMinutes;
+                link.ProviderTemplates = mapper.Map<List<ProcessingTemplateForAgent>>(provider.Templates);
             }
-
 
             if (DateTime.UtcNow.Hour != market.OpenAT.Hours)
                 if (links.Any())

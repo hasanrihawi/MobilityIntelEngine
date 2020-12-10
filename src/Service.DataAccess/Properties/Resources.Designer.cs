@@ -61,6 +61,23 @@ namespace Service.DataAccess.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Set @SessionId = uuid();
+        ///
+        ///Update Links Set
+        ///BookSessionId = @SessionId,
+        ///NextTime = DATE_ADD(NOW(), INTERVAL {0} minute)
+        ///WHERE  NextTime &lt;= NOW() LIMIT {1};
+        ///
+        ///SELECT * FROM Links lnk
+        ///Where BookSessionId = @SessionId .
+        /// </summary>
+        internal static string BookLinks {
+            get {
+                return ResourceManager.GetString("BookLinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set @num = 0;
         ///Set @From = {0};
         ///Set @To = {1};
@@ -161,11 +178,14 @@ namespace Service.DataAccess.Properties {
         ///Set @Skip = {2};
         ///Set @Take = {3};
         ///Set @SpecificationReferenceId = {4};
+        ///Set @IgnoreFullySucessLinks = {5};
+        ///Set @Status = {6};
+        ///
+        ///Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate &gt;= @From AND CreatedDate&lt;= @To Limit 1);
         ///
         ///PREPARE LinksStatisticsQuery FROM &apos;
         ///SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
-        ///(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) productName,
-        ///(select brd.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Brands brd on brd.Id = prod.BrandId where ed.Id = spec.Edi [rest of string was truncated]&quot;;.
+        ///(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) p [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatistics {
             get {
@@ -178,15 +198,15 @@ namespace Service.DataAccess.Properties {
         ///Set @To = {1};
         ///Set @SpecificationReferenceId = {2};
         ///
-        ///select count(*) as count from
+        ///Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate &gt;= @From AND CreatedDate&lt;= @To Limit 1);
+        ///
+        ///SELECT count(*) as count from
         ///(
         ///	SELECT linAc.ReferenceId
         ///	FROM LinkActivities linAc
         ///	inner join Links link  on link.Id = linAc.LinkId
         ///	inner join Specifications spec on spec.Id = link.SpecificationId
-        ///	WHERE (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And linAc.CreatedDate &gt;= @From AND linAc.CreatedDate&lt;= @To
-        ///	GROUP BY linAc.LinkId, spec.Name
-        ///) count.
+        ///    WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate &gt;= @From) AND (spec.Referenc [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatisticsCount {
             get {
