@@ -24,7 +24,7 @@ namespace com.Service
             this.memoryCache = memoryCache;
         }
 
-        public async Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd)
+        public async Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd, bool useCache = false)
         {
             var productSpec = new SearchCriteriaSpec<Product>();
             productSpec.AddCriteria(x => x.ReferenceId == objFoAdd.ProductReferenceId);
@@ -44,7 +44,7 @@ namespace com.Service
             var categorySpecificationAtt = product.Category.CategoryAttributes
                 .Where(x => x.IsEditionAttribute == false).Select(x => x.AttributeName).ToList();
 
-            List<AttributeItem> attributesForAdd_All = objFoAdd.Attributes.Select(x => retrieveAttributeItem(x)).ToList();
+            List<AttributeItem> attributesForAdd_All = objFoAdd.Attributes.Select(x => retrieveAttributeItem(x, useCache)).ToList();
 
             var attributesForAdd_Edition = attributesForAdd_All.Where(o => categoryEditionAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
             var attributesForAdd_Specification = attributesForAdd_All.Where(o => categorySpecificationAtt.Select(x => x.ReferenceId).Contains(o.AttributeName.ReferenceId)).ToList();
@@ -97,21 +97,25 @@ namespace com.Service
             }
         }
 
-        private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x)
+        private AttributeItem retrieveAttributeItem(SpecificationAttributeForAdd x, bool useCache)
         {
-            //var attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName}", entry =>
-            //{
-            //    entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(5));
-                
-            //    var result = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+            AttributeName attribute = null;
 
-            //    return result;
-            //});
+            if (useCache)
+                attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName}", entry =>
+                {
+                    entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(1));
 
-            var attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+                    var result = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+
+                    return result;
+                });
+            else
+                attribute = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
+
+
             if (attribute == null)
             {
-                //this.Log().LogError($"Attribute Name is not fount {x.AttributeName}");
                 throw new Exception($"Attribute Name is not found {x.AttributeName}");
             }
 
