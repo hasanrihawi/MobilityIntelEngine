@@ -49,9 +49,9 @@ namespace Service.DataAccess.Repository
             return res[0].Count;
         }
 
-        public async Task<List<Link>> BookLinks(int nextInterval, int count)
+        public async Task<List<Link>> BookLinks(int nextInterval, int count, int excludedProviderId = -1)
         {
-            return await _context.Set<Link>().FromSqlRaw(Resources.BookLinks, nextInterval, count).ToListAsync();
+            return await _context.Set<Link>().FromSqlRaw(Resources.BookLinks, nextInterval, count, excludedProviderId).ToListAsync();
         }
     }
 }

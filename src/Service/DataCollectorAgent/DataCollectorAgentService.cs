@@ -35,6 +35,8 @@ namespace com.Service.DataCollectorAgent
 
         private static MarketForReturn market = null;
 
+        private static DataCollectorAgentResult agentResult = new DataCollectorAgentResult();
+
         public DataCollectorAgentService(IOptions<AppSettings> options,
             IRawPricesService rawPricesService,
             ILinksService linksService,
@@ -66,10 +68,8 @@ namespace com.Service.DataCollectorAgent
 
         public async Task<DataCollectorAgentResult> Process()
         {
-            DataCollectorAgentResult agentResult = new DataCollectorAgentResult();
 
             this.Log().LogInformation($"The agent is starting");
-
             List<LinkForAgent> links = new List<LinkForAgent>();
 
             do
@@ -101,7 +101,7 @@ namespace com.Service.DataCollectorAgent
                         switch (result.Value.Status)
                         {
                             case LinkActivityStatus.Success:
-                                addSuccess(agentResult.ProviderSuccess, result.Key);
+                                addSuccess(result.Key);
                                 await addingRawPrice(result.Key, result.Value);
 
                                 break;
@@ -114,7 +114,7 @@ namespace com.Service.DataCollectorAgent
                             case LinkActivityStatus.Failed_UnexpectedError:
                             case LinkActivityStatus.Failed_ServerUnavailable:
                             case LinkActivityStatus.Failed_LinkBlocked:
-                                addError(agentResult.ProviderBlocked, result.Key);
+                                addError(result.Key);
                                 break;
                         }
                         await unitOfWork.CompleteAsync();
@@ -129,7 +129,7 @@ namespace com.Service.DataCollectorAgent
 
                 sw.Stop();
                 times.Add(sw.Elapsed);
-                if (!CanRunNow() || hasMaxErrors(agentResult.ProviderBlocked))
+                if (!CanRunNow() || hasMaxErrors())
                     break;
 
             } while (links.Any());
@@ -211,40 +211,42 @@ namespace com.Service.DataCollectorAgent
             var priceForReturn = await rawPricesService.Add<RawPriceForReturn, RawPriceForAdd>(priceForAdd, false);
         }
 
-        private void addError(Dictionary<string, int> errors, LinkForAgent link)
+        private void addError(LinkForAgent link)
         {
-            if (errors.ContainsKey(link.ProviderName))
+            if (agentResult.ProviderBlocked.ContainsKey(link.ProviderName))
             {
-                errors[link.ProviderName] += 1;
+                agentResult.ProviderBlocked[link.ProviderName] += 1;
             }
             else
             {
-                errors.Add(link.ProviderName, 1);
+                agentResult.ProviderBlocked.Add(link.ProviderName, 1);
             }
         }
 
-        private void addSuccess(Dictionary<string, int> errors, LinkForAgent link)
+        private void addSuccess(LinkForAgent link)
         {
-            if (errors.ContainsKey(link.ProviderName))
+            if (agentResult.ProviderSuccess.ContainsKey(link.ProviderName))
             {
-                errors[link.ProviderName] += 1;
+                agentResult.ProviderSuccess[link.ProviderName] += 1;
             }
             else
             {
-                errors.Add(link.ProviderName, 1);
+                agentResult.ProviderSuccess.Add(link.ProviderName, 1);
             }
         }
 
-        private bool hasMaxErrors(Dictionary<string, int> errors)
+        private bool hasMaxErrors()
         {
-            return errors.Any(c => c.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider);
+            return agentResult.ProviderBlocked.Any(c => c.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider);
         }
 
         private async Task<List<LinkForAgent>> getLinksToProcess()
         {
             var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
 
-            List<LinkForAgent> links = await linksService.BookLinks();
+            int excludedProviderId = hasMaxErrors() ? 1 : -1;
+
+            List<LinkForAgent> links = await linksService.BookLinks(excludedProviderId);
 
             var providers = await memoryCache.GetOrCreate($"ProvidersList", async entry =>
            {
@@ -253,9 +255,6 @@ namespace com.Service.DataCollectorAgent
                var providersResult = await providersService.GetAll();
                return providersResult.Result;
            });
-
-
-
 
             foreach (var link in links)
             {

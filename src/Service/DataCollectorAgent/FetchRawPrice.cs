@@ -125,8 +125,17 @@ namespace com.Service.DataCollectorAgent
         #region private Methods
         private static bool isBlocked(string contentPage)
         {
-            return contentPage.Contains("Enter the characters you see below", StringComparison.InvariantCultureIgnoreCase) &&
-                contentPage.Contains("Type the characters you see in this image", StringComparison.InvariantCultureIgnoreCase);
+            var result = false;
+
+            ///Amazon Block Screen
+            result |= (contentPage.Contains("Enter the characters you see below", StringComparison.InvariantCultureIgnoreCase) &&
+                contentPage.Contains("Type the characters you see in this image", StringComparison.InvariantCultureIgnoreCase));
+
+            ///Newegg Block Screen
+            result |= (contentPage.Contains("Are you a human?", StringComparison.InvariantCultureIgnoreCase) &&
+                       contentPage.Contains("To help us better protect your account security, please check the CAPTCHA box below.", StringComparison.InvariantCultureIgnoreCase));
+
+            return result;
         }
 
         private static FetchPriceResult pageNotFound()
