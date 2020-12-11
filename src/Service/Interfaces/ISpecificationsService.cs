@@ -8,7 +8,7 @@ namespace com.Service.Interfaces
 {
     public interface ISpecificationsService : IBaseService
     {
-        public Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd);
+        public Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd, bool useCache = false);
 
     }
 }

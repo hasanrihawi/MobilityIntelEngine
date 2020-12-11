@@ -195,7 +195,7 @@ namespace com.Service
                         throw new Exception("Category is null, not found in Category.json");
 
 
-                    await specificationsService.Add(spec);
+                    await specificationsService.Add(spec, true);
 
                     result.SpecificationAdded += 1;
 
