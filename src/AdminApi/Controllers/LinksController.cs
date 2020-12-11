@@ -52,7 +52,7 @@ namespace com.API.Controllers
         public async Task Delete(Guid referenceId, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            await linksService.Delete(referenceId);
+            await linksService.MarkAsDeletedAsync(referenceId);
         }
 
         [HttpPost("{referenceId}")]
