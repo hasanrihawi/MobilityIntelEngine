@@ -17,6 +17,7 @@ namespace com.Service.Interfaces
         Task SetNextTime<TReturn>(TReturn obj);
 
         Task<SearchResult<TReturn>> GetReadyToProcess<TReturn>(AppSettings appSettings);
+        Task<List<LinkForAgent>> BookLinks();
         Task<TReturn> GetLinkByRefId<TReturn>(Guid id);
     }
 }

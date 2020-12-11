@@ -50,5 +50,5 @@
 50	810MB
 51	895MB
 52	8GB
-53	N/A
-54	Shared
+53	Shared
+54	Graphic Memory(N/A)

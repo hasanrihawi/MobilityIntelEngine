@@ -5,6 +5,7 @@ using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -18,11 +19,13 @@ namespace com.Service
     public class LinksService : BaseService<Link>, ILinksService
     {
         private readonly IMemoryCache memoryCache;
+        private readonly DataCollectorAgentSettings _dataCollectorAgentSettings;
 
-        public LinksService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache)
+        public LinksService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache, IOptions<AppSettings> appSettings)
             : base(currentRequestData, unitOfWork, mapper)
         {
             this.memoryCache = memoryCache;
+            _dataCollectorAgentSettings = appSettings.Value.DataCollectorAgentSettings;
         }
 
         public async Task<List<LinkForReturn>> Add(LinkForAdd objFoAdd)
@@ -123,7 +126,7 @@ namespace com.Service
 
             spec.AddCriteria(o => o.NextTime <= DateTime.UtcNow);
             spec.AddCriteria(o => o.IsActive);
-            spec.ApplyPaging(skipping * appSettings.DataCollectorAgentSettings.Page, appSettings.DataCollectorAgentSettings.Page * 8);
+            spec.ApplyPaging(0, 1);
             spec.ApplyOrderBy(o => o.NextTime);
 
             spec.AddInclude(c => c.Provider.Templates);
@@ -146,6 +149,12 @@ namespace com.Service
                 return default;
 
             return mapper.Map<TReturn>(result.Result.FirstOrDefault());
+        }
+
+        public async Task<List<LinkForAgent>> BookLinks()
+        {
+            var links = await unitOfWork.ReadRepository().BookLinks(_dataCollectorAgentSettings.TimeOutByMinutes, _dataCollectorAgentSettings.Page);
+            return mapper.Map<List<LinkForAgent>>(links);
         }
     }
 }

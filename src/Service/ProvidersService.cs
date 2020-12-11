@@ -7,6 +7,7 @@ using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
@@ -29,6 +30,12 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        public async Task<SearchResult<Provider>> GetAll()
+        {
+            var spec = new SearchCriteriaSpec<Provider>();
+            spec.AddInclude(c => c.Templates);
+            return await unitOfWork.Repository<Provider>().SearchAsync(spec);
+        }
     }
 
 }

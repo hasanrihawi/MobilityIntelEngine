@@ -48,5 +48,10 @@ namespace Service.DataAccess.Repository
             var res = await _context.Set<CountResult>().FromSqlRaw(Resources.ReportedLinksStatisticsCount, from, to, specificationReferenceId).ToListAsync();
             return res[0].Count;
         }
+
+        public async Task<List<Link>> BookLinks(int nextInterval, int count)
+        {
+            return await _context.Set<Link>().FromSqlRaw(Resources.BookLinks, nextInterval, count).ToListAsync();
+        }
     }
 }
