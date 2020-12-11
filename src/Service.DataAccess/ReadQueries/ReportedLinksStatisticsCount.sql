@@ -10,7 +10,7 @@ SELECT count(*) as count from
 	FROM LinkActivities linAc
 	inner join Links link  on link.Id = linAc.LinkId
 	inner join Specifications spec on spec.Id = link.SpecificationId
-    WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= @From) AND (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And linAc.Id >= @ActivityIds And (@SpecificationReferenceId IS NOT null OR Status != 1)
+    WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= @From) AND (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) And linAc.Id >= @ActivityIds And (@SpecificationReferenceId IS NOT null OR Status != 1) And (Status != 5) And (Status != 7)
 	GROUP BY linAc.LinkId, spec.Name
 ) count
 

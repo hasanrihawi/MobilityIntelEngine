@@ -31,7 +31,7 @@ inner join Links link  on link.Id = linAc.LinkId
 inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
 inner join Users user on user.Id = link.CreatedById
-WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= ?) AND (spec.ReferenceId = ? OR ? is null) And linAc.Id >= ? And (? is null OR linAc.Status=?) And (? = false OR Status != 1)
+WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= ?) AND (spec.ReferenceId = ? OR ? is null) And linAc.Id >= ? And (? is null OR linAc.Status=?) And (? = false OR Status != 1) And (Status != 5) And (Status != 7)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
 Limit ?,?';
