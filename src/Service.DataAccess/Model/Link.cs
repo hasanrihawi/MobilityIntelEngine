@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Service.DataAccess.Model
 {
-    public class Link : BaseEntity, IBaseAudit, IConcurrency
+    public class Link : BaseEntity, IBaseAudit
     {
         public Specification Specification { get; set; }
         public long SpecificationId { get; set; }
@@ -29,7 +29,7 @@ namespace Service.DataAccess.Model
 
         public Guid BookSessionId { get; set; }
 
-        [Timestamp]
+        //[Timestamp]
         public DateTime Timestamp { get; set; }
     }
 }

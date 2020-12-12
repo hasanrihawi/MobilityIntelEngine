@@ -71,9 +71,9 @@ namespace Service.DataAccess.Specifications
 
             var query = GetQuery(inputQuery, specification);
 
-            var result = await query.ToListAsync();
+            var resultList = await query.ToListAsync();
 
-            result.Result = result;
+            result.Result = resultList;
             return result;
         }
     }
