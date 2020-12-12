@@ -13,6 +13,10 @@ namespace Service.DataAccess.Model
 
         public bool IsActive { get; set; } = true;
 
+        public bool IsReported { get; set; }
+
+        public DateTime ReportDate { get; set; }
+
         public string URL { get; set; }
 
         public long CreatedById { get; set; }
