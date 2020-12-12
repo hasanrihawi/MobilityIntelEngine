@@ -39,8 +39,8 @@ namespace com.Service
                 TimeFrameEnum.FiveDays => date.AddDays(-5),
                 _ => date.AddHours(-2),
             };
-            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId);
-            var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId);
+            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId,searchCriteria.LinkActivityStatusEnum,searchCriteria.LinkReferenceId,searchCriteria.UserName,searchCriteria.ProviderName);
+            var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName);
             return new SearchResult<LinkStatisticsForReturn>()
             {
                 Result = mapResult(result),

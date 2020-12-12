@@ -17,10 +17,12 @@ namespace Service.DataAccess.Interfaces
 
         Task<List<RawPriceBrandHourly>> RawPriceBrandByMonthly(DateTime from, DateTime to);
 
-        Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatus? status = null);
+        Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null);
+
+        Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null);
+
         Task<List<Link>> BookLinks(int nextInterval, int count, int excludedProviderId = -1);
 
-        Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatus? status = null);
 
     }
 }

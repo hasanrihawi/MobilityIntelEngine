@@ -39,6 +39,9 @@ namespace com.API.Models
         /// This filter will affect the query results to be only related to the selected day only.
         /// </summary>
         public TimeFrameEnum TimeFrameEnum { get; set; }
+        public LinkActivityStatusEnum? LinkActivityStatusEnum { get; set; }
+        public Guid? LinkReferenceId { get; set; }
+        public string ProviderName { get; set; }
     }
 
     public class AttributeCriteria
@@ -54,5 +57,17 @@ namespace com.API.Models
         Day,
         TwoDays,
         FiveDays,
+    }
+
+    public enum LinkActivityStatusEnum
+    {
+        Non = 0,
+        Success = 1,
+        Failed_PriceNotFound = 2,
+        Failed_PageNotFound = 3,
+        Failed_PriceNotMatchRule = 4,
+        Failed_LinkBlocked = 5,
+        Failed_UnexpectedError = 6,
+        Failed_ServerUnavailable = 7,
     }
 }
