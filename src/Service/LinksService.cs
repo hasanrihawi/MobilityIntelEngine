@@ -151,9 +151,9 @@ namespace com.Service
             return mapper.Map<TReturn>(result.Result.FirstOrDefault());
         }
 
-        public async Task<List<LinkForAgent>> BookLinks()
+        public async Task<List<LinkForAgent>> BookLinks(int excludedProviderId = -1)
         {
-            var links = await unitOfWork.ReadRepository().BookLinks(_dataCollectorAgentSettings.TimeOutByMinutes, _dataCollectorAgentSettings.Page);
+            var links = await unitOfWork.ReadRepository().BookLinks(_dataCollectorAgentSettings.TimeOutByMinutes, _dataCollectorAgentSettings.Page, excludedProviderId);
             return mapper.Map<List<LinkForAgent>>(links);
         }
     }

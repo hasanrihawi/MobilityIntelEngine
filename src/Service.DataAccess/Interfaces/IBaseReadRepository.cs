@@ -18,7 +18,7 @@ namespace Service.DataAccess.Interfaces
         Task<List<RawPriceBrandHourly>> RawPriceBrandByMonthly(DateTime from, DateTime to);
 
         Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatus? status = null);
-        Task<List<Link>> BookLinks(int nextInterval, int count);
+        Task<List<Link>> BookLinks(int nextInterval, int count, int excludedProviderId = -1);
 
         Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatus? status = null);
 
