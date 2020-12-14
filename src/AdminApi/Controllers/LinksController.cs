@@ -55,6 +55,13 @@ namespace com.API.Controllers
             await linksService.MarkAsDeletedAsync(referenceId);
         }
 
+        [HttpPost("{referenceId}/Report")]
+        public async Task<ActionResult> ReportLink(Guid referenceId)
+        {
+            var agentResult = await linksService.ReportLink(referenceId);
+            return Ok(agentResult);
+        }
+
         [HttpPost("{referenceId}")]
         public async Task<ActionResult> ProcessLinkByReferenceId(string referenceId)
         {

@@ -80,5 +80,7 @@ namespace com.API.Controllers
 
             return await linkActivitiesService.GetLinksStatistics(searchCriteria);
         }
+
+
     }
 }
