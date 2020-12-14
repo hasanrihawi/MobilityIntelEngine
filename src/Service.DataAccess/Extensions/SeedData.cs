@@ -67,7 +67,7 @@ namespace Service.DataAccess.Extensions
             new ProcessingTemplate() {Id = 17, ProviderId = 1, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("fd9855b3-bbd9-45a9-87ef-38afea8f8882"), StartText="a-size-medium a-color-price priceBlockBuyingPriceString" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",Sort = 4 },
 
             /// Bestbuy
-            new ProcessingTemplate() {Id = 18, ProviderId = 11, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("2c3909b8-c292-4cb7-8c9d-1558e09af3f5"), StartText="pricing-price pricing-lib-price-8-2043-12 priceView-price" ,EndText ="</span>", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",Sort = 1 },
+            new ProcessingTemplate() {Id = 18, ProviderId = 11, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("2c3909b8-c292-4cb7-8c9d-1558e09af3f5"), StartText="pricing-price pricing-lib-price-8-2043-12 priceView-price" ,EndText ="Your price for this item is", PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",Sort = 1 },
 
             /// Newegg
             new ProcessingTemplate() {Id = 19, ProviderId = 12, CreatedDate = dateTime, UpdatedDate = dateTime, ReferenceId = new Guid("45df68dc-2cf1-4bf0-8c5b-e68fe5c9ec13"), StartText="product-price" ,EndText ="</strong>", PriceExpressions = "\\b(\\d{0,3},)*\\d+", Sort = 1 },

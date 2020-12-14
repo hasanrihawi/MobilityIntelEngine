@@ -108,7 +108,7 @@ namespace com.Service
             {
                 var updatedEntity = mapper.Map<Link>(objForUpdate);
 
-                var originalEntity = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(updatedEntity.ReferenceId);
+                var originalEntity = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(updatedEntity.ReferenceId, false);
                 originalEntity.NextTime = updatedEntity.NextTime;
 
                 await unitOfWork.Repository<Link>().PatchAsync(originalEntity, p => p.NextTime);

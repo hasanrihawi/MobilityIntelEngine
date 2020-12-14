@@ -95,7 +95,7 @@ namespace com.Service.DataCollectorAgent
                 {
                     try
                     {
-                        await SaveActivity(result);
+                        await saveActivity(result);
                         await setNextTime(result.Key, result.Value.Status);
 
                         switch (result.Value.Status)
@@ -137,7 +137,8 @@ namespace com.Service.DataCollectorAgent
             return agentResult;
         }
 
-        private async Task SaveActivity(KeyValuePair<LinkForAgent, FetchPriceResult> result)
+        #region Private Method
+        private async Task saveActivity(KeyValuePair<LinkForAgent, FetchPriceResult> result)
         {
             // this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
 
@@ -155,12 +156,6 @@ namespace com.Service.DataCollectorAgent
                 activityForAdd.Description = result.Value.Description;
 
             await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd, false);
-        }
-
-        public bool CanRunNow()
-        {
-            return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
-                    DateTime.UtcNow.Hour <= market.CloseAt.Hours;
         }
 
         private async Task setNextTime(LinkForAgent link, LinkActivityStatus status)
@@ -280,6 +275,13 @@ namespace com.Service.DataCollectorAgent
 
             this.Log().LogDebug($"Total Links Count (Ready To Process): {links.Count}");
             return links;
+        }
+        #endregion
+
+        public bool CanRunNow()
+        {
+            return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
+                    DateTime.UtcNow.Hour <= market.CloseAt.Hours;
         }
 
         //99ea13ae-2e16-4aca-b399-75cc45e4f962

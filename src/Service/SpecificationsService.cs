@@ -102,9 +102,9 @@ namespace com.Service
             AttributeName attribute = null;
 
             if (useCache)
-                attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName}", entry =>
+                attribute = memoryCache.GetOrCreate($"attribute {x.AttributeName} {currentRequestData.CorrelationId.ToString()}", entry =>
                 {
-                    entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(1));
+                    entry.SetAbsoluteExpiration(TimeSpan.FromMinutes(5));
 
                     var result = unitOfWork.Repository<AttributeName>().SingleOrDefaultAsync(y => y.Name == x.AttributeName).GetAwaiter().GetResult();
 

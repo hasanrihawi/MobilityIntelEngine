@@ -1090,7 +1090,7 @@ namespace Service.DataAccess.Migrations
                         {
                             Id = 18L,
                             CreatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
-                            EndText = "</span>",
+                            EndText = "Your price for this item is",
                             IsDeleted = false,
                             PriceExpressions = "\\b(\\d{0,3},)*\\d+\\.\\d\\d\\b",
                             ProviderId = 11L,

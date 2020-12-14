@@ -14,13 +14,13 @@ namespace com.API.Middleware
         private readonly ErrorsInformation errorsInformation;
         private ICurrentRequestData currentRequestData;
 
-    
+
 
         public ExceptionMiddleware(RequestDelegate next, ErrorsInformation errorsInformation)
         {
             _next = next;
             this.errorsInformation = errorsInformation;
-           
+
         }
 
         public async Task InvokeAsync(HttpContext httpContext)
@@ -32,6 +32,9 @@ namespace com.API.Middleware
             }
             catch (Exception ex)
             {
+                if (httpContext.RequestAborted.IsCancellationRequested)
+                    return;
+
                 var exception = cheekAggregateException(ex);
                 this.Log().LogError(exception, $"ExceptionMiddleware caught exception.");
                 await HandleExceptionAsync(httpContext, exception);
@@ -60,7 +63,7 @@ namespace com.API.Middleware
                     {
                         return (int)HttpStatusCode.Unauthorized;
                     }
-             
+
                 case ServiceNotAvailableException exc:
                     {
                         return (int)HttpStatusCode.ServiceUnavailable;
@@ -80,7 +83,7 @@ namespace com.API.Middleware
             }
         }
 
-	
+
 
         private (ErrorSummary errorSummary, int? httpStatusCode) prepareErrorDetails(Exception exception)
         {
@@ -106,7 +109,7 @@ namespace com.API.Middleware
                         return (res, currentErrorCatalog.HttpResponseCode);
                     }
 
-             
+
                 default:
                     {
                         var currentErrorCatalog = errorsInformation.GetErrorCatalogByCode(ErrorCodes.UnrecoverableTechnicalIssue);
