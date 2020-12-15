@@ -67,6 +67,8 @@ namespace com.Service
             services.AddScoped<IMailer, Mailer>();
             services.AddScoped<ITagsService, TagsService>();
 
+            services.AddScoped<ILandingPageService, LandingPageService>();
+
         }
 
         public static void AddDbContext(this IServiceCollection services)
