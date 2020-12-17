@@ -11,13 +11,16 @@ namespace com.Service.Interfaces
     public interface ILinksService : IBaseService
     {
         Task<List<LinkForReturn>> Add(LinkForAdd objFoAdd);
+        Task<LinkForReturn> ReportLink(Guid id);
 
         Task<Link> BookingLink<TReturn>(TReturn obj);
 
         Task SetNextTime<TReturn>(TReturn obj);
 
         Task<SearchResult<TReturn>> GetReadyToProcess<TReturn>(AppSettings appSettings);
+
         Task<List<LinkForAgent>> BookLinks(int excludedProviderId = -1);
+
         Task<TReturn> GetLinkByRefId<TReturn>(Guid id);
     }
 }

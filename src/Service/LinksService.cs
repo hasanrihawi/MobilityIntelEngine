@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using com.API.Models;
 using com.Service.Interfaces;
+using com.Service.Properties;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.EntityFrameworkCore;
@@ -19,12 +20,14 @@ namespace com.Service
     public class LinksService : BaseService<Link>, ILinksService
     {
         private readonly IMemoryCache memoryCache;
+        private readonly IMailer mailer;
         private readonly DataCollectorAgentSettings _dataCollectorAgentSettings;
 
-        public LinksService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache, IOptions<AppSettings> appSettings)
+        public LinksService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache, IMailer mailer, IOptions<AppSettings> appSettings)
             : base(currentRequestData, unitOfWork, mapper)
         {
             this.memoryCache = memoryCache;
+            this.mailer = mailer;
             _dataCollectorAgentSettings = appSettings.Value.DataCollectorAgentSettings;
         }
 
@@ -155,6 +158,23 @@ namespace com.Service
         {
             var links = await unitOfWork.ReadRepository().BookLinks(_dataCollectorAgentSettings.TimeOutByMinutes, _dataCollectorAgentSettings.Page, excludedProviderId);
             return mapper.Map<List<LinkForAgent>>(links);
+        }
+
+        public async Task<LinkForReturn> ReportLink(Guid linkReferenceId)
+        {
+            var itemToUpdate = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(linkReferenceId);
+            itemToUpdate.IsReported = true;
+            itemToUpdate.ReportDate = DateTime.UtcNow;
+            var result = await unitOfWork.Repository<Link>().UpdateAsync(itemToUpdate);
+            var emailBody = Resources.reportedLinksTemplate;
+            emailBody = emailBody.Replace("##URL##", itemToUpdate.URL);
+            emailBody = emailBody.Replace("##LinkReferenceId##", itemToUpdate.ReferenceId.ToString());
+            emailBody = emailBody.Replace("##SpecificationReferenceId##", itemToUpdate.Specification.ReferenceId.ToString());
+            emailBody = emailBody.Replace("##SpecificationName##", itemToUpdate.Specification.Name);
+            //emailBody = emailBody.Replace("##CreatedBy##", itemToUpdate.CreatedBy.UserName);
+            await mailer.SendEmailAsync(itemToUpdate.CreatedBy.Email, $"Reported Link: {itemToUpdate.URL.Substring(0,80)} ...", emailBody);
+            await unitOfWork.CompleteAsync();
+            return mapper.Map<LinkForReturn>(result);
         }
     }
 }

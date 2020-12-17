@@ -14,7 +14,9 @@ namespace com.API.Models
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }
         public bool IsActive { get; set; }
+        public bool IsReported { get; set; }
         public string CreatedBy { get; set; }
+        public DateTime ReportDate { get; set; }
         public DateTime CreatedDate { get; set; }
         public string Status { get; set; }
         public long? ResponseStatus { get; set; }

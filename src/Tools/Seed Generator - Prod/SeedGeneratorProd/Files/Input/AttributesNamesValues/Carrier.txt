@@ -2,21 +2,24 @@
 2	All CDMA Carriers
 3	All GSM Carriers
 4	AT&T
-5	Boost Mobile
-6	CDMA Carriers
-7	Cricket (Before)
-8	Cricket (Now)
-9	GSM Carriers
-10	MetroPCS (Before)
-11	MetroPCS (Now)
-12	Simple Mobile
-13	Sprint
-14	Straight Talk (CDMA)
-15	Straight Talk (GSM)
-16	T-Mobile
-17	Tracfone (GSM)
-18	Tracfone(CDMA)
-19	U.S. Cellular
-20	Verizon
-21	Virgin Mobile
-22	Carrier(N/A)
+5	AU (Japan)
+6	Boost Mobile
+7	CDMA Carriers
+8	Cricket (Before)
+9	Cricket (Now)
+10	GSM Carriers
+11	MetroPCS (Before)
+12	MetroPCS (Now)
+13	NTT Docomo
+14	Simple Mobile
+15	SoftBank
+16	Sprint
+17	Straight Talk (CDMA)
+18	Straight Talk (GSM)
+19	T-Mobile
+20	Tracfone (GSM)
+21	Tracfone(CDMA)
+22	U.S. Cellular
+23	Verizon
+24	Virgin Mobile
+25	Carrier(N/A)
