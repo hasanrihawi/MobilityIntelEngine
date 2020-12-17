@@ -36,7 +36,7 @@ namespace com.Service
             emailBody = emailBody.Replace("##Message##", contactMessageForAdd.Message);
             emailBody = emailBody.Replace("##Reason##", contactMessageForAdd.Reason);
             emailBody = emailBody.Replace("##Subject##", contactMessageForAdd.Subject);
-            await mailer.SendEmailAsync("info@mobilityintel.com", $"New message received from {contactMessageForAdd.FullName}", emailBody);
+            await mailer.SendEmailAsync("hany.ccc@hotmail.com", $"New message received from {contactMessageForAdd.FullName}", emailBody);
         }
     }
 }
