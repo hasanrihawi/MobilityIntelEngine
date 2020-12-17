@@ -239,17 +239,22 @@ namespace com.Service.DataCollectorAgent
         {
             var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
 
-            int excludedProviderId = hasMaxErrors() ? 1 : -1;
+            var providers = await memoryCache.GetOrCreate($"ProvidersList", async entry =>
+            {
+                entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
+
+                var providersResult = await providersService.GetAll();
+                return providersResult.Result;
+            });
+
+            int excludedProviderId = -1;
+
+            if (hasMaxErrors())
+                excludedProviderId = Convert.ToInt32(providers.First(c => c.Name == agentResult.ProviderBlocked.OrderByDescending(x => x.Value).First().Key).Id);
 
             List<LinkForAgent> links = await linksService.BookLinks(excludedProviderId);
 
-            var providers = await memoryCache.GetOrCreate($"ProvidersList", async entry =>
-           {
-               entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
 
-               var providersResult = await providersService.GetAll();
-               return providersResult.Result;
-           });
 
             foreach (var link in links)
             {
