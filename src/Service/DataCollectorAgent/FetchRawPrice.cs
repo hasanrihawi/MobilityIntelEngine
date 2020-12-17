@@ -135,6 +135,10 @@ namespace com.Service.DataCollectorAgent
             result |= (contentPage.Contains("Are you a human?", StringComparison.InvariantCultureIgnoreCase) &&
                        contentPage.Contains("To help us better protect your account security, please check the CAPTCHA box below.", StringComparison.InvariantCultureIgnoreCase));
 
+            ///Walmart Block Screen
+            result |= (contentPage.Contains("Verify your identity", StringComparison.InvariantCultureIgnoreCase) &&
+                       contentPage.Contains("Help us keep your account safe by clicking on the checkbox below", StringComparison.InvariantCultureIgnoreCase));
+
             return result;
         }
 
