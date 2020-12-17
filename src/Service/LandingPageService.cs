@@ -26,6 +26,14 @@ namespace com.Service
             this.mailer = mailer;
         }
 
+        public async Task SendApplyJobByEmail(ApplyJobForAdd applyJobForAdd)
+        {
+            var emailBody = Resources.sendMessageByEmailTemplate;
+            emailBody = emailBody.Replace("##Email##", applyJobForAdd.Email);
+            emailBody = emailBody.Replace("##PhoneNumber##", applyJobForAdd.PhoneNumber);
+            await mailer.SendEmailAsync("hany.ccc@hotmail.com", $"New job apply from {applyJobForAdd.FirstName}", emailBody, applyJobForAdd.File);
+        }
+
         public async Task SendMessageByEmail(ContactMessageForAdd contactMessageForAdd)
         {
             var emailBody = Resources.sendMessageByEmailTemplate;
@@ -36,7 +44,7 @@ namespace com.Service
             emailBody = emailBody.Replace("##Message##", contactMessageForAdd.Message);
             emailBody = emailBody.Replace("##Reason##", contactMessageForAdd.Reason);
             emailBody = emailBody.Replace("##Subject##", contactMessageForAdd.Subject);
-            await mailer.SendEmailAsync("info@mobilityintel.com", $"New message received from {contactMessageForAdd.FullName}", emailBody);
+            await mailer.SendEmailAsync("hany.ccc@hotmail.com", $"New message received from {contactMessageForAdd.FullName}", emailBody);
         }
     }
 }

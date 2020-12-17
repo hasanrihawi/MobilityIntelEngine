@@ -30,7 +30,7 @@ namespace com.API.Controllers
         [HttpPost("ApplyJob")]
         public async Task<ActionResult> ApplyJob([FromForm]ApplyJobForAdd applyJobForAdd)
         {
-            //await landingPageService.SendMessageByEmail(applyJobForAdd);
+            await landingPageService.SendApplyJobByEmail(applyJobForAdd);
             return Ok();
         }
     }

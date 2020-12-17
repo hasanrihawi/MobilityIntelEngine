@@ -1,9 +1,5 @@
 ﻿
 using com.API.Models;
-using com.Shared.Core.AppSettings;
-using Service.DataAccess.Model;
-using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
@@ -11,5 +7,6 @@ namespace com.Service.Interfaces
     public interface ILandingPageService
     {
         Task SendMessageByEmail(ContactMessageForAdd contactMessageForAdd);
+        Task SendApplyJobByEmail(ApplyJobForAdd applyJobForAdd);
     }
 }
