@@ -26,7 +26,7 @@ namespace com.Service.DataCollectorAgent
                 SetHeaders(link, request);
                 using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
                 if (response.StatusCode == HttpStatusCode.NotFound)
-                    return pageNotFound();
+                    return pageNotFound(response.StatusCode);
 
                 if (response.StatusCode == HttpStatusCode.OK)
                 {
@@ -87,7 +87,7 @@ namespace com.Service.DataCollectorAgent
                 if (response != null)
                 {
                     if (response.StatusCode == HttpStatusCode.NotFound || response.StatusCode == HttpStatusCode.BadRequest || response.StatusCode == HttpStatusCode.Gone)
-                        return pageNotFound();
+                        return pageNotFound(response.StatusCode);
 
                     else if (response != null && response.StatusCode == HttpStatusCode.ServiceUnavailable)
                         return unavailableError(response.StatusCode);
@@ -142,9 +142,9 @@ namespace com.Service.DataCollectorAgent
             return result;
         }
 
-        private static FetchPriceResult pageNotFound()
+        private static FetchPriceResult pageNotFound(HttpStatusCode httpStatus)
         {
-            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PageNotFound, ResponseStatusCode = HttpStatusCode.NotFound, Description = "Please make sure the page not expired" };
+            return new FetchPriceResult() { Status = LinkActivityStatus.Failed_PageNotFound, ResponseStatusCode = httpStatus, Description = "Please make sure the page not expired" };
         }
 
         private static FetchPriceResult unexpectedError()
