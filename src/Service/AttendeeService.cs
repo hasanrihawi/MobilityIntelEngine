@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using com.API.Models;
 using com.Service.Interfaces;
+using com.Service.Properties;
 using com.Shared.Core;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
@@ -24,8 +25,10 @@ namespace com.Service
             var entity = mapper.Map<AttendeeInfo>(objFoAdd);
             var result = await unitOfWork.Repository<AttendeeInfo>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
+            var emailBody = Resources.emailtemplate;
+
             if (objFoAdd.FullName != "Subscriber_Registration")
-                await _mailer.SendEmailAsync(objFoAdd.Email, "Mobility Intel Event Registration Confirmation");
+                await _mailer.SendEmailAsync(objFoAdd.Email, "Mobility Intel Event Registration Confirmation", emailBody);
             return mapper.Map<AttendeeInfoForReturn>(result);
         }
 

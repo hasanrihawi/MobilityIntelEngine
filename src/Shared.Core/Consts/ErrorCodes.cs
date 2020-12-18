@@ -24,6 +24,7 @@ namespace com.Shared.Core
         public const int AddLimitReachedEntry = 2101;
         public const int InvalidUrl = 2102;
         public const int UnSupportedUrl = 2103;
+        public const int InvalidEmail = 2104;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -117,6 +118,14 @@ namespace com.Shared.Core
                     Code = ErrorCodes.UnSupportedUrl,
                     Problem = "You are trying to add not supported url provider",
                     Action = "Please make sure that all the url's providers are supported before adding!",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
+
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.InvalidEmail,
+                    Problem = "You are trying to send email to non mobilityintel email",
+                    Action = "Please make sure that you are sending to mobilityintel email!",
                     HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
 
