@@ -1,18 +1,7 @@
-﻿using AutoMapper;
-using com.API.Models;
+﻿using com.API.Models;
 using com.Service.Interfaces;
 using com.Service.Properties;
 using com.Shared.Core;
-using com.Shared.Core.AppSettings;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Options;
-using Service.DataAccess.Interfaces;
-using Service.DataAccess.Model;
-using Service.DataAccess.Specifications;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -28,10 +17,20 @@ namespace com.Service
 
         public async Task SendApplyJobByEmail(ApplyJobForAdd applyJobForAdd)
         {
-            var emailBody = Resources.sendMessageByEmailTemplate;
+            var emailBody = Resources.SendApplyJobByEmailTemplate;
+            emailBody = emailBody.Replace("##CareerTitle##", applyJobForAdd.CareerTitle);
+            emailBody = emailBody.Replace("##CareerType##", applyJobForAdd.CareerType);
+            emailBody = emailBody.Replace("##CareerLocation##", applyJobForAdd.CareerLocation);
+            emailBody = emailBody.Replace("##FirstName##", applyJobForAdd.FirstName);
+            emailBody = emailBody.Replace("##LastName##", applyJobForAdd.LastName);
             emailBody = emailBody.Replace("##Email##", applyJobForAdd.Email);
+            emailBody = emailBody.Replace("##BirthDate##", applyJobForAdd.BirthDate);
+            emailBody = emailBody.Replace("##City##", applyJobForAdd.City);
+            emailBody = emailBody.Replace("##Country##", applyJobForAdd.Country);
             emailBody = emailBody.Replace("##PhoneNumber##", applyJobForAdd.PhoneNumber);
-            await mailer.SendEmailAsync("hany.ccc@hotmail.com", $"New job apply from {applyJobForAdd.FirstName}", emailBody, applyJobForAdd.File);
+            emailBody = emailBody.Replace("##Education##", applyJobForAdd.Education);
+            emailBody = emailBody.Replace("##Experience##", applyJobForAdd.Experience);
+            await mailer.SendEmailAsync("info@mobilityintel.com", $"New job application from {applyJobForAdd.FirstName} {applyJobForAdd.LastName}", emailBody, applyJobForAdd.File);
         }
 
         public async Task SendMessageByEmail(ContactMessageForAdd contactMessageForAdd)
@@ -44,7 +43,10 @@ namespace com.Service
             emailBody = emailBody.Replace("##Message##", contactMessageForAdd.Message);
             emailBody = emailBody.Replace("##Reason##", contactMessageForAdd.Reason);
             emailBody = emailBody.Replace("##Subject##", contactMessageForAdd.Subject);
-            await mailer.SendEmailAsync("hany.ccc@hotmail.com", $"New message received from {contactMessageForAdd.FullName}", emailBody);
+            if (contactMessageForAdd.SendTo.Contains("@mobilityintel.com"))
+                await mailer.SendEmailAsync(contactMessageForAdd.SendTo, $"New message received from {contactMessageForAdd.FullName}", emailBody);
+            else
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.InvalidEmail);
         }
     }
 }
