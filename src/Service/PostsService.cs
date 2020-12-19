@@ -83,6 +83,7 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<Post>();
             spec.AddInclude("Topics.Topic");
+            spec.AddInclude("User.Business");
             spec.AddInclude("Comments.User.Business");
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
