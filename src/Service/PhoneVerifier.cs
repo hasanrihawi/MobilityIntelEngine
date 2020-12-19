@@ -18,16 +18,24 @@ namespace com.Service
 
         public async Task SendPhoneVerificationAsync(string phoneNumber)
         {
-            var verification = await VerificationResource.CreateAsync(
+            //try
+            //{
+                var verification = await VerificationResource.CreateAsync(
                     to: phoneNumber,
                     channel: "sms",
                     pathServiceSid: _twilioSettings.VerificationServiceSID
                 );
 
-            if (verification.Status == "pending")
-                return;
+                if (verification.Status == "pending")
+                    return;
+            //}
+            //catch (Exception)
+            //{
+            //    ModelState.AddModelError("",
+            //        "There was an error sending the verification code, please check the phone number is correct and try again");
+            //}
 
-            throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.ResourceNotFound);
+            //throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
         }
 
         public async Task<bool> VerifyPhoneNumberAsync(string phoneNumber, string code)
