@@ -1,7 +1,7 @@
 ﻿using com.Service.Interfaces;
-using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Options;
+using System;
 using System.Threading.Tasks;
 using Twilio.Rest.Verify.V2.Service;
 
@@ -18,8 +18,8 @@ namespace com.Service
 
         public async Task SendPhoneVerificationAsync(string phoneNumber)
         {
-            //try
-            //{
+            try
+            {
                 var verification = await VerificationResource.CreateAsync(
                     to: phoneNumber,
                     channel: "sms",
@@ -28,12 +28,11 @@ namespace com.Service
 
                 if (verification.Status == "pending")
                     return;
-            //}
-            //catch (Exception)
-            //{
-            //    ModelState.AddModelError("",
-            //        "There was an error sending the verification code, please check the phone number is correct and try again");
-            //}
+            }
+            catch (Exception)
+            {
+
+            }
 
             //throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
         }
