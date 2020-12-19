@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace com.Service.Interfaces
 {
-    public interface IMailer
+    public interface IPhoneVerifier
     {
-        Task SendEmailAsync(string email, string subject, string body, IFormFile file = null);
+        Task SendPhoneVerificationAsync(string phoneNumber);
+        Task<bool> VerifyPhoneNumberAsync(string phoneNumber, string code);
     }
 }

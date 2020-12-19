@@ -20,5 +20,6 @@ namespace com.Shared.Core.AppSettings
 
         public DataCalculatorAgentSettings DataCalculatorAgentSettings { get; set; }
         public SmtpSettings SmtpSettings { get; set; }
+        public TwilioSettings TwilioSettings { get; set; }
     }
 }
