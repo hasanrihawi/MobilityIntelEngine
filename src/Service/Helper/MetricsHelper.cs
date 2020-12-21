@@ -46,5 +46,33 @@ namespace com.Service.Helper
                 typeof(MetricsHelper).Log().LogError(ex, "Failed to send CloudWatch Metric (Pending)");
             }
         }
+
+
+        public static async Task PushCalculatorMetricsAsync(this IAmazonCloudWatch _amazonCloudWatch, double performance)
+        {
+            try
+            {
+                var envName = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+                await _amazonCloudWatch.PutMetricDataAsync(new PutMetricDataRequest
+                {
+                    Namespace = $"{envName}-{StringsConsts.Metrics.Namespace}",
+                    MetricData = new List<MetricDatum>
+                    {
+                        new MetricDatum
+                        {
+                            MetricName = StringsConsts.Metrics.CalculatorPerformance,
+                            Value = performance,
+                            Unit = StandardUnit.Seconds,
+                            TimestampUtc = DateTime.UtcNow,
+                        },
+
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                typeof(MetricsHelper).Log().LogError(ex, "Failed to send CloudWatch Metric (Pending)");
+            }
+        }
     }
 }

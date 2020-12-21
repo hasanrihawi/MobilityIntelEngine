@@ -1,10 +1,13 @@
-﻿using com.API.Models;
+﻿using Amazon.CloudWatch;
+using com.API.Models;
+using com.Service.Helper;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -19,6 +22,7 @@ namespace com.Service.DataCalculatorAgent
         private readonly IEditionMonthlyService editionMonthlyService;
 
         private readonly IEditionsService editionsService;
+        private readonly IAmazonCloudWatch amazonCloudWatch;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
 
         public readonly CalcHourly calcHourly;
@@ -46,7 +50,7 @@ namespace com.Service.DataCalculatorAgent
             IBrandsHourlyService brandsDailyService,
 
             IEditionsService editionsService,
-
+            IAmazonCloudWatch _amazonCloudWatch,
             IMarketService marketService,
             IRawPriceSummaryService rawPriceSummaryService)
         {
@@ -57,6 +61,7 @@ namespace com.Service.DataCalculatorAgent
             this.editionMonthlyService = editionMonthlyService;
             BrandsDailyService = brandsDailyService;
             this.editionsService = editionsService;
+            amazonCloudWatch = _amazonCloudWatch;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
             calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, editionsService);
@@ -75,6 +80,7 @@ namespace com.Service.DataCalculatorAgent
             DataCalculatorAgentResult result = new DataCalculatorAgentResult();
 
             this.Log().LogInformation($"Calculator agent just started!!");
+            var sw = Stopwatch.StartNew();
 
             try
             {
@@ -119,6 +125,9 @@ namespace com.Service.DataCalculatorAgent
                 this.Log().LogError(ex, "calcBrandHourly");
             }
 
+            sw.Stop();
+
+            await amazonCloudWatch.PushCalculatorMetricsAsync(sw.Elapsed.TotalSeconds);
 
             return result;
         }
