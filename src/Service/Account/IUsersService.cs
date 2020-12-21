@@ -13,5 +13,6 @@ namespace com.Service.Interfaces
         Task<UserForReturn> Get();
         Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate);
         Task<bool> VerifyUserPhoneNumber(string code);
+        Task<List<string>> GetMobilityUsers();
     }
 }

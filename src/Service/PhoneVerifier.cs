@@ -32,10 +32,10 @@ namespace com.Service
             }
             catch (Exception)
             {
-                throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
+                //throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
             }
 
-            throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
+            //throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
         }
 
         public async Task<bool> VerifyPhoneNumberAsync(string phoneNumber, string code)
