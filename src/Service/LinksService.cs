@@ -172,9 +172,21 @@ namespace com.Service
             emailBody = emailBody.Replace("##SpecificationReferenceId##", itemToUpdate.Specification.ReferenceId.ToString());
             emailBody = emailBody.Replace("##SpecificationName##", itemToUpdate.Specification.Name);
             //emailBody = emailBody.Replace("##CreatedBy##", itemToUpdate.CreatedBy.UserName);
-            await mailer.SendEmailAsync(itemToUpdate.CreatedBy.Email, $"Reported Link: {itemToUpdate.URL.Substring(0,80)} ...", emailBody);
+            await mailer.SendEmailAsync(itemToUpdate.CreatedBy.Email, $"Reported Link: {itemToUpdate.URL.Substring(0, 80)} ...", emailBody);
             await unitOfWork.CompleteAsync();
             return mapper.Map<LinkForReturn>(result);
+        }
+
+        public async Task<int> FailedLinksCount(int duration)
+        {
+            var value = await unitOfWork.ReadRepository().FailedLinksCount(duration);
+            return value;
+        }
+
+        public async Task<int> FailedLinksDeactivate(int duration)
+        {
+            var value = await unitOfWork.ReadRepository().FailedLinksDeactivate(duration);
+            return value;
         }
     }
 }

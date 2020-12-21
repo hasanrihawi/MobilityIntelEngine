@@ -121,6 +121,12 @@
   <data name="BookLinks" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\ReadQueries\BookLinks.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="FailedLinksCount" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\ReadQueries\FailedLinksCount.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="FailedLinksDeactivate" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\ReadQueries\FailedLinksDeactivate.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
   <data name="RawPriceSummaryBrandHourly" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\ReadQueries\RawPriceSummaryBrandHourly.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
