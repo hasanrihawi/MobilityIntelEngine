@@ -4,11 +4,13 @@ using com.Service.DataCalculatorAgent;
 using com.Service.DataCollectorAgent;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using com.Shared.Core.AppSettings;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Service.DataAccess;
-using System.Configuration;
+using Twilio;
 
 namespace com.Service
 {
@@ -66,9 +68,11 @@ namespace com.Service
             services.AddScoped<IAttendeeService, AttendeeService>();
             services.AddScoped<IMailer, Mailer>();
             services.AddScoped<ITagsService, TagsService>();
+            services.AddScoped<IPhoneVerifier, PhoneVerifier>();
 
             services.AddScoped<ILandingPageService, LandingPageService>();
-
+            var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
+            TwilioClient.Init(appSettings.TwilioSettings.AccountSID, appSettings.TwilioSettings.AuthToken);
         }
 
         public static void AddDbContext(this IServiceCollection services)

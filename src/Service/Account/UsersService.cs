@@ -11,10 +11,12 @@ namespace com.Service
 {
     public class UsersService : BaseService<User>, IUsersService
     {
-        public UsersService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IPhoneVerifier phoneVerifier;
+
+        public UsersService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IPhoneVerifier phoneVerifier)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.phoneVerifier = phoneVerifier;
         }
 
         public async Task<UserForReturn> Add(UserForAdd objFoAdd)
@@ -62,5 +64,31 @@ namespace com.Service
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
             return mapper.Map<UserForReturn>(existUser);
         }
+
+        public async Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate)
+        {
+            await phoneVerifier.SendPhoneVerificationAsync(userForUpdate.PhoneNumber);
+            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var finalEntity = mapper.Map(userForUpdate, originalEntity);
+            var result = await unitOfWork.Repository<User>().UpdateAsync(finalEntity);
+            await unitOfWork.CompleteAsync();
+
+            return mapper.Map<UserForUpdate>(result);
+        }
+
+        public async Task<bool> VerifyUserPhoneNumber(string code)
+        {
+            var userToUpdate = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var isPhoneVerified = await phoneVerifier.VerifyPhoneNumberAsync(userToUpdate.PhoneNumber, code);
+            if (isPhoneVerified)
+            {
+                userToUpdate.PhoneNumberVerified = true;
+                await unitOfWork.Repository<User>().UpdateAsync(userToUpdate);
+                await unitOfWork.CompleteAsync();
+                return true;
+            }
+            return false;
+        }
+
     }
 }

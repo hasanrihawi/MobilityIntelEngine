@@ -12,7 +12,7 @@
             public static string ContentType = "Content-Type";
             public static string RequestBody = "Request Body";
             public static string RequestBodyFormat = "Request Body";
-            public static string InternalDependency = "Internal Dependency";
+            public static string InternalOperation = "Internal Operation";
 
             public static string Authorization = "authorization";
             public static string Authentication = "Authentication";

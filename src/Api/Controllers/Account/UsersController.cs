@@ -1,5 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
@@ -36,10 +35,20 @@ namespace com.API.Controllers
 
         // Put: api/Users
         [HttpPut]
+        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
         public async Task<ActionResult<UserForUpdate>> UpdateUser(UserForUpdate userForUpdate, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await usersService.Update(userForUpdate);
+            return await usersService.UpdateUserAndSendVerifySms(userForUpdate);
+        }
+
+        // Put: api/Users
+        [HttpPut("VerifyPhoneNumber")]
+        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+        public async Task<ActionResult<bool>> VerifyUserPhoneNumber(string code, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await usersService.VerifyUserPhoneNumber(code);
         }
 
         // GET: api/Users

@@ -11,5 +11,7 @@ namespace com.Service.Interfaces
     {
         Task<UserForReturn> Add(UserForAdd objFoAdd);
         Task<UserForReturn> Get();
+        Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate);
+        Task<bool> VerifyUserPhoneNumber(string code);
     }
 }
