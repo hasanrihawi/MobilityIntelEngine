@@ -65,13 +65,12 @@ namespace com.Service.Helper
                             Unit = StandardUnit.Seconds,
                             TimestampUtc = DateTime.UtcNow,
                         },
-
                     }
                 });
             }
             catch (Exception ex)
             {
-                typeof(MetricsHelper).Log().LogError(ex, "Failed to send CloudWatch Metric (Pending)");
+                typeof(MetricsHelper).Log().LogError(ex, "Failed to send CloudWatch Metric (CalculatorPerformance)");
             }
         }
     }

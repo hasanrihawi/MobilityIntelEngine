@@ -1,5 +1,5 @@
 ﻿UPDATE LOW_PRIORITY Links l
-SET l.IsActive = l.IsActive
+SET l.IsActive = 0
 WHERE l.Id NOT IN 
 (
   SELECT DISTINCT la.LinkId
