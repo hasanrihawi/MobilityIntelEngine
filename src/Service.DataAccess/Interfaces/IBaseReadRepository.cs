@@ -23,6 +23,8 @@ namespace Service.DataAccess.Interfaces
 
         Task<List<Link>> BookLinks(int nextInterval, int count, int excludedProviderId = -1);
 
+        Task<int> FailedLinksCount(int duration);
 
+        Task<int> FailedLinksDeactivate(int duration);
     }
 }

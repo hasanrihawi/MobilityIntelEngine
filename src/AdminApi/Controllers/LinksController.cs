@@ -20,8 +20,8 @@ namespace com.API.Controllers
         private readonly IDataCollectorAgentService agentService;
         private readonly ILinksService linksService;
         private readonly ICurrentRequestData currentRequestData;
-        
-        public LinksController(IDataCollectorAgentService agentService,ILinksService linksService, ICurrentRequestData currentRequestData)
+
+        public LinksController(IDataCollectorAgentService agentService, ILinksService linksService, ICurrentRequestData currentRequestData)
         {
             this.agentService = agentService;
             this.linksService = linksService;
@@ -78,6 +78,27 @@ namespace com.API.Controllers
             var agentResult = await agentService.ProcessURL(System.Web.HttpUtility.UrlDecode(url));
 
             return Ok(agentResult);
+        }
+
+
+        [HttpGet("FailedLinksCount")]
+        public async Task<ActionResult<int>> FailedLinksCount(int duration)
+        {
+            if (duration < 3 || duration > 20)
+                return BadRequest("duration should be between 3 and 20");
+
+            var result = await linksService.FailedLinksCount(duration);
+            return Ok(result);
+        }
+
+        [HttpPost("FailedLinksDeactivate")]
+        public async Task<ActionResult<int>> FailedLinksDeactivate(int duration)
+        {
+            if (duration < 3 || duration > 20)
+                return BadRequest("duration should be between 3 and 20");
+
+            var result = await linksService.FailedLinksDeactivate(duration);
+            return Ok(result);
         }
     }
 }

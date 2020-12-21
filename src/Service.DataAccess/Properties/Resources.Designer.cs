@@ -65,15 +65,53 @@ namespace Service.DataAccess.Properties {
         ///
         ///Update Links Set
         ///BookSessionId = @SessionId,
+        ///OriginalNextTime = NextTime,
         ///NextTime = DATE_ADD(NOW(), INTERVAL {0} minute)
-        ///WHERE  NextTime &lt;= NOW() LIMIT {1};
+        ///WHERE IsDeleted = 0 And IsActive=1 And NextTime &lt;= NOW() AND ProviderId != {2}
+        ///order by NextTime
+        ///LIMIT {1};
         ///
         ///SELECT * FROM Links lnk
-        ///Where BookSessionId = @SessionId .
+        ///Where BookSessionId = @SessionId;.
         /// </summary>
         internal static string BookLinks {
             get {
                 return ResourceManager.GetString("BookLinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SELECT COUNT(*) as COUNT
+        ///FROM Links l
+        ///WHERE l.Id NOT IN 
+        ///(
+        ///
+        ///  SELECT DISTINCT la.LinkId
+        ///  FROM LinkActivities la 
+        ///  WHERE la.CreatedDate &gt; SUBDATE(NOW(),INTERVAL {0} DAY) AND la.Status = 1
+        ///
+        ///) AND l.IsDeleted = FALSE AND l.IsActive = TRUE AND  l.IsReported = FALSE AND l.CreatedDate &lt; SUBDATE(NOW(),INTERVAL {0} DAY) ;.
+        /// </summary>
+        internal static string FailedLinksCount {
+            get {
+                return ResourceManager.GetString("FailedLinksCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UPDATE LOW_PRIORITY Links l
+        ///SET l.IsActive = l.IsActive
+        ///WHERE l.Id NOT IN 
+        ///(
+        ///  SELECT DISTINCT la.LinkId
+        ///  FROM LinkActivities la 
+        ///  WHERE la.CreatedDate &gt; SUBDATE(NOW(),INTERVAL {0} DAY) AND la.Status = 1
+        ///
+        ///) AND l.IsDeleted = FALSE AND l.IsActive = TRUE AND  l.IsReported = FALSE AND l.CreatedDate &lt; SUBDATE(NOW(),INTERVAL {0} DAY) ;.
+        /// </summary>
+        internal static string FailedLinksDeactivate {
+            get {
+                return ResourceManager.GetString("FailedLinksDeactivate", resourceCulture);
             }
         }
         
@@ -178,14 +216,16 @@ namespace Service.DataAccess.Properties {
         ///Set @Skip = {2};
         ///Set @Take = {3};
         ///Set @SpecificationReferenceId = {4};
-        ///Set @IgnoreFullySucessLinks = {5};
-        ///Set @Status = {6};
+        ///Set @Status = {5};
+        ///Set @LinkReferenceId = {6};
+        ///Set @CreatedBy = {7};
+        ///Set @ProviderName = {8};
         ///
         ///Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate &gt;= @From AND CreatedDate&lt;= @To Limit 1);
         ///
         ///PREPARE LinksStatisticsQuery FROM &apos;
         ///SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
-        ///(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) p [rest of string was truncated]&quot;;.
+        ///(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.Product [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatistics {
             get {
@@ -197,6 +237,11 @@ namespace Service.DataAccess.Properties {
         ///   Looks up a localized string similar to Set @From = {0};
         ///Set @To = {1};
         ///Set @SpecificationReferenceId = {2};
+        ///Set @Status = {3};
+        ///Set @LinkReferenceId = {4};
+        ///Set @CreatedBy = {5};
+        ///Set @ProviderName = {6};
+        ///
         ///
         ///Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate &gt;= @From AND CreatedDate&lt;= @To Limit 1);
         ///
@@ -205,8 +250,8 @@ namespace Service.DataAccess.Properties {
         ///	SELECT linAc.ReferenceId
         ///	FROM LinkActivities linAc
         ///	inner join Links link  on link.Id = linAc.LinkId
-        ///	inner join Specifications spec on spec.Id = link.SpecificationId
-        ///    WHERE linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate &gt;= @From) AND (spec.Referenc [rest of string was truncated]&quot;;.
+        ///    inner join Users user on user.Id = link.CreatedById
+        ///	inner join Specifications sp [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatisticsCount {
             get {

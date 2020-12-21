@@ -22,8 +22,13 @@
         {
             public static string Namespace = "DataAgentApi";
 
+            public static string CalculatorNamespace = "CalculatorAgentApi";
+
             public static string MetricDatumPending = "PendingToProcess";
             public static string MetricAverageLatency = "AverageLatency";
+
+
+            public static string CalculatorPerformance = "CalculatorPerformance";
         }
     }
 }

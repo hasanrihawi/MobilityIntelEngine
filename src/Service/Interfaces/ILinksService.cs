@@ -22,5 +22,9 @@ namespace com.Service.Interfaces
         Task<List<LinkForAgent>> BookLinks(int excludedProviderId = -1);
 
         Task<TReturn> GetLinkByRefId<TReturn>(Guid id);
+
+        Task<int> FailedLinksCount(int duration);
+
+        Task<int> FailedLinksDeactivate(int duration);
     }
 }
