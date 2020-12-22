@@ -1,4 +1,5 @@
 ﻿using com.Service.Interfaces;
+using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Options;
 using System;
@@ -31,7 +32,7 @@ namespace com.Service
             }
             catch (Exception)
             {
-
+                //throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);
             }
 
             //throw new DetailedException(StringsConsts.Locations.InternalOperation, ErrorCodes.SmsVerificationFailed);

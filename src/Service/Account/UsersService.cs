@@ -5,6 +5,8 @@ using com.Shared.Core;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -63,6 +65,15 @@ namespace com.Service
             if (existUser == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
             return mapper.Map<UserForReturn>(existUser);
+        }
+
+        public async Task<List<string>> GetMobilityUsers()
+        {
+            var spec = new SearchCriteriaSpec<User>();
+            spec.AddInclude(x => x.Business);
+            spec.AddCriteria(x => x.Email.Contains("@mobilityintel.com"));
+            var result = await unitOfWork.Repository<User>().SearchAsync(spec);
+            return result.Result.Select(x => x.FullName).ToList();
         }
 
         public async Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate)
