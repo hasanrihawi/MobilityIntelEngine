@@ -84,7 +84,10 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
+                var swCalcHourly = Stopwatch.StartNew();
                 await calcHourly.Run();
+                swCalcHourly.Stop();
+                this.Log().LogInformation($"Stopwatch - calcHourly: {swCalcHourly.Elapsed.TotalSeconds}");
             }
             catch (Exception ex)
             {
@@ -95,7 +98,10 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
+                var swCalcDaily = Stopwatch.StartNew();
                 await calcDaily.Run();
+                swCalcDaily.Stop();
+                this.Log().LogInformation($"Stopwatch - calcDaily: {swCalcDaily.Elapsed.TotalSeconds}");
             }
             catch (Exception ex)
             {
@@ -106,7 +112,10 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
+                var swCalcMonthly = Stopwatch.StartNew();
                 await calcMonthly.Run();
+                swCalcMonthly.Stop();
+                this.Log().LogInformation($"Stopwatch - calcMonthly: {swCalcMonthly.Elapsed.TotalSeconds}");
             }
             catch (Exception ex)
             {
@@ -117,7 +126,10 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
+                var swCalcBrandHourly = Stopwatch.StartNew();
                 await calcBrandHourly.Run();
+                swCalcBrandHourly.Stop();
+                this.Log().LogInformation($"Stopwatch - calcBrandHourly: {swCalcBrandHourly.Elapsed.TotalSeconds}");
             }
             catch (Exception ex)
             {
@@ -135,7 +147,7 @@ namespace com.Service.DataCalculatorAgent
         public bool CanRunNow()
         {
             return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
-                    DateTime.UtcNow.Hour <= market.CloseAt.Add(TimeSpan.FromHours(1)).Hours;
+                    DateTime.UtcNow.Hour <= 23/*market.CloseAt.Add(TimeSpan.FromHours(3)).Hours*/;
         }
     }
 }
