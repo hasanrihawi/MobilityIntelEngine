@@ -1,16 +1,12 @@
 ﻿Set @From = {0};
 Set @To = {1};
-Set @Skip = {2};
-Set @Take = {3};
-Set @SpecificationReferenceId = {4};
-Set @Status = {5};
-Set @LinkReferenceId = {6};
-Set @CreatedBy = {7};
-Set @ProviderName = {8};
-
+Set @SpecificationReferenceId = {2};
+Set @Status = {3};
+Set @LinkReferenceId = {4};
+Set @CreatedBy = {5};
+Set @ProviderName = {6};
 Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate >= @From AND CreatedDate<= @To Limit 1);
 
-PREPARE LinksStatisticsQuery FROM '
 SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
 (select prod.Name from Editions ed inner join Products prod on prod.Id = ed.ProductId where ed.Id = spec.EditionId limit 1) productName,
 (select brd.Name from  Editions ed inner join Products prod on prod.Id = ed.ProductId inner join Brands brd on brd.Id = prod.BrandId where ed.Id = spec.EditionId limit 1) brandName,
@@ -34,16 +30,15 @@ inner join Specifications spec on spec.Id = link.SpecificationId
 inner join Providers prov on prov.Id = link.ProviderId
 inner join Users user on user.Id = link.CreatedById
 WHERE 
-linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= ?) 
-AND (link.ReferenceId = ? OR ? is null) 
-AND (user.FullName = ? OR ? is null) 
-AND (prov.Name = ? OR ? is null) 
-AND (spec.ReferenceId = ? OR ? is null) 
-And linAc.Id >= ? 
-And (? is null OR linAc.Status=?) 
-And (? IS NOT null OR Status != 1) 
+linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true AND UpdatedDate >= @From) 
+AND (link.ReferenceId = @LinkReferenceId OR @LinkReferenceId is null) 
+AND (user.FullName = @CreatedBy OR @CreatedBy is null) 
+AND (prov.Name = @ProviderName OR @ProviderName is null) 
+AND (spec.ReferenceId = @SpecificationReferenceId OR @SpecificationReferenceId is null) 
+And linAc.Id >= @ActivityIds
+And (@Status is null OR linAc.Status=@Status) 
+And (@SpecificationReferenceId IS NOT null OR Status != 1) 
 And (Status != 5) And (Status != 7)
 GROUP BY linAc.LinkId, spec.Name
 ORDER BY Failed DESC
-Limit ?,?';
-EXECUTE LinksStatisticsQuery USING @From,@LinkReferenceId,@LinkReferenceId,@CreatedBy,@CreatedBy,@ProviderName,@ProviderName,@SpecificationReferenceId,@SpecificationReferenceId,@ActivityIds,@Status,@Status,@SpecificationReferenceId ,@Skip, @Take;
+Limit {7},{8}

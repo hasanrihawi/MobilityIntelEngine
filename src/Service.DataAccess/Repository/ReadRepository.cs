@@ -40,7 +40,7 @@ namespace Service.DataAccess.Repository
 
         public async Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null)
         {
-            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, skip, take, specificationReferenceId, status, linkReferenceId, createdBy, providerName).ToListAsync();
+            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, specificationReferenceId, status, linkReferenceId, createdBy, providerName, skip, take).ToListAsync();
         }
 
         public async Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null)
