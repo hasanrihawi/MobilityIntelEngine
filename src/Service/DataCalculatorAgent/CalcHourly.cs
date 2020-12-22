@@ -217,8 +217,8 @@ namespace com.Service.DataCalculatorAgent
         {
             var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
 
-            if (currentDate.Subtract(startPoint).TotalHours > 12)
-                currentDate = startPoint.AddHours(12);
+            if (currentDate.Subtract(startPoint).TotalDays > 1)
+                currentDate = startPoint.AddDays(1);
 
             return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
         }
