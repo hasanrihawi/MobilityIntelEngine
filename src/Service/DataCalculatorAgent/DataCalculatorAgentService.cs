@@ -64,7 +64,7 @@ namespace com.Service.DataCalculatorAgent
             amazonCloudWatch = _amazonCloudWatch;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
-            calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, editionsService);
+            calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, marketService, editionsService);
             calcDaily = new CalcDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcMonthly = new CalcMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
             calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService);

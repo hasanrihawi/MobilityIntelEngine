@@ -1,4 +1,5 @@
-﻿using com.Service.Interfaces;
+﻿using com.API.Models;
+using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.Extensions.Logging;
 using Service.DataAccess.Model;
@@ -14,21 +15,25 @@ namespace com.Service.DataCalculatorAgent
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly ISpecificationHourlyService specificationHourlyService;
+        private readonly IMarketService marketService;
         private readonly IEditionHourlyService editionHourlyService;
         private readonly IEditionsService editionsService;
         private List<RawPriceSpecHourly> rows = new List<RawPriceSpecHourly>();
 
 
         private DateTime specificationStart;
+        private static MarketForReturn market = null;
 
         public CalcHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionHourlyService editionHourlyService,
                         ISpecificationHourlyService specificationHourlyService,
+                        IMarketService marketService,
                         IEditionsService editionsService)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.specificationHourlyService = specificationHourlyService;
+            this.marketService = marketService;
             this.editionHourlyService = editionHourlyService;
             this.editionsService = editionsService;
         }
@@ -38,6 +43,11 @@ namespace com.Service.DataCalculatorAgent
             await HourlySpecificationPrices();
             await HourlyEditionPrices();
             await UpdateCurrentPrice();
+
+            if (market == null)
+            {
+                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
+            }
         }
 
         public async Task HourlySpecificationPrices()
@@ -216,9 +226,9 @@ namespace com.Service.DataCalculatorAgent
         private DateTime getEndDate(DateTime startPoint)
         {
             var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
-
-            if (currentDate.Subtract(startPoint).TotalDays > 1)
-                currentDate = startPoint.AddDays(1);
+            
+            if (currentDate.Subtract(startPoint).TotalHours > 16)
+                currentDate = startPoint.AddHours(16);
 
             return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
         }
