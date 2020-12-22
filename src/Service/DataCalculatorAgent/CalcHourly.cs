@@ -36,6 +36,11 @@ namespace com.Service.DataCalculatorAgent
             this.marketService = marketService;
             this.editionHourlyService = editionHourlyService;
             this.editionsService = editionsService;
+
+            if (market == null)
+            {
+                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
+            }
         }
 
         public async Task Run()
@@ -44,10 +49,6 @@ namespace com.Service.DataCalculatorAgent
             await HourlyEditionPrices();
             await UpdateCurrentPrice();
 
-            if (market == null)
-            {
-                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
-            }
         }
 
         public async Task HourlySpecificationPrices()
@@ -64,7 +65,7 @@ namespace com.Service.DataCalculatorAgent
                 return;
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart.Subtract(TimeSpan.FromHours(12)), specificationEnd);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(specificationStart.Subtract(TimeSpan.FromHours(16)), specificationEnd);
             priorPrices.AddRange(rows);
             refillPrices(rows, priorPrices);
 
@@ -114,7 +115,7 @@ namespace com.Service.DataCalculatorAgent
                 return;
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(editionStart.AddDays(-1), editionEnd);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(editionStart.Subtract(TimeSpan.FromHours(16)), editionEnd);
             refillPrices(rows, priorPrices);
 
             checkPrice(rows);
@@ -226,11 +227,23 @@ namespace com.Service.DataCalculatorAgent
         private DateTime getEndDate(DateTime startPoint)
         {
             var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
-            
             if (currentDate.Subtract(startPoint).TotalHours > 16)
                 currentDate = startPoint.AddHours(16);
-
             return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+
+            //if (startPoint.Subtract(currentDate).TotalHours == 0)
+            //    return startPoint;
+
+            //var nextStep = startPoint.AddHours(1);
+
+            //if(nextStep.Hour >= market.CloseAt.Hours)
+            //{
+            //    var workingHours = market.CloseAt.Hours - market.OpenAT.Hours;
+            //    var offline = 24 - workingHours;
+            //    nextStep = startPoint.AddHours(offline);
+            //}
+
+            //return new DateTime(nextStep.Year, nextStep.Month, nextStep.Day, nextStep.Hour, 0, 0);
         }
 
         private void refillPrices(List<RawPriceSpecHourly> rows, List<RawPriceSpecHourly> backupPrices)
