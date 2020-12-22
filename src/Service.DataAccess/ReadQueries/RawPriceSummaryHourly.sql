@@ -53,5 +53,5 @@ FROM
 		cross join Specifications s
 		Group By Year(calendar.date), Month(calendar.date), Day(calendar.date), Hour(calendar.date),calendar.date, s.id , s.EditionId
 ) as  m left join RawPrices as  r  on DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  m.DateWithHour and m.id = r.SpecificationId
-Where m.Hour >= @MarketStartAt And m.Hour <= @MarketCloseAt
+Where m.Hour >= @MarketStartAt And m.Hour <= @MarketCloseAt And m.id IN (SELECT l.SpecificationId FROM Links l)
 GROUP BY m.Year, m.Month, m.Day, m.Hour, m.id, m.EditionId;
