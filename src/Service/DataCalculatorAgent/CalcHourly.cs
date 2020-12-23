@@ -142,12 +142,12 @@ namespace com.Service.DataCalculatorAgent
                 return;
 
             ///hard refill zero values
-            var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
+            var oldStart = editionStart.Subtract(TimeSpan.FromHours(3));
 
             if (oldStart.Hour < market.OpenAT.Hours)
                 oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
 
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
+            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, editionEnd);
             priorPrices.AddRange(rows);
 
             refillPrices(rows, priorPrices);
