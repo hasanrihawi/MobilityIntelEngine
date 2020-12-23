@@ -61,6 +61,11 @@ namespace com.Service.DataCalculatorAgent
             swHourlyEditionPrices.Stop();
             this.Log().LogInformation($"Stopwatch - HourlyEditionPrices: {swHourlyEditionPrices.Elapsed.TotalSeconds}");
 
+            var swUpdateSpecificationCurrentPrice = Stopwatch.StartNew();
+            await UpdateSpecificationCurrentPrice();
+            swUpdateSpecificationCurrentPrice.Stop();
+            this.Log().LogInformation($"Stopwatch - UpdateSpecificationCurrentPrice: {swUpdateSpecificationCurrentPrice.Elapsed.TotalSeconds}");
+
             var swUpdateCurrentPrice = Stopwatch.StartNew();
             await UpdateCurrentPrice();
             swUpdateCurrentPrice.Stop();
@@ -85,7 +90,7 @@ namespace com.Service.DataCalculatorAgent
             var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
 
             if (oldStart.Hour < market.OpenAT.Hours)
-                oldStart.Subtract(TimeSpan.FromHours(16));
+                oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
 
             var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
             priorPrices.AddRange(rows);
@@ -140,7 +145,7 @@ namespace com.Service.DataCalculatorAgent
             var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
 
             if (oldStart.Hour < market.OpenAT.Hours)
-                oldStart.Subtract(TimeSpan.FromHours(16));
+                oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
 
             var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
             priorPrices.AddRange(rows);
@@ -181,10 +186,10 @@ namespace com.Service.DataCalculatorAgent
 
             var lastRecordOfDate = rows.OrderByDescending(c => c.Date).First().Date;
 
-            var LastDateEditions = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
+            var LastDateSpecifications = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
                               .GroupBy(c => new { c.SpecificationId, c.Date });
 
-            foreach (var item in LastDateEditions.Where(c => c.Average(c => c.Avg) > 0))
+            foreach (var item in LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
                 {
@@ -299,6 +304,7 @@ namespace com.Service.DataCalculatorAgent
         private DateTime getEndDate(DateTime startPoint)
         {
             var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
+
             if (currentDate.Subtract(startPoint).TotalHours > 16)
                 currentDate = startPoint.AddHours(16);
             return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
