@@ -152,5 +152,18 @@ namespace com.Service
                 res.Attributes = res.Attributes.OrderBy(x => x.AttributeName.Name).ToList();
             return mapper.Map<SearchResult<TReturn>>(result);
         }
+
+        public async Task UpdatePrice(Specification entity)
+        {
+            await unitOfWork.Repository<Specification>().PatchAsync(entity,
+                p => p.CurrentAverage,
+                p => p.Ratio,
+                p => p.Highest,
+                p => p.Lowest,
+                p => p.Open,
+                p => p.Close);
+
+            await unitOfWork.CompleteAsync();
+        }
     }
 }

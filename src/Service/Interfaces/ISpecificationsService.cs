@@ -1,4 +1,5 @@
 ﻿using com.API.Models;
+using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,5 +11,6 @@ namespace com.Service.Interfaces
     {
         public Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd, bool useCache = false);
 
+        Task UpdatePrice(Specification entity);
     }
 }

@@ -22,6 +22,7 @@ namespace com.Service.DataCalculatorAgent
         private readonly IEditionMonthlyService editionMonthlyService;
 
         private readonly IEditionsService editionsService;
+        private readonly ISpecificationsService specificationsService;
         private readonly IAmazonCloudWatch amazonCloudWatch;
         public readonly IRawPriceSummaryService rawPriceSummaryService;
 
@@ -50,6 +51,7 @@ namespace com.Service.DataCalculatorAgent
             IBrandsHourlyService brandsDailyService,
 
             IEditionsService editionsService,
+            ISpecificationsService specificationsService,
             IAmazonCloudWatch _amazonCloudWatch,
             IMarketService marketService,
             IRawPriceSummaryService rawPriceSummaryService)
@@ -61,10 +63,11 @@ namespace com.Service.DataCalculatorAgent
             this.editionMonthlyService = editionMonthlyService;
             BrandsDailyService = brandsDailyService;
             this.editionsService = editionsService;
+            this.specificationsService = specificationsService;
             amazonCloudWatch = _amazonCloudWatch;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
-            calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, marketService, editionsService);
+            calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, marketService, specificationsService, editionsService);
             calcDaily = new CalcDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcMonthly = new CalcMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
             calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService);
@@ -146,8 +149,10 @@ namespace com.Service.DataCalculatorAgent
 
         public bool CanRunNow()
         {
-            return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
-                    DateTime.UtcNow.Hour <= 23/*market.CloseAt.Add(TimeSpan.FromHours(3)).Hours*/;
+            //return DateTime.UtcNow.Hour >= market.OpenAT.Hours &&
+            //        DateTime.UtcNow.Hour <= 23/*market.CloseAt.Add(TimeSpan.FromHours(3)).Hours*/;
+
+            return true;// allow's to run overday
         }
     }
 }

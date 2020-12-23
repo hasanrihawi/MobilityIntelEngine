@@ -22,6 +22,12 @@ namespace Service.DataAccess.Model
 
         public List<SpecificationAttribute> Attributes { get; set; } = new List<SpecificationAttribute>();
 
+        public void CalcRatio()
+        {
+            double ratio = ((CurrentAverage - Open) / Open) * 100;
+            this.Ratio = double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
+        }
+
         public static Specification Create(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification, Edition existEdtion = null)
         {
             var specification = new Specification()
