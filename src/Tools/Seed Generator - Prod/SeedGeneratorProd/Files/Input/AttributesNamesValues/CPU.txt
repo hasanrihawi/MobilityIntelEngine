@@ -236,437 +236,438 @@
 236	Apple A4 / 1GHz
 237	Apple A5 / 1GHz
 238	Apple A8 / 1.4GHz
-239	ARM Cortex-A17 / 1.8GHz
-240	ARM Cortex-A17 / 1.8GHz 
-241	ARM® Cortex™-A9 core
-242	Core i3-8100 4C/4T/3.6GHz/6MB/65W/DDR4-2400
-243	Core i3-8300 4C/4T/3.7GHz/8MB/62W/DDR4-2400
-244	Core i3-8350K 4C/4T/4.0GHz/8MB/91W/DDR4-2400
-245	Intel Celeron
-246	Intel Celeron / 1.1GHz
-247	Intel Celeron / 1.6GHz
-248	Intel Celeron / 1.8GHz
-249	Intel Celeron / 1.9GHz
-250	Intel Celeron / 2.2GHz
-251	Intel Celeron G / 2.8GHz
-252	Intel Celeron G / 2.9GHz
-253	Intel Celeron G / 3.0GHz
-254	Intel Celeron G / 3.1GHz
-255	Intel Celeron G / 3.2GHz
-256	Intel Celeron G / 3.4GHz
-257	Intel Celeron G / 3.5GHz
-258	Intel Celeron G5900 / 3.4GHz
-259	Intel Celeron J / 1.5GHz
-260	Intel Celeron J / 2.0GHz
-261	Intel Celeron N / 1.1GHz
-262	Intel Celeron N / 1.6GHz
-263	Intel Celeron Processor 3965Y/1.5GHz
-264	Intel Celeron Processor N3060/1.6GHz
-265	Intel Celeron Processor N4000 / 1.1GHz
-266	Intel Celeron Processor N4020 / 1.1GHz
-267	Intel Celeron Processor N5000
-268	Intel Celeron U / 1.9GHz
-269	Intel Core 2 Duo / 3.0GHz
-270	Intel Core 2 Duo / 3.16GHz
-271	Intel Core i3 / 1.0GHz
-272	Intel Core I3 / 1.1GHz
-273	Intel Core i3 / 1.2GHz
-274	Intel Core i3 / 1.7GHz
-275	Intel Core I3 / 1.9GHz
-276	Intel Core I3 / 2.0GHz
-277	Intel Core I3 / 2.1GHz
-278	Intel Core I3 / 2.26GHz
-279	Intel Core I3 / 2.2GHz
-280	Intel Core i3 / 2.3GHz
-281	Intel Core I3 / 2.4GHz
-282	Intel Core i3 / 2.7GHz
-283	Intel Core I3 / 3.06GHz
-284	Intel Core i3 / 3.0GHz
-285	Intel Core I3 / 3.1GHz
-286	Intel Core I3 / 3.2GHz
-287	Intel Core I3 / 3.4GHz
-288	Intel Core I3 / 3.6GHz
-289	Intel Core I3 / 3.70GHz
-290	Intel Core i3 / 3.7GHz
-291	Intel Core i3 / 3.8GHz
-292	Intel Core i3 / 3.9GHz
-293	Intel Core i3 / 4.0GHz
-294	Intel Core I3 / 4.1GHz
-295	Intel Core I3 / 4.2GHz
-296	Intel Core i3-10100 / 3.6GHz
-297	Intel Core i5 / 1.0GHz
-298	Intel Core i5 / 1.1GHz
-299	Intel Core i5 / 1.2GHz
-300	Intel Core I5 / 1.3GHz
-301	Intel Core I5 / 1.4GHz
-302	Intel Core I5 / 1.6GHz
-303	Intel Core i5 / 1.7GHz
-304	Intel Core i5 / 1.8GHz
-305	Intel Core i5 / 2.0GHz
-306	Intel Core i5 / 2.1GHz
-307	Intel Core i5 / 2.2GHz
-308	Intel Core I5 / 2.3GHz
-309	Intel Core I5 / 2.4GHz
-310	Intel Core I5 / 2.4Hz
-311	Intel Core I5 / 2.53GHz
-312	Intel Core I5 / 2.5GHz
-313	Intel Core I5 / 2.6GHz
-314	Intel Core I5 / 2.7GHz
-315	Intel Core I5 / 2.8GHz
-316	Intel Core I5 / 2.9GHz
-317	Intel Core I5 / 3.0GHz
-318	Intel Core I5 / 3.1GHz
-319	Intel Core I5 / 3.2GHz
-320	Intel Core I5 / 3.3GHz
-321	Intel Core I5 / 3.4GHz
-322	Intel Core I5 / 3.5GHz
-323	Intel Core I5 / 3.6GHz
-324	Intel Core I5 / 3.7GHz
-325	Intel Core I5 / 3.8GHz
-326	Intel Core i5 / 3.9GHz
-327	Intel Core i5 / 4.1GHz
-328	Intel Core I5 / 4.2GHz
-329	Intel Core I5 / 4.5GHz
-330	Intel Core i5-10210U Processor
-331	Intel Core I5-7Y57 / 1.2GHz
-332	Intel Core i5-8200Y / 1.3GHz
-333	Intel Core i5F / 2.9GHz
-334	Intel Core i7 / 1.1GHz
-335	Intel Core i7 / 1.2GHz
-336	Intel Core i7 / 1.3GHz
-337	Intel Core i7 / 1.5GHz
-338	Intel Core I7 / 1.6GHz
-339	Intel Core I7 / 1.7GHz
-340	Intel Core I7 / 1.8GHz
-341	Intel Core i7 / 1.9GHz
-342	Intel Core i7 / 2.0GHz
-343	Intel Core I7 / 2.2GHz
-344	Intel Core I7 / 2.3GHz
-345	Intel Core I7 / 2.4GHz
-346	Intel Core I7 / 2.5GHz
-347	Intel Core I7 / 2.66GHz
-348	Intel Core I7 / 2.6GHz
-349	Intel Core I7 / 2.7GHz
-350	Intel Core I7 / 2.8GHz
-351	Intel Core I7 / 2.93GHz
-352	Intel Core i7 / 2.9GHz
-353	Intel Core i7 / 3.0GHz
-354	Intel Core I7 / 3.1GHz
-355	Intel Core I7 / 3.2GHz
-356	Intel Core I7 / 3.3GHz
-357	Intel Core I7 / 3.4GHz
-358	Intel Core i7- / 3.4GHz
-359	Intel Core I7 / 3.5GHz
-360	Intel Core I7 / 3.6GHz
-361	Intel Core i7 / 3.7GHz
-362	Intel Core I7 / 3.8GHz
-363	Intel Core I7 / 3.9GHz
-364	Intel Core I7 / 4.0GHz
-365	Intel Core I7 / 4.2GHz
-366	Intel Core I7 / 4.5GHz
-367	Intel Core I7 / 4.6GHz
-368	Intel Core I7 / 4.7GHz
-369	Intel Core I7 / 4.8GHz
-370	Intel Core I7 / 4.9GHz
-371	Intel Core I7 / 5.0GHz
-372	Intel Core I7 / 5.1GHz
-373	Intel Core i7 /3.0GHz
-374	Intel Core I7 Mobile Processor
-375	Intel Core I7/ 1.1GHz
-376	Intel Core I7-7Y57 / 1.3GHz
-377	Intel Core I7-8500Y / 1.5GHz
-378	Intel Core i7F / 2.9GHz
-379	Intel Core i9 / 1.9GHz
-380	Intel Core i9 / 2.1GHz
-381	Intel Core i9 / 2.3GHz
-382	Intel Core i9 / 2.4GHz
-383	Intel Core i9 / 2.6GHz
-384	Intel Core i9 / 2.8GHz
-385	Intel Core i9 / 2.9GHz
-386	Intel Core i9 / 3.0GHz
-387	Intel Core I9 / 3.1GHz
-388	Intel Core I9 / 3.3GHz
-389	Intel Core i9 / 3.5GHz
-390	Intel Core I9 / 3.6GHz
-391	Intel Core i9 / 3.7GHz
-392	Intel Core I9 / 3.8GHz
-393	Intel Core I9 / 5.0GHz
-394	Intel Core I9 / 5.3GHz
-395	Intel Core m3 / 1.0GHz
-396	Intel Core m3 Processor 7Y30/1.0GHz
-397	Intel Core m3 Processor 7Y30/1.5GHz
-398	Intel Core m3-8100Y / 1.1GHz
-399	Intel Core2 Duo / 1.4GHz
-400	Intel Core2 Duo / 1.5 GHz
-401	Intel Core2 Duo / 1.66 GHz
-402	Intel Core2 Duo / 1.6GHz
-403	Intel Core2 Duo / 1.83 GHz
-404	Intel Core2 Duo / 1.86GHz
-405	Intel Core2 Duo / 2.0GHz
-406	Intel Core2 Duo / 2.13GHz
-407	Intel Core2 Duo / 2.16GHz
-408	Intel Core2 Duo / 2.1GHz
-409	Intel Core2 Duo / 2.2GHz
-410	Intel Core2 Duo / 2.33GHz
-411	Intel Core2 Duo / 2.4GHz
-412	Intel Core2 Duo / 2.53GHz
-413	Intel Core2 Duo / 2.5GHz
-414	Intel Core2 Duo / 2.66GHz
-415	Intel Core2 Duo / 2.8GHz
-416	Intel Core2 Duo / 3.06GHz
-417	Intel Core2 Duo / 3.33GHz
-418	Intel Core2 Quad / 2.66GHz
-419	Intel corei7 / 1.3GHz
-420	Intel Pentium / 1.86GHz
-421	Intel Pentium / 3.8GHz
-422	Intel Pentium 4405Y / 2.1GHz
-423	Intel Pentium Dual-Core / 1.73GHz
-424	Intel Pentium Dual-Core / 2.2GHz
-425	Intel Pentium Dual-Core / 2.5GHz
-426	Intel Pentium Dual-Core / 2.7GHz
-427	Intel Pentium Dual-Core / 3.0GHz
-428	Intel Pentium Dual-Core / 4.0GHz
-429	Intel Pentium G / 3.3GHz
-430	Intel Pentium G / 3.5GHz
-431	Intel Pentium G / 3.6GHz
-432	Intel Pentium Gold / 1.7GHz
-433	Intel Pentium Gold / 2.3GHz
-434	Intel Pentium Gold / 2.4GHz
-435	Intel Pentium Gold 4415Y / 1.6GHz
-436	Intel Pentium Gold G / 3.1GHz
-437	Intel Pentium Gold G / 3.2GHz
-438	Intel Pentium Gold G / 3.4GHz
-439	Intel Pentium Gold G / 3.5GHz
-440	Intel Pentium Gold G / 3.7GHz
-441	Intel Pentium Gold G / 3.8GHz
-442	Intel Pentium Gold G / 3.9GHz
-443	Intel Pentium Gold G / 4.0GHz
-444	Intel Pentium Gold G / 4.1GHz
-445	Intel Pentium Gold G / 4.2GHz
-446	Intel Pentium M / 1.0GHz
-447	Intel Pentium Silver / 1.1GHz
-448	Intel Pentium Silver J / 1.5GHz
-449	Intel Pentium Silver J / 2.0GHz
-450	Intel Pentium Silver N / 1.1GHz
-451	Intel Pentium Silver N5000 / 1.1GHz
-452	Intel Xeon / 2.4GHz
-453	Intel Xeon / 2.8GHz
-454	Intel Xeon 10-Cores / 3.0GHz
-455	Intel Xeon 14-Cores / 2.5GHz
-456	Intel Xeon 18-Cores / 2.3GHz
-457	Intel Xeon 3206R / 1.9GHz
-458	Intel Xeon 6-Cores / 3.6GHz
-459	Intel Xeon 8-Cores / 3.2GHz
-460	Intel Xeon Bronze / 1.7GHz
-461	Intel Xeon Bronze / 1.9GHz
-462	Intel Xeon Bronze 3104 / 1.7GHz
-463	Intel Xeon Bronze 3204 / 1.9GHz
-464	Intel Xeon E-2174G / 3.8GHz
-465	Intel Xeon E-2176M / 2.7GHz
-466	Intel Xeon E-2186M / 2.9GHz
-467	Intel Xeon E-2224 / 3.4GHz
-468	Intel Xeon E-2224G / 3.5GHz
-469	Intel Xeon E-2226G / 3.4GHz
-470	Intel Xeon E-2234 / 3.6GHz
-471	Intel Xeon E-2236 / 3.4GHz
-472	Intel Xeon E-2244G / 3.8GHz
-473	Intel Xeon E-2246G / 3.6GHz
-474	Intel Xeon E-2274G / 4.0GHz
-475	Intel Xeon E-2276G / 3.8GHz
-476	Intel Xeon E-2278G / 3.4GHz
-477	Intel Xeon E-2286G / 4.0GHz
-478	Intel Xeon E-2286M / 2.4GHz
-479	Intel Xeon E-2288G / 3.7GHz
-480	Intel Xeon E3-1220 / 3.0GHz
-481	Intel Xeon E3-1225 / 3.3GHz
-482	Intel Xeon E3-1240V6 / 3.7GHz
-483	Intel Xeon Gold 5115 / 2.4GHz
-484	Intel Xeon Gold 5118 / 2.3GHz
-485	Intel Xeon Gold 5120T / 2.2GHz
-486	Intel Xeon Gold 5122 / 3.6GHz
-487	Intel Xeon Gold 5215 / 2.5GHz
-488	Intel Xeon Gold 5215 / 3.5GHz
-489	Intel Xeon Gold 5215L / 2.5GHz
-490	Intel Xeon Gold 5217 / 3.0GHz
-491	Intel Xeon Gold 5218 / 2.3GHz
-492	Intel Xeon Gold 5218R / 2.1GHz
-493	Intel Xeon Gold 5220 / 2.2GHz
-494	Intel Xeon Gold 5220R / 2.2GHz
-495	Intel Xeon Gold 5222 / 2.1GHz
-496	Intel Xeon Gold 5222 / 2.9GHz
-497	Intel Xeon Gold 5222 / 3.8GHz
-498	Intel Xeon Gold 6128 / 3.4GHz
-499	Intel Xeon Gold 6132 / 2.6GHz
-500	Intel Xeon Gold 6134 / 3.2GHz
-501	Intel Xeon Gold 6136 / 3.0GHz
-502	Intel Xeon Gold 6142 / 2.6GHz
-503	Intel Xeon Gold 6154 / 3.0GHz
-504	Intel Xeon Gold 6226 / 2.7GHz
-505	Intel Xeon Gold 6226 / 2.9GHz
-506	Intel Xeon Gold 6230 / 2.1GHz
-507	Intel Xeon Gold 6230R / 2.1GHz
-508	Intel Xeon Gold 6234 / 3.3GHz
-509	Intel Xeon Gold 6238 / 2.1GHz
-510	Intel Xeon Gold 6238L / 2.1GHz
-511	Intel Xeon Gold 6238R / 2.2GHz
-512	Intel Xeon Gold 6238T / 1.9GHz
-513	Intel Xeon Gold 6240 / 2.6GHz
-514	Intel Xeon Gold 6240R / 2.4GHz
-515	Intel Xeon Gold 6240Y / 2.6GHz
-516	Intel Xeon Gold 6242 / 2.8GHz
-517	Intel Xeon Gold 6242R / 3.1GHz
-518	Intel Xeon Gold 6244 / 3.6GHz
-519	Intel Xeon Gold 6246 / 2.5GHz
-520	Intel Xeon Gold 6246 / 3.3GHz
-521	Intel Xeon Gold 6246R / 3.4GHz
-522	Intel Xeon Gold 6248 / 2.5GHz
-523	Intel Xeon Gold 6248R / 3.0GHz
-524	Intel Xeon Gold 6252 / 2.1GHz
-525	Intel Xeon Gold 6254 / 3.1GHz
-526	Intel Xeon Gold 6258R / 2.7GHz
-527	Intel Xeon Platinum 8160T / 2.1GHz
-528	Intel Xeon Platinum 8280 / 2.7GHz
-529	Intel Xeon Silver 4108 / 1.8GHz
-530	Intel Xeon Silver 4109T / 2.0GHz
-531	Intel Xeon Silver 4110 / 2.1GHz
-532	Intel Xeon Silver 4112 / 2.6GHz
-533	Intel Xeon Silver 4114 / 2.2GHz
-534	Intel Xeon Silver 4114T / 2.2GHz
-535	Intel Xeon Silver 4116 / 2.1GHz
-536	Intel Xeon Silver 4208 / 2.1GHz
-537	Intel Xeon Silver 4208 /2.1GHz
-538	Intel Xeon Silver 4208 /2.2GHz
-539	Intel Xeon Silver 4210 / 2.2GHz
-540	Intel Xeon Silver 4210R / 2.4GHz
-541	Intel Xeon Silver 4214 / 2.2GHz
-542	Intel Xeon Silver 4214R / 2.4GHz
-543	Intel Xeon Silver 4214Y / 2.2GHz
-544	Intel Xeon Silver 4215 / 2.5GHz
-545	Intel Xeon Silver 4215R / 3.2GHz
-546	Intel Xeon Silver 4216 / 2.1GHz
-547	Intel Xeon W-10855W / 2.4GHz
-548	Intel Xeon W-1250 / 3.3GHz
-549	Intel Xeon W-1250P / 4.1GHz
-550	Intel Xeon W-1270 / 3.4GHz
-551	Intel Xeon W-1270P / 3.8GHz
-552	Intel Xeon W-1290 / 3.2GHz
-553	Intel Xeon W-1290P / 3.7GHz
-554	Intel Xeon W-2102 / 2.9GHz
-555	Intel Xeon W-2104 / 3.2GHz
-556	Intel Xeon W-2123 / 3.6GHz
-557	Intel Xeon W-2125 / 4.0GHz
-558	Intel Xeon W-2133 / 3.6GHz
-559	Intel Xeon W-2135 / 3.7GHz
-560	Intel Xeon W-2145 / 3.7GHz
-561	Intel Xeon W-2155 / 3.3GHz
-562	Intel Xeon W-2175 / 2.5GHz
-563	Intel Xeon W-2195 / 2.3GHz
-564	Intel Xeon W-2223 / 3.6GHz
-565	Intel Xeon W-2225 / 4.1GHz
-566	Intel Xeon W-2235 / 3.8GHz
-567	Intel Xeon W-2245 / 3.9GHz
-568	Intel Xeon W-2255 / 2.2GHz
-569	Intel Xeon W-2255 / 3.7GHz
-570	Intel Xeon W-2265 / 3.5GHz
-571	Intel Xeon W-2275 / 3.3GHz
-572	Intel Xeon W-2295 / 3.0GHz
-573	Intel Xeon W-3223 / 3.5GHz
-574	Intel Xeon W-3225 / 3.7GHz
-575	Intel Xeon W-3235 / 3.3GHz
-576	Intel Xeon W-3245 / 3.2GHz
-577	MediaTek MT8173C / 1.7GHz
-578	MediaTek MT8173c / 2.1GHz
-579	MediaTek MT8183 / 2.0GHz
-580	MediaTek P60T / 2.0GHz
-581	Microsoft SQ1 / 3.0GHz 
-582	OP1, Hexa-core
-583	Pentium Gold G5400 / 3.7GHz
-584	Pentium Gold G5400T / 3.1GHz
-585	Pentium Gold G5500 / 3.8GHz
-586	Pentium Gold G5500T / 3.2GHz
-587	Pentium Gold G5600 / 3.9GHz
-588	Pentium Quad Core / 1.6GHz
-589	Qualcomm Octa Core Processor
-590	Qualcomm Snapdragon / 2.84GHz
-591	x86-64 AMD “Jaguar”, 8 cores
-592	Xeon Bronze 3104 / 1.7GHz
-593	Xeon Bronze 3106 / 1.7GHz
-594	Xeon Bronze 3204 / 1.9GHz
-595	Xeon E-2104G / 3.2GHz
-596	Xeon E-2124 / 3.3GHz
-597	Xeon E-2124G / 3.4GHz
-598	Xeon E-2126G / 3.3GHz
-599	Xeon E-2134 / 3.5GHz
-600	Xeon E-2136 / 3.3GHz
-601	Xeon E-2144G / 3.6GHz
-602	Xeon E-2146G / 3.5GHz
-603	Xeon E-2174G / 3.8GHz
-604	Xeon E-2176G / 3.7GHz
-605	Xeon E-2176G / 3.8GHz
-606	Xeon E-2186G / 3.8GHz
-607	Xeon Gold 5115 / 2.4GHz
-608	Xeon Gold 5117 / 2.0GHz
-609	Xeon Gold 5118 / 2.3GHz
-610	Xeon Gold 5120 / 2.2GHz
-611	Xeon Gold 5120T / 2.2GHz
-612	Xeon Gold 5122 / 3.6GHz
-613	Xeon Gold 5215 / 2.5GHz
-614	Xeon Gold 5215L / 2.5GHz
-615	Xeon Gold 5217 / 3.0GHz
-616	Xeon Gold 5218 / 2.3GHz
-617	Xeon Gold 5218N / 2.3GHz
-618	Xeon Gold 5220 / 2.2GHz
-619	Xeon Gold 5220R / 2.2GHz
-620	Xeon Gold 5222 / 3.8GHz
-621	Xeon Gold 6126 / 2.6GHz
-622	Xeon Gold 6126T / 2.6GHz
-623	Xeon Gold 6128 / 3.4GHz
-624	Xeon Gold 6130 / 2.1GHz
-625	Xeon Gold 6130T / 2.1GHz
-626	Xeon Gold 6132 / 2.6GHz
-627	Xeon Gold 6134 / 3.2GHz
-628	Xeon Gold 6136 / 3.0GHz
-629	Xeon Gold 6138 / 2.0GHz
-630	Xeon Gold 6138T / 2.0GHz
-631	Xeon Gold 6140 / 2.3GHz
-632	Xeon Gold 6140M / 2.3GHz
-633	Xeon Gold 6142 / 2.6GHz
-634	Xeon Gold 6144 / 3.5GHz
-635	Xeon Gold 6146 / 3.2GHz
-636	Xeon Gold 6148 / 2.4GHz
-637	Xeon Gold 6150 / 2.7GHz
-638	Xeon Gold 6152 / 2.1GHz
-639	Xeon Gold 6154 / 3.0GHz
-640	Xeon Gold 6230 / 2.1GHz
-641	Xeon Gold 6238T / 1.9GHz
-642	Xeon Gold 6240 / 2.6GHz
-643	Xeon Gold 6242 / 2.8GHz
-644	Xeon Gold 6244 / 3.6GHz
-645	Xeon Gold 6248 / 2.5GHz
-646	Xeon Gold 6252 / 2.1GHz
-647	Xeon Gold 6254 / 3.1GHz
-648	Xeon Platinum 8153 / 2.0GHz
-649	Xeon Platinum 8156 / 3.6GHz
-650	Xeon Platinum 8160 / 2.1GHz
-651	Xeon Platinum 8164 / 2.0GHz
-652	Xeon Platinum 8176 / 2.1GHz
-653	Xeon Platinum 8176M / 2.1GHz
-654	Xeon Platinum 8180 / 2.5GHz
-655	Xeon Platinum 8253 / 2.2GHz
-656	Xeon Platinum 8256 / 3.8GHz
-657	Xeon Platinum 8260 / 2.4GHz
-658	Xeon Platinum 8260L / 2.4GHz
-659	Xeon Platinum 8268 / 2.9GHz
-660	Xeon Platinum 8280M / 2.7GHz
-661	Xeon Silver 4108 / 1.8GHz
-662	Xeon Silver 4110 / 2.1GHz
-663	Xeon Silver 4112 / 2.6GHz
-664	Xeon Silver 4114 / 2.2GHz
-665	Xeon Silver 4116 / 2.1GHz
-666	Xeon Silver 4208 / 2.1GHz
-667	Xeon Silver 4209T / 2.2GHz
-668	Xeon Silver 4210 / 2.2GHz
-669	Xeon Silver 4214 / 2.2GHz
-670	Xeon Silver 4214Y / 2.2GHz
-671	Xeon Silver 4215 / 2.5GHz
-672	Xeon Silver 4216 / 2.1GHz
+239	Apple M1 / 3.2GHz
+240	ARM Cortex-A17 / 1.8GHz
+241	ARM Cortex-A17 / 1.8GHz 
+242	ARM® Cortex™-A9 core
+243	Core i3-8100 4C/4T/3.6GHz/6MB/65W/DDR4-2400
+244	Core i3-8300 4C/4T/3.7GHz/8MB/62W/DDR4-2400
+245	Core i3-8350K 4C/4T/4.0GHz/8MB/91W/DDR4-2400
+246	Intel Celeron
+247	Intel Celeron / 1.1GHz
+248	Intel Celeron / 1.6GHz
+249	Intel Celeron / 1.8GHz
+250	Intel Celeron / 1.9GHz
+251	Intel Celeron / 2.2GHz
+252	Intel Celeron G / 2.8GHz
+253	Intel Celeron G / 2.9GHz
+254	Intel Celeron G / 3.0GHz
+255	Intel Celeron G / 3.1GHz
+256	Intel Celeron G / 3.2GHz
+257	Intel Celeron G / 3.4GHz
+258	Intel Celeron G / 3.5GHz
+259	Intel Celeron G5900 / 3.4GHz
+260	Intel Celeron J / 1.5GHz
+261	Intel Celeron J / 2.0GHz
+262	Intel Celeron N / 1.1GHz
+263	Intel Celeron N / 1.6GHz
+264	Intel Celeron Processor 3965Y/1.5GHz
+265	Intel Celeron Processor N3060/1.6GHz
+266	Intel Celeron Processor N4000 / 1.1GHz
+267	Intel Celeron Processor N4020 / 1.1GHz
+268	Intel Celeron Processor N5000
+269	Intel Celeron U / 1.9GHz
+270	Intel Core 2 Duo / 3.0GHz
+271	Intel Core 2 Duo / 3.16GHz
+272	Intel Core i3 / 1.0GHz
+273	Intel Core I3 / 1.1GHz
+274	Intel Core i3 / 1.2GHz
+275	Intel Core i3 / 1.7GHz
+276	Intel Core I3 / 1.9GHz
+277	Intel Core I3 / 2.0GHz
+278	Intel Core I3 / 2.1GHz
+279	Intel Core I3 / 2.26GHz
+280	Intel Core I3 / 2.2GHz
+281	Intel Core i3 / 2.3GHz
+282	Intel Core I3 / 2.4GHz
+283	Intel Core i3 / 2.7GHz
+284	Intel Core I3 / 3.06GHz
+285	Intel Core i3 / 3.0GHz
+286	Intel Core I3 / 3.1GHz
+287	Intel Core I3 / 3.2GHz
+288	Intel Core I3 / 3.4GHz
+289	Intel Core I3 / 3.6GHz
+290	Intel Core I3 / 3.70GHz
+291	Intel Core i3 / 3.7GHz
+292	Intel Core i3 / 3.8GHz
+293	Intel Core i3 / 3.9GHz
+294	Intel Core i3 / 4.0GHz
+295	Intel Core I3 / 4.1GHz
+296	Intel Core I3 / 4.2GHz
+297	Intel Core i3-10100 / 3.6GHz
+298	Intel Core i5 / 1.0GHz
+299	Intel Core i5 / 1.1GHz
+300	Intel Core i5 / 1.2GHz
+301	Intel Core I5 / 1.3GHz
+302	Intel Core I5 / 1.4GHz
+303	Intel Core I5 / 1.6GHz
+304	Intel Core i5 / 1.7GHz
+305	Intel Core i5 / 1.8GHz
+306	Intel Core i5 / 2.0GHz
+307	Intel Core i5 / 2.1GHz
+308	Intel Core i5 / 2.2GHz
+309	Intel Core I5 / 2.3GHz
+310	Intel Core I5 / 2.4GHz
+311	Intel Core I5 / 2.4Hz
+312	Intel Core I5 / 2.53GHz
+313	Intel Core I5 / 2.5GHz
+314	Intel Core I5 / 2.6GHz
+315	Intel Core I5 / 2.7GHz
+316	Intel Core I5 / 2.8GHz
+317	Intel Core I5 / 2.9GHz
+318	Intel Core I5 / 3.0GHz
+319	Intel Core I5 / 3.1GHz
+320	Intel Core I5 / 3.2GHz
+321	Intel Core I5 / 3.3GHz
+322	Intel Core I5 / 3.4GHz
+323	Intel Core I5 / 3.5GHz
+324	Intel Core I5 / 3.6GHz
+325	Intel Core I5 / 3.7GHz
+326	Intel Core I5 / 3.8GHz
+327	Intel Core i5 / 3.9GHz
+328	Intel Core i5 / 4.1GHz
+329	Intel Core I5 / 4.2GHz
+330	Intel Core I5 / 4.5GHz
+331	Intel Core i5-10210U Processor
+332	Intel Core I5-7Y57 / 1.2GHz
+333	Intel Core i5-8200Y / 1.3GHz
+334	Intel Core i5F / 2.9GHz
+335	Intel Core i7 / 1.1GHz
+336	Intel Core i7 / 1.2GHz
+337	Intel Core i7 / 1.3GHz
+338	Intel Core i7 / 1.5GHz
+339	Intel Core I7 / 1.6GHz
+340	Intel Core I7 / 1.7GHz
+341	Intel Core I7 / 1.8GHz
+342	Intel Core i7 / 1.9GHz
+343	Intel Core i7 / 2.0GHz
+344	Intel Core I7 / 2.2GHz
+345	Intel Core I7 / 2.3GHz
+346	Intel Core I7 / 2.4GHz
+347	Intel Core I7 / 2.5GHz
+348	Intel Core I7 / 2.66GHz
+349	Intel Core I7 / 2.6GHz
+350	Intel Core I7 / 2.7GHz
+351	Intel Core I7 / 2.8GHz
+352	Intel Core I7 / 2.93GHz
+353	Intel Core i7 / 2.9GHz
+354	Intel Core i7 / 3.0GHz
+355	Intel Core I7 / 3.1GHz
+356	Intel Core I7 / 3.2GHz
+357	Intel Core I7 / 3.3GHz
+358	Intel Core I7 / 3.4GHz
+359	Intel Core i7- / 3.4GHz
+360	Intel Core I7 / 3.5GHz
+361	Intel Core I7 / 3.6GHz
+362	Intel Core i7 / 3.7GHz
+363	Intel Core I7 / 3.8GHz
+364	Intel Core I7 / 3.9GHz
+365	Intel Core I7 / 4.0GHz
+366	Intel Core I7 / 4.2GHz
+367	Intel Core I7 / 4.5GHz
+368	Intel Core I7 / 4.6GHz
+369	Intel Core I7 / 4.7GHz
+370	Intel Core I7 / 4.8GHz
+371	Intel Core I7 / 4.9GHz
+372	Intel Core I7 / 5.0GHz
+373	Intel Core I7 / 5.1GHz
+374	Intel Core i7 /3.0GHz
+375	Intel Core I7 Mobile Processor
+376	Intel Core I7/ 1.1GHz
+377	Intel Core I7-7Y57 / 1.3GHz
+378	Intel Core I7-8500Y / 1.5GHz
+379	Intel Core i7F / 2.9GHz
+380	Intel Core i9 / 1.9GHz
+381	Intel Core i9 / 2.1GHz
+382	Intel Core i9 / 2.3GHz
+383	Intel Core i9 / 2.4GHz
+384	Intel Core i9 / 2.6GHz
+385	Intel Core i9 / 2.8GHz
+386	Intel Core i9 / 2.9GHz
+387	Intel Core i9 / 3.0GHz
+388	Intel Core I9 / 3.1GHz
+389	Intel Core I9 / 3.3GHz
+390	Intel Core i9 / 3.5GHz
+391	Intel Core I9 / 3.6GHz
+392	Intel Core i9 / 3.7GHz
+393	Intel Core I9 / 3.8GHz
+394	Intel Core I9 / 5.0GHz
+395	Intel Core I9 / 5.3GHz
+396	Intel Core m3 / 1.0GHz
+397	Intel Core m3 Processor 7Y30/1.0GHz
+398	Intel Core m3 Processor 7Y30/1.5GHz
+399	Intel Core m3-8100Y / 1.1GHz
+400	Intel Core2 Duo / 1.4GHz
+401	Intel Core2 Duo / 1.5 GHz
+402	Intel Core2 Duo / 1.66 GHz
+403	Intel Core2 Duo / 1.6GHz
+404	Intel Core2 Duo / 1.83 GHz
+405	Intel Core2 Duo / 1.86GHz
+406	Intel Core2 Duo / 2.0GHz
+407	Intel Core2 Duo / 2.13GHz
+408	Intel Core2 Duo / 2.16GHz
+409	Intel Core2 Duo / 2.1GHz
+410	Intel Core2 Duo / 2.2GHz
+411	Intel Core2 Duo / 2.33GHz
+412	Intel Core2 Duo / 2.4GHz
+413	Intel Core2 Duo / 2.53GHz
+414	Intel Core2 Duo / 2.5GHz
+415	Intel Core2 Duo / 2.66GHz
+416	Intel Core2 Duo / 2.8GHz
+417	Intel Core2 Duo / 3.06GHz
+418	Intel Core2 Duo / 3.33GHz
+419	Intel Core2 Quad / 2.66GHz
+420	Intel corei7 / 1.3GHz
+421	Intel Pentium / 1.86GHz
+422	Intel Pentium / 3.8GHz
+423	Intel Pentium 4405Y / 2.1GHz
+424	Intel Pentium Dual-Core / 1.73GHz
+425	Intel Pentium Dual-Core / 2.2GHz
+426	Intel Pentium Dual-Core / 2.5GHz
+427	Intel Pentium Dual-Core / 2.7GHz
+428	Intel Pentium Dual-Core / 3.0GHz
+429	Intel Pentium Dual-Core / 4.0GHz
+430	Intel Pentium G / 3.3GHz
+431	Intel Pentium G / 3.5GHz
+432	Intel Pentium G / 3.6GHz
+433	Intel Pentium Gold / 1.7GHz
+434	Intel Pentium Gold / 2.3GHz
+435	Intel Pentium Gold / 2.4GHz
+436	Intel Pentium Gold 4415Y / 1.6GHz
+437	Intel Pentium Gold G / 3.1GHz
+438	Intel Pentium Gold G / 3.2GHz
+439	Intel Pentium Gold G / 3.4GHz
+440	Intel Pentium Gold G / 3.5GHz
+441	Intel Pentium Gold G / 3.7GHz
+442	Intel Pentium Gold G / 3.8GHz
+443	Intel Pentium Gold G / 3.9GHz
+444	Intel Pentium Gold G / 4.0GHz
+445	Intel Pentium Gold G / 4.1GHz
+446	Intel Pentium Gold G / 4.2GHz
+447	Intel Pentium M / 1.0GHz
+448	Intel Pentium Silver / 1.1GHz
+449	Intel Pentium Silver J / 1.5GHz
+450	Intel Pentium Silver J / 2.0GHz
+451	Intel Pentium Silver N / 1.1GHz
+452	Intel Pentium Silver N5000 / 1.1GHz
+453	Intel Xeon / 2.4GHz
+454	Intel Xeon / 2.8GHz
+455	Intel Xeon 10-Cores / 3.0GHz
+456	Intel Xeon 14-Cores / 2.5GHz
+457	Intel Xeon 18-Cores / 2.3GHz
+458	Intel Xeon 3206R / 1.9GHz
+459	Intel Xeon 6-Cores / 3.6GHz
+460	Intel Xeon 8-Cores / 3.2GHz
+461	Intel Xeon Bronze / 1.7GHz
+462	Intel Xeon Bronze / 1.9GHz
+463	Intel Xeon Bronze 3104 / 1.7GHz
+464	Intel Xeon Bronze 3204 / 1.9GHz
+465	Intel Xeon E-2174G / 3.8GHz
+466	Intel Xeon E-2176M / 2.7GHz
+467	Intel Xeon E-2186M / 2.9GHz
+468	Intel Xeon E-2224 / 3.4GHz
+469	Intel Xeon E-2224G / 3.5GHz
+470	Intel Xeon E-2226G / 3.4GHz
+471	Intel Xeon E-2234 / 3.6GHz
+472	Intel Xeon E-2236 / 3.4GHz
+473	Intel Xeon E-2244G / 3.8GHz
+474	Intel Xeon E-2246G / 3.6GHz
+475	Intel Xeon E-2274G / 4.0GHz
+476	Intel Xeon E-2276G / 3.8GHz
+477	Intel Xeon E-2278G / 3.4GHz
+478	Intel Xeon E-2286G / 4.0GHz
+479	Intel Xeon E-2286M / 2.4GHz
+480	Intel Xeon E-2288G / 3.7GHz
+481	Intel Xeon E3-1220 / 3.0GHz
+482	Intel Xeon E3-1225 / 3.3GHz
+483	Intel Xeon E3-1240V6 / 3.7GHz
+484	Intel Xeon Gold 5115 / 2.4GHz
+485	Intel Xeon Gold 5118 / 2.3GHz
+486	Intel Xeon Gold 5120T / 2.2GHz
+487	Intel Xeon Gold 5122 / 3.6GHz
+488	Intel Xeon Gold 5215 / 2.5GHz
+489	Intel Xeon Gold 5215 / 3.5GHz
+490	Intel Xeon Gold 5215L / 2.5GHz
+491	Intel Xeon Gold 5217 / 3.0GHz
+492	Intel Xeon Gold 5218 / 2.3GHz
+493	Intel Xeon Gold 5218R / 2.1GHz
+494	Intel Xeon Gold 5220 / 2.2GHz
+495	Intel Xeon Gold 5220R / 2.2GHz
+496	Intel Xeon Gold 5222 / 2.1GHz
+497	Intel Xeon Gold 5222 / 2.9GHz
+498	Intel Xeon Gold 5222 / 3.8GHz
+499	Intel Xeon Gold 6128 / 3.4GHz
+500	Intel Xeon Gold 6132 / 2.6GHz
+501	Intel Xeon Gold 6134 / 3.2GHz
+502	Intel Xeon Gold 6136 / 3.0GHz
+503	Intel Xeon Gold 6142 / 2.6GHz
+504	Intel Xeon Gold 6154 / 3.0GHz
+505	Intel Xeon Gold 6226 / 2.7GHz
+506	Intel Xeon Gold 6226 / 2.9GHz
+507	Intel Xeon Gold 6230 / 2.1GHz
+508	Intel Xeon Gold 6230R / 2.1GHz
+509	Intel Xeon Gold 6234 / 3.3GHz
+510	Intel Xeon Gold 6238 / 2.1GHz
+511	Intel Xeon Gold 6238L / 2.1GHz
+512	Intel Xeon Gold 6238R / 2.2GHz
+513	Intel Xeon Gold 6238T / 1.9GHz
+514	Intel Xeon Gold 6240 / 2.6GHz
+515	Intel Xeon Gold 6240R / 2.4GHz
+516	Intel Xeon Gold 6240Y / 2.6GHz
+517	Intel Xeon Gold 6242 / 2.8GHz
+518	Intel Xeon Gold 6242R / 3.1GHz
+519	Intel Xeon Gold 6244 / 3.6GHz
+520	Intel Xeon Gold 6246 / 2.5GHz
+521	Intel Xeon Gold 6246 / 3.3GHz
+522	Intel Xeon Gold 6246R / 3.4GHz
+523	Intel Xeon Gold 6248 / 2.5GHz
+524	Intel Xeon Gold 6248R / 3.0GHz
+525	Intel Xeon Gold 6252 / 2.1GHz
+526	Intel Xeon Gold 6254 / 3.1GHz
+527	Intel Xeon Gold 6258R / 2.7GHz
+528	Intel Xeon Platinum 8160T / 2.1GHz
+529	Intel Xeon Platinum 8280 / 2.7GHz
+530	Intel Xeon Silver 4108 / 1.8GHz
+531	Intel Xeon Silver 4109T / 2.0GHz
+532	Intel Xeon Silver 4110 / 2.1GHz
+533	Intel Xeon Silver 4112 / 2.6GHz
+534	Intel Xeon Silver 4114 / 2.2GHz
+535	Intel Xeon Silver 4114T / 2.2GHz
+536	Intel Xeon Silver 4116 / 2.1GHz
+537	Intel Xeon Silver 4208 / 2.1GHz
+538	Intel Xeon Silver 4208 /2.1GHz
+539	Intel Xeon Silver 4208 /2.2GHz
+540	Intel Xeon Silver 4210 / 2.2GHz
+541	Intel Xeon Silver 4210R / 2.4GHz
+542	Intel Xeon Silver 4214 / 2.2GHz
+543	Intel Xeon Silver 4214R / 2.4GHz
+544	Intel Xeon Silver 4214Y / 2.2GHz
+545	Intel Xeon Silver 4215 / 2.5GHz
+546	Intel Xeon Silver 4215R / 3.2GHz
+547	Intel Xeon Silver 4216 / 2.1GHz
+548	Intel Xeon W-10855W / 2.4GHz
+549	Intel Xeon W-1250 / 3.3GHz
+550	Intel Xeon W-1250P / 4.1GHz
+551	Intel Xeon W-1270 / 3.4GHz
+552	Intel Xeon W-1270P / 3.8GHz
+553	Intel Xeon W-1290 / 3.2GHz
+554	Intel Xeon W-1290P / 3.7GHz
+555	Intel Xeon W-2102 / 2.9GHz
+556	Intel Xeon W-2104 / 3.2GHz
+557	Intel Xeon W-2123 / 3.6GHz
+558	Intel Xeon W-2125 / 4.0GHz
+559	Intel Xeon W-2133 / 3.6GHz
+560	Intel Xeon W-2135 / 3.7GHz
+561	Intel Xeon W-2145 / 3.7GHz
+562	Intel Xeon W-2155 / 3.3GHz
+563	Intel Xeon W-2175 / 2.5GHz
+564	Intel Xeon W-2195 / 2.3GHz
+565	Intel Xeon W-2223 / 3.6GHz
+566	Intel Xeon W-2225 / 4.1GHz
+567	Intel Xeon W-2235 / 3.8GHz
+568	Intel Xeon W-2245 / 3.9GHz
+569	Intel Xeon W-2255 / 2.2GHz
+570	Intel Xeon W-2255 / 3.7GHz
+571	Intel Xeon W-2265 / 3.5GHz
+572	Intel Xeon W-2275 / 3.3GHz
+573	Intel Xeon W-2295 / 3.0GHz
+574	Intel Xeon W-3223 / 3.5GHz
+575	Intel Xeon W-3225 / 3.7GHz
+576	Intel Xeon W-3235 / 3.3GHz
+577	Intel Xeon W-3245 / 3.2GHz
+578	MediaTek MT8173C / 1.7GHz
+579	MediaTek MT8173c / 2.1GHz
+580	MediaTek MT8183 / 2.0GHz
+581	MediaTek P60T / 2.0GHz
+582	Microsoft SQ1 / 3.0GHz 
+583	OP1, Hexa-core
+584	Pentium Gold G5400 / 3.7GHz
+585	Pentium Gold G5400T / 3.1GHz
+586	Pentium Gold G5500 / 3.8GHz
+587	Pentium Gold G5500T / 3.2GHz
+588	Pentium Gold G5600 / 3.9GHz
+589	Pentium Quad Core / 1.6GHz
+590	Qualcomm Octa Core Processor
+591	Qualcomm Snapdragon / 2.84GHz
+592	x86-64 AMD “Jaguar”, 8 cores
+593	Xeon Bronze 3104 / 1.7GHz
+594	Xeon Bronze 3106 / 1.7GHz
+595	Xeon Bronze 3204 / 1.9GHz
+596	Xeon E-2104G / 3.2GHz
+597	Xeon E-2124 / 3.3GHz
+598	Xeon E-2124G / 3.4GHz
+599	Xeon E-2126G / 3.3GHz
+600	Xeon E-2134 / 3.5GHz
+601	Xeon E-2136 / 3.3GHz
+602	Xeon E-2144G / 3.6GHz
+603	Xeon E-2146G / 3.5GHz
+604	Xeon E-2174G / 3.8GHz
+605	Xeon E-2176G / 3.7GHz
+606	Xeon E-2176G / 3.8GHz
+607	Xeon E-2186G / 3.8GHz
+608	Xeon Gold 5115 / 2.4GHz
+609	Xeon Gold 5117 / 2.0GHz
+610	Xeon Gold 5118 / 2.3GHz
+611	Xeon Gold 5120 / 2.2GHz
+612	Xeon Gold 5120T / 2.2GHz
+613	Xeon Gold 5122 / 3.6GHz
+614	Xeon Gold 5215 / 2.5GHz
+615	Xeon Gold 5215L / 2.5GHz
+616	Xeon Gold 5217 / 3.0GHz
+617	Xeon Gold 5218 / 2.3GHz
+618	Xeon Gold 5218N / 2.3GHz
+619	Xeon Gold 5220 / 2.2GHz
+620	Xeon Gold 5220R / 2.2GHz
+621	Xeon Gold 5222 / 3.8GHz
+622	Xeon Gold 6126 / 2.6GHz
+623	Xeon Gold 6126T / 2.6GHz
+624	Xeon Gold 6128 / 3.4GHz
+625	Xeon Gold 6130 / 2.1GHz
+626	Xeon Gold 6130T / 2.1GHz
+627	Xeon Gold 6132 / 2.6GHz
+628	Xeon Gold 6134 / 3.2GHz
+629	Xeon Gold 6136 / 3.0GHz
+630	Xeon Gold 6138 / 2.0GHz
+631	Xeon Gold 6138T / 2.0GHz
+632	Xeon Gold 6140 / 2.3GHz
+633	Xeon Gold 6140M / 2.3GHz
+634	Xeon Gold 6142 / 2.6GHz
+635	Xeon Gold 6144 / 3.5GHz
+636	Xeon Gold 6146 / 3.2GHz
+637	Xeon Gold 6148 / 2.4GHz
+638	Xeon Gold 6150 / 2.7GHz
+639	Xeon Gold 6152 / 2.1GHz
+640	Xeon Gold 6154 / 3.0GHz
+641	Xeon Gold 6230 / 2.1GHz
+642	Xeon Gold 6238T / 1.9GHz
+643	Xeon Gold 6240 / 2.6GHz
+644	Xeon Gold 6242 / 2.8GHz
+645	Xeon Gold 6244 / 3.6GHz
+646	Xeon Gold 6248 / 2.5GHz
+647	Xeon Gold 6252 / 2.1GHz
+648	Xeon Gold 6254 / 3.1GHz
+649	Xeon Platinum 8153 / 2.0GHz
+650	Xeon Platinum 8156 / 3.6GHz
+651	Xeon Platinum 8160 / 2.1GHz
+652	Xeon Platinum 8164 / 2.0GHz
+653	Xeon Platinum 8176 / 2.1GHz
+654	Xeon Platinum 8176M / 2.1GHz
+655	Xeon Platinum 8180 / 2.5GHz
+656	Xeon Platinum 8253 / 2.2GHz
+657	Xeon Platinum 8256 / 3.8GHz
+658	Xeon Platinum 8260 / 2.4GHz
+659	Xeon Platinum 8260L / 2.4GHz
+660	Xeon Platinum 8268 / 2.9GHz
+661	Xeon Platinum 8280M / 2.7GHz
+662	Xeon Silver 4108 / 1.8GHz
+663	Xeon Silver 4110 / 2.1GHz
+664	Xeon Silver 4112 / 2.6GHz
+665	Xeon Silver 4114 / 2.2GHz
+666	Xeon Silver 4116 / 2.1GHz
+667	Xeon Silver 4208 / 2.1GHz
+668	Xeon Silver 4209T / 2.2GHz
+669	Xeon Silver 4210 / 2.2GHz
+670	Xeon Silver 4214 / 2.2GHz
+671	Xeon Silver 4214Y / 2.2GHz
+672	Xeon Silver 4215 / 2.5GHz
+673	Xeon Silver 4216 / 2.1GHz
