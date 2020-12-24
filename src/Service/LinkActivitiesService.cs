@@ -39,8 +39,8 @@ namespace com.Service
                 TimeFrameEnum.FiveDays => date.AddDays(-5),
                 _ => date.AddHours(-2),
             };
-            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId,searchCriteria.LinkActivityStatusEnum,searchCriteria.LinkReferenceId,searchCriteria.UserName,searchCriteria.ProviderName);
-            var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName);
+            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId,searchCriteria.LinkActivityStatusEnum,searchCriteria.LinkReferenceId,searchCriteria.UserName,searchCriteria.ProviderName,searchCriteria.ProductName,searchCriteria.BrandNames?.FirstOrDefault(),searchCriteria.CategoryNames?.FirstOrDefault(), searchCriteria.OrderByCriteria.Keyword.ToString(), searchCriteria.OrderByCriteria.SortType.ToString());
+            var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName, searchCriteria.ProductName, searchCriteria.BrandNames?.FirstOrDefault(), searchCriteria.CategoryNames?.FirstOrDefault());
             return new SearchResult<LinkStatisticsForReturn>()
             {
                 Result = mapResult(result),

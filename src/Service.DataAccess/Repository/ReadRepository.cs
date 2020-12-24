@@ -38,14 +38,14 @@ namespace Service.DataAccess.Repository
             return await _context.Set<RawPriceBrandHourly>().FromSqlRaw(Resources.RawPriceSummaryBrandHourly, from, to).ToListAsync();
         }
 
-        public async Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null)
+        public async Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null, string productName = null, string brandName = null, string categoryName = null, string sortBy = null, string sortDirection = null)
         {
-            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, skip, take, specificationReferenceId, status, linkReferenceId, createdBy, providerName).ToListAsync();
+            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, specificationReferenceId, status, linkReferenceId, createdBy, providerName, productName, brandName, categoryName, sortBy,sortDirection, skip, take).ToListAsync();
         }
 
-        public async Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null)
+        public async Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null, string productName = null, string brandName = null, string categoryName = null)
         {
-            var res = await _context.Set<CountResult>().FromSqlRaw(Resources.ReportedLinksStatisticsCount, from, to, specificationReferenceId, status, linkReferenceId, createdBy, providerName).ToListAsync();
+            var res = await _context.Set<CountResult>().FromSqlRaw(Resources.ReportedLinksStatisticsCount, from, to, specificationReferenceId, status, linkReferenceId, createdBy, providerName, productName, brandName, categoryName).ToListAsync();
             return res[0].Count;
         }
 
