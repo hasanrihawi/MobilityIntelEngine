@@ -13,6 +13,6 @@ namespace com.Service.Interfaces
 
         Task<TReturn> GetById<TReturn>(int id);
 
-        Task UpdatePrice(Edition entity);
+        Task UpdatePrice(List<Edition> entity);
     }
 }
