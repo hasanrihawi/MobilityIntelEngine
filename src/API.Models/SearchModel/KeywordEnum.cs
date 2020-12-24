@@ -11,5 +11,10 @@ namespace com.API.Models
         Ratio,
         Name,
         CommentsCount,
+        CreatedDate,
+        SpecificationName,
+        ProductName,
+        BrandName,
+        CategoryName
     }
 }
