@@ -160,6 +160,15 @@ namespace Service.DataAccess.Repository
 
         public async Task<T> PatchAsync(T entity, params Expression<Func<T, object>>[] updatedProperties)
         {
+            var local = _context.Set<T>().Local.FirstOrDefault(entry => entry.Id.Equals(entity.Id));
+
+            // check if local is not null 
+            if (local != null)
+            {
+                // detach
+                _context.Entry(local).State = EntityState.Detached;
+            }
+
             _context.Set<T>().Attach(entity);
 
             var dbEntityEntry = _context.Entry(entity);
