@@ -8,6 +8,7 @@ using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
@@ -98,14 +99,15 @@ namespace com.Service
             return mapper.Map<TReturn>(result);
         }
 
-        public async Task UpdatePrice(Edition entity)
+        public async Task UpdatePrice(List<Edition> entities)
         {
-            await unitOfWork.Repository<Edition>().PatchAsync(entity, 
-                p => p.CurrentAverage, 
-                p => p.Ratio, 
-                p => p.Highest, 
-                p => p.Lowest, 
-                p => p.Open, 
+            foreach (var entity in entities)
+                await unitOfWork.Repository<Edition>().PatchAsync(entity,
+                p => p.CurrentAverage,
+                p => p.Ratio,
+                p => p.Highest,
+                p => p.Lowest,
+                p => p.Open,
                 p => p.Close);
 
             await unitOfWork.CompleteAsync();

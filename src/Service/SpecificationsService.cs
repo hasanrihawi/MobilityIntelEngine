@@ -153,17 +153,29 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
-        public async Task UpdatePrice(Specification entity)
+        public async Task UpdatePrice(List<Specification> entities)
         {
-            await unitOfWork.Repository<Specification>().PatchAsync(entity,
-                p => p.CurrentAverage,
-                p => p.Ratio,
-                p => p.Highest,
-                p => p.Lowest,
-                p => p.Open,
-                p => p.Close);
+            foreach (var entity in entities)
+                await unitOfWork.Repository<Specification>().PatchAsync(entity,
+                    p => p.CurrentAverage,
+                    p => p.Ratio,
+                    p => p.Highest,
+                    p => p.Lowest,
+                    p => p.Open,
+                    p => p.Close);
 
             await unitOfWork.CompleteAsync();
+        }
+
+        public async Task<SearchResult<Specification>> GetSpecificationHasPrice()
+        {
+            var spec = new SearchCriteriaSpec<Specification>();
+            spec.ApplyPaging(0, 30000);
+            spec.AddCriteria(c => c.CurrentAverage > 0);
+
+            var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
+
+            return result;
         }
     }
 }

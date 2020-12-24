@@ -86,6 +86,7 @@ namespace com.Service.DataCalculatorAgent
             if (!rows.Any())
                 return;
 
+            var allSpec = await specificationsService.GetSpecificationHasPrice();
             ///hard refill zero values
             var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
 
@@ -188,7 +189,7 @@ namespace com.Service.DataCalculatorAgent
 
             var LastDateSpecifications = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
                               .GroupBy(c => new { c.SpecificationId, c.Date });
-
+            var buffer = new List<Specification>();
             foreach (var item in LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
@@ -211,7 +212,12 @@ namespace com.Service.DataCalculatorAgent
 
                     entity.CalcRatio();
 
-                    await specificationsService.UpdatePrice(entity);
+                    buffer.Add(entity);
+                    if (buffer.Count >= 100)
+                    {
+                        await specificationsService.UpdatePrice(buffer);
+                        buffer.Clear();
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -232,6 +238,7 @@ namespace com.Service.DataCalculatorAgent
             var LastDateEditions = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
                               .GroupBy(c => new { c.EditionId, c.Date });
 
+            var buffer = new List<Edition>();
             foreach (var item in LastDateEditions.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
@@ -254,7 +261,13 @@ namespace com.Service.DataCalculatorAgent
 
                     entity.CalcRatio();
 
-                    await editionsService.UpdatePrice(entity);
+                    buffer.Add(entity);
+                    if (buffer.Count >= 100)
+                    {
+                        await editionsService.UpdatePrice(buffer);
+                        buffer.Clear();
+                    }
+                    
                 }
                 catch (Exception ex)
                 {

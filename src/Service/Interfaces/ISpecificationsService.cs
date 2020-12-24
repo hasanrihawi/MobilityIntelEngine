@@ -11,6 +11,8 @@ namespace com.Service.Interfaces
     {
         public Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd, bool useCache = false);
 
-        Task UpdatePrice(Specification entity);
+        Task<SearchResult<Specification>> GetSpecificationHasPrice();
+
+        Task UpdatePrice(List<Specification> entity);
     }
 }
