@@ -4,6 +4,7 @@ using com.Shared.Core;
 using Microsoft.Extensions.Logging;
 using Service.DataAccess.Model;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -196,8 +197,10 @@ namespace com.Service.DataCalculatorAgent
 
             var LastDateSpecifications = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
                               .GroupBy(c => new { c.SpecificationId, c.Date });
+
             var buffer = new List<Specification>();
-            foreach (var item in LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0))
+            Parallel.ForEach(LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0), item =>
+            //foreach (var item in LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
                 {
@@ -220,25 +223,16 @@ namespace com.Service.DataCalculatorAgent
                     entity.CalcRatio();
 
                     buffer.Add(entity);
-                    if (buffer.Count >= 2000)
-                    {
-                        await specificationsService.UpdatePrice(buffer);
-                        buffer.Clear();
-                    }
                 }
                 catch (Exception ex)
                 {
                     this.Log().LogError(ex, $"UpdateCurrentPrice - Specification {item.Key.SpecificationId}");
                 }
-            }
+            });
 
             try
             {
-                if (buffer.Any())
-                {
-                    await specificationsService.UpdatePrice(buffer);
-                    buffer.Clear();
-                }
+                await specificationsService.UpdatePrice(buffer);
             }
             catch (Exception ex)
             {
@@ -258,8 +252,10 @@ namespace com.Service.DataCalculatorAgent
             var LastDateEditions = rows.Where(c => c.Avg > 0 && c.Date == lastRecordOfDate)
                               .GroupBy(c => new { c.EditionId, c.Date });
 
-            var buffer = new List<Edition>();
-            foreach (var item in LastDateEditions.Where(c => c.Average(c => c.Avg) > 0))
+            var buffer = new ConcurrentBag<Edition>();
+
+            Parallel.ForEach(LastDateEditions.Where(c => c.Average(c => c.Avg) > 0), item =>
+            //foreach (var item in LastDateEditions.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
                 {
@@ -282,26 +278,17 @@ namespace com.Service.DataCalculatorAgent
                     entity.CalcRatio();
 
                     buffer.Add(entity);
-                    if (buffer.Count >= 500)
-                    {
-                        await editionsService.UpdatePrice(buffer);
-                        buffer.Clear();
-                    }
 
                 }
                 catch (Exception ex)
                 {
                     this.Log().LogError(ex, $"UpdateCurrentPrice - Edition {item.Key.EditionId}");
                 }
-            }
+            });
 
             try
             {
-                if (buffer.Any())
-                {
-                    await editionsService.UpdatePrice(buffer);
-                    buffer.Clear();
-                }
+                await editionsService.UpdatePrice(buffer.ToList());
             }
             catch (Exception ex)
             {
