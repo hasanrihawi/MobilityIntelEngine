@@ -86,16 +86,19 @@ namespace com.Service.DataCalculatorAgent
             if (!rows.Any())
                 return;
 
-            var allSpec = await specificationsService.GetSpecificationHasPrice();
+            #region old way to refill
             ///hard refill zero values
-            var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
+            //var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
 
-            if (oldStart.Hour < market.OpenAT.Hours)
-                oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
+            //if (oldStart.Hour < market.OpenAT.Hours)
+            //    oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
 
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
-            priorPrices.AddRange(rows);
-            refillPrices(rows, priorPrices);
+            //var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
+            //priorPrices.AddRange(rows); 
+            #endregion
+
+            var allSpec = await specificationsService.GetSpecificationHasPrice();
+            refillPrices(rows, allSpec.Result);
 
             checkPrice(rows);
 
@@ -142,16 +145,20 @@ namespace com.Service.DataCalculatorAgent
             if (!rows.Any())
                 return;
 
+            #region Old way
             ///hard refill zero values
-            var oldStart = editionStart.Subtract(TimeSpan.FromHours(3));
+            //var oldStart = editionStart.Subtract(TimeSpan.FromHours(3));
 
-            if (oldStart.Hour < market.OpenAT.Hours)
-                oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
+            //if (oldStart.Hour < market.OpenAT.Hours)
+            //    oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
 
-            var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, editionEnd);
-            priorPrices.AddRange(rows);
+            //var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, editionEnd);
+            //priorPrices.AddRange(rows);
+            //refillPrices(rows, priorPrices); 
+            #endregion
 
-            refillPrices(rows, priorPrices);
+            var allSpec = await specificationsService.GetSpecificationHasPrice();
+            refillPrices(rows, allSpec.Result);
 
             checkPrice(rows);
 
@@ -213,7 +220,7 @@ namespace com.Service.DataCalculatorAgent
                     entity.CalcRatio();
 
                     buffer.Add(entity);
-                    if (buffer.Count >= 100)
+                    if (buffer.Count >= 2000)
                     {
                         await specificationsService.UpdatePrice(buffer);
                         buffer.Clear();
@@ -223,6 +230,19 @@ namespace com.Service.DataCalculatorAgent
                 {
                     this.Log().LogError(ex, $"UpdateCurrentPrice - Specification {item.Key.SpecificationId}");
                 }
+            }
+
+            try
+            {
+                if (buffer.Any())
+                {
+                    await specificationsService.UpdatePrice(buffer);
+                    buffer.Clear();
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError(ex, $"UpdateCurrentPrice - Specification save last batch");
             }
 
             this.Log().LogInformation($"Finish Update Specification CurrentPrice");
@@ -262,17 +282,30 @@ namespace com.Service.DataCalculatorAgent
                     entity.CalcRatio();
 
                     buffer.Add(entity);
-                    if (buffer.Count >= 100)
+                    if (buffer.Count >= 500)
                     {
                         await editionsService.UpdatePrice(buffer);
                         buffer.Clear();
                     }
-                    
+
                 }
                 catch (Exception ex)
                 {
                     this.Log().LogError(ex, $"UpdateCurrentPrice - Edition {item.Key.EditionId}");
                 }
+            }
+
+            try
+            {
+                if (buffer.Any())
+                {
+                    await editionsService.UpdatePrice(buffer);
+                    buffer.Clear();
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError(ex, $"UpdateCurrentPrice - Edition save last batch");
             }
 
             this.Log().LogInformation($"Finish Update CurrentPrice");
@@ -354,6 +387,21 @@ namespace com.Service.DataCalculatorAgent
                         //item.Open = lastItemHasPrice.Open;
 
                         //this.Log().LogDebug($"Override Average for Spec: {item.SpecificationId} at {item.Year}/{item.Month}/{item.Day} {item.Hour} the new price {item.Avg}");
+                    }
+                }
+            });
+        }
+
+        private void refillPrices(List<RawPriceSpecHourly> rows, List<Specification> specifications)
+        {
+            Parallel.ForEach(rows, item =>
+            {
+                if (item.Avg == 0)
+                {
+                    var lastItemHasPrice = specifications.Where(c => c.Id == item.SpecificationId).FirstOrDefault();
+                    if (lastItemHasPrice != null)
+                    {
+                        item.Avg = lastItemHasPrice.CurrentAverage;
                     }
                 }
             });

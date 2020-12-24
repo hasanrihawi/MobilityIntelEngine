@@ -149,6 +149,15 @@ namespace Service.DataAccess.Repository
             _context.ChangeTracker.AutoDetectChangesEnabled = true;
         }
 
+        public async Task BulkUpdate(List<T> entities)
+        {
+            _context.ChangeTracker.AutoDetectChangesEnabled = false;
+
+            _context.Set<T>().UpdateRange(entities);
+
+            _context.ChangeTracker.AutoDetectChangesEnabled = true;
+        }
+
         public async Task<T> PatchAsync(T entity, params Expression<Func<T, object>>[] updatedProperties)
         {
             _context.Set<T>().Attach(entity);
