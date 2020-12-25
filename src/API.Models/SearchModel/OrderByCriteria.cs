@@ -2,7 +2,7 @@
 {
     public class OrderByCriteria
     {
-        public KeywordEnum Keyword { get; set; }
-        public SortTypeEnum SortType { get; set; }
+        public KeywordEnum? Keyword { get; set; }
+        public SortTypeEnum? SortType { get; set; }
     }
 }
