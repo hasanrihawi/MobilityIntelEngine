@@ -2,4 +2,5 @@
 2	PRO
 3	LIMITED
 4	All-Digital
-5	Edition(N/A)
+5	Digital
+6	Edition(N/A)
