@@ -40,6 +40,12 @@ namespace Service.DataAccess.Repository
                 //this.Log().LogError(ex, "UnitOfWork-DbUpdateConcurrencyException");
                 throw;
             }
+            catch (DbUpdateException ex)
+            {
+                ex.Entries.ToList().ForEach(x => x.State = EntityState.Detached);
+                this.Log().LogError(ex, "UnitOfWork-DbUpdateException");
+                throw;
+            }
             catch (Exception ex)
             {
                 this.Log().LogError(ex, "UnitOfWork");
