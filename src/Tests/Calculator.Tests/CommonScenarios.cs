@@ -160,7 +160,7 @@ namespace Calculator.Tests
             });
 
             var linksService = serviceScope.ServiceProvider.GetRequiredService<ILinksService>();
-            await linksService.Add(new LinkForAdd() { SpecificationReferenceId = spec.ReferenceId, Urls = new List<string> { "www.amazon.com.mock" } });
+            await linksService.Add(new LinkForAdd() { SpecificationReferenceId = spec.ReferenceId, Urls = new List<string> { "https://www.amazon.com" } });
 
             var rawPricesService = serviceScope.ServiceProvider.GetRequiredService<IRawPricesService>();
 
