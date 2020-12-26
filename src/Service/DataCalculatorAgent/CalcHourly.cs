@@ -353,12 +353,28 @@ namespace com.Service.DataCalculatorAgent
         {
             var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
 
-            if (currentDate.Subtract(startPoint).TotalHours > 16)
-                currentDate = startPoint.AddHours(16);
-            return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+            //if (currentDate.Subtract(startPoint).TotalHours > 16)
+            //    currentDate = startPoint.AddHours(16);
 
-            //if (startPoint.Subtract(currentDate).TotalHours == 0)
-            //    return startPoint;
+            //return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+
+            if (currentDate.Subtract(startPoint).TotalHours <= 1)
+                return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+            else
+            {
+                /// during working hours (add 1 hour)
+                if (startPoint.Hour < market.CloseAt.Hours)
+                {
+                    currentDate = startPoint.AddHours(1);
+                }
+                else if (startPoint.Hour == market.CloseAt.Hours)
+                {
+                    currentDate = startPoint.AddHours(offlineDuration);
+                }
+
+                return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+            }
+
 
             //var nextStep = startPoint.AddHours(1);
 
