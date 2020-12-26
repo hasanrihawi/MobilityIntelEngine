@@ -188,7 +188,6 @@ namespace com.Service.DataCalculatorAgent
             this.Log().LogInformation($"Finish Hourly Edition");
         }
 
-
         public async Task UpdateSpecificationCurrentPrice()
         {
             if (!rows.Any())
@@ -233,9 +232,7 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-
-
-                for (int pageIndex = 0; pageIndex < buffer.Count / pageSize; pageIndex++)
+                for (int pageIndex = 0; pageIndex <= buffer.Count / pageSize; pageIndex++)
                 {
                     var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
                     if (page.Count() == 0)
@@ -300,7 +297,7 @@ namespace com.Service.DataCalculatorAgent
             {
 
 
-                for (int pageIndex = 0; pageIndex < buffer.Count / pageSize; pageIndex++)
+                for (int pageIndex = 0; pageIndex <= buffer.Count / pageSize; pageIndex++)
                 {
                     var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
                     if (page.Count() == 0)
@@ -399,24 +396,23 @@ namespace com.Service.DataCalculatorAgent
 
         private void refillPrices(List<RawPriceSpecHourly> rows, List<Specification> specifications)
         {
-            Parallel.ForEach(rows, item =>
-            {
-                if (item.Avg == 0)
-                {
-                    var lastItemHasPrice = specifications.Where(c => c.Id == item.SpecificationId).FirstOrDefault();
-                    if (lastItemHasPrice != null)
-                    {
-                        item.Avg = lastItemHasPrice.CurrentAverage;
-                    }
-                }
-            });
+            Parallel.ForEach(rows.Where(a => a.Avg == 0), item =>
+              {
+                  var spec = specifications.Where(c => c.Id == item.SpecificationId).FirstOrDefault();
+                  if (spec != null)
+                  {
+                      item.Avg = spec.CurrentAverage;
+                  }
+              });
         }
 
         private void checkPrice(List<RawPriceSpecHourly> rows)
         {
             int noValueCount = rows.Count(c => c.Avg == 0);
+
             if (noValueCount > 0)
-                this.Log().LogWarning($"CalcHourly - Couldn't fix price for Spec count:{noValueCount} ");
+                this.Log().LogWarning($"CalcHourly - Couldn't fix price for Spec count:{noValueCount}, Edition  count:{rows.Where(c => c.Avg == 0).Select(d => d.EditionId).Distinct().Count()} ");
+
 
             //foreach (var item in rows)
             //{
