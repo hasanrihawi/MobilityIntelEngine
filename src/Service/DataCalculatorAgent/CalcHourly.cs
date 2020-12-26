@@ -27,6 +27,7 @@ namespace com.Service.DataCalculatorAgent
         private DateTime specificationStart;
         private static MarketForReturn market = null;
         private static int offlineDuration = 0;
+        private static int pageSize = 3000;
         public CalcHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionHourlyService editionHourlyService,
@@ -232,7 +233,16 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                await specificationsService.UpdatePrice(buffer);
+
+
+                for (int pageIndex = 0; pageIndex < buffer.Count / pageSize; pageIndex++)
+                {
+                    var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
+                    if (page.Count() == 0)
+                        break;
+
+                    await specificationsService.UpdatePrice(page.ToList());
+                }
             }
             catch (Exception ex)
             {
@@ -288,7 +298,15 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                await editionsService.UpdatePrice(buffer.ToList());
+
+
+                for (int pageIndex = 0; pageIndex < buffer.Count / pageSize; pageIndex++)
+                {
+                    var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
+                    if (page.Count() == 0)
+                        break;
+                    await editionsService.UpdatePrice(page.ToList());
+                }
             }
             catch (Exception ex)
             {
