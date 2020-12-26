@@ -20,12 +20,10 @@ namespace com.Service
     public class Mailer : IMailer
     {
         private readonly SmtpSettings _smtpSettings;
-        private readonly IWebHostEnvironment _env;
 
-        public Mailer(IOptions<AppSettings> appSettings, IWebHostEnvironment env)
+        public Mailer(IOptions<AppSettings> appSettings)
         {
             _smtpSettings = appSettings.Value.SmtpSettings;
-            _env = env;
         }
 
         public async Task SendEmailAsync(string email, string subject, string body, IFormFile file = null)
