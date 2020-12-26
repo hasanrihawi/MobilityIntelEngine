@@ -30,7 +30,11 @@ namespace com.Service
         public async Task<SearchResult<LinkStatisticsForReturn>> GetLinksStatistics(SearchCriteria searchCriteria)
         {
             var date = DateTime.UtcNow;
-            DateTime endOfDayFilter = new DateTime(date.Year, date.Month, date.Day, 23, 59, 59);
+            DateTime endOfDayFilter;
+            if (searchCriteria.TimeFrameSpecificEndTime != null && searchCriteria.TimeFrameSpecificEndTime.HasValue)
+                endOfDayFilter = searchCriteria.TimeFrameSpecificEndTime.Value;
+            else
+                endOfDayFilter = new DateTime(date.Year, date.Month, date.Day, 23, 59, 59);
             DateTime startOfDayFilter = searchCriteria.TimeFrameEnum switch
             {
                 TimeFrameEnum.SixHours => date.AddHours(-6),
@@ -39,7 +43,7 @@ namespace com.Service
                 TimeFrameEnum.FiveDays => date.AddDays(-5),
                 _ => date.AddHours(-2),
             };
-            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId,searchCriteria.LinkActivityStatusEnum,searchCriteria.LinkReferenceId,searchCriteria.UserName,searchCriteria.ProviderName,searchCriteria.ProductName,searchCriteria.BrandNames?.FirstOrDefault(),searchCriteria.CategoryNames?.FirstOrDefault(), searchCriteria.OrderByCriteria?.Keyword?.ToString(), searchCriteria.OrderByCriteria?.SortType?.ToString());
+            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName, searchCriteria.ProductName, searchCriteria.BrandNames?.FirstOrDefault(), searchCriteria.CategoryNames?.FirstOrDefault(), searchCriteria.OrderByCriteria?.Keyword?.ToString(), searchCriteria.OrderByCriteria?.SortType?.ToString());
             var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName, searchCriteria.ProductName, searchCriteria.BrandNames?.FirstOrDefault(), searchCriteria.CategoryNames?.FirstOrDefault());
             return new SearchResult<LinkStatisticsForReturn>()
             {
