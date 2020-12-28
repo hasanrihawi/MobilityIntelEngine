@@ -86,7 +86,9 @@ namespace com.Service.DataCollectorAgent
 
                 if (response != null)
                 {
-                    if (response.StatusCode == HttpStatusCode.NotFound || response.StatusCode == HttpStatusCode.BadRequest || response.StatusCode == HttpStatusCode.Gone)
+                    if (response.StatusCode == HttpStatusCode.BadRequest && link.ProviderName.Equals("ebay", StringComparison.InvariantCultureIgnoreCase))
+                        return blockedError(response.StatusCode);
+                    else if (response.StatusCode == HttpStatusCode.NotFound || response.StatusCode == HttpStatusCode.BadRequest || response.StatusCode == HttpStatusCode.Gone)
                         return pageNotFound(response.StatusCode);
 
                     else if (response != null && response.StatusCode == HttpStatusCode.ServiceUnavailable)
