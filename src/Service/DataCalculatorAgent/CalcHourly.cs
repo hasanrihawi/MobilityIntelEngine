@@ -27,6 +27,7 @@ namespace com.Service.DataCalculatorAgent
         private DateTime specificationStart;
         private static MarketForReturn market = null;
         private static int offlineDuration = 0;
+        private static int pageSize = 2000;
         public CalcHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionHourlyService editionHourlyService,
@@ -187,7 +188,6 @@ namespace com.Service.DataCalculatorAgent
             this.Log().LogInformation($"Finish Hourly Edition");
         }
 
-
         public async Task UpdateSpecificationCurrentPrice()
         {
             if (!rows.Any())
@@ -232,7 +232,14 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                await specificationsService.UpdatePrice(buffer);
+                for (int pageIndex = 0; pageIndex <= buffer.Count / pageSize; pageIndex++)
+                {
+                    var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
+                    if (page.Count() == 0)
+                        break;
+
+                    await specificationsService.UpdatePrice(page.ToList());
+                }
             }
             catch (Exception ex)
             {
@@ -288,7 +295,15 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-                await editionsService.UpdatePrice(buffer.ToList());
+
+
+                for (int pageIndex = 0; pageIndex <= buffer.Count / pageSize; pageIndex++)
+                {
+                    var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
+                    if (page.Count() == 0)
+                        break;
+                    await editionsService.UpdatePrice(page.ToList());
+                }
             }
             catch (Exception ex)
             {
@@ -340,10 +355,26 @@ namespace com.Service.DataCalculatorAgent
 
             if (currentDate.Subtract(startPoint).TotalHours > 16)
                 currentDate = startPoint.AddHours(16);
+
             return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
 
-            //if (startPoint.Subtract(currentDate).TotalHours == 0)
-            //    return startPoint;
+            //if (currentDate.Subtract(startPoint).TotalHours <= 1)
+            //    return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+            //else
+            //{
+            //    /// during working hours (add 1 hour)
+            //    if (startPoint.Hour < market.CloseAt.Hours)
+            //    {
+            //        currentDate = startPoint.AddHours(1);
+            //    }
+            //    else if (startPoint.Hour == market.CloseAt.Hours)
+            //    {
+            //        currentDate = startPoint.AddHours(offlineDuration);
+            //    }
+
+            //    return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
+            //}
+
 
             //var nextStep = startPoint.AddHours(1);
 
@@ -381,24 +412,23 @@ namespace com.Service.DataCalculatorAgent
 
         private void refillPrices(List<RawPriceSpecHourly> rows, List<Specification> specifications)
         {
-            Parallel.ForEach(rows, item =>
-            {
-                if (item.Avg == 0)
-                {
-                    var lastItemHasPrice = specifications.Where(c => c.Id == item.SpecificationId).FirstOrDefault();
-                    if (lastItemHasPrice != null)
-                    {
-                        item.Avg = lastItemHasPrice.CurrentAverage;
-                    }
-                }
-            });
+            Parallel.ForEach(rows.Where(a => a.Avg == 0), item =>
+              {
+                  var spec = specifications.Where(c => c.Id == item.SpecificationId).FirstOrDefault();
+                  if (spec != null)
+                  {
+                      item.Avg = spec.CurrentAverage;
+                  }
+              });
         }
 
         private void checkPrice(List<RawPriceSpecHourly> rows)
         {
             int noValueCount = rows.Count(c => c.Avg == 0);
+
             if (noValueCount > 0)
-                this.Log().LogWarning($"CalcHourly - Couldn't fix price for Spec count:{noValueCount} ");
+                this.Log().LogWarning($"CalcHourly - Couldn't fix price for Spec count:{noValueCount}, Edition  count:{rows.Where(c => c.Avg == 0).Select(d => d.EditionId).Distinct().Count()} ");
+
 
             //foreach (var item in rows)
             //{
