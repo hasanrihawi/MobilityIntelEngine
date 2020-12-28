@@ -16,6 +16,7 @@ namespace com.API.Models
         public string ProviderName { get; set; }
         public string Url { get; set; }
         public bool IsActive { get; set; }
+        public bool IsReported { get; set; }
 
         //public long CreatedById { get; set; }
 
