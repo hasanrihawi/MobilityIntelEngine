@@ -5,9 +5,10 @@
 5	HP Pen
 6	Pen
 7	Pen Pro
-8	S Pen
-9	Stylus Pen
-10	USI Pen
+8	Precision Pen 2
+9	S Pen
+10	Stylus Pen
 11	ThinkPad Pen Pro
-12	VAIO Digitizer Pen
-13	Pen(N/A)
+12	USI Pen
+13	VAIO Digitizer Pen
+14	Pen(N/A)

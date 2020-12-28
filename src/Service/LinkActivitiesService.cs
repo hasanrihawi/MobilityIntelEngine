@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Microsoft.AspNetCore.Mvc;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -30,7 +31,11 @@ namespace com.Service
         public async Task<SearchResult<LinkStatisticsForReturn>> GetLinksStatistics(SearchCriteria searchCriteria)
         {
             var date = DateTime.UtcNow;
-            DateTime endOfDayFilter = new DateTime(date.Year, date.Month, date.Day, 23, 59, 59);
+            DateTime endOfDayFilter;
+            if (searchCriteria.TimeFrameSpecificEndTime != null && searchCriteria.TimeFrameSpecificEndTime.HasValue)
+                endOfDayFilter = searchCriteria.TimeFrameSpecificEndTime.Value;
+            else
+                endOfDayFilter = new DateTime(date.Year, date.Month, date.Day, 23, 59, 59);
             DateTime startOfDayFilter = searchCriteria.TimeFrameEnum switch
             {
                 TimeFrameEnum.SixHours => date.AddHours(-6),
@@ -39,13 +44,39 @@ namespace com.Service
                 TimeFrameEnum.FiveDays => date.AddDays(-5),
                 _ => date.AddHours(-2),
             };
-            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId,searchCriteria.LinkActivityStatusEnum,searchCriteria.LinkReferenceId,searchCriteria.UserName,searchCriteria.ProviderName,searchCriteria.ProductName,searchCriteria.BrandNames?.FirstOrDefault(),searchCriteria.CategoryNames?.FirstOrDefault(), searchCriteria.OrderByCriteria?.Keyword?.ToString(), searchCriteria.OrderByCriteria?.SortType?.ToString());
+            var result = await unitOfWork.ReadRepository().GetReportedLinksStatistics(startOfDayFilter, endOfDayFilter, searchCriteria.Skip, searchCriteria.Take, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName, searchCriteria.ProductName, searchCriteria.BrandNames?.FirstOrDefault(), searchCriteria.CategoryNames?.FirstOrDefault(), searchCriteria.OrderByCriteria?.Keyword?.ToString(), searchCriteria.OrderByCriteria?.SortType?.ToString());
             var resultCount = await unitOfWork.ReadRepository().GetReportedLinksStatisticsCount(startOfDayFilter, endOfDayFilter, searchCriteria.SpecificationReferenceId, searchCriteria.LinkActivityStatusEnum, searchCriteria.LinkReferenceId, searchCriteria.UserName, searchCriteria.ProviderName, searchCriteria.ProductName, searchCriteria.BrandNames?.FirstOrDefault(), searchCriteria.CategoryNames?.FirstOrDefault());
             return new SearchResult<LinkStatisticsForReturn>()
             {
                 Result = mapResult(result),
                 TotalCount = resultCount
             };
+        }
+
+        public async Task<ActionResult<SearchResult<LinkForReturn>>> GetReportedLinks(SearchCriteria searchCriteria)
+        {
+            var spec = new SearchCriteriaSpec<Link>();
+            spec.AddInclude(x => x.Specification.Edition.Product.Category);
+            spec.AddInclude(x => x.Specification.Edition.Product.Brand);
+            spec.AddInclude(x => x.Provider);
+            spec.AddCriteria(x => x.IsReported == true);
+            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
+
+            var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
+            return mapper.Map<SearchResult<LinkForReturn>>(result);
+        }
+
+        public async Task<ActionResult<SearchResult<LinkForReturn>>> GetDeactivatedLinks(SearchCriteria searchCriteria)
+        {
+            var spec = new SearchCriteriaSpec<Link>();
+            spec.AddInclude(x => x.Specification.Edition.Product.Category);
+            spec.AddInclude(x => x.Specification.Edition.Product.Brand);
+            spec.AddInclude(x => x.Provider);
+            spec.AddCriteria(x => x.IsActive == false);
+            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
+
+            var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
+            return mapper.Map<SearchResult<LinkForReturn>>(result);
         }
 
         private List<LinkStatisticsForReturn> mapResult(List<LinkStatistics> result)

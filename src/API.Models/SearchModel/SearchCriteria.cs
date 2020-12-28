@@ -39,6 +39,7 @@ namespace com.API.Models
         /// This filter will affect the query results to be only related to the selected day only.
         /// </summary>
         public TimeFrameEnum TimeFrameEnum { get; set; }
+        public DateTime? TimeFrameSpecificEndTime { get; set; }
         public LinkActivityStatusEnum? LinkActivityStatusEnum { get; set; }
         public Guid? LinkReferenceId { get; set; }
         public string ProviderName { get; set; }

@@ -13,63 +13,79 @@
 13	Burgundy
 14	Ceramic White
 15	Cloud Blue
-16	Cobalt Blue
-17	Coral
-18	Cosmic black
-19	Cyan
-20	Dazzling White
-21	Gold
-22	Graphite Gold
-23	Gray
-24	Green
-25	Grey
-26	Ice Blue
-27	Jet Black
-28	lavender
-29	Light gray
-30	Martian Pink
-31	Matt Black
-32	Metalic Cooper
-33	Metallic Black
-34	Metallic Gray
-35	Metallic Gray and White
-36	Midnight Black
-37	Midnight blue
-38	Midnight Green 
-39	Navy Blue
-40	Ocean Blue
-41	Oh So Orange
-42	Orange
-43	Orchid Gray
-44	Pearl White
-45	Perl
-46	Pink
-47	Platinum
-48	Prism Crush Black
-49	Prism Crush Green
-50	Prism Crush White
-51	Purple
-52	Quite Mint
-53	Red
-54	Rose Gold
-55	Sandstone
-56	Seagrass
-57	Silver
-58	Smoky Blue
-59	Smoky Titanium
-60	Space Black
-61	Space Gray
-62	Stainless Steel
-63	Steel Black
-64	Stone
-65	Titanium
-66	Titanium Bronze
-67	Titanium Green
-68	Turquoise Blue
-69	Vitality Blue
-70	White
-71	White / black
-72	White / Silver
-73	White /gray
-74	White Ceramic
-75	Yellow
+16	Cloud Lavender
+17	Cloud Mint
+18	Cloud Navy
+19	Cloud Orange
+20	Cloud Red
+21	Cobalt Blue
+22	Coral
+23	Cosmic black
+24	Cyan
+25	Dazzling White
+26	Gold
+27	Graphite Gold
+28	Gray
+29	Green
+30	Grey
+31	Ice Blue
+32	Jet Black
+33	lavender
+34	Light gray
+35	Martian Pink
+36	Matt Black
+37	Metalic Cooper
+38	Metallic Black
+39	Metallic Gray
+40	Metallic Gray and White
+41	Midnight Black
+42	Midnight blue
+43	Midnight Green
+44	Midnight Green 
+45	Mirror Black
+46	Mirror Purple
+47	Mystic Black
+48	Mystic Bronze
+49	Mystic Gray
+50	Mystic Green
+51	Mystic Silver
+52	Mystic White
+53	Navy Blue
+54	Ocean Blue
+55	Oh So Orange
+56	Orange
+57	Orchid Gray
+58	Pearl White
+59	Perl
+60	Pink
+61	Platinum
+62	Prism Crush Black
+63	Prism Crush Blue
+64	Prism Crush Green
+65	Prism Crush White
+66	Prism Cube Black
+67	Purple
+68	Quite Mint
+69	Red
+70	Rose Gold
+71	Sandstone
+72	Seagrass
+73	Silver
+74	Smoky Blue
+75	Smoky Titanium
+76	Space Black
+77	Space Gray
+78	Stainless Steel
+79	Steel Black
+80	Stone
+81	Titanium
+82	Titanium Bronze
+83	Titanium Green
+84	Turquoise Blue
+85	Vitality Blue
+86	White
+87	White / black
+88	White / Silver
+89	White /gray
+90	White Ceramic
+91	Yellow

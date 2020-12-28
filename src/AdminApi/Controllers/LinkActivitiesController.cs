@@ -81,6 +81,23 @@ namespace com.API.Controllers
             return await linkActivitiesService.GetLinksStatistics(searchCriteria);
         }
 
+        // Post: api/LinkActivities/ReportedLinks
+        [HttpPost("ReportedLinks")]
+        [Authorize(Permissions.GetLinkActivity)]
+        public async Task<ActionResult<SearchResult<LinkForReturn>>> ReportedLinks(SearchCriteria searchCriteria, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await linkActivitiesService.GetReportedLinks(searchCriteria);
+        }
+
+        // Post: api/LinkActivities/DeactivatedLinks
+        [HttpPost("DeactivatedLinks")]
+        [Authorize(Permissions.GetLinkActivity)]
+        public async Task<ActionResult<SearchResult<LinkForReturn>>> DeactivatedLinks(SearchCriteria searchCriteria, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await linkActivitiesService.GetDeactivatedLinks(searchCriteria);
+        }
 
     }
 }
