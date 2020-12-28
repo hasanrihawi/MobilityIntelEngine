@@ -98,6 +98,7 @@ namespace com.Service.DataCalculatorAgent
             //var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
             //priorPrices.AddRange(rows); 
             #endregion
+            refillPrices(rows, rows);
 
             var allSpec = await specificationsService.GetSpecificationHasPrice();
             refillPrices(rows, allSpec.Result);
@@ -159,6 +160,7 @@ namespace com.Service.DataCalculatorAgent
             //refillPrices(rows, priorPrices); 
             #endregion
 
+            refillPrices(rows, rows);
             var allSpec = await specificationsService.GetSpecificationHasPrice();
             refillPrices(rows, allSpec.Result);
 
