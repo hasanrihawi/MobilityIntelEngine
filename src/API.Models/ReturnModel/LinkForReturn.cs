@@ -17,11 +17,7 @@ namespace com.API.Models
         public string Url { get; set; }
         public bool IsActive { get; set; }
         public bool IsReported { get; set; }
-
-        //public long CreatedById { get; set; }
-
-        //public User CreatedBy { get; set; }
-
-        //public DateTime NextTime { get; set; } = DateTime.UtcNow;
+        public string CreatedBy { get; set; }
+        public DateTime ReportDate { get; set; }
     }
 }
