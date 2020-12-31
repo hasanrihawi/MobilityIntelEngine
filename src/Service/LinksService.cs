@@ -97,6 +97,8 @@ namespace com.Service
             if (searchCriteria.CategoryNames?.FirstOrDefault() != null)
                 spec.AddCriteria(x => x.Specification.Edition.Product.Category.Name == searchCriteria.CategoryNames.First());
 
+            applySorting(searchCriteria, spec);
+
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
@@ -205,5 +207,52 @@ namespace com.Service
             var value = await unitOfWork.ReadRepository().FailedLinksDeactivate(duration);
             return value;
         }
+
+        private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Link> spec)
+        {
+            switch (searchCriteria.OrderByCriteria?.Keyword)
+            {
+                case KeywordEnum.CreatedDate:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.CreatedDate);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.CreatedDate);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.SpecificationName:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Specification.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Specification.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.ProductName:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Specification.Edition.Product.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Specification.Edition.Product.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.None:
+                default:
+                    break;
+            }
+        }
+
     }
 }
