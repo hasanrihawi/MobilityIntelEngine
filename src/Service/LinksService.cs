@@ -75,6 +75,7 @@ namespace com.Service
             spec.AddInclude(x => x.Specification.Edition.Product.Category);
             spec.AddInclude(x => x.Specification.Edition.Product.Brand);
             spec.AddInclude(x => x.Provider);
+            spec.AddInclude(x => x.CreatedBy);
             if (searchCriteria?.SpecificationReferenceId != null)
                 spec.AddCriteria(x => x.Specification.ReferenceId == searchCriteria.SpecificationReferenceId);
             else

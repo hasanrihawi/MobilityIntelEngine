@@ -59,6 +59,7 @@ namespace com.Service
             spec.AddInclude(x => x.Specification.Edition.Product.Category);
             spec.AddInclude(x => x.Specification.Edition.Product.Brand);
             spec.AddInclude(x => x.Provider);
+            spec.AddInclude(x => x.CreatedBy);
             spec.AddCriteria(x => x.IsReported == true);
             spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
