@@ -81,6 +81,22 @@ namespace com.Service
             else
                 spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
+
+            if (searchCriteria?.UserName != null)
+                spec.AddCriteria(x => x.CreatedBy.FullName == searchCriteria.UserName);
+
+            if (searchCriteria?.ProviderName != null)
+                spec.AddCriteria(x => x.Provider.Name == searchCriteria.ProviderName);
+
+            if (searchCriteria?.ProductName != null)
+                spec.AddCriteria(x => x.Specification.Edition.Product.Name == searchCriteria.ProductName);
+
+            if (searchCriteria.BrandNames?.FirstOrDefault() != null)
+                spec.AddCriteria(x => x.Specification.Edition.Product.Brand.Name == searchCriteria.BrandNames.First());
+
+            if (searchCriteria.CategoryNames?.FirstOrDefault() != null)
+                spec.AddCriteria(x => x.Specification.Edition.Product.Category.Name == searchCriteria.CategoryNames.First());
+
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
