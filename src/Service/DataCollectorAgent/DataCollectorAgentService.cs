@@ -95,8 +95,8 @@ namespace com.Service.DataCollectorAgent
                 {
                     try
                     {
-                        await saveActivity(result);
                         await setNextTime(result.Key, result.Value.Status);
+                        await saveActivity(result);
 
                         switch (result.Value.Status)
                         {
