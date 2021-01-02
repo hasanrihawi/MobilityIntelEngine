@@ -3,7 +3,6 @@ using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Logging;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -153,6 +152,29 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        public async Task<SearchResult<SpecificationForReturn>> FindSpecsWhichMissingLinks(SearchCriteria searchCriteria)
+        {
+            var spec = new SearchCriteriaSpec<Specification>();
+            spec.AddInclude("Edition.Product.Category");
+            spec.AddInclude("Edition.Product.Brand");
+            spec.AddCriteria(x => x.Links.Count() == 0);
+
+            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
+            if (searchCriteria?.ProductName != null)
+                spec.AddCriteria(x => x.Edition.Product.Name == searchCriteria.ProductName);
+
+            if (searchCriteria.BrandNames?.FirstOrDefault() != null)
+                spec.AddCriteria(x => x.Edition.Product.Brand.Name == searchCriteria.BrandNames.First());
+
+            if (searchCriteria.CategoryNames?.FirstOrDefault() != null)
+                spec.AddCriteria(x => x.Edition.Product.Category.Name == searchCriteria.CategoryNames.First());
+
+            applySorting(searchCriteria, spec);
+
+            var result = await unitOfWork.Repository<Specification>().SearchAsync(spec);
+            return mapper.Map<SearchResult<SpecificationForReturn>>(result);
+        }
+
         public async Task UpdatePrice(List<Specification> entities)
         {
             foreach (var entity in entities)
@@ -177,5 +199,52 @@ namespace com.Service
 
             return result;
         }
+
+        private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Specification> spec)
+        {
+            switch (searchCriteria.OrderByCriteria?.Keyword)
+            {
+                case KeywordEnum.CreatedDate:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.CreatedDate);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.CreatedDate);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.SpecificationName:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.ProductName:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Edition.Product.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Edition.Product.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.None:
+                default:
+                    break;
+            }
+        }
+
     }
 }

@@ -9,10 +9,12 @@ namespace com.Service.Interfaces
 {
     public interface ISpecificationsService : IBaseService
     {
-        public Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd, bool useCache = false);
+        Task<SpecificationForReturn> Add(SpecificationForAdd objFoAdd, bool useCache = false);
 
         Task<SearchResult<Specification>> GetSpecificationHasPrice();
 
         Task UpdatePrice(List<Specification> entity);
+
+        Task<SearchResult<SpecificationForReturn>> FindSpecsWhichMissingLinks(SearchCriteria searchCriteria);
     }
 }

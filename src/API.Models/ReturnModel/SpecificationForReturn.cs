@@ -8,7 +8,11 @@ namespace com.API.Models
         public string ProductReferenceId { get; set; }
         public string EditionReferenceId { get; set; }
         public Guid ReferenceId { get; set; }
+        public DateTime CreatedDate { get; set; }
         public string Name { get; set; }
+        public string ProductName { get; set; }
+        public string BrandName { get; set; }
+        public string CategoryName { get; set; }
         public List<SpecificationAttributeForReturn> Attributes { get; set; }
     }
 
@@ -18,6 +22,4 @@ namespace com.API.Models
         public string AttributeValue { get; set; }
         public bool IsEditionAttribute { get; set; }
     }
-
-
 }
