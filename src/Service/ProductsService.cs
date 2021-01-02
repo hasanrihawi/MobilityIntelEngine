@@ -15,10 +15,12 @@ namespace com.Service
 {
     public class ProductsService : BaseService<Product>, IProductsService
     {
-        public ProductsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly ISpecificationsService specificationsService;
+
+        public ProductsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, ISpecificationsService specificationsService)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.specificationsService = specificationsService;
         }
 
         public async Task<ProductForReturn> Add(ProductForAdd objFoAdd)
@@ -66,6 +68,29 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
+        public async Task MarkAsDeletedAllProductTreeAsync(Guid referenceId)
+        {
+            var product = await unitOfWork.Repository<Product>().GetByReferenceIdAsync(referenceId, false);
+
+            if (product == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            var searchCriteriaSpec = new SearchCriteriaSpec<Edition>();
+            searchCriteriaSpec.AddCriteria(c => c.ProductId == product.Id);
+            searchCriteriaSpec.AddInclude(c => c.Specifications);
+
+            var editions = await unitOfWork.Repository<Edition>().SearchAsync(searchCriteriaSpec);
+
+            foreach (var edition in editions.Result)
+            {
+                await unitOfWork.Repository<Edition>().MarkAsDeletedAsync(edition.ReferenceId);
+                foreach (var specification in edition.Specifications)
+                    await specificationsService.MarkAsDeletedAllSpecificationTreeAsync(specification.ReferenceId, false);
+            }
+
+            await unitOfWork.Repository<Product>().MarkAsDeletedAsync(referenceId);
+            await unitOfWork.CompleteAsync();
+        }
     }
 
 }
