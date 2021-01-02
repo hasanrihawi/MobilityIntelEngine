@@ -81,6 +81,24 @@ namespace com.Service
             else
                 spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
+
+            if (searchCriteria?.UserName != null)
+                spec.AddCriteria(x => x.CreatedBy.FullName == searchCriteria.UserName);
+
+            if (searchCriteria?.ProviderName != null)
+                spec.AddCriteria(x => x.Provider.Name == searchCriteria.ProviderName);
+
+            if (searchCriteria?.ProductName != null)
+                spec.AddCriteria(x => x.Specification.Edition.Product.Name == searchCriteria.ProductName);
+
+            if (searchCriteria.BrandNames?.FirstOrDefault() != null)
+                spec.AddCriteria(x => x.Specification.Edition.Product.Brand.Name == searchCriteria.BrandNames.First());
+
+            if (searchCriteria.CategoryNames?.FirstOrDefault() != null)
+                spec.AddCriteria(x => x.Specification.Edition.Product.Category.Name == searchCriteria.CategoryNames.First());
+
+            applySorting(searchCriteria, spec);
+
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
         }
@@ -189,5 +207,52 @@ namespace com.Service
             var value = await unitOfWork.ReadRepository().FailedLinksDeactivate(duration);
             return value;
         }
+
+        private void applySorting(SearchCriteria searchCriteria, SearchCriteriaSpec<Link> spec)
+        {
+            switch (searchCriteria.OrderByCriteria?.Keyword)
+            {
+                case KeywordEnum.CreatedDate:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.CreatedDate);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.CreatedDate);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.SpecificationName:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Specification.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Specification.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.ProductName:
+                    switch (searchCriteria.OrderByCriteria.SortType)
+                    {
+                        case SortTypeEnum.DESC:
+                            spec.ApplyOrderByDescending(x => x.Specification.Edition.Product.Name);
+                            break;
+                        case SortTypeEnum.ASC:
+                        default:
+                            spec.ApplyOrderBy(x => x.Specification.Edition.Product.Name);
+                            break;
+                    }
+                    break;
+                case KeywordEnum.None:
+                default:
+                    break;
+            }
+        }
+
     }
 }
