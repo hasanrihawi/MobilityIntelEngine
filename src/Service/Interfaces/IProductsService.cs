@@ -9,6 +9,6 @@ namespace com.Service.Interfaces
     public interface IProductsService : IBaseService
     {
         public Task<ProductForReturn> Add(ProductForAdd objFoAdd);
-
+        Task MarkAsDeletedAllProductTreeAsync(Guid referenceId);
     }
 }

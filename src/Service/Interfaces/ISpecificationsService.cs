@@ -14,5 +14,7 @@ namespace com.Service.Interfaces
         Task<SearchResult<Specification>> GetSpecificationHasPrice();
 
         Task UpdatePrice(List<Specification> entity);
+
+        Task MarkAsDeletedAllSpecificationTreeAsync(Guid referenceId, bool completeOperation = true);
     }
 }

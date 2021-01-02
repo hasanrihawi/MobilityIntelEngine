@@ -58,9 +58,7 @@ namespace com.API.Controllers
         [Authorize(Permissions.DeleteProduct)]
         public async Task Delete(Guid referenceId)
         {
-            await productsService.Delete(referenceId);
+            await productsService.MarkAsDeletedAllProductTreeAsync(referenceId);
         }
-
-
     }
 }

@@ -177,5 +177,27 @@ namespace com.Service
 
             return result;
         }
+
+        public async Task MarkAsDeletedAllSpecificationTreeAsync(Guid referenceId, bool completeOperation = true)
+        {
+            var specification = await unitOfWork.Repository<Specification>().GetByReferenceIdAsync(referenceId, false);
+            if (specification == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            var spec = new SearchCriteriaSpec<Link>();
+            spec.ApplyPaging(0, 30000);
+            spec.AddCriteria(c => c.SpecificationId == specification.Id);
+            var links = await unitOfWork.Repository<Link>().SearchAsync(spec);
+
+            foreach (var link in links.Result)
+            {
+                await unitOfWork.Repository<Link>().MarkAsDeletedAsync(link.ReferenceId);
+            }
+
+            await unitOfWork.Repository<Specification>().MarkAsDeletedAsync(referenceId);
+
+            if (completeOperation)
+                await unitOfWork.CompleteAsync();
+        }
     }
 }

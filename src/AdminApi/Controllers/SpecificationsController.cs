@@ -58,7 +58,7 @@ namespace com.API.Controllers
         [Authorize(Permissions.GetProvider)]
         public async Task Delete(Guid referenceId)
         {
-            await specificationsService.Delete(referenceId);
+            await specificationsService.MarkAsDeletedAllSpecificationTreeAsync(referenceId);
         }
 
     }
