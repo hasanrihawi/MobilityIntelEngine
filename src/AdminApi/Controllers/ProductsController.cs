@@ -60,5 +60,13 @@ namespace com.API.Controllers
         {
             await productsService.MarkAsDeletedAllProductTreeAsync(referenceId);
         }
+
+
+        [HttpPost("{referenceId}/Rename")]
+        [Authorize(Permissions.WriteProduct)]
+        public async Task<ActionResult<ProductForReturn>> Rename(Guid referenceId, ProductForRename productForRename)
+        {
+            return await productsService.Rename(referenceId, productForRename);
+        }
     }
 }

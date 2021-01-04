@@ -32,7 +32,7 @@ namespace Service.DataAccess.Model
         {
             var specification = new Specification()
             {
-                Name = $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))} {string.Join(' ', attributesForAdd_Specification.Select(x => x.AttributeValue.Value))}",
+                Name = GetName(product, attributesForAdd_Edition, attributesForAdd_Specification),
                 Edition = existEdtion,
             };
             specification.Attributes.AddRange(attributesForAdd_Edition.Select(x => new SpecificationAttribute()
@@ -48,6 +48,11 @@ namespace Service.DataAccess.Model
                 IsEditionAttribute = false
             }).ToList());
             return specification;
+        }
+
+        public static string GetName(Product product, List<AttributeItem> attributesForAdd_Edition, List<AttributeItem> attributesForAdd_Specification)
+        {
+            return $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))} {string.Join(' ', attributesForAdd_Specification.Select(x => x.AttributeValue.Value))}";
         }
     }
     public class AttributeItem

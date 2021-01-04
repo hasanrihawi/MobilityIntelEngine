@@ -26,6 +26,7 @@ namespace com.Shared.Core
         public const int UnSupportedUrl = 2103;
         public const int InvalidEmail = 2104;
         public const int SmsVerificationFailed = 2105;
+        public const int OldNameNotMatch = 2106;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -138,6 +139,13 @@ namespace com.Shared.Core
                     HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
 
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.OldNameNotMatch,
+                    Problem = $"The old name of product is not match the original name",
+                    Action = "Be sure the old name the same name of product",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
                 new ErrorCatalog()
                 {
                     Code = ErrorCodes.UnrecoverableTechnicalIssue,
