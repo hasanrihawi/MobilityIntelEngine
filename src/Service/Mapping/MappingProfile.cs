@@ -132,6 +132,9 @@ namespace com.Service.Mapping
             CreateMap<Specification, SpecificationForReturn>()
                 .ForMember(q => q.ProductReferenceId, option => option.MapFrom(q => q.Edition.Product.ReferenceId))
                 .ForMember(q => q.EditionReferenceId, option => option.MapFrom(q => q.Edition.ReferenceId))
+                .ForMember(q => q.ProductName, option => option.MapFrom(q => q.Edition.Product.Name))
+                .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Edition.Product.Brand.Name))
+                .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Edition.Product.Category.Name))
                 ;
             CreateMap<SearchResult<Specification>, SearchResult<SpecificationForReturn>>();
 
