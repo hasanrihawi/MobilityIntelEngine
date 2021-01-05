@@ -51,6 +51,9 @@ namespace com.Service
 
             services.AddScoped<IImportService, ImportService>();
 
+            services.AddScoped<IAttributeNamesService, AttributeNamesService>();
+            services.AddScoped<IAttributeValuesService, AttributeValuesService>();
+
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();

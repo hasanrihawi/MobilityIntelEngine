@@ -192,6 +192,16 @@ namespace com.Service.Mapping
             CreateMap<AttendeeInfoForAdd, AttendeeInfo>();
             CreateMap<SearchResult<AttendeeInfo>, SearchResult<AttendeeInfoForReturn>>();
             CreateMap<AttendeeInfoForReturn, AttendeeInfo>();
+
+
+            CreateMap<AttributeName, AttributeNamesForReturn>();
+            CreateMap<AttributeNamesForReturn, AttributeName>();
+            CreateMap<SearchResult<AttributeName>, SearchResult<AttributeNamesForReturn>>();
+
+
+            CreateMap<AttributeValue, AttributeValuesForReturn>();
+            CreateMap<AttributeValuesForReturn, AttributeValue>();
+            CreateMap<SearchResult<AttributeValue>, SearchResult<AttributeValuesForReturn>>();
         }
 
         private List<string> getGrades(double currentAverage)
