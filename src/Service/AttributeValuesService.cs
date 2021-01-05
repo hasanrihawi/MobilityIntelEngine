@@ -20,6 +20,23 @@ namespace com.Service
         {
         }
 
+        public async Task<AttributeValuesForReturn> AddValue(Guid attributeNameReferenceId, AttributeValueForAdd attributeValueForAdd)
+        {
+            var attributeName = await unitOfWork.Repository<AttributeName>().GetByReferenceIdAsync(attributeNameReferenceId);
+
+            if (attributeName.AttributeValues.Any(c => c.Value == attributeValueForAdd.Value))
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
+
+            var entity = mapper.Map<AttributeValue>(attributeValueForAdd);
+            entity.AttributeName = attributeName;
+            entity.AttributeNameId = attributeName.Id;
+
+            var result = await unitOfWork.Repository<AttributeValue>().AddAsync(entity);
+            await unitOfWork.CompleteAsync();
+
+            return mapper.Map<AttributeValuesForReturn>(result);
+        }
+
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<AttributeValue>();

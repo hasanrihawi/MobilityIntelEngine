@@ -34,17 +34,15 @@ namespace AdminApi.Controllers
         [Authorize(Permissions.GetBrand)]
         public async Task<ActionResult<SearchResult<AttributeValuesForReturn>>> GetByReferenceId(Guid referenceId)
         {
-            SearchCriteria search = new SearchCriteria();
-            search.AttributeNameReferenceId = referenceId;
-            return await attributeValuesService.Find<AttributeValuesForReturn>(search);
+            return await attributeValuesService.Find<AttributeValuesForReturn>(new SearchCriteria() { AttributeNameReferenceId = referenceId });
         }
 
-        //[HttpPost]
-        //[Authorize(Permissions.WriteBrand)]
-        //public async Task<ActionResult<BrandForReturn>> Update(BrandForReturn brandForReturn)
-        //{
-        //    return await brandsService.Update<BrandForReturn>(brandForReturn);
-        //}
+        [HttpPost("{referenceId}/Values")]
+        [Authorize(Permissions.WriteBrand)]
+        public async Task<ActionResult<AttributeValuesForReturn>> Update(Guid referenceId, AttributeValueForAdd attributeValueForAdd)
+        {
+            return await attributeValuesService.AddValue(referenceId, attributeValueForAdd);
+        }
 
         //[HttpPut]
         //[Authorize(Permissions.WriteBrand)]
