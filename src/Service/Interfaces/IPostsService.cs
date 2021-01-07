@@ -10,6 +10,6 @@ namespace com.Service.Interfaces
         Task<SearchResult<PostForReturn>> GetUserPosts();
         Task<PostForReturn> Add(PostForAdd objFoAdd);
         Task<PostForReturn> GetByReferenceId(Guid referenceId);
-
+        Task DeleteMyPost(Guid referenceId);
     }
 }
