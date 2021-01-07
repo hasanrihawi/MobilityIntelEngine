@@ -661,8 +661,6 @@ namespace Service.DataAccess.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("Timestamp")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("URL")
@@ -1150,8 +1148,6 @@ namespace Service.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasAlternateKey("Name");
-
                     b.HasAlternateKey("ReferenceId");
 
                     b.HasIndex("BrandId");
@@ -1159,6 +1155,9 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("CreatedById");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Products");
                 });
@@ -1917,7 +1916,7 @@ namespace Service.DataAccess.Migrations
                         .IsRequired();
 
                     b.HasOne("Service.DataAccess.Model.Specification", "Specification")
-                        .WithMany()
+                        .WithMany("Links")
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

@@ -68,12 +68,15 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
-        public async Task MarkAsDeletedAllProductTreeAsync(Guid referenceId)
+        public async Task MarkAsDeletedAllProductTreeAsync(Guid referenceId, ProductForDelete productForDelete)
         {
             var product = await unitOfWork.Repository<Product>().GetByReferenceIdAsync(referenceId, false);
 
             if (product == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            if (product.Name != productForDelete.Name)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.NameNotMatch);
 
             var searchCriteriaSpec = new SearchCriteriaSpec<Edition>();
             searchCriteriaSpec.AddCriteria(c => c.ProductId == product.Id);
@@ -90,6 +93,69 @@ namespace com.Service
 
             await unitOfWork.Repository<Product>().MarkAsDeletedAsync(referenceId);
             await unitOfWork.CompleteAsync();
+        }
+
+        public async Task<ProductForReturn> Rename(Guid referenceId, ProductForRename objFoRename)
+        {
+            var spec = new SearchCriteriaSpec<Product>();
+            spec.AddCriteria(c => c.ReferenceId == referenceId);
+            spec.AddInclude("Editions");
+            spec.AddInclude("Editions.Attributes");
+            spec.AddInclude("Editions.Attributes.AttributeName");
+            spec.AddInclude("Editions.Attributes.AttributeValue");
+
+            spec.AddInclude("Editions.Specifications");
+            spec.AddInclude("Editions.Specifications.Attributes");
+            spec.AddInclude("Editions.Specifications.Attributes.AttributeName");
+            spec.AddInclude("Editions.Specifications.Attributes.AttributeValue");
+
+            var searchResult = await unitOfWork.Repository<Product>().SearchAsync(spec);
+            var product = searchResult.Result.FirstOrDefault();
+
+            if (product == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            if (product.Name != objFoRename.OldName)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.OldNameNotMatch);
+
+            product.Name = objFoRename.NewName;
+
+            await unitOfWork.Repository<Product>().UpdateAsync(product);
+
+            foreach (var edition in product.Editions)
+            {
+                edition.Name = Edition.GetName(product, edition.Attributes.Select(x => new AttributeItem()
+                {
+                    AttributeName = x.AttributeName,
+                    AttributeValue = x.AttributeValue,
+                }).ToList());
+
+
+                await unitOfWork.Repository<Edition>().UpdateAsync(edition);
+
+                foreach (var specification in edition.Specifications)
+                {
+                    specification.Name = Specification.GetName(product,
+                                                                        edition.Attributes.Select(x => new AttributeItem()
+                                                                        {
+                                                                            AttributeName = x.AttributeName,
+                                                                            AttributeValue = x.AttributeValue,
+                                                                        }).ToList(),
+
+                                                                        specification.Attributes.Where(c => c.IsEditionAttribute == false).Select(x => new AttributeItem()
+                                                                        {
+                                                                            AttributeName = x.AttributeName,
+                                                                            AttributeValue = x.AttributeValue,
+                                                                        }).ToList());
+
+                    await unitOfWork.Repository<Specification>().UpdateAsync(specification);
+                }
+            }
+
+            await unitOfWork.CompleteAsync();
+
+            var finalProduct = await unitOfWork.Repository<Product>().GetByReferenceIdAsync(referenceId, false);
+            return mapper.Map<ProductForReturn>(finalProduct);
         }
     }
 

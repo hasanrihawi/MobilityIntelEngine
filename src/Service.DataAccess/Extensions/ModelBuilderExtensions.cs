@@ -29,7 +29,8 @@ namespace Service.DataAccess.Extensions
             modelBuilder.Entity<Brand>().HasIndex(c => c.Name).IsUnique();
             modelBuilder.Entity<Brand>().HasIndex(c => c.ReferenceId).IsUnique();
 
-            modelBuilder.Entity<Product>().HasAlternateKey(c => c.Name);
+            //modelBuilder.Entity<Product>().HasAlternateKey(c => c.Name);
+            modelBuilder.Entity<Product>().HasIndex(c => c.Name).IsUnique();
             modelBuilder.Entity<Product>().HasAlternateKey(c => c.ReferenceId);
 
             modelBuilder.Entity<Category>().HasAlternateKey(c => c.Name);

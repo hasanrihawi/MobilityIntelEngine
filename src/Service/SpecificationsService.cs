@@ -203,6 +203,7 @@ namespace com.Service
         public async Task MarkAsDeletedAllSpecificationTreeAsync(Guid referenceId, bool completeOperation = true)
         {
             var specification = await unitOfWork.Repository<Specification>().GetByReferenceIdAsync(referenceId, false);
+
             if (specification == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 

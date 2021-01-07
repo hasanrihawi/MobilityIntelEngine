@@ -49,7 +49,7 @@ namespace Service.DataAccess.Model
                     AttributeName = x.AttributeName,
                     AttributeValue = x.AttributeValue,
                 }).ToList(),
-                Name = $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))}",
+                Name = GetName(product, attributesForAdd_Edition),
                 Specifications = new List<Specification>()
                     {
                         Specification.Create(product, attributesForAdd_Edition, attributesForAdd_Specification)
@@ -58,10 +58,15 @@ namespace Service.DataAccess.Model
             return newEdtion;
         }
 
+        public static string GetName(Product product, List<AttributeItem> attributesForAdd_Edition)
+        {
+            return $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))}";
+        }
+
         public void CalcRatio()
         {
             double ratio = ((CurrentAverage - Open) / Open) * 100;
-            this.Ratio= double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
+            this.Ratio = double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
         }
     }
 }
