@@ -53,6 +53,11 @@ namespace Service.DataAccess.Model
         {
             return $"{product.Name}: {string.Join(' ', attributesForAdd_Edition.Select(x => x.AttributeValue.Value))} {string.Join(' ', attributesForAdd_Specification.Select(x => x.AttributeValue.Value))}";
         }
+
+        public override string ToString()
+        {
+            return Name;
+        }
     }
     public class AttributeItem
     {

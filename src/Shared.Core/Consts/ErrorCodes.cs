@@ -28,6 +28,7 @@ namespace com.Shared.Core
         public const int SmsVerificationFailed = 2105;
         public const int OldNameNotMatch = 2106;
         public const int NameNotMatch = 2107;
+        public const int AttributeValueAlreadyUsed = 2108;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -152,6 +153,13 @@ namespace com.Shared.Core
                     Code = ErrorCodes.NameNotMatch,
                     Problem = $"The product name not match",
                     Action = "Make sure passing correct product name",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.AttributeValueAlreadyUsed,
+                    Problem = $"This attribute value already used",
+                    Action = "Please make sure this value is not used",
                     HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
                 new ErrorCatalog()

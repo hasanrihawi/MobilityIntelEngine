@@ -39,17 +39,17 @@ namespace AdminApi.Controllers
 
         [HttpPost("{referenceId}/Values")]
         [Authorize(Permissions.WriteBrand)]
-        public async Task<ActionResult<AttributeValuesForReturn>> Update(Guid referenceId, AttributeValueForAdd attributeValueForAdd)
+        public async Task<ActionResult<AttributeValuesForReturn>> Add(Guid referenceId, AttributeValueForAdd attributeValueForAdd)
         {
             return await attributeValuesService.AddValue(referenceId, attributeValueForAdd);
         }
 
-        //[HttpPut]
-        //[Authorize(Permissions.WriteBrand)]
-        //public async Task<ActionResult<BrandForReturn>> Add(BrandForAdd brandForAdd)
-        //{
-        //    return await brandsService.Add<BrandForReturn, BrandForAdd>(brandForAdd);
-        //}
+        [HttpPut("Values/{referenceId}")]
+        [Authorize(Permissions.WriteBrand)]
+        public async Task<ActionResult<AttributeValuesForReturn>> Rename(Guid referenceId, AttributeValueForRename attributeValueForAdd)
+        {
+            return await attributeValuesService.Rename(referenceId, attributeValueForAdd);
+        }
 
         //[HttpDelete("{referenceId}")]
         //[Authorize(Permissions.DeleteBrand)]

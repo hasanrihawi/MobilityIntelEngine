@@ -202,6 +202,7 @@ namespace com.Service.Mapping
             CreateMap<AttributeValue, AttributeValuesForReturn>();
             CreateMap<AttributeValuesForReturn, AttributeValue>();
             CreateMap<AttributeValueForAdd, AttributeValue>();
+            CreateMap<AttributeValueForRename, AttributeValue>();
             CreateMap<SearchResult<AttributeValue>, SearchResult<AttributeValuesForReturn>>();
         }
 

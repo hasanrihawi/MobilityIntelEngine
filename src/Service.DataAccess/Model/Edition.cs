@@ -68,5 +68,10 @@ namespace Service.DataAccess.Model
             double ratio = ((CurrentAverage - Open) / Open) * 100;
             this.Ratio = double.IsInfinity(ratio) || double.IsNaN(ratio) ? 0 : Math.Round(ratio, 2);
         }
+
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

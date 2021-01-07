@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Microsoft.AspNetCore.Mvc;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -49,6 +50,49 @@ namespace com.Service
 
             var result = await unitOfWork.Repository<AttributeValue>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
+        }
+
+        public async Task<AttributeValuesForReturn> Rename(Guid referenceId, AttributeValueForRename attributeValueForAdd)
+        {
+            var attributeValue = await unitOfWork.Repository<AttributeValue>().GetByReferenceIdAsync(referenceId);
+
+            if (attributeValue == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            await checkAlreadyUsed(attributeValue);
+
+            attributeValue.Value = attributeValueForAdd.Value;
+
+            attributeValue = await unitOfWork.Repository<AttributeValue>().UpdateAsync(attributeValue);
+            await unitOfWork.CompleteAsync();
+
+            return mapper.Map<AttributeValuesForReturn>(attributeValue);
+        }
+
+
+        public async Task DeleteValue(Guid referenceId)
+        {
+            var attributeValue = await unitOfWork.Repository<AttributeValue>().GetByReferenceIdAsync(referenceId);
+
+            if (attributeValue == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            await checkAlreadyUsed(attributeValue);
+
+            await unitOfWork.Repository<AttributeValue>().DeleteByReferenceIdAsync(referenceId);
+            await unitOfWork.CompleteAsync();
+        }
+
+        private async Task checkAlreadyUsed(AttributeValue attributeValue)
+        {
+            var spec = new SearchCriteriaSpec<SpecificationAttribute>();
+            
+            spec.AddCriteria(x => x.AttributeValueId == attributeValue.Id);
+
+            var specificationResult = await unitOfWork.Repository<SpecificationAttribute>().SearchAsync(spec);
+
+            if (specificationResult.Result.Any())
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.AttributeValueAlreadyUsed);
         }
     }
 }
