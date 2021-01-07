@@ -61,6 +61,8 @@ namespace com.Service
             ///Validation
             services.AddTransient<IValidator<BrandForAdd>, BrandValidator>();
             services.AddTransient<IValidator<BusinessForAdd>, BusinessValidator>();
+            services.AddTransient<IValidator<AttributeValueForAdd>, AttributeValueValidator>();
+            services.AddTransient<IValidator<AttributeValueForRename>, AttributeValueRenameValidator>();
 
             services.AddScoped<ValidationFilterAttribute>();
 

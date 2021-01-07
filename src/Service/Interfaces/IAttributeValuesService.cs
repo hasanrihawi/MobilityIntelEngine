@@ -11,8 +11,11 @@ namespace com.Service.Interfaces
     public interface IAttributeValuesService : IBaseService
     {
         Task<AttributeValuesForReturn> AddValue(Guid attributeNameReferenceId, AttributeValueForAdd attributeValueForAdd);
+
         Task<AttributeValuesForReturn> Rename(Guid referenceId, AttributeValueForRename attributeValueForAdd);
 
         Task DeleteValue(Guid referenceId);
+
+        Task Resort(AttributeValueForResort[] attributeValueForResort);
     }
 }

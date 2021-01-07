@@ -83,10 +83,27 @@ namespace com.Service
             await unitOfWork.CompleteAsync();
         }
 
+
+
+        public async Task Resort(AttributeValueForResort[] attributeValueForResort)
+        {
+            foreach (var attributeValue in attributeValueForResort)
+            {
+                var value = await unitOfWork.Repository<AttributeValue>().GetByReferenceIdAsync(attributeValue.ReferenceId);
+                if (value == null)
+                    continue;
+
+                value.Sort = attributeValue.Sort;
+                await unitOfWork.Repository<AttributeValue>().UpdateAsync(value);
+            }
+
+            await unitOfWork.CompleteAsync();
+        }
+
         private async Task checkAlreadyUsed(AttributeValue attributeValue)
         {
             var spec = new SearchCriteriaSpec<SpecificationAttribute>();
-            
+
             spec.AddCriteria(x => x.AttributeValueId == attributeValue.Id);
 
             var specificationResult = await unitOfWork.Repository<SpecificationAttribute>().SearchAsync(spec);

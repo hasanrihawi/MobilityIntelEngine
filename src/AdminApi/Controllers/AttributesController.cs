@@ -44,19 +44,26 @@ namespace AdminApi.Controllers
             return await attributeValuesService.AddValue(referenceId, attributeValueForAdd);
         }
 
-        [HttpPut("Values/{referenceId}")]
+        [HttpPut("Values/{referenceId}/Rename")]
         [Authorize(Permissions.WriteBrand)]
-        public async Task<ActionResult<AttributeValuesForReturn>> Rename(Guid referenceId, AttributeValueForRename attributeValueForAdd)
+        public async Task<ActionResult<AttributeValuesForReturn>> Rename(Guid referenceId, AttributeValueForRename  attributeValueForRename)
         {
-            return await attributeValuesService.Rename(referenceId, attributeValueForAdd);
+            return await attributeValuesService.Rename(referenceId, attributeValueForRename);
         }
 
-        //[HttpDelete("{referenceId}")]
-        //[Authorize(Permissions.DeleteBrand)]
-        //public async Task Delete(Guid referenceId)
-        //{
-        //    await brandsService.Delete(referenceId);
-        //}
+        [HttpPut("Values/Sort")]
+        [Authorize(Permissions.WriteBrand)]
+        public async Task Sort(AttributeValueForResort[] attributeValueForResort)
+        {
+            await attributeValuesService.Resort(attributeValueForResort);
+        }
+
+        [HttpDelete("Values/{referenceId}")]
+        [Authorize(Permissions.DeleteBrand)]
+        public async Task Delete(Guid referenceId)
+        {
+            await attributeValuesService.DeleteValue(referenceId);
+        }
 
     }
 }
