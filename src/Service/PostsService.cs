@@ -134,5 +134,13 @@ namespace com.Service
             }
         }
 
+        public async Task DeleteMyPost(Guid referenceId)
+        {
+            var post = await unitOfWork.Repository<Post>().GetByReferenceIdAsync(referenceId);
+            if (post.User.ReferenceId != currentRequestData.UserReferenceId)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.NotAuthorized);
+
+            await Delete(referenceId);
+        }
     }
 }

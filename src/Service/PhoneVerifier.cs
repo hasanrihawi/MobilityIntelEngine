@@ -1,6 +1,7 @@
 ﻿using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 using System.Threading.Tasks;
@@ -40,13 +41,20 @@ namespace com.Service
 
         public async Task<bool> VerifyPhoneNumberAsync(string phoneNumber, string code)
         {
-            var verification = await VerificationCheckResource.CreateAsync(
+            try
+            {
+                var verification = await VerificationCheckResource.CreateAsync(
                     to: phoneNumber,
                     code: code,
                     pathServiceSid: _twilioSettings.VerificationServiceSID
                 );
-            if (verification.Status == "approved")
-                return true;
+                if (verification.Status == "approved")
+                    return true;
+            }
+            catch (Exception ex)
+            {
+                this.Log().LogError(ex, $"VerifyPhoneNumberAsync caught exception.");
+            }
 
             return false;
         }

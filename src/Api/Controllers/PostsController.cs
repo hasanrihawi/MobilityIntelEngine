@@ -58,9 +58,10 @@ namespace com.API.Controllers
 
         // Delete api/Posts/5
         [HttpDelete("{referenceId}")]
-        public async Task Delete(Guid referenceId)
+        public async Task Delete(Guid referenceId, [FromHeader] string authorization)
         {
-            await postsService.Delete(referenceId);
+            currentRequestData.Set(authorization);
+            await postsService.DeleteMyPost(referenceId);
         }
     }
 }
