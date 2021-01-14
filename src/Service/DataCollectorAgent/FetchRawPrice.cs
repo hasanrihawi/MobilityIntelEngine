@@ -108,6 +108,9 @@ namespace com.Service.DataCollectorAgent
 
         private static void SetHeaders(LinkForAgent link, HttpWebRequest request)
         {
+            if (link.ProviderName.Equals("ebay", StringComparison.InvariantCultureIgnoreCase))
+                return;
+
             if (link.ProviderName.Equals("Bestbuy"))
                 request.Headers.Add("User-Agent", "PostmanRuntime/7.26.8");
             else
