@@ -18,56 +18,52 @@ namespace com.Service.Pricing
     {
         private readonly IUnitOfWork unitOfWork;
         private readonly IMapper mapper;
+        private readonly IMemoryCache memoryCache;
 
         public EditionSearchEngineService(IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache)
         {
             this.unitOfWork = unitOfWork;
             this.mapper = mapper;
+            this.memoryCache = memoryCache;
         }
 
         public async Task<EditionSearchForReturn> Search(string name)
         {
+            var result = new EditionSearchForReturn() { ProvidedName = name };
+
             var search = await createSearchModel(name);
-            var editions = await getAllEditions(search);
-            var categories = await getAllCategories();
-            var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
+            var editions = await applyFilter(search);
 
-            foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
+            if (search.IsMatched())
             {
-                var value = attribute.Values.Where(c => search.Name.Contains(c)).OrderByDescending(c => c).FirstOrDefault();
+                result.Confidence = EditionSearchConfidence.Excellent;
+                result.MatchedEditions = editions;
+            }
+            else
+            {
+                Dictionary<EditionForReturn, int> sortedList = new Dictionary<EditionForReturn, int>();
+                foreach (var edition in editions)
+                {
+                    var score = Fastenshtein.Levenshtein.Distance(edition.Name, search.ProvidedName);
+                    sortedList.Add(edition, score);
+                }
 
-                if (!string.IsNullOrEmpty(value))
-                    search.Attributes.Add(new SpecificationAttributeForSearch()
-                    {
-                        AttributeName = attribute.Name,
-                        AttributeValue = value
-                    });
+                if (sortedList.Any())
+                {
+                    var final = sortedList.OrderByDescending(c => c.Value).FirstOrDefault();
+                    result.Confidence = EditionSearchConfidence.Good;
+                    result.MatchedEditions.Add(final.Key);
+                }
             }
 
-            editions = filter(search, editions);
-
-            Dictionary<EditionForReturn, int> sortedList = new Dictionary<EditionForReturn, int>();
-
-            foreach (var specification in editions)
-            {
-                var score = Fastenshtein.Levenshtein.Distance(specification.Name, search.Name);
-                sortedList.Add(specification, score);
-            }
-
-            //if (sortedList.Any())
-            //{
-            //    var final = sortedList.OrderByDescending(c => c.Value).FirstOrDefault();
-            //    return final.Key;
-            //}
-            //else
-            //    return null;
-
-            return new EditionSearchForReturn();
+            return result;
 
         }
 
-        private static List<EditionForReturn> filter(SpecificationSearch search, List<EditionForReturn> editions)
+        private async Task<List<EditionForReturn>> applyFilter(EditionSearch search)
         {
+            var editions = await getAllEditions();
+
             if (!string.IsNullOrEmpty(search.BrandName))
             {
                 editions = editions.Where(c => c.BrandName.Equals(search.BrandName, StringComparison.InvariantCultureIgnoreCase)).ToList();
@@ -93,21 +89,42 @@ namespace com.Service.Pricing
                 }
             }
 
+
+            if (!string.IsNullOrEmpty(search.CategoryName))
+            {
+                var categories = await getAllCategories();
+                var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
+
+                foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
+                {
+                    var value = attribute.Values.Where(c => search.ProvidedName.Contains(c)).OrderByDescending(c => c).FirstOrDefault();
+
+                    if (!string.IsNullOrEmpty(value))
+                        search.Attributes.Add(new EditionAttributeForSearch()
+                        {
+                            AttributeName = attribute.Name,
+                            AttributeValue = value
+                        });
+                }
+            }
+
             return editions;
         }
 
-        private async Task<SpecificationSearch> createSearchModel(string name)
+        private async Task<EditionSearch> createSearchModel(string name)
         {
-            SpecificationSearch search = new SpecificationSearch();
-            search.Name = name;
+            EditionSearch search = new EditionSearch();
+            search.ProvidedName = name;
 
-            var editions = await getAllEditions(search);
+            var editions = await getAllEditions();
             var categories = await getAllCategories();
 
             var productName = editions
-                                     .Select(d => d.ProductName)
+                                      
+                                     .Select(d => d.ProductName.Replace(" ",""))
+                                     .Where(d => d.Length > 3)
                                      .Distinct()
-                                     .Where(c => search.Name.Contains(c, StringComparison.InvariantCultureIgnoreCase))
+                                     .Where(c => search.ProvidedName.Replace(" ", "").Contains(c, StringComparison.InvariantCultureIgnoreCase))
                                      .OrderByDescending(c => c.Length)
                                      .FirstOrDefault();
 
@@ -121,32 +138,43 @@ namespace com.Service.Pricing
             return search;
         }
 
-        private async Task<List<EditionForReturn>> getAllEditions(SpecificationSearch search)
+        private async Task<List<EditionForReturn>> getAllEditions()
         {
-            var spec = new SearchCriteriaSpec<Edition>();
-            spec.AddInclude("Attributes");
-            spec.AddInclude("Attributes.AttributeName");
-            spec.AddInclude("Attributes.AttributeValue");
-            spec.AddInclude("Product");
-            spec.AddInclude("Product.Category");
-            spec.AddInclude("Product.Brand");
+            List<EditionForReturn> returns = await memoryCache.GetOrCreate("EditionSearchEngine_AllEdition", async entry =>
+            {
+                entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
 
-            var repositoryResult = await unitOfWork.Repository<Edition>().SearchAsync(spec);
+                var spec = new SearchCriteriaSpec<Edition>();
+                spec.AddInclude("Attributes");
+                spec.AddInclude("Attributes.AttributeName");
+                spec.AddInclude("Attributes.AttributeValue");
+                spec.AddInclude("Product");
+                spec.AddInclude("Product.Category");
+                spec.AddInclude("Product.Brand");
 
-            var specList = mapper.Map<SearchResult<EditionForReturn>>(repositoryResult).Result;
-            return specList;
+                var repositoryResult = await unitOfWork.Repository<Edition>().SearchAsync(spec);
+                return mapper.Map<SearchResult<EditionForReturn>>(repositoryResult).Result;
+
+            });
+
+            return returns;
         }
 
         private async Task<List<CategoryForReturn>> getAllCategories()
         {
-            var spec = new SearchCriteriaSpec<Category>();
-            spec.AddInclude("CategoryAttributes");
-            spec.AddInclude("CategoryAttributes.AttributeName");
-            spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
+            List<CategoryForReturn> returns = await memoryCache.GetOrCreate("EditionSearchEngine_AllCategory", async entry =>
+            {
+                entry.SetAbsoluteExpiration(TimeSpan.FromHours(2));
 
-            var repositoryResult = await unitOfWork.Repository<Category>().SearchAsync(spec);
+                var spec = new SearchCriteriaSpec<Category>();
+                spec.AddInclude("CategoryAttributes");
+                spec.AddInclude("CategoryAttributes.AttributeName");
+                spec.AddInclude("CategoryAttributes.AttributeName.AttributeValues");
 
-            var returns = mapper.Map<SearchResult<CategoryForReturn>>(repositoryResult).Result;
+                var repositoryResult = await unitOfWork.Repository<Category>().SearchAsync(spec);
+                return mapper.Map<SearchResult<CategoryForReturn>>(repositoryResult).Result;
+            });
+
             return returns;
         }
     }

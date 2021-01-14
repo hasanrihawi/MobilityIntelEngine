@@ -4,22 +4,27 @@ using System.Text;
 
 namespace com.API.Models.SearchModel
 {
-    public class SpecificationSearch
+    public class EditionSearch
     {
         public string ProvidedName { get; set; }
         public string ProductName { get; set; }
         public string BrandName { get; set; }
         public string CategoryName { get; set; }
 
-        public List<SpecificationAttributeForSearch> Attributes { get; set; }
+        public List<EditionAttributeForSearch> Attributes { get; set; }
 
-        public SpecificationSearch()
+        public bool IsMatched()
         {
-            Attributes = new List<SpecificationAttributeForSearch>();
+            return !string.IsNullOrEmpty(ProductName);
+        }
+
+        public EditionSearch()
+        {
+            Attributes = new List<EditionAttributeForSearch>();
         }
     }
 
-    public class SpecificationAttributeForSearch
+    public class EditionAttributeForSearch
     {
         public string AttributeName { get; set; }
         public string AttributeValue { get; set; }
