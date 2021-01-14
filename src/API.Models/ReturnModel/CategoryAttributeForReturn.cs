@@ -11,5 +11,10 @@ namespace com.API.Models
         public string[] Values { get; set; }
 
         public bool IsEditionAttribute { get; set; }
+
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

@@ -3,6 +3,7 @@ using com.API.Models;
 using com.Service.DataCalculatorAgent;
 using com.Service.DataCollectorAgent;
 using com.Service.Interfaces;
+using com.Service.Pricing;
 using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using FluentValidation;
@@ -45,6 +46,7 @@ namespace com.Service
             services.AddScoped<IProvidersService, ProvidersService>();
             services.AddScoped<ITopicsService, TopicsService>();
             services.AddScoped<IUserTopicsService, UserTopicsService>();
+            services.AddScoped<IEditionSearchEngineService, EditionSearchEngineService>();
 
             services.AddScoped<IPostsService, PostsService>();
             services.AddScoped<ICommentsService, CommentsService>();

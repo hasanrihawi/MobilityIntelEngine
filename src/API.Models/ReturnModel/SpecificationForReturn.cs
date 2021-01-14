@@ -14,6 +14,11 @@ namespace com.API.Models
         public string BrandName { get; set; }
         public string CategoryName { get; set; }
         public List<SpecificationAttributeForReturn> Attributes { get; set; }
+
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 
     public class SpecificationAttributeForReturn
@@ -21,5 +26,10 @@ namespace com.API.Models
         public string AttributeName { get; set; }
         public string AttributeValue { get; set; }
         public bool IsEditionAttribute { get; set; }
+
+        public override string ToString()
+        {
+            return $"{AttributeName}: {AttributeValue}";
+        }
     }
 }

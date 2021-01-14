@@ -5,7 +5,9 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using com.API.Models;
 using com.API.Models.ReturnModel;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
@@ -18,6 +20,13 @@ namespace AdminApi.Controllers
     [ApiController]
     public class DevTestController : ControllerBase
     {
+        private readonly IEditionSearchEngineService pricingService;
+
+        public DevTestController(IEditionSearchEngineService pricingService)
+        {
+            this.pricingService = pricingService;
+        }
+
         [HttpPut("content/{url}")]
         public async Task<ActionResult> DownloadHtmlContent(string url)
         {
@@ -48,6 +57,12 @@ namespace AdminApi.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+
+        [HttpGet("search/{name}")]
+        public async Task<ActionResult<EditionSearchForReturn>> Search(string name)
+        {
+            return await pricingService.Search(name);
         }
     }
 }
