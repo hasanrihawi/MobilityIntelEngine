@@ -89,6 +89,10 @@ namespace com.API
                     options.AddPolicy(Permissions.WriteCategory, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteCategory));
                     options.AddPolicy(Permissions.DeleteCategory, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteCategory));
 
+                    options.AddPolicy(Permissions.GetAttribute, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetAttribute));
+                    options.AddPolicy(Permissions.WriteAttribute, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.WriteAttribute));
+                    options.AddPolicy(Permissions.DeleteAttribute, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.DeleteAttribute));
+
                     options.AddPolicy(Permissions.GetLinkActivity, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetLinkActivity));
 
                     options.AddPolicy(Permissions.GetLink, policy => policy.RequireClaim(ConfigurationConsts.PermissionsConst, apiAccessRequiredPermissions, Permissions.GetLink));

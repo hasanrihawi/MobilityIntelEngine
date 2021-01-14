@@ -24,42 +24,53 @@ namespace AdminApi.Controllers
         }
 
         [HttpGet]
-        [Authorize(Permissions.GetBrand)]
+        [Authorize(Permissions.GetAttribute)]
         public async Task<ActionResult<SearchResult<AttributeNamesForReturn>>> Get()
         {
             return await attributeNamesService.Find<AttributeNamesForReturn>();
         }
 
+        // GET api/Attributes/5/AttributeName
+        [HttpGet("{referenceId}/AttributeName")]
+        [Authorize(Permissions.GetAttribute)]
+        public async Task<ActionResult<AttributeNamesForReturn>> GetAttributeNameByReferenceId(Guid referenceId)
+        {
+            var result = await attributeNamesService.GetByReferenceId<AttributeNamesForReturn>(referenceId);
+            if (result == null)
+                return NotFound();
+            return result;
+        }
+
         [HttpGet("{referenceId}/Values")]
-        [Authorize(Permissions.GetBrand)]
+        [Authorize(Permissions.GetAttribute)]
         public async Task<ActionResult<SearchResult<AttributeValuesForReturn>>> GetByReferenceId(Guid referenceId)
         {
             return await attributeValuesService.Find<AttributeValuesForReturn>(new SearchCriteria() { AttributeNameReferenceId = referenceId });
         }
 
         [HttpPost("{referenceId}/Values")]
-        [Authorize(Permissions.WriteBrand)]
+        [Authorize(Permissions.WriteAttribute)]
         public async Task<ActionResult<AttributeValuesForReturn>> Add(Guid referenceId, AttributeValueForAdd attributeValueForAdd)
         {
             return await attributeValuesService.AddValue(referenceId, attributeValueForAdd);
         }
 
         [HttpPut("Values/{referenceId}/Rename")]
-        [Authorize(Permissions.WriteBrand)]
+        [Authorize(Permissions.WriteAttribute)]
         public async Task<ActionResult<AttributeValuesForReturn>> Rename(Guid referenceId, AttributeValueForRename  attributeValueForRename)
         {
             return await attributeValuesService.Rename(referenceId, attributeValueForRename);
         }
 
         [HttpPut("Values/Sort")]
-        [Authorize(Permissions.WriteBrand)]
+        [Authorize(Permissions.WriteAttribute)]
         public async Task Sort(AttributeValueForResort[] attributeValueForResort)
         {
             await attributeValuesService.Resort(attributeValueForResort);
         }
 
         [HttpDelete("Values/{referenceId}")]
-        [Authorize(Permissions.DeleteBrand)]
+        [Authorize(Permissions.DeleteAttribute)]
         public async Task Delete(Guid referenceId)
         {
             await attributeValuesService.DeleteValue(referenceId);

@@ -25,6 +25,10 @@
 		public const string WriteCategory = "write:Category";
 		public const string DeleteCategory = "delete:Category";
 
+		public const string GetAttribute = "get:attribute";
+		public const string WriteAttribute = "write:attribute";
+		public const string DeleteAttribute = "delete:attribute";
+		
 		public const string GetLinkActivity = "get:LinkActivity";
 
 		public const string GetLink = "get:Link";
