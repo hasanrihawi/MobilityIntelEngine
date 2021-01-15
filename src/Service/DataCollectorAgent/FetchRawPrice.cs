@@ -24,6 +24,7 @@ namespace com.Service.DataCollectorAgent
                 normalizeUrl(link);
                 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(link.URL);
                 SetHeaders(link, request);
+                request.Timeout = 20000;
                 using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
                 if (response.StatusCode == HttpStatusCode.NotFound)
                     return pageNotFound(response.StatusCode);
@@ -109,16 +110,23 @@ namespace com.Service.DataCollectorAgent
         private static void SetHeaders(LinkForAgent link, HttpWebRequest request)
         {
             if (link.ProviderName.Equals("ebay", StringComparison.InvariantCultureIgnoreCase))
-                return;
-
-            if (link.ProviderName.Equals("Bestbuy"))
+            {
+                request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
+                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+            }
+            else if (link.ProviderName.Equals("Bestbuy"))
+            {
                 request.Headers.Add("User-Agent", "PostmanRuntime/7.26.8");
+                request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
+                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+            }
             else
+            {
                 request.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36");
+                request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
+                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+            }
 
-            request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
-
-            request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
         }
 
         private static void normalizeUrl(LinkForAgent link)
