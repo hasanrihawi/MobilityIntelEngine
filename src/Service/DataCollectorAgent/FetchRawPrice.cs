@@ -111,8 +111,16 @@ namespace com.Service.DataCollectorAgent
         {
             if (link.ProviderName.Equals("ebay", StringComparison.InvariantCultureIgnoreCase))
             {
-                request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
-                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+                request.Headers.Add("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9");
+                request.Headers.Add("accept-language", "en-GB,en;q=0.9,en-US;q=0.8,ar;q=0.7,tr;q=0.6");
+                request.Headers.Add("cache-control", "max-age=0");
+                request.Headers.Add("sec-fetch-dest", "document");
+                request.Headers.Add("sec-fetch-mode", "navigate");
+                request.Headers.Add("sec-fetch-site", "none");
+                request.Headers.Add("sec-fetch-user", "?1");
+                request.Headers.Add("upgrade-insecure-requests", "1");
+                request.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36");
+                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate| DecompressionMethods.Brotli;
             }
             else if (link.ProviderName.Equals("Bestbuy"))
             {
