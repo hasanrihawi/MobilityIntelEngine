@@ -129,11 +129,13 @@ namespace com.Service.Pricing
             if (!string.IsNullOrEmpty(search.CategoryName))
             {
                 var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
-
                 search.CategoryAttributes = category.Attributes.Where(c => c.IsEditionAttribute).ToList();
+
                 foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
                 {
-                    var value = attribute.Values.Where(c => search.ProvidedName.Contains(c)).OrderByDescending(c => c).FirstOrDefault();
+                    var normalizedProvidedName = normalizeStr(search.ProvidedName);
+
+                    var value = attribute.Values.Where(c => normalizedProvidedName.Contains(normalizeAttributeValue(c))).OrderByDescending(c => c).FirstOrDefault();
 
                     if (!string.IsNullOrEmpty(value))
                         search.MatchedAttributes.Add(new EditionAttributeForSearch()
@@ -167,6 +169,29 @@ namespace com.Service.Pricing
             });
 
             return returns;
+        }
+
+        private string normalizeStr(string str)
+        {
+            return str
+                    .Replace(" ", "")
+                    .Replace("-", "")
+                    .Replace("(", "")
+                    .Replace(")", "")
+                    .Replace("'", "")
+                    .Replace("+", "")
+                    .ToLower();
+        }
+
+        private string normalizeAttributeValue(string str)
+        {
+            switch (str)
+            {
+                case "Wi-Fi + Cellular":
+                    return "cellular";
+                default:
+                    return normalizeStr(str);
+            }
         }
 
         private async Task<List<CategoryForReturn>> getAllCategories()
