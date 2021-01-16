@@ -59,7 +59,7 @@ namespace AdminApi.Controllers
             }
         }
 
-        [HttpGet("search/{name}")]
+        [HttpPut("search/{name}")]
         public async Task<ActionResult<EditionSearchForReturn>> Search(string name)
         {
             return await pricingService.Search(name);

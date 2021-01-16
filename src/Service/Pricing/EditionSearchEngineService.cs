@@ -34,9 +34,19 @@ namespace com.Service.Pricing
             var search = await createSearchModel(name);
             var editions = await applyFilter(search);
 
-            if (search.IsMatched())
+            if (search.IsProductNameMatched() && search.Confidence == 100)
             {
                 result.Confidence = EditionSearchConfidence.Excellent;
+                result.MatchedEditions = editions;
+            }
+            else if (search.IsProductNameMatched() && search.Confidence >= 50)
+            {
+                result.Confidence = EditionSearchConfidence.Good;
+                result.MatchedEditions = editions;
+            }
+            else if (search.IsProductNameMatched() && search.Confidence < 100 && search.Confidence < 50)
+            {
+                result.Confidence = EditionSearchConfidence.Bad;
                 result.MatchedEditions = editions;
             }
             else
@@ -51,7 +61,7 @@ namespace com.Service.Pricing
                 if (sortedList.Any())
                 {
                     var final = sortedList.OrderByDescending(c => c.Value).FirstOrDefault();
-                    result.Confidence = EditionSearchConfidence.Good;
+                    result.Confidence = EditionSearchConfidence.Bad;
                     result.MatchedEditions.Add(final.Key);
                 }
             }
@@ -79,32 +89,13 @@ namespace com.Service.Pricing
                 editions = editions.Where(c => c.ProductName.Equals(search.ProductName, StringComparison.InvariantCultureIgnoreCase)).ToList();
             }
 
-            if (search.Attributes.Any())
+            if (search.MatchedAttributes.Any())
             {
-                foreach (var attribute in search.Attributes)
+                foreach (var attribute in search.MatchedAttributes)
                 {
                     editions = editions.Where(c =>
                             c.Attributes.Any(a => a.AttributeName.Equals(attribute.AttributeName, StringComparison.InvariantCultureIgnoreCase) &&
                                                   a.AttributeValue.Equals(attribute.AttributeValue, StringComparison.InvariantCultureIgnoreCase))).ToList();
-                }
-            }
-
-
-            if (!string.IsNullOrEmpty(search.CategoryName))
-            {
-                var categories = await getAllCategories();
-                var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
-
-                foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
-                {
-                    var value = attribute.Values.Where(c => search.ProvidedName.Contains(c)).OrderByDescending(c => c).FirstOrDefault();
-
-                    if (!string.IsNullOrEmpty(value))
-                        search.Attributes.Add(new EditionAttributeForSearch()
-                        {
-                            AttributeName = attribute.Name,
-                            AttributeValue = value
-                        });
                 }
             }
 
@@ -120,11 +111,10 @@ namespace com.Service.Pricing
             var categories = await getAllCategories();
 
             var productName = editions
-                                      
-                                     .Select(d => d.ProductName.Replace(" ",""))
+                                     .Select(d => d.ProductName)
                                      .Where(d => d.Length > 3)
                                      .Distinct()
-                                     .Where(c => search.ProvidedName.Replace(" ", "").Contains(c, StringComparison.InvariantCultureIgnoreCase))
+                                     .Where(c => search.ProvidedName.Replace(" ", "").Contains(c.Replace(" ", ""), StringComparison.InvariantCultureIgnoreCase))
                                      .OrderByDescending(c => c.Length)
                                      .FirstOrDefault();
 
@@ -135,6 +125,25 @@ namespace com.Service.Pricing
                 search.CategoryName = editions.Where(c => c.ProductName == productName).FirstOrDefault().CategoryName;
                 search.BrandName = editions.Where(c => c.ProductName == productName).FirstOrDefault().BrandName;
             }
+
+            if (!string.IsNullOrEmpty(search.CategoryName))
+            {
+                var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
+
+                search.CategoryAttributes = category.Attributes.Where(c => c.IsEditionAttribute).ToList();
+                foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
+                {
+                    var value = attribute.Values.Where(c => search.ProvidedName.Contains(c)).OrderByDescending(c => c).FirstOrDefault();
+
+                    if (!string.IsNullOrEmpty(value))
+                        search.MatchedAttributes.Add(new EditionAttributeForSearch()
+                        {
+                            AttributeName = attribute.Name,
+                            AttributeValue = value
+                        });
+                }
+            }
+
             return search;
         }
 
