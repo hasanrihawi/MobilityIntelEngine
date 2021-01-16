@@ -135,7 +135,7 @@ namespace com.Service.Pricing
                 {
                     var normalizedProvidedName = normalizeStr(search.ProvidedName);
 
-                    var value = attribute.Values.Where(c => normalizedProvidedName.Contains(normalizeAttributeValue(c))).OrderByDescending(c => c).FirstOrDefault();
+                    var value = attribute.Values.Where(c => isMatchAttributeValue(c, normalizedProvidedName)).OrderByDescending(c => c).FirstOrDefault();
 
                     if (!string.IsNullOrEmpty(value))
                         search.MatchedAttributes.Add(new EditionAttributeForSearch()
@@ -147,6 +147,11 @@ namespace com.Service.Pricing
             }
 
             return search;
+        }
+
+        private bool isMatchAttributeValue(string attValue, string normalizedProvidedName)
+        {
+            return normalizeAttributeValue(attValue).Any(c => normalizedProvidedName.Contains(c));
         }
 
         private async Task<List<EditionForReturn>> getAllEditions()
@@ -183,14 +188,14 @@ namespace com.Service.Pricing
                     .ToLower();
         }
 
-        private string normalizeAttributeValue(string str)
+        private string[] normalizeAttributeValue(string str)
         {
             switch (str)
             {
                 case "Wi-Fi + Cellular":
-                    return "cellular";
+                    return new string[] { "cellular","gsm" };
                 default:
-                    return normalizeStr(str);
+                    return new string[] { normalizeStr(str) };
             }
         }
 
