@@ -24,7 +24,7 @@ namespace com.Service.DataCollectorAgent
                 normalizeUrl(link);
                 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(link.URL);
                 SetHeaders(link, request);
-                request.Timeout = 20000;
+                request.Timeout = 50000;
                 using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
                 if (response.StatusCode == HttpStatusCode.NotFound)
                     return pageNotFound(response.StatusCode);

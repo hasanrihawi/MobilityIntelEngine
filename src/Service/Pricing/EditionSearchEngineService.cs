@@ -27,16 +27,26 @@ namespace com.Service.Pricing
             this.memoryCache = memoryCache;
         }
 
-        public async Task<EditionSearchForReturn> Search(string name)
+        public async Task<EditionSearchForReturn> Search(EditionSearchCriteria search)
         {
-            var result = new EditionSearchForReturn() { ProvidedName = name };
+            var result = new EditionSearchForReturn() { ProvidedName = search.ProvidedName };
 
-            var search = await createSearchModel(name);
+            search = await createSearchModel(search);
             var editions = await applyFilter(search);
 
-            if (search.IsMatched())
+            if (search.IsProductNameMatched() && search.Confidence == 100)
             {
                 result.Confidence = EditionSearchConfidence.Excellent;
+                result.MatchedEditions = editions;
+            }
+            else if (search.IsProductNameMatched() && search.Confidence >= 50)
+            {
+                result.Confidence = EditionSearchConfidence.Good;
+                result.MatchedEditions = editions;
+            }
+            else if (search.IsProductNameMatched() && search.Confidence < 100 && search.Confidence < 50)
+            {
+                result.Confidence = EditionSearchConfidence.Bad;
                 result.MatchedEditions = editions;
             }
             else
@@ -51,7 +61,7 @@ namespace com.Service.Pricing
                 if (sortedList.Any())
                 {
                     var final = sortedList.OrderByDescending(c => c.Value).FirstOrDefault();
-                    result.Confidence = EditionSearchConfidence.Good;
+                    result.Confidence = EditionSearchConfidence.Bad;
                     result.MatchedEditions.Add(final.Key);
                 }
             }
@@ -60,7 +70,7 @@ namespace com.Service.Pricing
 
         }
 
-        private async Task<List<EditionForReturn>> applyFilter(EditionSearch search)
+        private async Task<List<EditionForReturn>> applyFilter(EditionSearchCriteria search)
         {
             var editions = await getAllEditions();
 
@@ -79,9 +89,9 @@ namespace com.Service.Pricing
                 editions = editions.Where(c => c.ProductName.Equals(search.ProductName, StringComparison.InvariantCultureIgnoreCase)).ToList();
             }
 
-            if (search.Attributes.Any())
+            if (search.MatchedAttributes.Any())
             {
-                foreach (var attribute in search.Attributes)
+                foreach (var attribute in search.MatchedAttributes)
                 {
                     editions = editions.Where(c =>
                             c.Attributes.Any(a => a.AttributeName.Equals(attribute.AttributeName, StringComparison.InvariantCultureIgnoreCase) &&
@@ -89,42 +99,19 @@ namespace com.Service.Pricing
                 }
             }
 
-
-            if (!string.IsNullOrEmpty(search.CategoryName))
-            {
-                var categories = await getAllCategories();
-                var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
-
-                foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
-                {
-                    var value = attribute.Values.Where(c => search.ProvidedName.Contains(c)).OrderByDescending(c => c).FirstOrDefault();
-
-                    if (!string.IsNullOrEmpty(value))
-                        search.Attributes.Add(new EditionAttributeForSearch()
-                        {
-                            AttributeName = attribute.Name,
-                            AttributeValue = value
-                        });
-                }
-            }
-
             return editions;
         }
 
-        private async Task<EditionSearch> createSearchModel(string name)
+        private async Task<EditionSearchCriteria> createSearchModel(EditionSearchCriteria search)
         {
-            EditionSearch search = new EditionSearch();
-            search.ProvidedName = name;
-
             var editions = await getAllEditions();
             var categories = await getAllCategories();
 
             var productName = editions
-                                      
-                                     .Select(d => d.ProductName.Replace(" ",""))
+                                     .Select(d => d.ProductName)
                                      .Where(d => d.Length > 3)
                                      .Distinct()
-                                     .Where(c => search.ProvidedName.Replace(" ", "").Contains(c, StringComparison.InvariantCultureIgnoreCase))
+                                     .Where(c => search.ProvidedName.Replace(" ", "").Contains(c.Replace(" ", ""), StringComparison.InvariantCultureIgnoreCase))
                                      .OrderByDescending(c => c.Length)
                                      .FirstOrDefault();
 
@@ -132,10 +119,39 @@ namespace com.Service.Pricing
 
             if (!string.IsNullOrEmpty(search.ProductName))
             {
-                search.CategoryName = editions.Where(c => c.ProductName == productName).FirstOrDefault().CategoryName;
-                search.BrandName = editions.Where(c => c.ProductName == productName).FirstOrDefault().BrandName;
+                if (!string.IsNullOrEmpty(search.CategoryName))
+                    search.CategoryName = editions.Where(c => c.ProductName == productName).FirstOrDefault().CategoryName;
+
+                if (!string.IsNullOrEmpty(search.BrandName))
+                    search.BrandName = editions.Where(c => c.ProductName == productName).FirstOrDefault().BrandName;
             }
+
+            if (!string.IsNullOrEmpty(search.CategoryName))
+            {
+                var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
+                search.CategoryAttributes = category.Attributes.Where(c => c.IsEditionAttribute).ToList();
+
+                foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
+                {
+                    var normalizedProvidedName = normalizeStr(search.ProvidedName);
+
+                    var value = attribute.Values.Where(c => isMatchAttributeValue(c, normalizedProvidedName)).OrderByDescending(c => c).FirstOrDefault();
+
+                    if (!string.IsNullOrEmpty(value))
+                        search.MatchedAttributes.Add(new EditionAttributeForSearch()
+                        {
+                            AttributeName = attribute.Name,
+                            AttributeValue = value
+                        });
+                }
+            }
+
             return search;
+        }
+
+        private bool isMatchAttributeValue(string attValue, string normalizedProvidedName)
+        {
+            return normalizeAttributeValue(attValue).Any(c => normalizedProvidedName.Contains(c));
         }
 
         private async Task<List<EditionForReturn>> getAllEditions()
@@ -158,6 +174,29 @@ namespace com.Service.Pricing
             });
 
             return returns;
+        }
+
+        private string normalizeStr(string str)
+        {
+            return str
+                    .Replace(" ", "")
+                    .Replace("-", "")
+                    .Replace("(", "")
+                    .Replace(")", "")
+                    .Replace("'", "")
+                    .Replace("+", "")
+                    .ToLower();
+        }
+
+        private string[] normalizeAttributeValue(string str)
+        {
+            switch (str)
+            {
+                case "Wi-Fi + Cellular":
+                    return new string[] { "cellular", "gsm" };
+                default:
+                    return new string[] { normalizeStr(str) };
+            }
         }
 
         private async Task<List<CategoryForReturn>> getAllCategories()

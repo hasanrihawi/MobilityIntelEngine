@@ -1,16 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 using System.Text;
 
 namespace com.API.Models
 {
     public class EditionSearchForReturn
     {
+        public EditionSearchConfidence Confidence { get; set; }
+
         public string ProvidedName { get; set; }
 
         public List<EditionForReturn> MatchedEditions { get; set; }
-
-        public EditionSearchConfidence Confidence { get; set; }
 
         public EditionSearchForReturn()
         {
@@ -20,8 +21,11 @@ namespace com.API.Models
 
     public enum EditionSearchConfidence
     {
+        [EnumMember(Value = "Excellent")]
         Excellent,
+        [EnumMember(Value = "Good")]
         Good,
+        [EnumMember(Value = "Bad")]
         Bad
     }
 

@@ -9,6 +9,6 @@ namespace com.Service.Interfaces
 {
     public interface IEditionSearchEngineService
     {
-        Task<EditionSearchForReturn> Search(string name);
+        Task<EditionSearchForReturn> Search(EditionSearchCriteria search);
     }
 }
