@@ -27,7 +27,7 @@ namespace AdminApi.Controllers
             this.pricingService = pricingService;
         }
 
-        [HttpPut("content/{url}")]
+        [HttpPut("content")]
         public async Task<ActionResult> DownloadHtmlContent(string url)
         {
             try
