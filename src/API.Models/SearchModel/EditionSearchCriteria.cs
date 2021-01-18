@@ -7,11 +7,29 @@ namespace com.API.Models.SearchModel
 {
     public class EditionSearchCriteria
     {
+        /// <summary>
+        /// Input - required
+        /// </summary>
         public string ProvidedName { get; set; }
-        public string ProductName { get; set; }
+
+        /// <summary>
+        /// Input or calculated
+        /// </summary>
         public string BrandName { get; set; }
+
+        /// <summary>
+        /// Input or calculated
+        /// </summary>
         public string CategoryName { get; set; }
 
+        /// <summary>
+        /// calculated
+        /// </summary>
+        public string ProductName { get; set; }
+
+        /// <summary>
+        /// calculated
+        /// </summary>
         public int Confidence
         {
             get
@@ -23,10 +41,15 @@ namespace com.API.Models.SearchModel
             }
         }
 
+        /// <summary>
+        /// calculated
+        /// </summary>
         public List<CategoryAttributeForReturn> CategoryAttributes { get; set; }
 
+        /// <summary>
+        /// Input or calculated
+        /// </summary>
         public List<EditionAttributeForSearch> MatchedAttributes { get; set; }
-
 
         public bool IsProductNameMatched()
         {
