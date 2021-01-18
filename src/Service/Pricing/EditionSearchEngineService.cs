@@ -27,11 +27,11 @@ namespace com.Service.Pricing
             this.memoryCache = memoryCache;
         }
 
-        public async Task<EditionSearchForReturn> Search(string name)
+        public async Task<EditionSearchForReturn> Search(EditionSearchCriteria search)
         {
-            var result = new EditionSearchForReturn() { ProvidedName = name };
+            var result = new EditionSearchForReturn() { ProvidedName = search.ProvidedName };
 
-            var search = await createSearchModel(name);
+            search = await createSearchModel(search);
             var editions = await applyFilter(search);
 
             if (search.IsProductNameMatched() && search.Confidence == 100)
@@ -70,7 +70,7 @@ namespace com.Service.Pricing
 
         }
 
-        private async Task<List<EditionForReturn>> applyFilter(EditionSearch search)
+        private async Task<List<EditionForReturn>> applyFilter(EditionSearchCriteria search)
         {
             var editions = await getAllEditions();
 
@@ -102,11 +102,8 @@ namespace com.Service.Pricing
             return editions;
         }
 
-        private async Task<EditionSearch> createSearchModel(string name)
+        private async Task<EditionSearchCriteria> createSearchModel(EditionSearchCriteria search)
         {
-            EditionSearch search = new EditionSearch();
-            search.ProvidedName = name;
-
             var editions = await getAllEditions();
             var categories = await getAllCategories();
 
@@ -122,8 +119,11 @@ namespace com.Service.Pricing
 
             if (!string.IsNullOrEmpty(search.ProductName))
             {
-                search.CategoryName = editions.Where(c => c.ProductName == productName).FirstOrDefault().CategoryName;
-                search.BrandName = editions.Where(c => c.ProductName == productName).FirstOrDefault().BrandName;
+                if (!string.IsNullOrEmpty(search.CategoryName))
+                    search.CategoryName = editions.Where(c => c.ProductName == productName).FirstOrDefault().CategoryName;
+
+                if (!string.IsNullOrEmpty(search.BrandName))
+                    search.BrandName = editions.Where(c => c.ProductName == productName).FirstOrDefault().BrandName;
             }
 
             if (!string.IsNullOrEmpty(search.CategoryName))
@@ -193,7 +193,7 @@ namespace com.Service.Pricing
             switch (str)
             {
                 case "Wi-Fi + Cellular":
-                    return new string[] { "cellular","gsm" };
+                    return new string[] { "cellular", "gsm" };
                 default:
                     return new string[] { normalizeStr(str) };
             }

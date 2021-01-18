@@ -5,7 +5,7 @@ using System.Text;
 
 namespace com.API.Models.SearchModel
 {
-    public class EditionSearch
+    public class EditionSearchCriteria
     {
         public string ProvidedName { get; set; }
         public string ProductName { get; set; }
@@ -34,7 +34,7 @@ namespace com.API.Models.SearchModel
         }
 
 
-        public EditionSearch()
+        public EditionSearchCriteria()
         {
             MatchedAttributes = new List<EditionAttributeForSearch>();
 
