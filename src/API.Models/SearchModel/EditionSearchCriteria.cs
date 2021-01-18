@@ -60,7 +60,7 @@ namespace com.API.Models.SearchModel
         public EditionSearchCriteria()
         {
             MatchedAttributes = new List<EditionAttributeForSearch>();
-
+            CategoryAttributes = new List<CategoryAttributeForReturn>();
         }
     }
 

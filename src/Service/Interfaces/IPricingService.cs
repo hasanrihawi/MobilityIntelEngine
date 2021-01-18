@@ -3,11 +3,12 @@ using com.API.Models;
 using com.API.Models.SearchModel;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace com.Service.Interfaces
 {
     public interface IPricingService
     {
-        Task<EditionSearchForReturn[]> GetEditionPricies(List<EditionSearchCriteria> productsCriterias);
+        Task<EditionSearchForReturn[]> GetEditionPricies(Microsoft.AspNetCore.Http.IFormFile stream);
     }
 }

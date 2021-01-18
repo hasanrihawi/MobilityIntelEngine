@@ -7,7 +7,7 @@ namespace com.API.Models
 {
     public class EditionSearchForReturn
     {
-        public EditionSearchConfidence Confidence { get; set; }
+        public string Confidence { get; set; }
 
         public string ProvidedName { get; set; }
 

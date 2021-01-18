@@ -4,6 +4,8 @@ using com.Service.Interfaces;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.IO;
+using LumenWorks.Framework.IO.Csv;
 
 namespace com.Service
 {
@@ -16,8 +18,37 @@ namespace com.Service
             this.editionSearchEngineService = editionSearchEngineService;
         }
 
-        public Task<EditionSearchForReturn[]> GetEditionPricies(List<EditionSearchCriteria> productsCriterias)
+        public Task<EditionSearchForReturn[]> GetEditionPricies(Microsoft.AspNetCore.Http.IFormFile file)
         {
+            var productsCriterias = new List<EditionSearchCriteria>();
+
+            using (var csv = new CachedCsvReader(new StreamReader(file.OpenReadStream()), true))
+            {
+                csv.ReadToEnd();
+                for (int i = 0; i < csv.Records.Count; i++)
+                {
+                    var productCriteria = new EditionSearchCriteria
+                    {
+                        ProvidedName = csv.Records[i][0],
+                        CategoryName = csv.Records[i][1],
+                        BrandName = csv.Records[i][2]
+                    };
+                    for (int j = 3; j < csv.Records[i].Length; j++)
+                    {
+                        var value = csv.Records[i][j];
+                        if (!string.IsNullOrWhiteSpace(value))
+                            productCriteria.MatchedAttributes.Add(new EditionAttributeForSearch()
+                            {
+                                AttributeName = csv.Columns[j].Name,
+                                AttributeValue = value
+                            });
+                    }
+                    productsCriterias.Add(productCriteria);
+                }
+            }
+
+            editionSearchEngineService.Search(new EditionSearchCriteria() { ProvidedName = "test" }).GetAwaiter().GetResult();
+
             ConcurrentBag<EditionSearchForReturn> results = new ConcurrentBag<EditionSearchForReturn>();
             Parallel.ForEach(productsCriterias, async productCriteria =>
             {
