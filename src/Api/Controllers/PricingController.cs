@@ -3,7 +3,10 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using com.API.Models;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,6 +16,7 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class PricingController : ControllerBase
     {
         private readonly IPricingService pricingService;
@@ -23,22 +27,27 @@ namespace com.API.Controllers
         }
 
         // GET: api/PricingInfos
-        [HttpGet]
+        [HttpPost]
         public async Task<ActionResult<EditionSearchForReturn[]>> Get(IFormFile file)
         {
             if (file == null || file.Length == 0)
                 return Content("file not selected");
 
-            var result = new StringBuilder();
+            var productsCriterias = new List<EditionSearchCriteria>();
+
             using (var reader = new StreamReader(file.OpenReadStream()))
             {
                 while (reader.Peek() >= 0)
-                    result.AppendLine(reader.ReadLine());
+                {
+                    var line = reader.ReadLine();
+                    var values = line.Split(';');
+
+                }
             }
 
-            List<string> productNames = null;
+            
 
-            return await pricingService.GetEditionPricies(productNames);
+            return await pricingService.GetEditionPricies(productsCriterias);
         }
 
     }

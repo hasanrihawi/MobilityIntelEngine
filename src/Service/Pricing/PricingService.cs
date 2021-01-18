@@ -1,4 +1,5 @@
 ﻿using com.API.Models;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -15,12 +16,12 @@ namespace com.Service
             this.editionSearchEngineService = editionSearchEngineService;
         }
 
-        public Task<EditionSearchForReturn[]> GetEditionPricies(List<string> productNames)
+        public Task<EditionSearchForReturn[]> GetEditionPricies(List<EditionSearchCriteria> productsCriterias)
         {
             ConcurrentBag<EditionSearchForReturn> results = new ConcurrentBag<EditionSearchForReturn>();
-            Parallel.ForEach(productNames, async productName =>
+            Parallel.ForEach(productsCriterias, async productCriteria =>
             {
-                var res = await editionSearchEngineService.Search(productName);
+                var res = await editionSearchEngineService.Search(productCriteria);
                 results.Add(res);
             });
             return Task.FromResult(results.ToArray());

@@ -77,6 +77,9 @@ namespace com.Service
             services.AddScoped<ITagsService, TagsService>();
             services.AddScoped<IPhoneVerifier, PhoneVerifier>();
 
+            services.AddScoped<IPricingService, PricingService>();
+
+
             services.AddScoped<ILandingPageService, LandingPageService>();
             var appSettings = services.BuildServiceProvider().GetService<IOptions<AppSettings>>().Value;
             TwilioClient.Init(appSettings.TwilioSettings.AccountSID, appSettings.TwilioSettings.AuthToken);
