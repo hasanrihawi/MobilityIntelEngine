@@ -107,7 +107,7 @@ namespace com.Service.Pricing
             var editions = await getAllEditions();
             var categories = await getAllCategories();
 
-            var productName = editions
+            search.ProductName = editions
                                      .Select(d => d.ProductName)
                                      .Where(d => d.Length > 3)
                                      .Distinct()
@@ -115,15 +115,15 @@ namespace com.Service.Pricing
                                      .OrderByDescending(c => c.Length)
                                      .FirstOrDefault();
 
-            search.ProductName = productName;
+
 
             if (!string.IsNullOrEmpty(search.ProductName))
             {
                 if (!string.IsNullOrEmpty(search.CategoryName))
-                    search.CategoryName = editions.Where(c => c.ProductName == productName).FirstOrDefault().CategoryName;
+                    search.CategoryName = editions.Where(c => c.ProductName == search.ProductName).FirstOrDefault().CategoryName;
 
                 if (!string.IsNullOrEmpty(search.BrandName))
-                    search.BrandName = editions.Where(c => c.ProductName == productName).FirstOrDefault().BrandName;
+                    search.BrandName = editions.Where(c => c.ProductName == search.ProductName).FirstOrDefault().BrandName;
             }
 
             if (!string.IsNullOrEmpty(search.CategoryName))
@@ -131,19 +131,20 @@ namespace com.Service.Pricing
                 var category = categories.Where(c => c.Name.Equals(search.CategoryName)).FirstOrDefault();
                 search.CategoryAttributes = category.Attributes.Where(c => c.IsEditionAttribute).ToList();
 
-                foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
-                {
-                    var normalizedProvidedName = normalizeStr(search.ProvidedName);
+                if (!search.MatchedAttributes.Any())
+                    foreach (var attribute in category.Attributes.Where(c => c.IsEditionAttribute))
+                    {
+                        var normalizedProvidedName = normalizeStr(search.ProvidedName);
 
-                    var value = attribute.Values.Where(c => isMatchAttributeValue(c, normalizedProvidedName)).OrderByDescending(c => c).FirstOrDefault();
+                        var value = attribute.Values.Where(c => isMatchAttributeValue(c, normalizedProvidedName)).OrderByDescending(c => c).FirstOrDefault();
 
-                    if (!string.IsNullOrEmpty(value))
-                        search.MatchedAttributes.Add(new EditionAttributeForSearch()
-                        {
-                            AttributeName = attribute.Name,
-                            AttributeValue = value
-                        });
-                }
+                        if (!string.IsNullOrEmpty(value))
+                            search.MatchedAttributes.Add(new EditionAttributeForSearch()
+                            {
+                                AttributeName = attribute.Name,
+                                AttributeValue = value
+                            });
+                    }
             }
 
             return search;
