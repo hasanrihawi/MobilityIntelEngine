@@ -119,10 +119,10 @@ namespace com.Service.Pricing
 
             if (!string.IsNullOrEmpty(search.ProductName))
             {
-                if (!string.IsNullOrEmpty(search.CategoryName))
+                if (string.IsNullOrEmpty(search.CategoryName))
                     search.CategoryName = editions.Where(c => c.ProductName == search.ProductName).FirstOrDefault().CategoryName;
 
-                if (!string.IsNullOrEmpty(search.BrandName))
+                if (string.IsNullOrEmpty(search.BrandName))
                     search.BrandName = editions.Where(c => c.ProductName == search.ProductName).FirstOrDefault().BrandName;
             }
 
