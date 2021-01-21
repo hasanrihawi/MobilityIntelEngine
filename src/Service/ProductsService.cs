@@ -118,6 +118,11 @@ namespace com.Service
             if (product.Name != objFoRename.OldName)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.OldNameNotMatch);
 
+            var checkNewNameProuct = await unitOfWork.Repository<Product>().SingleOrDefaultAsync(c => c.Name.ToLower() == objFoRename.NewName.ToLower() && c.ReferenceId != referenceId, false);
+
+            if (checkNewNameProuct != null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
+
             product.Name = objFoRename.NewName;
 
             await unitOfWork.Repository<Product>().UpdateAsync(product);
