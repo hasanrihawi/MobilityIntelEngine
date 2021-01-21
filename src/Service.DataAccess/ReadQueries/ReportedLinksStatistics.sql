@@ -36,7 +36,7 @@ inner join Products prod on prod.Id = ed.ProductId
 inner join Brands brd on brd.Id = prod.BrandId
 inner join Categories cat on cat.Id = prod.CategoryId
 WHERE 
-linAc.LinkId NOT IN (SELECT Id FROM Links WHERE IsDeleted = true and IsReported AND UpdatedDate >= @From) 
+linAc.LinkId NOT IN (SELECT Id FROM Links WHERE (IsDeleted AND UpdatedDate >= @From) or (IsReported AND UpdatedDate >= @From)) 
 AND (link.ReferenceId = @LinkReferenceId OR @LinkReferenceId is null) 
 AND (user.FullName = @CreatedBy OR @CreatedBy is null) 
 AND (prov.Name = @ProviderName OR @ProviderName is null) 
