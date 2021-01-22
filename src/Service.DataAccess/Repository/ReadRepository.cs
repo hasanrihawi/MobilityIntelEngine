@@ -65,5 +65,11 @@ namespace Service.DataAccess.Repository
             var res = await _context.Database.ExecuteSqlRawAsync(Resources.FailedLinksDeactivate, duration);
             return res;
         }
+
+        public async Task<List<LinksStatus>> GetLinksStatus(string criteria)
+        {
+            var sql = string.Format(Resources.LinksStatus, criteria);
+            return await _context.Set<LinksStatus>().FromSqlRaw(sql).ToListAsync();
+        }
     }
 }

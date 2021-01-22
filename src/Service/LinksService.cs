@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using com.API.Models;
+using com.API.Models.ReturnModel;
+using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using com.Service.Properties;
 using com.Shared.Core;
@@ -13,6 +15,7 @@ using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace com.Service
@@ -254,5 +257,22 @@ namespace com.Service
             }
         }
 
+        public async Task<List<LinksStatusForReturn>> GetLinkStatus(LinksStatusCriteria criteria)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            if (criteria.UserId.HasValue)
+            {
+                sb.Append($" AND CreatedById = {criteria.UserId.Value}");
+            }
+
+            if (criteria.ProviderId.HasValue)
+            {
+                sb.Append($" AND ProviderId = {criteria.ProviderId.Value}");
+            }
+
+            var results = await unitOfWork.ReadRepository().GetLinksStatus(sb.ToString());
+            return mapper.Map<List<LinksStatusForReturn>>(results);
+        }
     }
 }

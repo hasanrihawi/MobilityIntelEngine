@@ -28,9 +28,22 @@ namespace com.Service
             if (attributeName.AttributeValues.Any(c => c.Value == attributeValueForAdd.Value))
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
 
+
             var entity = mapper.Map<AttributeValue>(attributeValueForAdd);
             entity.AttributeName = attributeName;
             entity.AttributeNameId = attributeName.Id;
+
+            if(attributeValueForAdd.Sort.HasValue)
+            {
+                entity.Sort = attributeValueForAdd.Sort.Value;
+            }
+            else
+            {
+                var oldSort = attributeName.AttributeValues.Max(s => s.Sort);
+                entity.Sort = oldSort + 1;
+            }
+
+
 
             var result = await unitOfWork.Repository<AttributeValue>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
@@ -42,6 +55,7 @@ namespace com.Service
         {
             var spec = new SearchCriteriaSpec<AttributeValue>();
             spec.AddInclude(c => c.AttributeName);
+            spec.ApplyOrderBy(c => c.Sort);
 
             if (searchCriteria != null && searchCriteria.AttributeNameReferenceId.HasValue)
                 spec.AddCriteria(x => x.AttributeName.ReferenceId == searchCriteria.AttributeNameReferenceId.Value);
@@ -69,7 +83,6 @@ namespace com.Service
             return mapper.Map<AttributeValuesForReturn>(attributeValue);
         }
 
-
         public async Task DeleteValue(Guid referenceId)
         {
             var attributeValue = await unitOfWork.Repository<AttributeValue>().GetByReferenceIdAsync(referenceId);
@@ -82,8 +95,6 @@ namespace com.Service
             await unitOfWork.Repository<AttributeValue>().DeleteByReferenceIdAsync(referenceId);
             await unitOfWork.CompleteAsync();
         }
-
-
 
         public async Task Resort(AttributeValueForResort[] attributeValueForResort)
         {

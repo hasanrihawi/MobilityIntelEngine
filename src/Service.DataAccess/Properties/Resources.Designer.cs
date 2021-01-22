@@ -100,7 +100,7 @@ namespace Service.DataAccess.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to UPDATE LOW_PRIORITY Links l
-        ///SET l.IsActive = l.IsActive
+        ///SET l.IsActive = 0
         ///WHERE l.Id NOT IN 
         ///(
         ///  SELECT DISTINCT la.LinkId
@@ -112,6 +112,25 @@ namespace Service.DataAccess.Properties {
         internal static string FailedLinksDeactivate {
             get {
                 return ResourceManager.GetString("FailedLinksDeactivate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SELECT a.lastStatus as Status, COUNT(*) as COUNT From 
+        ///(
+        ///
+        ///	SELECT Id, ProviderId, NextTime, URL, 
+        ///	(Select Status From LinkActivities la WHERE la.LinkId = l.Id ORDER by la.CreatedDate DESC LIMIT 1 ) lastStatus
+        ///	FROM Links l
+        ///	Where IsDeleted = 0 {0}
+        ///
+        ///) a
+        ///GROUP by lastStatus
+        ///ORDER by lastStatus.
+        /// </summary>
+        internal static string LinksStatus {
+            get {
+                return ResourceManager.GetString("LinksStatus", resourceCulture);
             }
         }
         
@@ -213,19 +232,19 @@ namespace Service.DataAccess.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Set @From = {0};
         ///Set @To = {1};
-        ///Set @Skip = {2};
-        ///Set @Take = {3};
-        ///Set @SpecificationReferenceId = {4};
-        ///Set @Status = {5};
-        ///Set @LinkReferenceId = {6};
-        ///Set @CreatedBy = {7};
-        ///Set @ProviderName = {8};
-        ///
+        ///Set @SpecificationReferenceId = {2};
+        ///Set @Status = {3};
+        ///Set @LinkReferenceId = {4};
+        ///Set @CreatedBy = {5};
+        ///Set @ProviderName = {6};
         ///Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate &gt;= @From AND CreatedDate&lt;= @To Limit 1);
+        ///Set @ProductName = {7};
+        ///Set @BrandName = {8};
+        ///Set @CategoryName = {9};
+        ///Set @SortBy = {10};
+        ///Set @SortDirection = {11};
         ///
-        ///PREPARE LinksStatisticsQuery FROM &apos;
-        ///SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName,
-        ///(select prod.Name from Editions ed inner join Products prod on prod.Id = ed.Product [rest of string was truncated]&quot;;.
+        ///SELECT link.ReferenceId as LinkReferenceId, prov.Name as ProviderName, prod.Name as ProductName, brd.Name a [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatistics {
             get {
@@ -241,17 +260,17 @@ namespace Service.DataAccess.Properties {
         ///Set @LinkReferenceId = {4};
         ///Set @CreatedBy = {5};
         ///Set @ProviderName = {6};
-        ///
-        ///
         ///Set @ActivityIds = (SELECT Id FROM LinkActivities WHERE CreatedDate &gt;= @From AND CreatedDate&lt;= @To Limit 1);
+        ///Set @ProductName = {7};
+        ///Set @BrandName = {8};
+        ///Set @CategoryName = {9};
         ///
         ///SELECT count(*) as count from
         ///(
         ///	SELECT linAc.ReferenceId
         ///	FROM LinkActivities linAc
         ///	inner join Links link  on link.Id = linAc.LinkId
-        ///    inner join Users user on user.Id = link.CreatedById
-        ///	inner join Specifications sp [rest of string was truncated]&quot;;.
+        ///    inner join U [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ReportedLinksStatisticsCount {
             get {

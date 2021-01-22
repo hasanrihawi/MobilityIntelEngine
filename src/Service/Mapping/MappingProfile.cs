@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using com.API.Models;
+using com.API.Models.ReturnModel;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
@@ -204,6 +205,12 @@ namespace com.Service.Mapping
             CreateMap<AttributeValueForAdd, AttributeValue>();
             CreateMap<AttributeValueForRename, AttributeValue>();
             CreateMap<SearchResult<AttributeValue>, SearchResult<AttributeValuesForReturn>>();
+
+            CreateMap<LinksStatus, LinksStatusForReturn>()
+                .ForMember(p => p.StatusId, option => option.MapFrom(q => q.Status));
+
+
+
         }
 
         private List<string> getGrades(double currentAverage)
