@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core.Consts;
@@ -24,7 +25,7 @@ namespace com.API.Controllers
 
         // GET: api/PricingInfos
         [HttpPost]
-        public async Task<ActionResult<EditionSearchForReturn[]>> Get(IFormFile file)
+        public async Task<ActionResult<List<EditionSearchForReturn>>> Get(IFormFile file)
         {
             if (file == null || file.Length == 0)
                 return Content("file not selected");

@@ -9,6 +9,6 @@ namespace com.Service.Interfaces
 {
     public interface IPricingService
     {
-        Task<EditionSearchForReturn[]> GetEditionPricies(Microsoft.AspNetCore.Http.IFormFile stream);
+        Task<List<EditionSearchForReturn>> GetEditionPricies(Microsoft.AspNetCore.Http.IFormFile stream);
     }
 }
