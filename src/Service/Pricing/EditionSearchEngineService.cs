@@ -136,7 +136,7 @@ namespace com.Service.Pricing
                     {
                         var normalizedProvidedName = normalizeStr(search.ProvidedName);
 
-                        var value = attribute.Values.Where(c => isMatchAttributeValue(c, normalizedProvidedName)).OrderByDescending(c => c).FirstOrDefault();
+                        var value = attribute.Values.Where(c => isMatchAttributeValue(c, normalizedProvidedName)).OrderByDescending(c => c.Length).FirstOrDefault();
 
                         if (!string.IsNullOrEmpty(value))
                             search.MatchedAttributes.Add(new EditionAttributeForSearch()
