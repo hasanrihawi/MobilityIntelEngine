@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Text;
@@ -7,7 +9,8 @@ namespace com.API.Models
 {
     public class EditionSearchForReturn
     {
-        public string Confidence { get; set; }
+        [JsonConverter(typeof(StringEnumConverter))]
+        public EditionSearchConfidence Confidence { get; set; }
 
         public string ProvidedName { get; set; }
 

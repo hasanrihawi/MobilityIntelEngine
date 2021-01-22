@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.IO;
 using LumenWorks.Framework.IO.Csv;
+using System.Linq;
 
 namespace com.Service
 {
@@ -18,7 +19,7 @@ namespace com.Service
             this.editionSearchEngineService = editionSearchEngineService;
         }
 
-        public Task<EditionSearchForReturn[]> GetEditionPricies(Microsoft.AspNetCore.Http.IFormFile file)
+        public Task<List<EditionSearchForReturn>> GetEditionPricies(Microsoft.AspNetCore.Http.IFormFile file)
         {
             var productsCriterias = new List<EditionSearchCriteria>();
 
@@ -55,7 +56,8 @@ namespace com.Service
                 var res = await editionSearchEngineService.Search(productCriteria);
                 results.Add(res);
             });
-            return Task.FromResult(results.ToArray());
+            var sortedResults = results.ToList().OrderBy(x => x.Confidence).ToList();
+            return Task.FromResult(sortedResults);
         }
     }
 }

@@ -36,17 +36,17 @@ namespace com.Service.Pricing
 
             if (search.IsProductNameMatched() && search.Confidence == 100)
             {
-                result.Confidence = EditionSearchConfidence.Excellent.ToString();
+                result.Confidence = EditionSearchConfidence.Excellent;
                 result.MatchedEditions = editions;
             }
             else if (search.IsProductNameMatched() && search.Confidence >= 50)
             {
-                result.Confidence = EditionSearchConfidence.Good.ToString();
+                result.Confidence = EditionSearchConfidence.Good;
                 result.MatchedEditions = editions;
             }
             else if (search.IsProductNameMatched() && search.Confidence < 100 && search.Confidence < 50)
             {
-                result.Confidence = EditionSearchConfidence.Bad.ToString();
+                result.Confidence = EditionSearchConfidence.Bad;
                 result.MatchedEditions = editions;
             }
             else
@@ -61,7 +61,7 @@ namespace com.Service.Pricing
                 if (sortedList.Any())
                 {
                     var final = sortedList.OrderByDescending(c => c.Value).FirstOrDefault();
-                    result.Confidence = EditionSearchConfidence.Bad.ToString();
+                    result.Confidence = EditionSearchConfidence.Bad;
                     result.MatchedEditions.Add(final.Key);
                 }
             }
