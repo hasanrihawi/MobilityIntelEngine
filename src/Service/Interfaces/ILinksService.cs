@@ -1,7 +1,9 @@
-﻿
-using com.API.Models;
+﻿using com.API.Models;
+using com.API.Models.ReturnModel;
+using com.API.Models.SearchModel;
 using com.Shared.Core.AppSettings;
 using Service.DataAccess.Model;
+
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -26,5 +28,7 @@ namespace com.Service.Interfaces
         Task<int> FailedLinksCount(int duration);
 
         Task<int> FailedLinksDeactivate(int duration);
+
+        Task<List<LinksStatusForReturn>> GetLinkStatus(LinksStatusCriteria criteria);
     }
 }

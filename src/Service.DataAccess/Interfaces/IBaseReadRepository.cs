@@ -26,5 +26,7 @@ namespace Service.DataAccess.Interfaces
         Task<int> FailedLinksCount(int duration);
 
         Task<int> FailedLinksDeactivate(int duration);
+
+        Task<List<LinksStatus>> GetLinksStatus(string criteria);
     }
 }

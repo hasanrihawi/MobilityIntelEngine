@@ -100,5 +100,13 @@ namespace com.API.Controllers
             var result = await linksService.FailedLinksDeactivate(duration);
             return Ok(result);
         }
+
+
+        [HttpPut("Status")]
+        public async Task<ActionResult<List<LinksStatusForReturn>>> LinksStatus(LinksStatusCriteria criteria)
+        {
+            var result = await linksService.GetLinkStatus(criteria);
+            return Ok(result);
+        }
     }
 }
