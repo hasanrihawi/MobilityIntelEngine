@@ -40,7 +40,7 @@ namespace com.API.Controllers
         // Put api/Links
         [HttpPut]
         [Authorize(Permissions.WriteLink)]
-        public async Task<ActionResult<List<LinkForReturn>>> Add(LinkForAdd linkForAdd, [FromHeader] string authorization)
+        public async Task<ActionResult<LinkAddedResult>> Add(LinkForAdd linkForAdd, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
             return await linksService.Add(linkForAdd);
