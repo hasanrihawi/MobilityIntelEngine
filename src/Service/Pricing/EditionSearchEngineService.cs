@@ -52,17 +52,19 @@ namespace com.Service.Pricing
             else
             {
                 Dictionary<EditionForReturn, int> sortedList = new Dictionary<EditionForReturn, int>();
+                var normalizedName = normalizeStr(search.ProvidedName);
+
                 foreach (var edition in editions)
                 {
-                    var score = Fastenshtein.Levenshtein.Distance(edition.Name, search.ProvidedName);
+                    var score = Fastenshtein.Levenshtein.Distance(normalizeStr(edition.Name), normalizedName);
                     sortedList.Add(edition, score);
                 }
 
                 if (sortedList.Any())
                 {
-                    var final = sortedList.OrderByDescending(c => c.Value).FirstOrDefault();
                     result.Confidence = EditionSearchConfidence.Bad;
-                    result.MatchedEditions.Add(final.Key);
+                    var sorted = sortedList.OrderBy(c => c.Value).Take(5).Select(c => c.Key).ToList();
+                    result.MatchedEditions.AddRange(sorted);
                 }
             }
 
@@ -186,6 +188,7 @@ namespace com.Service.Pricing
                     .Replace(")", "")
                     .Replace("'", "")
                     .Replace("+", "")
+                    .Replace(":", "")
                     .ToLower();
         }
 
