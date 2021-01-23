@@ -261,14 +261,23 @@ namespace com.Service
         {
             StringBuilder sb = new StringBuilder();
 
-            if (criteria.UserId.HasValue && criteria.UserId > 0)
+            if (!string.IsNullOrEmpty(criteria.UserName))
             {
-                sb.Append($" AND CreatedById = {criteria.UserId.Value}");
+                var user = await unitOfWork.Repository<User>().SingleOrDefaultAsync(c => c.FullName.ToLower() == criteria.UserName.ToLower());
+                if (user != null)
+                {
+                    sb.Append($" AND CreatedById = {user.Id}");
+                }
+
             }
 
-            if (criteria.ProviderId.HasValue && criteria.ProviderId > 0)
+            if (!string.IsNullOrEmpty(criteria.ProviderName))
             {
-                sb.Append($" AND ProviderId = {criteria.ProviderId.Value}");
+                var provider = await unitOfWork.Repository<Provider>().SingleOrDefaultAsync(c => c.Name.ToLower() == criteria.ProviderName.ToLower());
+                if (provider != null)
+                {
+                    sb.Append($" AND ProviderId = {provider.Id}");
+                }
             }
 
             var results = await unitOfWork.ReadRepository().GetLinksStatus(sb.ToString());

@@ -6,8 +6,8 @@ namespace com.API.Models
 {
     public class LinksStatusCriteria
     {
-        public int? UserId { get; set; }
+        public string UserName { get; set; }
 
-        public int? ProviderId { get; set; }
+        public string ProviderName { get; set; }
     }
 }
