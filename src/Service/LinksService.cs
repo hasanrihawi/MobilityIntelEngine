@@ -261,12 +261,12 @@ namespace com.Service
         {
             StringBuilder sb = new StringBuilder();
 
-            if (criteria.UserId.HasValue)
+            if (criteria.UserId.HasValue && criteria.UserId > 0)
             {
                 sb.Append($" AND CreatedById = {criteria.UserId.Value}");
             }
 
-            if (criteria.ProviderId.HasValue)
+            if (criteria.ProviderId.HasValue && criteria.ProviderId > 0)
             {
                 sb.Append($" AND ProviderId = {criteria.ProviderId.Value}");
             }

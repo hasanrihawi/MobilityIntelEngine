@@ -116,7 +116,7 @@ namespace Service.DataAccess.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SELECT a.lastStatus as Status, COUNT(*) as COUNT From 
+        ///   Looks up a localized string similar to SELECT IFNULL(a.lastStatus,0) as Status, COUNT(*) as COUNT From 
         ///(
         ///
         ///	SELECT Id, ProviderId, NextTime, URL, 

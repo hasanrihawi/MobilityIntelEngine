@@ -103,6 +103,7 @@ namespace com.API.Controllers
 
 
         [HttpPut("Status")]
+        [Authorize(Permissions.GetLink)]
         public async Task<ActionResult<List<LinksStatusForReturn>>> LinksStatus(LinksStatusCriteria criteria)
         {
             var result = await linksService.GetLinkStatus(criteria);

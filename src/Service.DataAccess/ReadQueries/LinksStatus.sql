@@ -1,4 +1,4 @@
-﻿SELECT a.lastStatus as Status, COUNT(*) as COUNT From 
+﻿SELECT IFNULL(a.lastStatus,0) as Status, COUNT(*) as COUNT From 
 (
 
 	SELECT Id, ProviderId, NextTime, URL, 
