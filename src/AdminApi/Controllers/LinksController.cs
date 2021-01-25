@@ -72,7 +72,7 @@ namespace com.API.Controllers
         }
 
 
-        [HttpPut("{url}")]
+        [HttpPut("Process")]
         public async Task<ActionResult> ProcessURl(string url)
         {
             var agentResult = await agentService.ProcessURL(System.Web.HttpUtility.UrlDecode(url));
