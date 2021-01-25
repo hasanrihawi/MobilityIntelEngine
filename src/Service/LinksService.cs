@@ -263,7 +263,7 @@ namespace com.Service
 
             if (!string.IsNullOrEmpty(criteria.UserName))
             {
-                var user = await unitOfWork.Repository<User>().SingleOrDefaultAsync(c => c.FullName.ToLower() == criteria.UserName.ToLower());
+                var user = await unitOfWork.Repository<User>().FirstOrDefaultAsync(c => c.FullName.ToLower() == criteria.UserName.ToLower());
                 if (user != null)
                 {
                     sb.Append($" AND CreatedById = {user.Id}");

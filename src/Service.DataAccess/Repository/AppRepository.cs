@@ -104,6 +104,17 @@ namespace Service.DataAccess.Repository
             return query.SingleOrDefaultAsync(predicate);
         }
 
+        public Task<T> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, bool eager = true)
+        {
+            var query = _context.Set<T>().AsQueryable();
+            if (eager)
+            {
+                foreach (var property in _context.Model.FindEntityType(typeof(T)).GetNavigations())
+                    query = query.Include(property.Name);
+            }
+            return query.FirstOrDefaultAsync(predicate);
+        }
+
         public Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null)
         {
             return ApplySpecification(specification);

@@ -11,6 +11,7 @@ namespace Service.DataAccess.Interfaces
     {
         Task<T> GetByIdAsync(long id, bool eager = true);
         Task<T> SingleOrDefaultAsync(Expression<Func<T, bool>> predicate, bool eager = true);
+        Task<T> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, bool eager = true);
         Task<T> GetByReferenceIdAsync(Guid referenceId, bool eager = true);
         Task<SearchResult<T>> SearchAsync(ISpecification<T> specification = null);
         Task<T> AddAsync(T entity);
