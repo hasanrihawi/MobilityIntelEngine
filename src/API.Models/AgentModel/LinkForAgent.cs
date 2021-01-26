@@ -30,6 +30,10 @@ namespace com.API.Models
 
         public DateTime Timestamp { get; set; }
 
+        public DateTime? LastCall { get; set; }
+        public int LastStatus { get; set; }
+        public string LastActivityDescription { get; set; }
+
         public TimeSpan Latency { get { return DateTime.UtcNow - OriginalNextTime; } }
     }
 }

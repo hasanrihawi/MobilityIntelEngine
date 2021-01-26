@@ -29,6 +29,12 @@ namespace Service.DataAccess.Model
 
         public Guid BookSessionId { get; set; }
 
+
+        public DateTime? LastCall { get; set; }
+        public LinkActivityStatus LastStatus { get; set; }
+        public string LastActivityDescription { get; set; }
+
+
         //[Timestamp]
         public DateTime Timestamp { get; set; }
     }

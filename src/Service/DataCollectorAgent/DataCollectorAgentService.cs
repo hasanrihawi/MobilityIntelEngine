@@ -95,7 +95,7 @@ namespace com.Service.DataCollectorAgent
                 {
                     try
                     {
-                        await setNextTime(result.Key, result.Value.Status);
+                        await setNextTime(result.Key, result.Value);
                         await saveActivity(result);
 
                         switch (result.Value.Status)
@@ -158,8 +158,9 @@ namespace com.Service.DataCollectorAgent
             await linkActivitiesService.Add<LinkActivityForReturn, LinkActivityForAdd>(activityForAdd, false);
         }
 
-        private async Task setNextTime(LinkForAgent link, LinkActivityStatus status)
+        private async Task setNextTime(LinkForAgent link, FetchPriceResult fetchPriceResult)
         {
+            var status = fetchPriceResult.Status;
             var nextTime = link.ProviderIterationPeriodByMinutes;
 
             if (link.ProviderIsMixedIterations)
@@ -195,6 +196,9 @@ namespace com.Service.DataCollectorAgent
                 return;
             }
 
+            link.LastCall = DateTime.UtcNow;
+            link.LastStatus = Convert.ToInt32(status);
+            link.LastActivityDescription = fetchPriceResult.Description;
             await linksService.SetNextTime<LinkForAgent>(link);
 
             this.Log().LogDebug($"Set New NextTime : {link.NextTime}, LinkId: {link.Id} ");

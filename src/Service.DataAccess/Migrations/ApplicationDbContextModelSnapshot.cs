@@ -642,6 +642,15 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsReported")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("LastActivityDescription")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime?>("LastCall")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("LastStatus")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("NextTime")
                         .HasColumnType("datetime(6)");
 

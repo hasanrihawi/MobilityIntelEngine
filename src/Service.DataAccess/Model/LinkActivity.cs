@@ -24,7 +24,7 @@ namespace Service.DataAccess.Model
 
     public enum LinkActivityStatus
     {
-        Non = 0,
+        None = 0,
         Success = 1,
         Failed_PriceNotFound = 2,
         Failed_PageNotFound = 3,

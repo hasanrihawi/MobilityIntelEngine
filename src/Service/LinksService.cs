@@ -132,8 +132,15 @@ namespace com.Service
 
                 var originalEntity = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(updatedEntity.ReferenceId, false);
                 originalEntity.NextTime = updatedEntity.NextTime;
+                originalEntity.LastCall = updatedEntity.LastCall;
+                originalEntity.LastActivityDescription = updatedEntity.LastActivityDescription;
+                originalEntity.LastStatus = updatedEntity.LastStatus;
 
-                await unitOfWork.Repository<Link>().PatchAsync(originalEntity, p => p.NextTime);
+                await unitOfWork.Repository<Link>().PatchAsync(originalEntity, 
+                                                                p => p.NextTime, 
+                                                                p => p.LastCall, 
+                                                                p => p.LastStatus, 
+                                                                p => p.LastActivityDescription);
 
                 //await unitOfWork.CompleteAsync();
             }
