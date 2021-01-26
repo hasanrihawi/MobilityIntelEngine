@@ -151,7 +151,7 @@ namespace com.Service.DataCollectorAgent
             };
 
             if (result.Value.Status == LinkActivityStatus.Success)
-                activityForAdd.Description = $"Raw Price was: {result.Value.Price}";
+                activityForAdd.Description = result.Value.DescriptionPrice;
             else
                 activityForAdd.Description = result.Value.Description;
 
@@ -163,6 +163,10 @@ namespace com.Service.DataCollectorAgent
             var status = fetchPriceResult.Status;
             var nextTime = link.ProviderIterationPeriodByMinutes;
 
+            link.LastCall = DateTime.UtcNow;
+            link.LastStatus = Convert.ToInt32(status);
+            link.LastActivityDescription = fetchPriceResult.Description;
+
             if (link.ProviderIsMixedIterations)
             {
                 var min = link.ProviderIterationPeriodByMinutes / 2;
@@ -173,6 +177,7 @@ namespace com.Service.DataCollectorAgent
 
             if (status == LinkActivityStatus.Success)
             {
+                link.LastActivityDescription = fetchPriceResult.DescriptionPrice;
                 link.NextTime = DateTime.UtcNow.AddMinutes(nextTime);
             }
             else if (status == LinkActivityStatus.Failed_PriceNotFound)
@@ -196,9 +201,7 @@ namespace com.Service.DataCollectorAgent
                 return;
             }
 
-            link.LastCall = DateTime.UtcNow;
-            link.LastStatus = Convert.ToInt32(status);
-            link.LastActivityDescription = fetchPriceResult.Description;
+
             await linksService.SetNextTime<LinkForAgent>(link);
 
             this.Log().LogDebug($"Set New NextTime : {link.NextTime}, LinkId: {link.Id} ");

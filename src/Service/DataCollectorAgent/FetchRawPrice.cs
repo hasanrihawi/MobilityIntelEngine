@@ -211,5 +211,7 @@ namespace com.Service.DataCollectorAgent
         public string Description { get; set; }
 
         public string StatusDescription { get { return this.Status.ToString(); } }
+
+        public string DescriptionPrice { get { return $"Raw Price was: {Price}"; } }
     }
 }
