@@ -67,7 +67,7 @@ namespace Service.DataAccess.Properties {
         ///BookSessionId = @SessionId,
         ///OriginalNextTime = NextTime,
         ///NextTime = DATE_ADD(NOW(), INTERVAL {0} minute)
-        ///WHERE IsDeleted = 0 And IsActive=1 And NextTime &lt;= NOW() AND ProviderId != {2}
+        ///WHERE IsDeleted = 0 And IsActive=1 And NextTime &lt;= NOW() AND ProviderId NOT IN ({2})
         ///order by NextTime
         ///LIMIT {1};
         ///
@@ -116,15 +116,9 @@ namespace Service.DataAccess.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SELECT IFNULL(a.lastStatus,0) as Status, COUNT(*) as COUNT From 
-        ///(
-        ///
-        ///	SELECT Id, ProviderId, NextTime, URL, 
-        ///	(Select Status From LinkActivities la WHERE la.LinkId = l.Id ORDER by la.CreatedDate DESC LIMIT 1 ) lastStatus
-        ///	FROM Links l
-        ///	Where IsDeleted = 0 {0}
-        ///
-        ///) a
+        ///   Looks up a localized string similar to SELECT LastStatus as Status, COUNT(*) as COUNT 
+        ///FROM Links l
+        ///Where IsDeleted = 0 {0}
         ///GROUP by lastStatus
         ///ORDER by lastStatus.
         /// </summary>

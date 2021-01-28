@@ -21,7 +21,7 @@ namespace Service.DataAccess.Interfaces
 
         Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null, string productName = null, string brandName = null, string categoryName = null);
 
-        Task<List<Link>> BookLinks(int nextInterval, int count, int excludedProviderId = -1);
+        Task<List<Link>> BookLinks(int nextInterval, int count, int[] excludedProviderId);
 
         Task<int> FailedLinksCount(int duration);
 

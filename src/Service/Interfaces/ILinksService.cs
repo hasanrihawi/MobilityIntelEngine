@@ -21,7 +21,7 @@ namespace com.Service.Interfaces
 
         Task<SearchResult<TReturn>> GetReadyToProcess<TReturn>(AppSettings appSettings);
 
-        Task<List<LinkForAgent>> BookLinks(int excludedProviderId = -1);
+        Task<List<LinkForAgent>> BookLinks(int[] excludedProviderId);
 
         Task<TReturn> GetLinkByRefId<TReturn>(Guid id);
 
