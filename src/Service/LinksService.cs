@@ -34,8 +34,9 @@ namespace com.Service
             _dataCollectorAgentSettings = appSettings.Value.DataCollectorAgentSettings;
         }
 
-        public async Task<List<LinkForReturn>> Add(LinkForAdd objFoAdd)
+        public async Task<LinkAddedResult> Add(LinkForAdd objFoAdd)
         {
+            LinkAddedResult result = new LinkAddedResult();
             var spec = new SearchCriteriaSpec<Provider>();
             List<Provider> cachedProviders = memoryCache.GetOrCreate("providers", entry =>
             {
@@ -47,29 +48,44 @@ namespace com.Service
             if (specification == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 
-            var results = new List<Link>();
             foreach (var url in objFoAdd.Urls)
             {
                 if (string.IsNullOrWhiteSpace(url))
                     continue;
+
                 bool isValidUrl = Uri.TryCreate(url, UriKind.Absolute, out var uriResult)
-                        && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+                    && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
                 if (!isValidUrl)
-                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.InvalidUrl);
+                {
+                    result.InvalidUrl.Add(url);
+                    continue;
+                }
 
                 var currentProvider = cachedProviders.Where(p => uriResult.Host.ToLower().Contains(p.Name.ToLower())).FirstOrDefault();
                 if (currentProvider == null)
-                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+                {
+                    result.InvalidUrl.Add(url);
+                    continue;
+                }
+
+                var alreadyAdded = await unitOfWork.Repository<Link>().SingleOrDefaultAsync(c => c.URL.ToLower() == url.ToLower());
+                if (alreadyAdded != null)
+                {
+                    result.AlreadyLinkExisted.Add(mapper.Map<LinkForReturn>(alreadyAdded));
+                    continue;
+                }
 
                 var entity = mapper.Map<Link>(objFoAdd);
                 entity.Specification = specification;
                 entity.ProviderId = currentProvider.Id;
                 entity.URL = url;
-                var result = await unitOfWork.Repository<Link>().AddAsync(entity);
-                results.Add(result);
+                var addedLink = await unitOfWork.Repository<Link>().AddAsync(entity);
+
+                result.NewLinkAdded.Add(mapper.Map<LinkForReturn>(addedLink));
             }
             await unitOfWork.CompleteAsync();
-            return mapper.Map<List<LinkForReturn>>(results);
+
+            return result;
         }
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)

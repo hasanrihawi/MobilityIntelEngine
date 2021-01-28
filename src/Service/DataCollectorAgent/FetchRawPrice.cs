@@ -25,7 +25,7 @@ namespace com.Service.DataCollectorAgent
                 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(link.URL);
                 SetHeaders(link, request);
                 request.Timeout = 50000;
-                using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+                using HttpWebResponse response = (HttpWebResponse)await request.GetResponseAsync();
                 if (response.StatusCode == HttpStatusCode.NotFound)
                     return pageNotFound(response.StatusCode);
 
@@ -64,6 +64,10 @@ namespace com.Service.DataCollectorAgent
 
                         if (match.Success)
                         {
+
+                            if (pricePlace.Length > 4000)
+                                return priceNotFound(response.StatusCode);
+
                             if (!pricePlace.Contains("$"))
                                 return priceNotMatchRuleError("USD price not found");
 
@@ -120,7 +124,7 @@ namespace com.Service.DataCollectorAgent
                 request.Headers.Add("sec-fetch-user", "?1");
                 request.Headers.Add("upgrade-insecure-requests", "1");
                 request.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36");
-                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate| DecompressionMethods.Brotli;
+                request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate | DecompressionMethods.Brotli;
             }
             else if (link.ProviderName.Equals("Bestbuy"))
             {

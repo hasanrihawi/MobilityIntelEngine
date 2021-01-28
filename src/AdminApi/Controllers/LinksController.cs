@@ -40,7 +40,7 @@ namespace com.API.Controllers
         // Put api/Links
         [HttpPut]
         [Authorize(Permissions.WriteLink)]
-        public async Task<ActionResult<List<LinkForReturn>>> Add(LinkForAdd linkForAdd, [FromHeader] string authorization)
+        public async Task<ActionResult<LinkAddedResult>> Add(LinkForAdd linkForAdd, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
             return await linksService.Add(linkForAdd);
@@ -72,7 +72,7 @@ namespace com.API.Controllers
         }
 
 
-        [HttpPut("{url}")]
+        [HttpPut("Process")]
         public async Task<ActionResult> ProcessURl(string url)
         {
             var agentResult = await agentService.ProcessURL(System.Web.HttpUtility.UrlDecode(url));
