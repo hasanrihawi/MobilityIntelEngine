@@ -30,6 +30,7 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using FluentValidation.AspNetCore;
 using Service.DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Converters;
 
 namespace com.API
 {
@@ -118,7 +119,9 @@ namespace com.API
                 services.AddControllers(op =>
                 {
                     op.Filters.Add(typeof(ValidationFilterAttribute));
-                }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0).AddNewtonsoftJson();
+                }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0)
+                .AddNewtonsoftJson(opts => opts.SerializerSettings.Converters.Add(new StringEnumConverter()));
+
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
                 services.Configure<ApiBehaviorOptions>(options =>
