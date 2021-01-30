@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace com.API.Models
 {
@@ -19,5 +18,22 @@ namespace com.API.Models
         public bool IsReported { get; set; }
         public string CreatedBy { get; set; }
         public DateTime ReportDate { get; set; }
+
+        public DateTime? LastCall { get; set; }
+        public LinkActivityStatusForReturn LastStatus { get; set; }
+        public string LastActivityDescription { get; set; }
     }
+
+    public enum LinkActivityStatusForReturn
+    {
+        None = 0,
+        Success = 1,
+        Failed_PriceNotFound = 2,
+        Failed_PageNotFound = 3,
+        Failed_PriceNotMatchRule = 4,
+        Failed_LinkBlocked = 5,
+        Failed_UnexpectedError = 6,
+        Failed_ServerUnavailable = 7,
+    }
+
 }

@@ -100,6 +100,8 @@ namespace com.Service
             else
                 spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
+            if (searchCriteria?.LinkActivityStatusEnum != null && searchCriteria.LinkActivityStatusEnum.HasValue)
+                spec.AddCriteria(x => x.LastStatus == (LinkActivityStatus)searchCriteria.LinkActivityStatusEnum.Value);
 
             if (searchCriteria?.UserName != null)
                 spec.AddCriteria(x => x.CreatedBy.FullName == searchCriteria.UserName);
