@@ -40,7 +40,7 @@ namespace Service.DataAccess.Repository
 
         public async Task<List<LinkStatistics>> GetReportedLinksStatistics(DateTime from, DateTime to, int skip, int take, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null, string productName = null, string brandName = null, string categoryName = null, string sortBy = null, string sortDirection = null)
         {
-            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, specificationReferenceId, status, linkReferenceId, createdBy, providerName, productName, brandName, categoryName, sortBy,sortDirection, skip, take).ToListAsync();
+            return await _context.Set<LinkStatistics>().FromSqlRaw(Resources.ReportedLinksStatistics, from, to, specificationReferenceId, status, linkReferenceId, createdBy, providerName, productName, brandName, categoryName, sortBy, sortDirection, skip, take).ToListAsync();
         }
 
         public async Task<int> GetReportedLinksStatisticsCount(DateTime from, DateTime to, Guid? specificationReferenceId = null, LinkActivityStatusEnum? status = null, Guid? linkReferenceId = null, string createdBy = null, string providerName = null, string productName = null, string brandName = null, string categoryName = null)
@@ -49,9 +49,11 @@ namespace Service.DataAccess.Repository
             return res[0].Count;
         }
 
-        public async Task<List<Link>> BookLinks(int nextInterval, int count, int excludedProviderId = -1)
+        public async Task<List<Link>> BookLinks(int nextInterval, int count, int[] excludedProviderId)
         {
-            return await _context.Set<Link>().FromSqlRaw(Resources.BookLinks, nextInterval, count, excludedProviderId).ToListAsync();
+            var ids = string.Join(",", excludedProviderId);
+            var sql = string.Format(Resources.BookLinks, nextInterval, count, ids);
+            return await _context.Set<Link>().FromSqlRaw(sql).ToListAsync();
         }
 
         public async Task<int> FailedLinksCount(int duration)

@@ -246,7 +246,7 @@ namespace com.Service.DataCollectorAgent
         {
             var LinkBag = await linksService.GetReadyToProcess<LinkForAgent>(appSettings);
 
-            var providers = await memoryCache.GetOrCreate($"ProvidersList", async entry =>
+            var providers = await memoryCache.GetOrCreate($"DataCollectorAgentService_ProvidersList", async entry =>
             {
                 entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
 
@@ -254,14 +254,16 @@ namespace com.Service.DataCollectorAgent
                 return providersResult.Result;
             });
 
-            int excludedProviderId = -1;
+            ///defualt value (do not exclude any provider)
+            int[] excludedProviderId = new int[] { -1 };
 
             if (hasMaxErrors())
-                excludedProviderId = Convert.ToInt32(providers.First(c => c.Name == agentResult.ProviderBlocked.OrderByDescending(x => x.Value).First().Key).Id);
+            {
+                var blockedProviderNames = agentResult.ProviderBlocked.Where(c => c.Value >= appSettings.DataCollectorAgentSettings.MaxErrorsByProvider).Select(c => c.Key);
+                excludedProviderId = providers.Where(c => blockedProviderNames.Contains(c.Name)).Select(c => Convert.ToInt32(c.Id)).ToArray();
+            }
 
             List<LinkForAgent> links = await linksService.BookLinks(excludedProviderId);
-
-
 
             foreach (var link in links)
             {

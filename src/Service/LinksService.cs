@@ -152,10 +152,10 @@ namespace com.Service
                 originalEntity.LastActivityDescription = updatedEntity.LastActivityDescription;
                 originalEntity.LastStatus = updatedEntity.LastStatus;
 
-                await unitOfWork.Repository<Link>().PatchAsync(originalEntity, 
-                                                                p => p.NextTime, 
-                                                                p => p.LastCall, 
-                                                                p => p.LastStatus, 
+                await unitOfWork.Repository<Link>().PatchAsync(originalEntity,
+                                                                p => p.NextTime,
+                                                                p => p.LastCall,
+                                                                p => p.LastStatus,
                                                                 p => p.LastActivityDescription);
 
                 //await unitOfWork.CompleteAsync();
@@ -199,7 +199,7 @@ namespace com.Service
             return mapper.Map<TReturn>(result.Result.FirstOrDefault());
         }
 
-        public async Task<List<LinkForAgent>> BookLinks(int excludedProviderId = -1)
+        public async Task<List<LinkForAgent>> BookLinks(int[] excludedProviderId)
         {
             var links = await unitOfWork.ReadRepository().BookLinks(_dataCollectorAgentSettings.TimeOutByMinutes, _dataCollectorAgentSettings.Page, excludedProviderId);
             return mapper.Map<List<LinkForAgent>>(links);
@@ -291,7 +291,6 @@ namespace com.Service
                 {
                     sb.Append($" AND CreatedById = {user.Id}");
                 }
-
             }
 
             if (!string.IsNullOrEmpty(criteria.ProviderName))
