@@ -68,7 +68,7 @@ namespace com.Service
                     continue;
                 }
 
-                var alreadyAdded = await unitOfWork.Repository<Link>().SingleOrDefaultAsync(c => c.URL.ToLower() == url.ToLower());
+                var alreadyAdded = await unitOfWork.Repository<Link>().FirstOrDefaultAsync(c => c.URL.ToLower() == url.ToLower());
                 if (alreadyAdded != null)
                 {
                     result.AlreadyLinkExisted.Add(mapper.Map<LinkForReturn>(alreadyAdded));
