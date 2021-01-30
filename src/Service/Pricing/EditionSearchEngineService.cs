@@ -171,6 +171,8 @@ namespace com.Service.Pricing
                 spec.AddInclude("Product.Category");
                 spec.AddInclude("Product.Brand");
 
+                spec.AddCriteria(c => c.CurrentAverage > 0);
+
                 var repositoryResult = await unitOfWork.Repository<Edition>().SearchAsync(spec);
                 return mapper.Map<SearchResult<EditionForReturn>>(repositoryResult).Result;
 
