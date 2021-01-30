@@ -34,7 +34,12 @@ namespace com.Service.Pricing
             search = await createSearchModel(search);
             var editions = await applyFilter(search);
 
-            if (search.IsProductNameMatched() && search.Confidence == 100)
+            if (!editions.Any())
+            {
+                result.Confidence = EditionSearchConfidence.Bad;
+                result.MatchedEditions = editions;
+            }
+            else if (search.IsProductNameMatched() && search.Confidence == 100)
             {
                 result.Confidence = EditionSearchConfidence.Excellent;
                 result.MatchedEditions = editions;
