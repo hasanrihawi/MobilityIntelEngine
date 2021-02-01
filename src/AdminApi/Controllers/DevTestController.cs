@@ -11,8 +11,11 @@ using com.API.Models.SearchModel;
 using com.Service.Interfaces;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Chrome;
 
 namespace AdminApi.Controllers
 {
@@ -73,6 +76,31 @@ namespace AdminApi.Controllers
                 {
                     FileDownloadName = $"content-{DateTime.Now.Ticks}.html"
                 };
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("WebDriver")]
+        public async Task<ActionResult> WebDriver(string url)
+        {
+            try
+            {
+                var path = System.IO.Path.GetDirectoryName(this.GetType().Assembly.Location);
+                using IWebDriver driver = new ChromeDriver(path);
+                driver.Url = url;
+                //driver.Navigate();
+                var html = driver.PageSource;
+                driver.Close();
+
+                return new FileContentResult(Encoding.UTF8.GetBytes(html), "APPLICATION/octet-stream")
+                {
+                    FileDownloadName = $"content-{DateTime.Now.Ticks}.html"
+                };
+
+
             }
             catch (Exception ex)
             {
