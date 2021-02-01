@@ -86,14 +86,15 @@ namespace AdminApi.Controllers
         [HttpPut("WebDriver")]
         public async Task<ActionResult> WebDriver(string url)
         {
+            var path = System.IO.Path.GetDirectoryName(this.GetType().Assembly.Location);
             try
             {
-                var path = System.IO.Path.GetDirectoryName(this.GetType().Assembly.Location);
+               
                 using IWebDriver driver = new ChromeDriver(path);
                 driver.Url = url;
                 //driver.Navigate();
                 var html = driver.PageSource;
-                driver.Close();
+                //driver.Close();
 
                 return new FileContentResult(Encoding.UTF8.GetBytes(html), "APPLICATION/octet-stream")
                 {
@@ -104,7 +105,7 @@ namespace AdminApi.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(path + ex.Message);
             }
         }
 
