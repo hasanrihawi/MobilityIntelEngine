@@ -29,6 +29,7 @@ namespace com.Shared.Core
         public const int OldNameNotMatch = 2106;
         public const int NameNotMatch = 2107;
         public const int AttributeValueAlreadyUsed = 2108;
+        public const int InvalidCSV = 2109;
 
         public const int RequestTimeout = 2222;
         public const int TaskCanceled = 2223;
@@ -153,6 +154,13 @@ namespace com.Shared.Core
                     Code = ErrorCodes.NameNotMatch,
                     Problem = $"The product name not match",
                     Action = "Make sure passing correct product name",
+                    HttpResponseCode = (int)HttpStatusCode.BadRequest
+                },
+                new ErrorCatalog()
+                {
+                    Code = ErrorCodes.InvalidCSV,
+                    Problem = $"The uploaded CSV file is not valid",
+                    Action = "Please Make sure of the CSV file content",
                     HttpResponseCode = (int)HttpStatusCode.BadRequest
                 },
                 new ErrorCatalog()

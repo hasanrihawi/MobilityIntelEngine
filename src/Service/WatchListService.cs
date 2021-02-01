@@ -98,6 +98,7 @@ namespace com.Service
             spec.AddInclude("Editions.Edition.Attributes.AttributeName");
             spec.AddInclude("Editions.Edition.Attributes.AttributeValue");
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
+            spec.AddCriteria(x => x.Editions.All(y => y.Edition.IsDeleted == false));
 
             var watchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(watchList);
