@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using System.IO;
 using LumenWorks.Framework.IO.Csv;
 using System.Linq;
+using System;
+using com.Shared.Core;
 
 namespace com.Service
 {
@@ -25,7 +27,14 @@ namespace com.Service
 
             using (var csv = new CachedCsvReader(new StreamReader(file.OpenReadStream()), true))
             {
-                csv.ReadToEnd();
+                try
+                {
+                    csv.ReadToEnd();
+                }
+                catch (Exception)
+                {
+                    throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.InvalidCSV);
+                }
                 for (int i = 0; i < csv.Records.Count; i++)
                 {
                     var productCriteria = new EditionSearchCriteria
