@@ -96,7 +96,7 @@ namespace AdminApi.Controllers
                 options.AddArgument("--headless");
                 options.AddArgument("--disable-dev-shm-usage");
 
-                using IWebDriver driver = new ChromeDriver(path, options);
+                using IWebDriver driver = new ChromeDriver("chromedriver", options);
                 driver.Url = url;
                 //driver.Navigate();
                 var html = driver.PageSource;
