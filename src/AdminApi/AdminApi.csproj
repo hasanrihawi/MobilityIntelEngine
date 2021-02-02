@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
+    <PublishChromeDriver>true</PublishChromeDriver>
     <LangVersion>Latest</LangVersion>
     <AssemblyName>com.API</AssemblyName>
     <RootNamespace>com.API</RootNamespace>
