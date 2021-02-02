@@ -8,6 +8,10 @@
     <RootNamespace>com.API</RootNamespace>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DefineConstants>TRACE;_PUBLISH_CHROMEDRIVER</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <None Remove="dockerfile" />
   </ItemGroup>

@@ -87,6 +87,7 @@ namespace AdminApi.Controllers
         public async Task<ActionResult> WebDriver(string url)
         {
             var path = System.IO.Path.GetDirectoryName(this.GetType().Assembly.Location);
+            var fileEx = System.IO.File.Exists(Path.Combine(path, "chromedriver"));
             try
             {
                
@@ -105,7 +106,7 @@ namespace AdminApi.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest(path + ex.Message);
+                return BadRequest($"fileEx {fileEx} {path} {ex.Message}");
             }
         }
 
