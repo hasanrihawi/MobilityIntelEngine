@@ -90,8 +90,9 @@ namespace AdminApi.Controllers
             var fileEx = System.IO.File.Exists(Path.Combine(path, "chromedriver"));
             try
             {
-               
-                using IWebDriver driver = new ChromeDriver();
+                var options = new ChromeOptions();
+                options.BinaryLocation = Path.Combine(path, "chromedriver");
+                using IWebDriver driver = new ChromeDriver(path, options);
                 driver.Url = url;
                 //driver.Navigate();
                 var html = driver.PageSource;
