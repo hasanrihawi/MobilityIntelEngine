@@ -7,6 +7,7 @@ using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
@@ -66,6 +67,68 @@ namespace com.Service
             spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
             var result = await unitOfWork.Repository<Product>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
+        }
+
+        public async Task<List<ProductDetailsForReturn>> GetProductDetailsByReferenceId(Guid referenceId)
+        {
+            var spec = new SearchCriteriaSpec<Product>();
+            spec.AddCriteria(x => x.ReferenceId == referenceId);
+            //spec.AddInclude(x => x.Brand);
+            //spec.AddInclude(x => x.Category);
+            spec.AddInclude("Category.CategoryAttributes.AttributeName");
+
+            spec.AddInclude("Editions");
+            spec.AddInclude("Editions.Attributes");
+            spec.AddInclude("Editions.Attributes.AttributeName");
+            spec.AddInclude("Editions.Attributes.AttributeValue");
+
+            spec.AddInclude("Editions.Specifications");
+            spec.AddInclude("Editions.Specifications.Attributes");
+            spec.AddInclude("Editions.Specifications.Attributes.AttributeName");
+            spec.AddInclude("Editions.Specifications.Attributes.AttributeValue");
+
+            var searchResult = await unitOfWork.Repository<Product>().SearchAsync(spec);
+            var product = searchResult.Result.FirstOrDefault();
+            if (product == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            var results = new List<ProductDetailsForReturn>();
+
+            foreach (var edition in product.Editions)
+            {
+                foreach (var specification in edition.Specifications)
+                {
+                    var pdetail = new ProductDetailsForReturn()
+                    {
+                        ReferenceId = product.ReferenceId,
+                        EditionReferenceId = edition.ReferenceId,
+                        EditionAveragePrice = edition.CurrentAverage,
+                        SpecificationReferenceId = specification.ReferenceId,
+                        SpecificationAveragePrice = specification.CurrentAverage,
+                        Attributes = matchCategoryAttributesWithSpecAtt(product.Category.CategoryAttributes,specification.Attributes)
+                    };
+                    results.Add(pdetail);
+                }
+            }
+
+            return results;
+        }
+
+        private List<SpecificationAttributeForReturn> matchCategoryAttributesWithSpecAtt(List<CategoryAttribute> categoryAttributes, List<SpecificationAttribute> attributes)
+        {
+            var finalAttributes = new List<SpecificationAttributeForReturn>();
+            foreach (var catAtt in categoryAttributes)
+            {
+                var att = new SpecificationAttributeForReturn
+                {
+                    AttributeName = catAtt.AttributeName.Name,
+                    AttributeValue = attributes.FirstOrDefault(a => a.AttributeName.Id == catAtt.AttributeName.Id)?.AttributeValue?.Value,
+                    IsEditionAttribute = catAtt.IsEditionAttribute,
+                };
+                finalAttributes.Add(att);
+            }
+            finalAttributes = finalAttributes.OrderByDescending(x => x.IsEditionAttribute).ThenBy(x => x.AttributeName).ToList();
+            return finalAttributes;
         }
 
         public async Task MarkAsDeletedAllProductTreeAsync(Guid referenceId, ProductForDelete productForDelete)
