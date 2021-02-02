@@ -49,7 +49,7 @@ namespace com.API.Controllers
         // GET api/Products/5
         [HttpGet("{referenceId}/details")]
         [Authorize(Permissions.GetProduct)]
-        public async Task<ActionResult<List<ProductDetailsForReturn>>> GetProductDetailsByReferenceId(Guid referenceId)
+        public async Task<ActionResult<ProductDetailsForReturn>> GetProductDetailsByReferenceId(Guid referenceId)
         {
             var result = await productsService.GetProductDetailsByReferenceId(referenceId);
             if (result == null)

@@ -6,6 +6,13 @@ namespace com.API.Models
 {
     public class ProductDetailsForReturn
     {
+        public List<string> AttributesNames { get; set; }
+        public List<ProductDetailsForReturnItem> Specifications { get; set; } = new List<ProductDetailsForReturnItem>();
+        
+    }
+
+    public class ProductDetailsForReturnItem
+    {
         public Guid ReferenceId { get; set; }
         //public string BrandName { get; set; }
         //public string CategoryName { get; set; }
