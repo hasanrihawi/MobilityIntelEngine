@@ -91,7 +91,7 @@ namespace AdminApi.Controllers
             try
             {
                
-                using IWebDriver driver = new ChromeDriver(path);
+                using IWebDriver driver = new ChromeDriver();
                 driver.Url = url;
                 //driver.Navigate();
                 var html = driver.PageSource;
