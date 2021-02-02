@@ -102,8 +102,10 @@ namespace com.Service
                     {
                         ReferenceId = product.ReferenceId,
                         EditionReferenceId = edition.ReferenceId,
+                        EditionName = edition.Name,
                         EditionAveragePrice = edition.CurrentAverage,
                         SpecificationReferenceId = specification.ReferenceId,
+                        SpecificationName = specification.Name,
                         SpecificationAveragePrice = specification.CurrentAverage,
                         Attributes = matchCategoryAttributesWithSpecAtt(product.Category.CategoryAttributes,specification.Attributes)
                     };

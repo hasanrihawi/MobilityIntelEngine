@@ -10,8 +10,10 @@ namespace com.API.Models
         //public string BrandName { get; set; }
         //public string CategoryName { get; set; }
         public Guid EditionReferenceId { get; set; }
-        public Guid SpecificationReferenceId { get; set; }
+        public string EditionName { get; set; }
         public double EditionAveragePrice { get; set; }
+        public Guid SpecificationReferenceId { get; set; }
+        public string SpecificationName { get; set; }
         public double SpecificationAveragePrice { get; set; }
         public List<SpecificationAttributeForReturn> Attributes { get; set; }
 
