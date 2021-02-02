@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using com.API.Models;
 using com.Service.Interfaces;
@@ -45,6 +46,17 @@ namespace com.API.Controllers
             return result;
         }
 
+        // GET api/Products/5
+        [HttpGet("{referenceId}/details")]
+        [Authorize(Permissions.GetProduct)]
+        public async Task<ActionResult<List<ProductDetailsForReturn>>> GetProductDetailsByReferenceId(Guid referenceId)
+        {
+            var result = await productsService.GetProductDetailsByReferenceId(referenceId);
+            if (result == null)
+                return NotFound();
+            return result;
+        }
+
         // Put api/Products
         [HttpPut]
         [Authorize(Permissions.WriteProduct)]
@@ -60,7 +72,6 @@ namespace com.API.Controllers
         {
             await productsService.MarkAsDeletedAllProductTreeAsync(referenceId, productForDelete);
         }
-
 
         [HttpPost("{referenceId}/Rename")]
         [Authorize(Permissions.WriteProduct)]

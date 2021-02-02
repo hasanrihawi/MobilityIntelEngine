@@ -10,7 +10,7 @@ namespace com.Service.Interfaces
     {
         public Task<ProductForReturn> Add(ProductForAdd objFoAdd);
         Task MarkAsDeletedAllProductTreeAsync(Guid referenceId, ProductForDelete productForDelete);
-
         Task<ProductForReturn> Rename(Guid referenceId, ProductForRename objFoRename);
+        Task<List<ProductDetailsForReturn>> GetProductDetailsByReferenceId(Guid referenceId);
     }
 }

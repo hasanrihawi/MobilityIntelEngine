@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace com.API.Models
+{
+    public class ProductDetailsForReturn
+    {
+        public Guid ReferenceId { get; set; }
+        //public string BrandName { get; set; }
+        //public string CategoryName { get; set; }
+        public Guid EditionReferenceId { get; set; }
+        public Guid SpecificationReferenceId { get; set; }
+        public double EditionAveragePrice { get; set; }
+        public double SpecificationAveragePrice { get; set; }
+        public List<SpecificationAttributeForReturn> Attributes { get; set; }
+
+    }
+}
