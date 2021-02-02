@@ -83,11 +83,11 @@ namespace com.Service.DataCollectorAgent
                 ConcurrentDictionary<LinkForAgent, FetchPriceResult> linkResults = new ConcurrentDictionary<LinkForAgent, FetchPriceResult>();
 
                 sw = Stopwatch.StartNew();
-                Parallel.ForEach(links, async link =>
-                {
-                    var linkResult = await FetchRawPrice.Process(link);
-                    linkResults.TryAdd(link, linkResult);
-                });
+                Parallel.ForEach(links, link =>
+                 {
+                     var linkResult = FetchRawPrice.Process(link).Result;
+                     linkResults.TryAdd(link, linkResult);
+                 });
                 sw.Stop();
                 times.Add(sw.Elapsed);
                 sw = Stopwatch.StartNew();
