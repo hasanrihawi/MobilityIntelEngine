@@ -69,7 +69,7 @@ namespace com.Service
             return mapper.Map<SearchResult<TReturn>>(result);
         }
 
-        public async Task<List<ProductDetailsForReturn>> GetProductDetailsByReferenceId(Guid referenceId)
+        public async Task<ProductDetailsForReturn> GetProductDetailsByReferenceId(Guid referenceId)
         {
             var spec = new SearchCriteriaSpec<Product>();
             spec.AddCriteria(x => x.ReferenceId == referenceId);
@@ -92,13 +92,17 @@ namespace com.Service
             if (product == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 
-            var results = new List<ProductDetailsForReturn>();
+            var result = new ProductDetailsForReturn
+            {
+                AttributesNames = product.Category.CategoryAttributes.OrderByDescending(x => x.IsEditionAttribute)
+                .ThenBy(x => x.AttributeName.Name).Select(x => x.AttributeName.Name).ToList()
+            };
 
             foreach (var edition in product.Editions)
             {
                 foreach (var specification in edition.Specifications)
                 {
-                    var pdetail = new ProductDetailsForReturn()
+                    result.Specifications.Add(new ProductDetailsForReturnItem()
                     {
                         ReferenceId = product.ReferenceId,
                         EditionReferenceId = edition.ReferenceId,
@@ -107,13 +111,12 @@ namespace com.Service
                         SpecificationReferenceId = specification.ReferenceId,
                         SpecificationName = specification.Name,
                         SpecificationAveragePrice = specification.CurrentAverage,
-                        Attributes = matchCategoryAttributesWithSpecAtt(product.Category.CategoryAttributes,specification.Attributes)
-                    };
-                    results.Add(pdetail);
+                        Attributes = matchCategoryAttributesWithSpecAtt(product.Category.CategoryAttributes, specification.Attributes)
+                    });
                 }
             }
 
-            return results;
+            return result;
         }
 
         private List<SpecificationAttributeForReturn> matchCategoryAttributesWithSpecAtt(List<CategoryAttribute> categoryAttributes, List<SpecificationAttribute> attributes)
