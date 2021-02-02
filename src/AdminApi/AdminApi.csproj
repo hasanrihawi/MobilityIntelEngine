@@ -2,14 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
-    <PublishChromeDriver>true</PublishChromeDriver>
     <LangVersion>Latest</LangVersion>
     <AssemblyName>com.API</AssemblyName>
     <RootNamespace>com.API</RootNamespace>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DefineConstants>TRACE;_PUBLISH_CHROMEDRIVER</DefineConstants>
+    <DefineConstants>TRACE</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
