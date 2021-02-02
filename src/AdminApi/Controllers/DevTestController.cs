@@ -92,6 +92,10 @@ namespace AdminApi.Controllers
             {
                 var options = new ChromeOptions();
                 options.BinaryLocation = Path.Combine(path, "chromedriver");
+                options.AddArgument("--headless");
+                options.AddArgument("--no-sandbox");
+                options.AddArgument("--disable-dev-shm-usage");
+
                 using IWebDriver driver = new ChromeDriver(path, options);
                 driver.Url = url;
                 //driver.Navigate();
