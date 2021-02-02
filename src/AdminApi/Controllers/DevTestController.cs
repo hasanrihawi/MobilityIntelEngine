@@ -92,11 +92,14 @@ namespace AdminApi.Controllers
             {
                 var options = new ChromeOptions();
                 options.BinaryLocation = Path.Combine(path, "chromedriver");
+                options.AddArgument("--start-maximized");
                 options.AddArgument("--no-sandbox");
                 options.AddArgument("--headless");
                 options.AddArgument("--disable-dev-shm-usage");
+                options.AddExcludedArguments("excludeSwitches", "enable-automation");
+                
 
-                using IWebDriver driver = new ChromeDriver("chromedriver", options);
+                using IWebDriver driver = new ChromeDriver(path, options);
                 driver.Url = url;
                 //driver.Navigate();
                 var html = driver.PageSource;
