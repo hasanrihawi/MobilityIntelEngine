@@ -6,9 +6,16 @@ namespace com.API.Models
 {
     public class ProductDetailsForReturn
     {
-        public List<string> AttributesNames { get; set; }
+        public List<AttributeNameForReturn> AttributesNames { get; set; }
         public List<ProductDetailsForReturnItem> Specifications { get; set; } = new List<ProductDetailsForReturnItem>();
         
+    }
+
+    public class AttributeNameForReturn
+    {
+        public string AttributeName { get; set; }
+        public bool IsEditionAttribute { get; set; }
+
     }
 
     public class ProductDetailsForReturnItem
