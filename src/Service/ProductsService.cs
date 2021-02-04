@@ -95,7 +95,11 @@ namespace com.Service
             var result = new ProductDetailsForReturn
             {
                 AttributesNames = product.Category.CategoryAttributes.OrderByDescending(x => x.IsEditionAttribute)
-                .ThenBy(x => x.AttributeName.Name).Select(x => x.AttributeName.Name).ToList()
+                .ThenBy(x => x.AttributeName.Name).Select(x => new AttributeNameForReturn()
+                {
+                    AttributeName = x.AttributeName.Name,
+                    IsEditionAttribute = x.IsEditionAttribute,
+                }).ToList()
             };
 
             foreach (var edition in product.Editions)
