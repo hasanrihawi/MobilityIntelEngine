@@ -87,6 +87,8 @@ namespace com.Service
             spec.AddInclude("Editions.Specifications.Attributes.AttributeName");
             spec.AddInclude("Editions.Specifications.Attributes.AttributeValue");
 
+            spec.AddInclude("Editions.Specifications.Links");
+
             var searchResult = await unitOfWork.Repository<Product>().SearchAsync(spec);
             var product = searchResult.Result.FirstOrDefault();
             if (product == null)
@@ -115,6 +117,8 @@ namespace com.Service
                         SpecificationReferenceId = specification.ReferenceId,
                         SpecificationName = specification.Name,
                         SpecificationAveragePrice = specification.CurrentAverage,
+                        LinksCount = specification.Links.Count(),
+                        SuccessLinksCount = specification.Links.Where(l => l.LastStatus == LinkActivityStatus.Success).Count(),
                         Attributes = matchCategoryAttributesWithSpecAtt(product.Category.CategoryAttributes, specification.Attributes)
                     });
                 }
