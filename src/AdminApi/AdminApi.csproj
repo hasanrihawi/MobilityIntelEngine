@@ -5,6 +5,7 @@
     <LangVersion>Latest</LangVersion>
     <AssemblyName>com.API</AssemblyName>
     <RootNamespace>com.API</RootNamespace>
+    <UserSecretsId>0fe3d01d-5d92-4dd6-9ded-21767d44c20c</UserSecretsId>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -57,6 +58,12 @@
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".ebextensions\chrome.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
