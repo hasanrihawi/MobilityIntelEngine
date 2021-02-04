@@ -100,13 +100,13 @@ namespace com.Service.DataCollectorAgent
                         return unavailableError(response.StatusCode);
                 }
 
-                typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message}");
+                typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message} - {link.ProviderName}");
                 return unexpectedError();
 
             }
             catch (Exception ex)
             {
-                typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message}");
+                typeof(FetchRawPrice).Log().LogError(ex, $"LinkId: {link.Id} {ex.Message} - {link.ProviderName}");
                 return unexpectedError();
             }
         }
