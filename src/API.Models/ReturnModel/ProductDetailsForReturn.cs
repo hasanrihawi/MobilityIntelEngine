@@ -29,6 +29,8 @@ namespace com.API.Models
         public Guid SpecificationReferenceId { get; set; }
         public string SpecificationName { get; set; }
         public double SpecificationAveragePrice { get; set; }
+        public int LinksCount { get; set; }
+        public int SuccessLinksCount { get; set; }
         public List<SpecificationAttributeForReturn> Attributes { get; set; }
 
     }
