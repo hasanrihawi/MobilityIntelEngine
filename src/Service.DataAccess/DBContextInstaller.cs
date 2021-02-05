@@ -21,9 +21,11 @@ namespace Service.DataAccess
 
             services.AddDbContextPool<ApplicationDbContext>((serviceProvider, optionsBuilder) =>
             {
-                optionsBuilder.UseMySql(appSettings.ConnectionStrings.DefaultConnection)/*.UseLoggerFactory(_myLoggerFactory)*/;
+                optionsBuilder.UseMySql(appSettings.ConnectionStrings.DefaultConnection, 
+                                        options => options.EnableRetryOnFailure())/*.UseLoggerFactory(_myLoggerFactory)*/;
 
                 optionsBuilder.EnableSensitiveDataLogging(true);
+
 
             });
 
