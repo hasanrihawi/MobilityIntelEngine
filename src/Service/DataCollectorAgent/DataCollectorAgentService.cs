@@ -122,7 +122,7 @@ namespace com.Service.DataCollectorAgent
                     }
                     catch (Exception ex)
                     {
-                        this.Log().LogError(ex, $"Error linkId: {result.Key.Id}");
+                        this.Log().LogError(ex, $"Error linkId: {result.Key.Id} - {result.Key.ProviderName}");
                     }
                 }
 
