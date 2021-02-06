@@ -117,8 +117,8 @@ namespace com.Service
                         SpecificationReferenceId = specification.ReferenceId,
                         SpecificationName = specification.Name,
                         SpecificationAveragePrice = specification.CurrentAverage,
-                        LinksCount = specification.Links.Count(),
-                        SuccessLinksCount = specification.Links.Where(l => l.LastStatus == LinkActivityStatus.Success).Count(),
+                        LinksCount = specification.Links.Where(x => x.IsDeleted == false).Count(),
+                        SuccessLinksCount = specification.Links.Where(x => x.IsDeleted == false && x.LastStatus == LinkActivityStatus.Success).Count(),
                         Attributes = matchCategoryAttributesWithSpecAtt(product.Category.CategoryAttributes, specification.Attributes)
                     });
                 }
