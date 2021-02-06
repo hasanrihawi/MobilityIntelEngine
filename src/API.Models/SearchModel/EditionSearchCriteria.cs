@@ -47,7 +47,7 @@ namespace com.API.Models.SearchModel
         public List<CategoryAttributeForReturn> CategoryAttributes { get; set; }
 
         /// <summary>
-        /// Input or calculated
+        /// Input or Calculated
         /// </summary>
         public List<EditionAttributeForSearch> MatchedAttributes { get; set; }
 
