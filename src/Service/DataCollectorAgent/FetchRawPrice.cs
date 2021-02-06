@@ -219,6 +219,7 @@ namespace com.Service.DataCollectorAgent
         public HttpStatusCode ResponseStatusCode { get; set; }
 
         public LinkActivityStatus Status { get; set; }
+
         public string Description { get; set; }
 
         public string StatusDescription { get { return this.Status.ToString(); } }

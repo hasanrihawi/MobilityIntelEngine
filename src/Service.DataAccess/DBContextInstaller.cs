@@ -25,7 +25,7 @@ namespace Service.DataAccess
                                         options => options.EnableRetryOnFailure())/*.UseLoggerFactory(_myLoggerFactory)*/;
 
                 optionsBuilder.EnableSensitiveDataLogging(true);
-
+                
 
             });
 

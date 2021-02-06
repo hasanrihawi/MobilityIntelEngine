@@ -88,16 +88,6 @@ namespace com.Service.DataCalculatorAgent
             if (!rows.Any())
                 return;
 
-            #region old way to refill
-            ///hard refill zero values
-            //var oldStart = specificationStart.Subtract(TimeSpan.FromHours(3));
-
-            //if (oldStart.Hour < market.OpenAT.Hours)
-            //    oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
-
-            //var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, specificationStart);
-            //priorPrices.AddRange(rows); 
-            #endregion
             refillPrices(rows, rows);
 
             var allSpec = await specificationsService.GetSpecificationHasPrice();
@@ -148,18 +138,6 @@ namespace com.Service.DataCalculatorAgent
             if (!rows.Any())
                 return;
 
-            #region Old way
-            ///hard refill zero values
-            //var oldStart = editionStart.Subtract(TimeSpan.FromHours(3));
-
-            //if (oldStart.Hour < market.OpenAT.Hours)
-            //    oldStart = oldStart.Subtract(TimeSpan.FromHours(16));
-
-            //var priorPrices = await rawPriceSummaryService.RawPriceSummariesByHours(oldStart, editionEnd);
-            //priorPrices.AddRange(rows);
-            //refillPrices(rows, priorPrices); 
-            #endregion
-
             refillPrices(rows, rows);
             var allSpec = await specificationsService.GetSpecificationHasPrice();
             refillPrices(rows, allSpec.Result);
@@ -202,7 +180,6 @@ namespace com.Service.DataCalculatorAgent
 
             var buffer = new List<Specification>();
             Parallel.ForEach(LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0), item =>
-            //foreach (var item in LastDateSpecifications.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
                 {
@@ -236,7 +213,7 @@ namespace com.Service.DataCalculatorAgent
             {
                 for (int pageIndex = 0; pageIndex <= buffer.Count / pageSize; pageIndex++)
                 {
-                    var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
+                    var page = buffer.Skip(pageSize * pageIndex).Take(pageSize);
                     if (page.Count() == 0)
                         break;
 
@@ -264,7 +241,6 @@ namespace com.Service.DataCalculatorAgent
             var buffer = new ConcurrentBag<Edition>();
 
             Parallel.ForEach(LastDateEditions.Where(c => c.Average(c => c.Avg) > 0), item =>
-            //foreach (var item in LastDateEditions.Where(c => c.Average(c => c.Avg) > 0))
             {
                 try
                 {
@@ -297,11 +273,9 @@ namespace com.Service.DataCalculatorAgent
 
             try
             {
-
-
                 for (int pageIndex = 0; pageIndex <= buffer.Count / pageSize; pageIndex++)
                 {
-                    var page = buffer.Take(pageSize).Skip(pageSize * pageIndex);
+                    var page = buffer.Skip(pageSize * pageIndex).Take(pageSize);
                     if (page.Count() == 0)
                         break;
                     await editionsService.UpdatePrice(page.ToList());
