@@ -8,9 +8,9 @@ namespace com.API.Models
     {
         public string ReferenceId { get; set; }
 
-        public int LinkId { get; set; }
+        public DateTime CreatedDate { get; set; }
 
-        public int Status { get; set; }
+        public LinkActivityStatusEnum Status { get; set; }
 
         public int ResponseStatus { get; set; }
 

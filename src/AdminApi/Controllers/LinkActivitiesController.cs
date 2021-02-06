@@ -28,6 +28,14 @@ namespace com.API.Controllers
             this.linksService = linksService;
         }
 
+        [HttpGet]
+        [Authorize(Permissions.GetLinkActivity)]
+        public async Task<ActionResult<SearchResult<LinkActivityForReturn>>> GetLastActivitiesByLinkId(Guid linkReferenceId, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await linkActivitiesService.GetLastActivitiesByLinkId(linkReferenceId);
+        }
+
         // Post: api/LinkActivities
         [HttpPost]
         [Authorize(Permissions.GetLinkActivity)]

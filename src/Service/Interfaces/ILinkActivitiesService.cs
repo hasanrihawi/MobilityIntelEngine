@@ -12,5 +12,6 @@ namespace com.Service.Interfaces
         Task<SearchResult<LinkStatisticsForReturn>> GetLinksStatistics(SearchCriteria searchCriteria);
         Task<ActionResult<SearchResult<LinkForReturn>>> GetReportedLinks(SearchCriteria searchCriteria);
         Task<ActionResult<SearchResult<LinkForReturn>>> GetDeactivatedLinks(SearchCriteria searchCriteria);
+        Task<ActionResult<SearchResult<LinkActivityForReturn>>> GetLastActivitiesByLinkId(Guid linkReferenceId);
     }
 }

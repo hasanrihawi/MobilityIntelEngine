@@ -90,5 +90,17 @@ namespace com.Service
             }
             return resForReturn;
         }
+
+        public async Task<ActionResult<SearchResult<LinkActivityForReturn>>> GetLastActivitiesByLinkId(Guid linkReferenceId)
+        {
+            var spec = new SearchCriteriaSpec<LinkActivity>();
+            spec.ApplyPaging(0, 40);
+            spec.AddInclude(x => x.Link);
+            //spec.AddInclude(x => x.Status != LinkActivityStatus.Failed_LinkBlocked && x.Status != LinkActivityStatus.Failed_ServerUnavailable);
+            spec.AddCriteria(x => x.Link.ReferenceId == linkReferenceId);
+            spec.ApplyOrderByDescending(x => x.CreatedDate);
+            var result = await unitOfWork.Repository<LinkActivity>().SearchAsync(spec);
+            return mapper.Map<SearchResult<LinkActivityForReturn>>(result);
+        }
     }
 }
