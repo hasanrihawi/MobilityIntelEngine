@@ -104,7 +104,10 @@ namespace com.Service.DataCollectorAgent
                             case LinkActivityStatus.Success:
                                 addSuccess(result.Key);
                                 await addingRawPrice(result.Key, result.Value);
+                                break;
 
+                            case LinkActivityStatus.Failed_PriceOutOfRange:
+                                await addingRawPrice(result.Key, result.Value);
                                 break;
 
                             //case LinkActivityStatus.Failed_PriceNotMatchRule:
@@ -170,7 +173,7 @@ namespace com.Service.DataCollectorAgent
 
                 return new FetchPriceResult()
                 {
-                    Price = 0,
+                    Price = linkResult.Price,
                     Status = LinkActivityStatus.Failed_PriceOutOfRange,
                     ResponseStatusCode = linkResult.ResponseStatusCode,
                     Description = desc
