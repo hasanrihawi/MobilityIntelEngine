@@ -20,11 +20,11 @@ namespace com.API.Models
         public DateTime ReportDate { get; set; }
 
         public DateTime? LastCall { get; set; }
-        public LinkActivityStatusForReturn LastStatus { get; set; }
+        public LinkActivityStatusEnum LastStatus { get; set; }
         public string LastActivityDescription { get; set; }
     }
 
-    public enum LinkActivityStatusForReturn
+    public enum LinkActivityStatusEnum
     {
         None = 0,
         Success = 1,
@@ -34,6 +34,7 @@ namespace com.API.Models
         Failed_LinkBlocked = 5,
         Failed_UnexpectedError = 6,
         Failed_ServerUnavailable = 7,
+        Failed_PriceOutOfRange = 8,
     }
 
 }

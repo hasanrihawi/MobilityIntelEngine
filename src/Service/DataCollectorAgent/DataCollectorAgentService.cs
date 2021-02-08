@@ -169,7 +169,7 @@ namespace com.Service.DataCollectorAgent
             {
                 var desc = $"Spec: {specPrice}, Link: {linkPrice}, Diff: {persentage}%";
 
-                this.Log().LogInformation($"Failed_PriceOutOfRange SepcId: {link.SpecificationId} {desc}");
+                this.Log().LogInformation($"Failed_PriceOutOfRange SepcId: {link.SpecificationId}-{desc}");
 
                 return new FetchPriceResult()
                 {
