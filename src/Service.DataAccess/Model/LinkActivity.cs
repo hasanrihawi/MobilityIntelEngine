@@ -32,5 +32,6 @@ namespace Service.DataAccess.Model
         Failed_LinkBlocked = 5,
         Failed_UnexpectedError = 6,
         Failed_ServerUnavailable = 7,
+        Failed_PriceOutOfRange = 8
     }
 }

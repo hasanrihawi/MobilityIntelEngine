@@ -204,6 +204,20 @@ namespace com.Service
         public async Task<List<LinkForAgent>> BookLinks(int[] excludedProviderId)
         {
             var links = await unitOfWork.ReadRepository().BookLinks(_dataCollectorAgentSettings.TimeOutByMinutes, _dataCollectorAgentSettings.Page, excludedProviderId);
+
+            if (links.Any())
+            {
+                var bookSessionId = links.First().BookSessionId;
+
+                var spec = new SearchCriteriaSpec<Link>();
+                spec.AddCriteria(o => o.BookSessionId == bookSessionId);
+                spec.AddInclude(c => c.Specification);
+
+                var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
+
+                return mapper.Map<List<LinkForAgent>>(result.Result);
+            }
+
             return mapper.Map<List<LinkForAgent>>(links);
         }
 
