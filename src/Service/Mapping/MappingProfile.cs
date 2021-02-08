@@ -44,6 +44,13 @@ namespace com.Service.Mapping
             CreateMap<ProductForReturn, Product>();
             CreateMap<SearchResult<Product>, SearchResult<ProductForReturn>>();
 
+            CreateMap<Product, ProductWithHealthForReturn>()
+                .ForMember(q => q.HealthDetails, option => option.MapFrom(p => getProductHealth(p)))
+                ;
+
+            CreateMap<SearchResult<Product>, SearchResult<ProductWithHealthForReturn>>();
+
+
             CreateMap<User, UserForReturn>();
             CreateMap<UserForAdd, User>();
             CreateMap<UserForReturn, User>();
@@ -211,6 +218,61 @@ namespace com.Service.Mapping
 
 
 
+        }
+
+        private List<KeyValuePair<string, int>> getProductHealth(Product product)
+        {
+            List<KeyValuePair<string, int>> healthResults = new List<KeyValuePair<string, int>>();
+
+            int editions_WithPrice_Count = 0;
+            int editions_Uptodate_Count = 0;
+            int editions_With_Spec_Count = 0;
+            int editions_Total_Count = 0;
+
+            int specifications_WithPrice_Count = 0;
+            int specifications_Uptodate_Count = 0;
+            int specifications_With_Urls_Count = 0;
+            int specifications_Total_Count = 0;
+
+            int links_Success_Count = 0;
+            int links_Total_Count = 0;
+
+            foreach (var edition in product.Editions)
+            {
+                editions_Total_Count++;
+                if (edition.Specifications.Count > 0)
+                    editions_With_Spec_Count++;
+                if (DateTime.UtcNow - edition.UpdatedDate < TimeSpan.FromDays(1))
+                    editions_Uptodate_Count++;
+                if (edition.CurrentAverage > 0)
+                    editions_WithPrice_Count++;
+                
+                foreach (var specification in edition.Specifications)
+                {
+                    specifications_Total_Count++;
+                    if (specification.Links.Where(x => x.IsDeleted == false).Count() > 0)
+                        specifications_With_Urls_Count++;
+                    if (DateTime.UtcNow - specification.UpdatedDate < TimeSpan.FromDays(1))
+                        specifications_Uptodate_Count++;
+                    if (specification.CurrentAverage > 0)
+                        specifications_WithPrice_Count++;
+
+                    links_Success_Count += specification.Links.Where(x => x.IsDeleted == false && x.LastStatus == LinkActivityStatus.Success).Count();
+                    links_Total_Count += specification.Links.Where(x => x.IsDeleted == false).Count();
+                }
+            }
+
+            healthResults.Add(new KeyValuePair<string, int>("All editions should have price", editions_WithPrice_Count * 100 / editions_Total_Count));
+            healthResults.Add(new KeyValuePair<string, int>("All editions price should be up to date", editions_Uptodate_Count * 100 / editions_Total_Count));
+            healthResults.Add(new KeyValuePair<string, int>("All editions should contain at least 1 specification", editions_With_Spec_Count * 100 / editions_Total_Count));
+
+            healthResults.Add(new KeyValuePair<string, int>("All specifications should have price", specifications_WithPrice_Count * 100 / specifications_Total_Count));
+            healthResults.Add(new KeyValuePair<string, int>("All specifications price should be up to date", specifications_Uptodate_Count * 100 / specifications_Total_Count));
+            healthResults.Add(new KeyValuePair<string, int>("All specifications should contain at least 1 valid url", specifications_With_Urls_Count * 100 / specifications_Total_Count));
+
+            healthResults.Add(new KeyValuePair<string, int>("All the links should be valid and have price", links_Success_Count * 100 / links_Total_Count));
+
+            return healthResults;
         }
 
         private List<string> getGrades(double currentAverage)
