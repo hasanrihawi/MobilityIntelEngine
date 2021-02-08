@@ -79,15 +79,6 @@ namespace com.API.BackgroundTasks
             finally
             {
                 _timer.Start();
-
-                //if (Statistics.IsHealthy(appSettings))
-                //{
-                //    _timer.Start();
-                //}
-                //else
-                //{
-                //    this.Log().LogInformation("Background Service won't work again due to the agent is unhealthy.");
-                //}
             }
         }
 

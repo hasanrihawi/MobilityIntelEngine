@@ -86,6 +86,7 @@ namespace com.Service.DataCollectorAgent
                 Parallel.ForEach(links, link =>
                  {
                      var linkResult = FetchRawPrice.Process(link).Result;
+                     linkResult = evaluateLinkResult(link, linkResult);
                      linkResults.TryAdd(link, linkResult);
                  });
                 sw.Stop();
@@ -103,7 +104,10 @@ namespace com.Service.DataCollectorAgent
                             case LinkActivityStatus.Success:
                                 addSuccess(result.Key);
                                 await addingRawPrice(result.Key, result.Value);
+                                break;
 
+                            case LinkActivityStatus.Failed_PriceOutOfRange:
+                                await addingRawPrice(result.Key, result.Value);
                                 break;
 
                             //case LinkActivityStatus.Failed_PriceNotMatchRule:
@@ -137,7 +141,47 @@ namespace com.Service.DataCollectorAgent
             return agentResult;
         }
 
+
+
         #region Private Method
+
+        private FetchPriceResult evaluateLinkResult(LinkForAgent link, FetchPriceResult linkResult)
+        {
+            if (linkResult.Status != LinkActivityStatus.Success)
+                return linkResult;
+
+            if (link.SpecificationCurrentAverage == 0)
+                return linkResult;
+
+            if (link.SpecificationForceRead)
+                return linkResult;
+
+            var specPrice = link.SpecificationCurrentAverage;
+            var linkPrice = linkResult.Price;
+
+            var diff = Math.Abs(linkPrice - specPrice);
+
+            var persentage = Math.Round((diff / specPrice) * 100, 2);
+
+            if (persentage <= 70)
+                return linkResult;
+            else
+            {
+                var desc = $"Spec: {specPrice}, Link: {linkPrice}, Diff: {persentage}%";
+
+                this.Log().LogInformation($"Failed_PriceOutOfRange SepcId: {link.SpecificationId}-{desc}");
+
+                return new FetchPriceResult()
+                {
+                    Price = linkResult.Price,
+                    Status = LinkActivityStatus.Failed_PriceOutOfRange,
+                    ResponseStatusCode = linkResult.ResponseStatusCode,
+                    Description = desc
+                };
+            }
+
+        }
+
         private async Task saveActivity(KeyValuePair<LinkForAgent, FetchPriceResult> result)
         {
             // this.Log().LogDebug($"End Fetch Price, LinkId {result.Key.Id}, Status: {result.Value.Status}, Price: {result.Value.Price}, ResponseStatusCode: {result.Value.ResponseStatusCode}");
@@ -193,6 +237,10 @@ namespace com.Service.DataCollectorAgent
                 link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
             }
             else if (status == LinkActivityStatus.Failed_PriceNotMatchRule)
+            {
+                link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
+            }
+            else if (status == LinkActivityStatus.Failed_PriceOutOfRange)
             {
                 link.NextTime = DateTime.UtcNow.AddMinutes(nextTime * appSettings.DataCollectorAgentSettings.UnexpectedErrorIterationFactor);
             }

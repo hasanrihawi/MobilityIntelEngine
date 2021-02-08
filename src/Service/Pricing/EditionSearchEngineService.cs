@@ -29,7 +29,7 @@ namespace com.Service.Pricing
 
         public async Task<EditionSearchForReturn> Search(EditionSearchCriteria search)
         {
-            var result = new EditionSearchForReturn() { ProvidedName = search.ProvidedName };
+            var result = new EditionSearchForReturn() { ProvidedName = search.ProvidedName, ProvidedAttributes = search.MatchedAttributes };
 
             search = await createSearchModel(search);
             var editions = await applyFilter(search);

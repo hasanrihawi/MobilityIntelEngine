@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using com.API.Models.SearchModel;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,8 @@ namespace com.API.Models
         public string ProvidedName { get; set; }
 
         public List<EditionForReturn> MatchedEditions { get; set; }
+
+        public List<EditionAttributeForSearch> ProvidedAttributes { get; set; }
 
         public EditionSearchForReturn()
         {

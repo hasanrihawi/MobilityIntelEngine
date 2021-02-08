@@ -61,15 +61,16 @@ namespace com.API.Models
         FiveDays,
     }
 
-    public enum LinkActivityStatusEnum
-    {
-        None = 0,
-        Success = 1,
-        Failed_PriceNotFound = 2,
-        Failed_PageNotFound = 3,
-        Failed_PriceNotMatchRule = 4,
-        Failed_LinkBlocked = 5,
-        Failed_UnexpectedError = 6,
-        Failed_ServerUnavailable = 7,
-    }
+    //public enum LinkActivityStatusEnum
+    //{
+    //    None = 0,
+    //    Success = 1,
+    //    Failed_PriceNotFound = 2,
+    //    Failed_PageNotFound = 3,
+    //    Failed_PriceNotMatchRule = 4,
+    //    Failed_LinkBlocked = 5,
+    //    Failed_UnexpectedError = 6,
+    //    Failed_ServerUnavailable = 7,
+    //    Failed_PriceOutOfRange = 8
+    //}
 }

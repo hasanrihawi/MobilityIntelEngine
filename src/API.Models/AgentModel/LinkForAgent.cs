@@ -8,14 +8,14 @@ namespace com.API.Models
         public int Id { get; set; }
         public string ReferenceId { get; set; }
         public int SpecificationId { get; set; }
-
+        public double SpecificationCurrentAverage { get; set; }
+        public bool SpecificationForceRead { get; set; }
         public int ProviderId { get; set; }
 
         public string ProviderName { get; set; }
-        //public string ProviderStartText { get; set; }
-        //public string ProviderEndText { get; set; }
-        //public string ProviderPriceExpressions { get; set; }
+
         public bool ProviderIsMixedIterations { get; set; }
+
         public int ProviderIterationPeriodByMinutes { get; set; }
 
         public List<ProcessingTemplateForAgent> ProviderTemplates { get; set; }

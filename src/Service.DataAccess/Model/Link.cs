@@ -34,6 +34,10 @@ namespace Service.DataAccess.Model
         public LinkActivityStatus LastStatus { get; set; }
         public string LastActivityDescription { get; set; }
 
+        /// <summary>
+        /// Ignore PriceOutOfRange Condition
+        /// </summary>
+        public bool ForceRead { get; set; }
 
         //[Timestamp]
         public DateTime Timestamp { get; set; }

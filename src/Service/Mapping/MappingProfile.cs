@@ -338,7 +338,7 @@ namespace com.Service.Mapping
                     {
                         Status = LinkActivityStatus.Failed_ServerUnavailable.ToString(),
                         Count = q.Failed_ServerUnavailable
-                    },
+                    }
                 },
                 Count = q.Total,
             };
