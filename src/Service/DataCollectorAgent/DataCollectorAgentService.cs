@@ -161,15 +161,15 @@ namespace com.Service.DataCollectorAgent
 
             var diff = Math.Abs(linkPrice - specPrice);
 
-            var persentage = (diff / specPrice) * 100;
+            var persentage = Math.Round((diff / specPrice) * 100, 2);
 
-            if (persentage < 70)
+            if (persentage <= 70)
                 return linkResult;
             else
             {
                 var desc = $"Spec: {specPrice}, Link: {linkPrice}, Diff: {persentage}%";
 
-                this.Log().LogInformation("Failed_PriceOutOfRange " + desc);
+                this.Log().LogInformation($"Failed_PriceOutOfRange SepcId: {link.SpecificationId} {desc}");
 
                 return new FetchPriceResult()
                 {
