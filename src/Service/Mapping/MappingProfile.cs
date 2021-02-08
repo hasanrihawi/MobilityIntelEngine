@@ -231,7 +231,7 @@ namespace com.Service.Mapping
 
             int specifications_WithPrice_Count = 0;
             int specifications_Uptodate_Count = 0;
-            int specifications_With_Urls_Count = 0;
+            int specifications_With_Valid_Urls_Count = 0;
             int specifications_Total_Count = 0;
 
             int links_Success_Count = 0;
@@ -246,12 +246,12 @@ namespace com.Service.Mapping
                     editions_Uptodate_Count++;
                 if (edition.CurrentAverage > 0)
                     editions_WithPrice_Count++;
-                
+
                 foreach (var specification in edition.Specifications)
                 {
                     specifications_Total_Count++;
-                    if (specification.Links.Where(x => x.IsDeleted == false).Count() > 0)
-                        specifications_With_Urls_Count++;
+                    if (specification.Links.Where(x => x.IsDeleted == false && x.LastStatus == LinkActivityStatus.Success).Count() > 0)
+                        specifications_With_Valid_Urls_Count++;
                     if (DateTime.UtcNow - specification.UpdatedDate < TimeSpan.FromDays(1))
                         specifications_Uptodate_Count++;
                     if (specification.CurrentAverage > 0)
@@ -262,15 +262,40 @@ namespace com.Service.Mapping
                 }
             }
 
-            healthResults.Add(new KeyValuePair<string, int>("All editions should have price", editions_WithPrice_Count * 100 / editions_Total_Count));
-            healthResults.Add(new KeyValuePair<string, int>("All editions price should be up to date", editions_Uptodate_Count * 100 / editions_Total_Count));
-            healthResults.Add(new KeyValuePair<string, int>("All editions should contain at least 1 specification", editions_With_Spec_Count * 100 / editions_Total_Count));
+            if (editions_WithPrice_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All editions should have price", editions_WithPrice_Count * 100 / editions_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All editions should have price", 0));
 
-            healthResults.Add(new KeyValuePair<string, int>("All specifications should have price", specifications_WithPrice_Count * 100 / specifications_Total_Count));
-            healthResults.Add(new KeyValuePair<string, int>("All specifications price should be up to date", specifications_Uptodate_Count * 100 / specifications_Total_Count));
-            healthResults.Add(new KeyValuePair<string, int>("All specifications should contain at least 1 valid url", specifications_With_Urls_Count * 100 / specifications_Total_Count));
+            if (editions_Uptodate_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All editions price should be up to date", editions_Uptodate_Count * 100 / editions_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All editions price should be up to date", 0));
 
-            healthResults.Add(new KeyValuePair<string, int>("All the links should be valid and have price", links_Success_Count * 100 / links_Total_Count));
+            if (editions_With_Spec_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All editions should contain at least 1 specification", editions_With_Spec_Count * 100 / editions_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All editions should contain at least 1 specification", 0));
+
+            if (specifications_WithPrice_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All specifications should have price", specifications_WithPrice_Count * 100 / specifications_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All specifications should have price", 0));
+
+            if (specifications_Uptodate_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All specifications price should be up to date", specifications_Uptodate_Count * 100 / specifications_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All specifications price should be up to date", 0));
+
+            if (specifications_With_Valid_Urls_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All specifications should contain at least 1 valid url", specifications_With_Valid_Urls_Count * 100 / specifications_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All specifications should contain at least 1 valid url", 0));
+
+            if (links_Success_Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All the links should be valid and have price", links_Success_Count * 100 / links_Total_Count));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All the links should be valid and have price", 0));
 
             return healthResults;
         }
