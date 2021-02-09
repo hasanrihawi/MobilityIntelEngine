@@ -234,8 +234,11 @@ namespace com.Service.Mapping
             int specifications_With_Valid_Urls_Count = 0;
             int specifications_Total_Count = 0;
 
+            //int links_Outlier_Count = 0;
             int links_Success_Count = 0;
             int links_Total_Count = 0;
+
+            List<double> productLinksPrices = new List<double>();
 
             foreach (var edition in product.Editions)
             {
@@ -256,6 +259,9 @@ namespace com.Service.Mapping
                         specifications_Uptodate_Count++;
                     if (specification.CurrentAverage > 0)
                         specifications_WithPrice_Count++;
+
+                    productLinksPrices.AddRange(specification.Links.Where(x => x.IsDeleted == false && x.LastStatus == LinkActivityStatus.Success)
+                        .Select(x => getPriceFromDescription(x.LastActivityDescription)).ToList());
 
                     links_Success_Count += specification.Links.Where(x => x.IsDeleted == false && x.LastStatus == LinkActivityStatus.Success).Count();
                     links_Total_Count += specification.Links.Where(x => x.IsDeleted == false).Count();
@@ -297,7 +303,35 @@ namespace com.Service.Mapping
             else
                 healthResults.Add(new KeyValuePair<string, int>("All the links should be valid and have price", 0));
 
+            if (productLinksPrices.Count > 0)
+                healthResults.Add(new KeyValuePair<string, int>("All Product links prices shouldn't contain outlier(strange) values", getOutlierPercentage(productLinksPrices, links_Success_Count)));
+            else
+                healthResults.Add(new KeyValuePair<string, int>("All Product links prices shouldn't contain outlier(strange) values", 0));
+
             return healthResults;
+        }
+
+        private int getOutlierPercentage(List<double> productLinksPrices, int links_Success_Count)
+        {
+            List<double> outLierNumbers = new List<double>();
+            List<double> normalNumbers = new List<double>();
+            double avg = productLinksPrices.Average();
+            double standardDeviation = Math.Sqrt(productLinksPrices.Average(v => Math.Pow(v - avg, 2)));
+            foreach (double number in productLinksPrices)
+            {
+                if ((Math.Abs(number - avg)) > (2 * standardDeviation))
+                    outLierNumbers.Add(number);
+                else
+                    normalNumbers.Add(number);
+            }
+            return normalNumbers.Count * 100 / links_Success_Count;
+        }
+
+        private double getPriceFromDescription(string lastActivityDescription)
+        {
+            var priceText = lastActivityDescription.Replace("Raw Price was:", string.Empty);
+            double.TryParse(priceText, out double price);
+            return price;
         }
 
         private List<string> getGrades(double currentAverage)
