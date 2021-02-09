@@ -35,6 +35,16 @@ namespace com.API.Controllers
             return await productsService.Find<ProductForReturn>(searchCriteria);
         }
 
+        // Post: api/Products
+        [HttpPost("FindProductsIncludingHealth")]
+        [Authorize(Permissions.GetProduct)]
+        public async Task<ActionResult<SearchResult<ProductWithHealthForReturn>>> FindProductsIncludingHealth(SearchCriteria searchCriteria, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await productsService.FindProductsIncludingHealth(searchCriteria);
+        }
+
+
         // GET api/Products/5
         [HttpGet("{referenceId}")]
         [Authorize(Permissions.GetProduct)]
