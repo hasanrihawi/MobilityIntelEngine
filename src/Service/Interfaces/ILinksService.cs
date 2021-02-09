@@ -15,6 +15,8 @@ namespace com.Service.Interfaces
         Task<LinkAddedResult> Add(LinkForAdd objFoAdd);
         Task<LinkForReturn> ReportLink(Guid id);
 
+        Task<LinkForReturn> ForceRead(Guid referenceId);
+
         Task<Link> BookingLink<TReturn>(TReturn obj);
 
         Task SetNextTime<TReturn>(TReturn obj);

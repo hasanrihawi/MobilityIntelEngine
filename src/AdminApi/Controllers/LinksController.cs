@@ -62,6 +62,13 @@ namespace com.API.Controllers
             return Ok(agentResult);
         }
 
+        [HttpPost("{referenceId}/ForceRead")]
+        public async Task<ActionResult> ForceRead(Guid referenceId)
+        {
+            var agentResult = await linksService.ForceRead(referenceId);
+            return Ok(agentResult);
+        }
+
         [HttpPost("{referenceId}")]
         public async Task<ActionResult> ProcessLinkByReferenceId(string referenceId)
         {
