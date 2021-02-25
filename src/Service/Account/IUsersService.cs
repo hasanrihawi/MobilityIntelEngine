@@ -10,6 +10,9 @@ namespace com.Service.Interfaces
     public interface IUsersService : IBaseService
     {
         Task<UserForReturn> Add(UserForAdd objFoAdd);
+
+        Task<UserForReturn> Profile(UserProfileForUpdate objFoAdd);
+
         Task<UserForReturn> Get();
         Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate);
         Task<bool> VerifyUserPhoneNumber(string code);
