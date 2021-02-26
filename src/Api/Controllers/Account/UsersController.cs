@@ -41,6 +41,14 @@ namespace com.API.Controllers
             return await usersService.Profile(userProfileForUpdate);
         }
 
+        [HttpPost("ResendCode")]
+        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+        public async Task ResendCode( [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            await usersService.ResendCode();
+        }
+
         // Put: api/Users
         [HttpPut]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]

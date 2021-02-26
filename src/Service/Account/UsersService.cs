@@ -94,6 +94,12 @@ namespace com.Service
             return mapper.Map<UserForReturn>(result);
         }
 
+        public async Task ResendCode()
+        {
+            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            await phoneVerifier.SendPhoneVerificationAsync(originalEntity.PhoneNumber);
+        }
+
         public async Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate)
         {
             await phoneVerifier.SendPhoneVerificationAsync(userForUpdate.PhoneNumber);
