@@ -78,10 +78,14 @@ namespace com.Service
 
         public async Task<UserForReturn> Profile(UserProfileForUpdate model)
         {
+            if (currentRequestData.UserReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+
             await phoneVerifier.SendPhoneVerificationAsync(model.PhoneNumber);
             var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
             if (originalEntity == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+
             originalEntity.FullName = model.FullName;
             originalEntity.PhoneNumber = model.PhoneNumber;
 
