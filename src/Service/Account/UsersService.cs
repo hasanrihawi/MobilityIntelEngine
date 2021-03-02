@@ -80,6 +80,8 @@ namespace com.Service
         {
             await phoneVerifier.SendPhoneVerificationAsync(model.PhoneNumber);
             var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            if (originalEntity == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
             originalEntity.FullName = model.FullName;
             originalEntity.PhoneNumber = model.PhoneNumber;
 
