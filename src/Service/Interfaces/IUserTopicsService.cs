@@ -12,6 +12,7 @@ namespace com.Service.Interfaces
         Task<List<TopicForReturn>> GetTopicsCurrentUser();
 
         Task AddTopic(string topicName);
+        Task AddTopics(List<string> topics);
 
         Task DeleteTopic(string topicName);
     }

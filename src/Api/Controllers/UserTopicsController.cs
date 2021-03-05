@@ -31,6 +31,13 @@ namespace Api.Controllers
             await userTopicsService.AddTopic(topicName);
         }
 
+        [HttpPost]
+        public async Task Add(List<string> topics, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            await userTopicsService.AddTopics(topics);
+        }
+
         [HttpDelete]
         public async Task Delete(string topicName, [FromHeader] string authorization)
         {

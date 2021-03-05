@@ -54,6 +54,12 @@ namespace com.Service
             }
         }
 
+        public async Task AddTopics(List<string> topics)
+        {
+            foreach (var topic in topics)
+                await AddTopic(topic);
+        }
+
         public async Task DeleteTopic(string topicName)
         {
             if (currentRequestData == null || currentRequestData.UserId == null)
