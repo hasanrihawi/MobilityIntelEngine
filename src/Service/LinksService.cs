@@ -68,7 +68,7 @@ namespace com.Service
                     continue;
                 }
 
-                var alreadyAdded = await unitOfWork.Repository<Link>().FirstOrDefaultAsync(c => c.URL.ToLower() == url.ToLower());
+                var alreadyAdded = await unitOfWork.Repository<Link>().FirstOrDefaultAsync(c => c.URL.ToLower() == url.ToLower() && c.IsDeleted == false);
                 if (alreadyAdded != null)
                 {
                     result.AlreadyLinkExisted.Add(mapper.Map<LinkForReturn>(alreadyAdded));
@@ -330,9 +330,9 @@ namespace com.Service
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 
             entity.ForceRead = true;
-            
+
             var result = await unitOfWork.Repository<Link>().UpdateAsync(entity);
-            
+
             await unitOfWork.CompleteAsync();
             return mapper.Map<LinkForReturn>(result);
         }
