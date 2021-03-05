@@ -22,6 +22,8 @@ namespace com.API.Models
         public DateTime? LastCall { get; set; }
         public LinkActivityStatusEnum LastStatus { get; set; }
         public string LastActivityDescription { get; set; }
+
+        public bool ForceRead { get; set; }
     }
 
     public enum LinkActivityStatusEnum

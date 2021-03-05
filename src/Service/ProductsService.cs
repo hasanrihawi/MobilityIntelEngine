@@ -109,6 +109,9 @@ namespace com.Service
             {
                 foreach (var specification in edition.Specifications)
                 {
+                    if (specification.IsDeleted)
+                        continue;
+
                     result.Specifications.Add(new ProductDetailsForReturnItem()
                     {
                         ReferenceId = product.ReferenceId,

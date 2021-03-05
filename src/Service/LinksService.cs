@@ -68,7 +68,7 @@ namespace com.Service
                     continue;
                 }
 
-                var alreadyAdded = await unitOfWork.Repository<Link>().FirstOrDefaultAsync(c => c.URL.ToLower() == url.ToLower());
+                var alreadyAdded = await unitOfWork.Repository<Link>().FirstOrDefaultAsync(c => c.URL.ToLower() == url.ToLower() && c.IsDeleted == false);
                 if (alreadyAdded != null)
                 {
                     result.AlreadyLinkExisted.Add(mapper.Map<LinkForReturn>(alreadyAdded));
@@ -320,6 +320,21 @@ namespace com.Service
 
             var results = await unitOfWork.ReadRepository().GetLinksStatus(sb.ToString());
             return mapper.Map<List<LinksStatusForReturn>>(results);
+        }
+
+        public async Task<LinkForReturn> ForceRead(Guid referenceId)
+        {
+            var entity = await unitOfWork.Repository<Link>().GetByReferenceIdAsync(referenceId);
+
+            if (entity == null)
+                throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
+
+            entity.ForceRead = true;
+
+            var result = await unitOfWork.Repository<Link>().UpdateAsync(entity);
+
+            await unitOfWork.CompleteAsync();
+            return mapper.Map<LinkForReturn>(result);
         }
     }
 }
