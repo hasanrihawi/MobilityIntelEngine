@@ -240,7 +240,7 @@ namespace com.Service.Mapping
 
             List<double> productLinksPrices = new List<double>();
 
-            foreach (var edition in product.Editions.Where(e => e.IsDeleted == false))
+            foreach (var edition in product.Editions.Where(e => e.IsDeleted == false && e.Specifications.Count(s => s.IsDeleted == false) > 0))
             {
                 editions_Total_Count++;
                 if (edition.Specifications.Count > 0)

@@ -105,13 +105,10 @@ namespace com.Service
                 }).ToList()
             };
 
-            foreach (var edition in product.Editions)
+            foreach (var edition in product.Editions.Where(e => e.IsDeleted == false))
             {
-                foreach (var specification in edition.Specifications)
+                foreach (var specification in edition.Specifications.Where(e => e.IsDeleted == false))
                 {
-                    if (specification.IsDeleted)
-                        continue;
-
                     result.Specifications.Add(new ProductDetailsForReturnItem()
                     {
                         ReferenceId = product.ReferenceId,
