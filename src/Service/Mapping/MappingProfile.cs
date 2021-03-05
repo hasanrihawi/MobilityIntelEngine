@@ -240,7 +240,7 @@ namespace com.Service.Mapping
 
             List<double> productLinksPrices = new List<double>();
 
-            foreach (var edition in product.Editions)
+            foreach (var edition in product.Editions.Where(e => e.IsDeleted == false && e.Specifications.Count(s => s.IsDeleted == false) > 0))
             {
                 editions_Total_Count++;
                 if (edition.Specifications.Count > 0)
@@ -250,7 +250,7 @@ namespace com.Service.Mapping
                 if (edition.CurrentAverage > 0)
                     editions_WithPrice_Count++;
 
-                foreach (var specification in edition.Specifications)
+                foreach (var specification in edition.Specifications.Where(e => e.IsDeleted == false))
                 {
                     specifications_Total_Count++;
                     if (specification.Links.Where(x => x.IsDeleted == false && x.LastStatus == LinkActivityStatus.Success).Count() > 0)
