@@ -168,7 +168,9 @@ namespace com.Service
                     await specificationsService.MarkAsDeletedAllSpecificationTreeAsync(specification.ReferenceId, false);
             }
 
-            await unitOfWork.Repository<Product>().MarkAsDeletedAsync(referenceId);
+            product.Name = $"{product.Name}_Deleted_{DateTime.UtcNow.Ticks}";
+            product.IsDeleted = true;
+            await unitOfWork.Repository<Product>().UpdateAsync(product);
             await unitOfWork.CompleteAsync();
         }
 
@@ -195,7 +197,10 @@ namespace com.Service
             if (product.Name != objFoRename.OldName)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.OldNameNotMatch);
 
-            var checkNewNameProuct = await unitOfWork.Repository<Product>().SingleOrDefaultAsync(c => c.Name.ToLower() == objFoRename.NewName.ToLower() && c.ReferenceId != referenceId, false);
+            var checkNewNameProuct = await unitOfWork.Repository<Product>().SingleOrDefaultAsync(c =>
+                                                                                    c.Name.ToLower() == objFoRename.NewName.ToLower() &&
+                                                                                    c.ReferenceId != referenceId &&
+                                                                                    c.IsDeleted == false, false);
 
             if (checkNewNameProuct != null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.DuplicatedEntry);
