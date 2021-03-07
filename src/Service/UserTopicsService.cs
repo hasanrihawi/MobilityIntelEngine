@@ -97,8 +97,17 @@ namespace com.Service
             var users = await unitOfWork.Repository<User>().SearchAsync(spec);
             var user = users.Result.FirstOrDefault();
 
-            return mapper.Map<List<TopicForReturn>>(user.Topics.Select(c => c.Topic).OrderBy(x => x.Name));
+            var userTopicsList = mapper.Map<List<TopicForReturn>>(user.Topics.Select(c => c.Topic).OrderBy(x => x.Name));
 
+            foreach (var topicName in userTopicsList)
+            {
+                var postSpec = new SearchCriteriaSpec<Post>();
+                postSpec.AddInclude("Topics.Topic");
+                postSpec.AddCriteria(x => x.Topics.Any(x => x.Topic.Name.ToLower() == topicName.Name.ToLower()));
+                var result = await unitOfWork.Repository<Post>().CountAsync(postSpec);
+                topicName.NewTopicsCount = result;
+            }
+            return userTopicsList;
         }
     }
 }
