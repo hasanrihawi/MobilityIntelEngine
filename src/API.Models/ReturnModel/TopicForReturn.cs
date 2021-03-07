@@ -9,5 +9,6 @@ namespace com.API.Models
     {
         public string ReferenceId { get; set; }
         public string Name { get; set; }
+        public int NewTopicsCount { get; set; }
     }
 }

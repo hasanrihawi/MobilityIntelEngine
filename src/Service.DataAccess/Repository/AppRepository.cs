@@ -193,5 +193,10 @@ namespace Service.DataAccess.Repository
 
             return entity;
         }
+
+        public Task<int> CountAsync(ISpecification<T> specification = null)
+        {
+            return SpecificationEvaluator<T>.Count(_context.Set<T>().AsQueryable(), specification);
+        }
     }
 }

@@ -76,5 +76,16 @@ namespace Service.DataAccess.Specifications
             result.Result = resultList;
             return result;
         }
+
+        public static async Task<int> Count(IQueryable<TEntity> inputQuery, ISpecification<TEntity> specification)
+        {
+            Task<int> resultTotalCount;
+            if (specification != null && specification.Criteria != null)
+                resultTotalCount = inputQuery.CountAsync(specification.Criteria);
+            else
+                resultTotalCount = inputQuery.CountAsync();
+
+            return await resultTotalCount;
+        }
     }
 }
