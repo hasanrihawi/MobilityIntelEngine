@@ -13,7 +13,7 @@ namespace com.API.Models
     {
         public AttributeValueValidator()
         {
-            RuleFor(x => x.Value).MinimumLength(6);
+            RuleFor(x => x.Value).MinimumLength(1);
         }
     }
 }
