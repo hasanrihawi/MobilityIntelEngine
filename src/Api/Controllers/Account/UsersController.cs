@@ -35,10 +35,18 @@ namespace com.API.Controllers
 
         [HttpPost("Profile")]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+        public async Task<ActionResult<UserForReturn>> Profile(InitialUserProfileForUpdate initialUserProfileForUpdate, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await usersService.InitialProfile(initialUserProfileForUpdate);
+        }
+
+        [HttpPut("Profile")]
+        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
         public async Task<ActionResult<UserForReturn>> Profile(UserProfileForUpdate userProfileForUpdate, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
-            return await usersService.Profile(userProfileForUpdate);
+            return await usersService.UpdateProfile(userProfileForUpdate);
         }
 
         [HttpPost("ResendCode")]

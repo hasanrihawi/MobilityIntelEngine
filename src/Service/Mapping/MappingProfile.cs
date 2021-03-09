@@ -216,6 +216,9 @@ namespace com.Service.Mapping
             CreateMap<LinksStatus, LinksStatusForReturn>()
                 .ForMember(p => p.StatusId, option => option.MapFrom(q => q.Status));
 
+            CreateMap<UserProfileForUpdate, Business>()
+                     .ForMember(p => p.Name, option => option.MapFrom(q => q.BusinessName));
+
 
 
         }
