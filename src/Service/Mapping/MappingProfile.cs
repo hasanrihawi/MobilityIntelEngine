@@ -219,6 +219,8 @@ namespace com.Service.Mapping
             CreateMap<UserProfileForUpdate, Business>()
                      .ForMember(p => p.Name, option => option.MapFrom(q => q.BusinessName));
 
+            CreateMap<Business, UserProfileForReturn> ()
+                     .ForMember(p => p.BusinessName, option => option.MapFrom(q => q.Name));
 
 
         }

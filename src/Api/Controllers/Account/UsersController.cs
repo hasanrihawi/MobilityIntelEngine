@@ -49,6 +49,14 @@ namespace com.API.Controllers
             return await usersService.UpdateProfile(userProfileForUpdate);
         }
 
+        [HttpGet("Profile")]
+        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+        public async Task<ActionResult<UserProfileForReturn>> Profile([FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await usersService.GetProfile();
+        }
+
         [HttpPost("ResendCode")]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]
         public async Task ResendCode( [FromHeader] string authorization)

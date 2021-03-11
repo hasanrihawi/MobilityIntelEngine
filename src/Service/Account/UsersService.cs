@@ -132,6 +132,24 @@ namespace com.Service
             return mapper.Map<UserForReturn>(result);
         }
 
+        public async Task<UserProfileForReturn> GetProfile()
+        {
+            if (currentRequestData.UserReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+
+            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            if (originalEntity == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+            UserProfileForReturn forReturn = new UserProfileForReturn();
+            forReturn.FullName = originalEntity.FullName;
+            forReturn.Email = originalEntity.Email;
+
+            mapper.Map(originalEntity.Business, forReturn);
+
+            return forReturn;
+
+        }
+
         public async Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate)
         {
             await phoneVerifier.SendPhoneVerificationAsync(userForUpdate.PhoneNumber);

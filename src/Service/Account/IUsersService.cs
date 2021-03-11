@@ -14,6 +14,7 @@ namespace com.Service.Interfaces
         Task<UserForReturn> InitialProfile(InitialUserProfileForUpdate initialUserProfileForUpdate);
         Task<UserForReturn> UpdateProfile(UserProfileForUpdate userProfileForUpdate);
 
+        Task<UserProfileForReturn> GetProfile();
         Task<UserForReturn> Get();
         Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate);
         Task<bool> VerifyUserPhoneNumber(string code);
