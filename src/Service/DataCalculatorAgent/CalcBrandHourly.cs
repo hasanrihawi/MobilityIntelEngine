@@ -34,7 +34,7 @@ namespace com.Service.DataCalculatorAgent
         public async Task HourlyBrand()
         {
             var start = getBrandFromDate();
-            var end = getEndDate();
+            var end = getEndDate(start);
 
             if (end.Subtract(start).TotalHours == 0)
                 return;
@@ -92,9 +92,13 @@ namespace com.Service.DataCalculatorAgent
             }
         }
 
-        private DateTime getEndDate()
+        private DateTime getEndDate(DateTime start)
         {
             var date = DateTime.UtcNow.CurrentUTC().AddHours(-1);
+
+            if (date.Subtract(start).TotalHours > 16)
+                date = start.AddHours(16);
+
             return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
         }
 

@@ -5,6 +5,8 @@ Set @To = {1};
 Set @MarketStartAt = (SELECT Hour(OpenAt) FROM Markets limit 1);
 Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM Markets limit 1);
 
+Set @StartId = (SELECT MIN(Id) FROM RawPrices WHERE CreatedDate > @From);
+
 SELECT   m.Id BrandId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour,
 ifnull((
 		Select AVG(Price)
@@ -13,7 +15,7 @@ ifnull((
 		Inner Join Editions e on e.Id = spc.EditionId
 		Inner Join Products p on p.Id = e.ProductId
 		Where DATE_FORMAT(r.CreatedDate,"%Y-%m-%d %H") =  DATE_FORMAT(m.date,"%Y-%m-%d %H") 
-        And m.Id = p.brandId
+        And m.Id = p.brandId AND  r.id > @StartId
     
     LIMIT 1
 ),0) as AVG,
@@ -24,7 +26,7 @@ ifnull((
 		Inner Join Editions e on e.Id = spc.EditionId
 		Inner Join Products p on p.Id = e.ProductId
 		Where DATE_FORMAT(r.CreatedDate,"%Y-%m-%d") =  DATE_FORMAT(m.date,"%Y-%m-%d") and hour(r.CreatedDate) = @MarketStartAt
-        And m.Id = p.brandId
+        And m.Id = p.brandId AND  r.id > @StartId
     
     LIMIT 1
 ),0) as Open
