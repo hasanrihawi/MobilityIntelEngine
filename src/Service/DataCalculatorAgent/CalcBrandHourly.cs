@@ -46,10 +46,10 @@ namespace com.Service.DataCalculatorAgent
 
 
             ///hard refill zero values
-            var priorPrices = await rawPriceSummaryService.RawPriceBrandByHours(start.AddDays(-1), end);
-            refillPrices(rows, priorPrices);
+            //var priorPrices = await rawPriceSummaryService.RawPriceBrandByHours(start.AddDays(-1), end);
+            //refillPrices(rows, priorPrices);
 
-            checkPrice(rows);
+            //checkPrice(rows);
 
             try
             {
