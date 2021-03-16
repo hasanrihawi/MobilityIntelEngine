@@ -30,5 +30,6 @@
 
             public static string CalculatorPerformance = "CalculatorPerformance";
         }
+
     }
 }

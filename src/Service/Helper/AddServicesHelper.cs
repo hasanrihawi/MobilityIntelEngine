@@ -1,4 +1,5 @@
 ﻿using Amazon.CloudWatch;
+using Amazon.S3;
 using com.API.Models;
 using com.Service.DataCalculatorAgent;
 using com.Service.DataCollectorAgent;
@@ -19,7 +20,7 @@ namespace com.Service
     {
         public static void AddServices(this IServiceCollection services, IConfiguration configuration)
         {
-            ///Services
+            ///Main Services
             services.AddScoped<IBrandsService, BrandsService>();
             services.AddScoped<ICategoriesService, CategoriesService>();
             services.AddScoped<IEditionDailyService, EditionDailyService>();
@@ -71,7 +72,8 @@ namespace com.Service
             ///Aws Services
             services.AddDefaultAWSOptions(configuration.GetAWSOptions());
             services.AddAWSService<IAmazonCloudWatch>();
-
+            services.AddAWSService<IAmazonS3>();
+            ///
             services.AddScoped<IAttendeeService, AttendeeService>();
             services.AddScoped<IMailer, Mailer>();
             services.AddScoped<ITagsService, TagsService>();
