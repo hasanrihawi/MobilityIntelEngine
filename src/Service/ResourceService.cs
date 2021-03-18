@@ -13,6 +13,7 @@ using SixLabors.ImageSharp;
 using Image = SixLabors.ImageSharp.Image;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Formats.Jpeg;
+using SixLabors.ImageSharp.Formats;
 
 namespace com.Service
 {
@@ -21,6 +22,8 @@ namespace com.Service
         private readonly IAmazonS3 s3Client;
         private readonly ICurrentRequestData currentRequestData;
         private readonly AppSettings appSettings;
+        private readonly int fullSize = 400;
+        private readonly int smallSize = 128;
 
         public ResourceService(IAmazonS3 s3Client, IOptions<AppSettings> options, ICurrentRequestData currentRequestData)
         {
@@ -29,21 +32,47 @@ namespace com.Service
             this.appSettings = options.Value;
         }
 
-        public async Task<string> UploadProfileImage(Stream file)
+        public async Task<string> UploadProfileImage(Stream originalFile)
         {
             string fileName = $"{Guid.NewGuid().ToString().ToLower()}.jpg";
 
-            using Image image = Image.Load(file);
-            using Stream stream = new MemoryStream();
+            ///Save Full Size Image
+            using Stream mStream = new MemoryStream();
+            originalFile.CopyTo(mStream);
+            mStream.Position = 0;
+            var fullSizePath = $"{appSettings.ResourceSettings.Profile_Image}/{fileName}";
+            await resizeAndUpload(mStream, fullSizePath, fullSize);
 
-            image.Mutate(x => x.Resize(400, 400));
-            image.Save(stream, new JpegEncoder());
-            var result = await upload(stream, $"{appSettings.ResourceSettings.Profile_Image}/{fileName}");
+            ///Save Small Size Image
+            var smallSizePath = $"{appSettings.ResourceSettings.Profile_Thumbnail}/{fileName}";
+            using Stream mStream2 = new MemoryStream();
+            originalFile.Position = 0;
+            originalFile.CopyTo(mStream2);
+            mStream2.Position = 0;
+            await resizeAndUpload(mStream2, smallSizePath, smallSize);
 
-            return string.Empty;
+            return $"{appSettings.ResourceSettings.Resource_Domain}{smallSizePath}";
         }
 
-        private async Task<bool> upload(Stream file, string key)
+        private async Task resizeAndUpload(Stream file, string key, int size)
+        {
+            using Image image = Image.Load(file);
+            using Stream fullStream = new MemoryStream();
+
+            var encoder = new JpegEncoder();
+
+            if (image.Width > size)
+            {
+                image.Mutate(x => x.Resize(size, size));
+                image.Save(fullStream, encoder);
+                await uploadToS3(fullStream, key);
+            }
+            else
+                await uploadToS3(file, key);
+
+        }
+
+        private async Task uploadToS3(Stream file, string key)
         {
             PutObjectRequest putObjectRequest = new PutObjectRequest
             {
@@ -52,8 +81,7 @@ namespace com.Service
                 Key = key,
             };
 
-            PutObjectResponse response = await s3Client.PutObjectAsync(putObjectRequest);
-            return response.HttpStatusCode == System.Net.HttpStatusCode.OK;
+            await s3Client.PutObjectAsync(putObjectRequest);
         }
     }
 }

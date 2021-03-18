@@ -7,6 +7,7 @@ using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -15,11 +16,13 @@ namespace com.Service
     public class UsersService : BaseService<User>, IUsersService
     {
         private readonly IPhoneVerifier phoneVerifier;
+        private readonly IResourceService resourceService;
 
-        public UsersService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IPhoneVerifier phoneVerifier)
+        public UsersService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IPhoneVerifier phoneVerifier, IResourceService resourceService)
             : base(currentRequestData, unitOfWork, mapper)
         {
             this.phoneVerifier = phoneVerifier;
+            this.resourceService = resourceService;
         }
 
         public async Task<UserForReturn> Add(UserForAdd objFoAdd)
@@ -108,7 +111,7 @@ namespace com.Service
             await phoneVerifier.SendPhoneVerificationAsync(originalEntity.PhoneNumber);
         }
 
-        public async Task<UserForReturn> UpdateProfile(UserProfileForUpdate model)
+        public async Task<UserProfileForReturn> UpdateProfile(UserProfileForUpdate model)
         {
             if (currentRequestData.UserReferenceId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
@@ -128,8 +131,7 @@ namespace com.Service
             var result = await unitOfWork.Repository<User>().UpdateAsync(originalEntity);
             await unitOfWork.CompleteAsync();
 
-
-            return mapper.Map<UserForReturn>(result);
+            return mapper.Map<UserProfileForReturn>(result);
         }
 
         public async Task<UserProfileForReturn> GetProfile()
@@ -140,15 +142,31 @@ namespace com.Service
             var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
             if (originalEntity == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
-            UserProfileForReturn forReturn = new UserProfileForReturn();
-            forReturn.FullName = originalEntity.FullName;
-            forReturn.Email = originalEntity.Email;
 
-            mapper.Map(originalEntity.Business, forReturn);
-
-            return forReturn;
+            return mapper.Map<UserProfileForReturn>(originalEntity);
 
         }
+
+        public async Task<UserProfileForReturn> UpdateProfileImage(Stream file)
+        {
+            if (currentRequestData.UserReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+
+            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            if (originalEntity == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+
+            var filePath = await resourceService.UploadProfileImage(file);
+            originalEntity.ImageUrl = filePath;
+
+            var result = await unitOfWork.Repository<User>().UpdateAsync(originalEntity);
+            await unitOfWork.CompleteAsync();
+
+            UserProfileForReturn forReturn = mapper.Map<UserProfileForReturn>(result);
+
+            return forReturn;
+        }
+
 
         public async Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate)
         {
@@ -174,6 +192,7 @@ namespace com.Service
             }
             return false;
         }
+
 
     }
 }

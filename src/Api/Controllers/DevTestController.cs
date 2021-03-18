@@ -22,7 +22,6 @@ namespace com.API.Controllers
         }
 
         [HttpPost]
-        [Authorize(Permissions.WriteSpecification)]
         public async Task<ActionResult<string>> Execute(IFormFile file)
         {
             try

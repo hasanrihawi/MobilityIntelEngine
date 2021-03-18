@@ -10,6 +10,8 @@ namespace com.API.Models
         #region UserInfo
         public string FullName { get; set; }
         public string Email { get; set; }
+
+        public string ImageUrl { get; set; }
         #endregion
 
         #region BusinessInfo

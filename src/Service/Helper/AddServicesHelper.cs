@@ -57,6 +57,7 @@ namespace com.Service
             services.AddScoped<IAttributeNamesService, AttributeNamesService>();
             services.AddScoped<IAttributeValuesService, AttributeValuesService>();
 
+
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();
             services.AddScoped<IDataCalculatorAgentService, DataCalculatorAgentService>();
@@ -73,13 +74,14 @@ namespace com.Service
             services.AddDefaultAWSOptions(configuration.GetAWSOptions());
             services.AddAWSService<IAmazonCloudWatch>();
             services.AddAWSService<IAmazonS3>();
+            
             ///
             services.AddScoped<IAttendeeService, AttendeeService>();
             services.AddScoped<IMailer, Mailer>();
             services.AddScoped<ITagsService, TagsService>();
             services.AddScoped<IPhoneVerifier, PhoneVerifier>();
-
             services.AddScoped<IPricingService, PricingService>();
+            services.AddScoped<IResourceService, ResourceService>();
 
 
             services.AddScoped<ILandingPageService, LandingPageService>();

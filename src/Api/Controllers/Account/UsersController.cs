@@ -4,6 +4,7 @@ using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -43,7 +44,7 @@ namespace com.API.Controllers
 
         [HttpPut("Profile")]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]
-        public async Task<ActionResult<UserForReturn>> Profile(UserProfileForUpdate userProfileForUpdate, [FromHeader] string authorization)
+        public async Task<ActionResult<UserProfileForReturn>> Profile(UserProfileForUpdate userProfileForUpdate, [FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
             return await usersService.UpdateProfile(userProfileForUpdate);
@@ -56,6 +57,21 @@ namespace com.API.Controllers
             currentRequestData.Set(authorization);
             return await usersService.GetProfile();
         }
+
+
+        [HttpPost("Profile/Image")]
+        [Authorize(ConfigurationConsts.AuthorizationPolicy)]
+        public async Task<ActionResult<UserProfileForReturn>> Profile(IFormFile file, [FromHeader] string authorization)
+        {
+            if (file == null || file.Length == 0)
+                return Content("file not selected");
+
+            currentRequestData.Set(authorization);
+            
+            var fileStream = file.OpenReadStream();
+            return await usersService.UpdateProfileImage(fileStream);
+        }
+
 
         [HttpPost("ResendCode")]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]

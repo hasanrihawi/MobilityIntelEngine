@@ -14,5 +14,7 @@ namespace com.Shared.Core.AppSettings
         public string S3Bucket { get; set; }
         public string Profile_Image { get; set; }
         public string Profile_Thumbnail { get; set; }
+
+        public string Resource_Domain { get; set; }
     }
 }

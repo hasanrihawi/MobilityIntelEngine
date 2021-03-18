@@ -222,7 +222,20 @@ namespace com.Service.Mapping
             CreateMap<Business, UserProfileForReturn> ()
                      .ForMember(p => p.BusinessName, option => option.MapFrom(q => q.Name));
 
+            CreateMap<User, UserProfileForReturn>()
+                .ForMember(p => p.BusinessName, option => option.MapFrom(q => q.Business.Name))
+                .ForMember(p => p.Address, option => option.MapFrom(q => q.Business.Address))
+                .ForMember(p => p.BusinessField, option => option.MapFrom(q => q.Business.BusinessField))
+                .ForMember(p => p.City, option => option.MapFrom(q => q.Business.City))
+                .ForMember(p => p.Country, option => option.MapFrom(q => q.Business.Country))
+                .ForMember(p => p.EinOrVatNumber, option => option.MapFrom(q => q.Business.EinOrVatNumber))
+                .ForMember(p => p.OwnershipType, option => option.MapFrom(q => q.Business.OwnershipType))
+                .ForMember(p => p.Website, option => option.MapFrom(q => q.Business.Website))
+                .ForMember(p => p.Zip, option => option.MapFrom(q => q.Business.Zip))
+                .ForMember(p => p.State, option => option.MapFrom(q => q.Business.State))
+                .ForMember(p => p.YearEstablish, option => option.MapFrom(q => q.Business.YearEstablish))
 
+                ;
         }
 
         private List<KeyValuePair<string, int>> getProductHealth(Product product)
