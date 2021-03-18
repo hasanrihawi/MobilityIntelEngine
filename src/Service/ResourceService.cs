@@ -22,8 +22,8 @@ namespace com.Service
         private readonly IAmazonS3 s3Client;
         private readonly ICurrentRequestData currentRequestData;
         private readonly AppSettings appSettings;
-        private readonly int fullSize = 400;
-        private readonly int smallSize = 128;
+        private readonly int profile_fullSize = 400;
+        private readonly int profile_smallSize = 128;
 
         public ResourceService(IAmazonS3 s3Client, IOptions<AppSettings> options, ICurrentRequestData currentRequestData)
         {
@@ -41,7 +41,7 @@ namespace com.Service
             originalFile.CopyTo(mStream);
             mStream.Position = 0;
             var fullSizePath = $"{appSettings.ResourceSettings.Profile_Image}/{fileName}";
-            await resizeAndUpload(mStream, fullSizePath, fullSize);
+            await resizeAndUpload(mStream, fullSizePath, profile_fullSize);
 
             ///Save Small Size Image
             var smallSizePath = $"{appSettings.ResourceSettings.Profile_Thumbnail}/{fileName}";
@@ -49,10 +49,12 @@ namespace com.Service
             originalFile.Position = 0;
             originalFile.CopyTo(mStream2);
             mStream2.Position = 0;
-            await resizeAndUpload(mStream2, smallSizePath, smallSize);
+            await resizeAndUpload(mStream2, smallSizePath, profile_smallSize);
 
             return $"{appSettings.ResourceSettings.Resource_Domain}{smallSizePath}";
         }
+
+
 
         private async Task resizeAndUpload(Stream file, string key, int size)
         {
