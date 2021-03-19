@@ -177,6 +177,10 @@ namespace com.Service.Mapping
                 .ForMember(q => q.Topics, option => option.Ignore())
 
                 ;
+
+            CreateMap<AttachmentForAdd, Attachment>();
+            CreateMap<Attachment, AttachmentForReturn>();
+
             CreateMap<PostForReturn, Post>();
             CreateMap<SearchResult<Post>, SearchResult<PostForReturn>>();
 
