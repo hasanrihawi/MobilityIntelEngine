@@ -64,7 +64,7 @@ namespace com.API.Controllers
         public async Task<ActionResult<UserProfileForReturn>> Profile(IFormFile file, [FromHeader] string authorization)
         {
             if (file == null || file.Length == 0)
-                return Content("file not selected");
+                return BadRequest("file not selected");
 
             currentRequestData.Set(authorization);
             
