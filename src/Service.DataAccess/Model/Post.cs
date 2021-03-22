@@ -10,6 +10,7 @@ namespace Service.DataAccess.Model
         public string Description { get; set; }
         public List<Comment> Comments { get; set; } = new List<Comment>();
         public List<PostTopic> Topics { get; set; } = new List<PostTopic>();
+        public List<Attachment> Attachments { get; set; } = new List<Attachment>();
     }
 
     public class PostTopic

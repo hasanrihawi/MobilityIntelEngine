@@ -1,4 +1,6 @@
-﻿using System;
+﻿using com.API.Models;
+using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -9,5 +11,6 @@ namespace com.Service.Interfaces
     public interface IResourceService
     {
         Task<string> UploadProfileImage(Stream file);
+        Task<AttachmentForReturn> UploadResourceFile(IFormFile file, Guid? userReferenceId);
     }
 }

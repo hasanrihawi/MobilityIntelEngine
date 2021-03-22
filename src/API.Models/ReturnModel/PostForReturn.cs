@@ -12,5 +12,6 @@ namespace com.API.Models
         public string Description { get; set; }
         public List<CommentForReturn> Comments { get; set; }
         public List<TopicForReturn> Topics { get; set; }
+        public List<AttachmentForReturn> Attachments { get; set; }
     }
 }
