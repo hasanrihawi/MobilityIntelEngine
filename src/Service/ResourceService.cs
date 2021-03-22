@@ -14,6 +14,8 @@ using Image = SixLabors.ImageSharp.Image;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.Formats;
+using Microsoft.AspNetCore.Http;
+using com.API.Models;
 
 namespace com.Service
 {
@@ -41,7 +43,7 @@ namespace com.Service
             originalFile.CopyTo(mStream);
             mStream.Position = 0;
             var fullSizePath = $"{appSettings.ResourceSettings.Profile_Image}/{fileName}";
-            await resizeAndUpload(mStream, fullSizePath, profile_fullSize);
+            await resizeAndUpload(mStream, fullSizePath, profile_fullSize, profile_fullSize);
 
             ///Save Small Size Image
             var smallSizePath = $"{appSettings.ResourceSettings.Profile_Thumbnail}/{fileName}";
@@ -49,23 +51,55 @@ namespace com.Service
             originalFile.Position = 0;
             originalFile.CopyTo(mStream2);
             mStream2.Position = 0;
-            await resizeAndUpload(mStream2, smallSizePath, profile_smallSize);
+            await resizeAndUpload(mStream2, smallSizePath, profile_smallSize, profile_smallSize);
 
             return $"{appSettings.ResourceSettings.Resource_Domain}{smallSizePath}";
         }
 
+        public async Task<AttachmentForReturn> UploadResourceFile(IFormFile file, Guid? userReferenceId)
+        {
+            if (!file.ContentType.Contains("image/") && !file.ContentType.Contains("video/"))
+                throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
 
+            var fileStream = file.OpenReadStream();
+            string fileNameBase = $"{userReferenceId}/{DateTime.UtcNow.Year}{DateTime.UtcNow.Month}{DateTime.UtcNow.Day}_{Guid.NewGuid().ToString().Replace("-", string.Empty).ToLower()}";
 
-        private async Task resizeAndUpload(Stream file, string key, int size)
+            FileType fileType = file.ContentType.Contains("image/") ? FileType.Image : FileType.Video;
+            string fileExstension = file.FileName.Split('.')[1];
+
+            string originalFileName = fileNameBase + $".{fileExstension}";
+            using Stream mStream = new MemoryStream();
+            fileStream.CopyTo(mStream);
+            mStream.Position = 0;
+            await uploadToS3(mStream, originalFileName);
+
+            if (fileType == FileType.Image)
+            {
+                string resizedFileName = fileNameBase + $"_thumb.{fileExstension}";
+                using Stream mStream2 = new MemoryStream();
+                fileStream.Position = 0;
+                fileStream.CopyTo(mStream2);
+                mStream2.Position = 0;
+                await resizeAndUpload(mStream2, resizedFileName, 470, 0);
+            }
+
+            return new AttachmentForReturn() 
+            {
+                Type = fileType,
+                Url = $"{appSettings.ResourceSettings.Resource_Domain}{originalFileName}",
+            };
+        }
+
+        private async Task resizeAndUpload(Stream file, string key, int width, int height)
         {
             using Image image = Image.Load(file);
             using Stream fullStream = new MemoryStream();
 
             var encoder = new JpegEncoder();
 
-            if (image.Width > size)
+            if (image.Width > width)
             {
-                image.Mutate(x => x.Resize(size, size));
+                image.Mutate(x => x.Resize(width, height));
                 image.Save(fullStream, encoder);
                 await uploadToS3(fullStream, key);
             }
