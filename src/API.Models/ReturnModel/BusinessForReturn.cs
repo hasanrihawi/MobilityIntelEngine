@@ -18,5 +18,7 @@ namespace com.API.Models
         public string Zip { get; set; }
         public string Address { get; set; }
         public DateTime SubscriptionExpire { get; set; }
+
+        public DateTime CreatedDate { get; set; }
     }
 }

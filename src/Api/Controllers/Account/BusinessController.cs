@@ -40,6 +40,13 @@ namespace com.API.Controllers
             return await businessService.Get();
         }
 
+        [HttpGet("name/{name}")]
+        public async Task<ActionResult<BusinessForReturn>> GetByName(string name, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await businessService.GetByName(name);
+        }
+
 
     }
 }
