@@ -43,6 +43,10 @@ namespace com.API
             Host.CreateDefaultBuilder(args)
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
+                    webBuilder.UseKestrel(options =>
+                    {
+                        options.Limits.MaxRequestBodySize = 104857600; //50MB
+                    });
                     webBuilder.UseStartup<Startup>();
                 });
             

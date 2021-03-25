@@ -23,6 +23,7 @@ namespace com.API.Controllers
         }
 
         [HttpPut]
+        [DisableRequestSizeLimit]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]
         public async Task<ActionResult<AttachmentForReturn>> Profile([FromForm]ResourceForAdd resourceForAdd, [FromHeader] string authorization)
         {
