@@ -56,16 +56,16 @@ namespace com.Service
             return $"{appSettings.ResourceSettings.Resource_Domain}{smallSizePath}";
         }
 
-        public async Task<AttachmentForReturn> UploadResourceFile(IFormFile file, Guid? userReferenceId)
+        public async Task<AttachmentForReturn> UploadResourceFile(ResourceForAdd resourceForAdd, Guid? userReferenceId)
         {
-            if (!file.ContentType.Contains("image/") && !file.ContentType.Contains("video/"))
+            if (!resourceForAdd.File.ContentType.Contains("image/") && !resourceForAdd.File.ContentType.Contains("video/"))
                 throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
 
-            var fileStream = file.OpenReadStream();
+            var fileStream = resourceForAdd.File.OpenReadStream();
             string fileNameBase = $"{userReferenceId}/{DateTime.UtcNow.Year}{DateTime.UtcNow.Month}{DateTime.UtcNow.Day}_{Guid.NewGuid().ToString().Replace("-", string.Empty).ToLower()}";
 
-            FileType fileType = file.ContentType.Contains("image/") ? FileType.Image : FileType.Video;
-            string fileExstension = file.FileName.Split('.')[1];
+            FileType fileType = resourceForAdd.File.ContentType.Contains("image/") ? FileType.Image : FileType.Video;
+            string fileExstension = resourceForAdd.File.FileName.Split('.')[1];
 
             string originalFileName = fileNameBase + $".{fileExstension}";
             using Stream mStream = new MemoryStream();
@@ -73,20 +73,31 @@ namespace com.Service
             mStream.Position = 0;
             await uploadToS3(mStream, originalFileName);
 
+            string thumbUrl;
             if (fileType == FileType.Image)
             {
                 string resizedFileName = fileNameBase + $"_thumb.{fileExstension}";
+                thumbUrl = resizedFileName;
                 using Stream mStream2 = new MemoryStream();
                 fileStream.Position = 0;
                 fileStream.CopyTo(mStream2);
                 mStream2.Position = 0;
                 await resizeAndUpload(mStream2, resizedFileName, 470, 0);
             }
+            else
+            {
+                var thumbStream = resourceForAdd.Thumb.OpenReadStream();
+                string thumbExstension = resourceForAdd.Thumb.FileName.Split('.')[1];
+                string thumbName = fileNameBase + $"_thumb.{thumbExstension}";
+                thumbUrl = thumbName;
+                await uploadToS3(thumbStream, thumbName);
+            }
 
             return new AttachmentForReturn() 
             {
                 Type = fileType,
                 Url = $"{appSettings.ResourceSettings.Resource_Domain}{originalFileName}",
+                ThumbUrl = $"{appSettings.ResourceSettings.Resource_Domain}{thumbUrl}",
             };
         }
 

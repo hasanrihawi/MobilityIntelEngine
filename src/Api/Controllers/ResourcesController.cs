@@ -22,11 +22,11 @@ namespace com.API.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        [HttpPost("Profile/Image")]
+        [HttpPut]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]
-        public async Task<ActionResult<AttachmentForReturn>> Profile(IFormFile file, [FromHeader] string authorization)
+        public async Task<ActionResult<AttachmentForReturn>> Profile([FromForm]ResourceForAdd resourceForAdd, [FromHeader] string authorization)
         {
-            if (file == null || file.Length == 0)
+            if (resourceForAdd.File == null || resourceForAdd.File.Length == 0)
                 return BadRequest("file not selected");
             //if (!file.ContentType.Contains("image/") && !file.ContentType.Contains("video/"))
             //    return BadRequest("un supported file type");
@@ -34,7 +34,7 @@ namespace com.API.Controllers
             currentRequestData.Set(authorization);
 
             //var fileStream = file.OpenReadStream();
-            return await resourceService.UploadResourceFile(file, currentRequestData.UserReferenceId);
+            return await resourceService.UploadResourceFile(resourceForAdd, currentRequestData.UserReferenceId);
         }
 
     }
