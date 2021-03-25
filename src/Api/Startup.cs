@@ -31,6 +31,7 @@ using FluentValidation.AspNetCore;
 using Service.DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Converters;
+using Microsoft.AspNetCore.Http.Features;
 
 namespace com.API
 {
@@ -93,6 +94,7 @@ namespace com.API
                     op.Filters.Add(typeof(ValidationFilterAttribute));
                 }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0)
                 .AddNewtonsoftJson(opts => opts.SerializerSettings.Converters.Add(new StringEnumConverter()));
+                services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = long.MaxValue);
 
                 services.AddHealthChecks().AddCheck<ApiHealthCheck>("api");
                 services.AddFilters();
