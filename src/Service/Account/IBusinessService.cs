@@ -11,5 +11,6 @@ namespace com.Service.Interfaces
     {
         Task<BusinessForReturn> Add(BusinessForAdd objFoAdd);
         Task<BusinessForReturn> Get();
+        Task<BusinessForReturn> GetByName(string name);
     }
 }

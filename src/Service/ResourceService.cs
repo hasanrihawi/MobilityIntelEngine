@@ -110,7 +110,13 @@ namespace com.Service
 
             if (image.Width > width)
             {
-                image.Mutate(x => x.Resize(width, height));
+                var resizeOptions = new ResizeOptions
+                {
+                    Size = new Size(width, height),
+                    Mode = ResizeMode.Crop
+                };
+
+                image.Mutate(x => x.Resize(resizeOptions));
                 image.Save(fullStream, encoder);
                 await uploadToS3(fullStream, key);
             }
