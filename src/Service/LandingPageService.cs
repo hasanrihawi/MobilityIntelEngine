@@ -1,4 +1,4 @@
-﻿using com.API.Models;
+using com.API.Models;
 using com.Service.Interfaces;
 using com.Service.Properties;
 using com.Shared.Core;
@@ -28,8 +28,6 @@ namespace com.Service
             emailBody = emailBody.Replace("##City##", applyJobForAdd.City);
             emailBody = emailBody.Replace("##Country##", applyJobForAdd.Country);
             emailBody = emailBody.Replace("##PhoneNumber##", applyJobForAdd.PhoneNumber);
-            emailBody = emailBody.Replace("##Education##", applyJobForAdd.Education);
-            emailBody = emailBody.Replace("##Experience##", applyJobForAdd.Experience);
            
             await mailer.SendEmailAsync("info@mobilityintel.com", $"New job application from {applyJobForAdd.FirstName} {applyJobForAdd.LastName}", emailBody, applyJobForAdd.File);
         }
