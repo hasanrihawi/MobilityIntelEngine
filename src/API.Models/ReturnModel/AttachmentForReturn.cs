@@ -9,5 +9,6 @@ namespace com.API.Models
     {
         public FileType Type { get; set; }
         public string Url { get; set; }
+        public string ThumbUrl { get; set; }
     }
 }

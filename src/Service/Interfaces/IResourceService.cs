@@ -11,6 +11,6 @@ namespace com.Service.Interfaces
     public interface IResourceService
     {
         Task<string> UploadProfileImage(Stream file);
-        Task<AttachmentForReturn> UploadResourceFile(IFormFile file, Guid? userReferenceId);
+        Task<AttachmentForReturn> UploadResourceFile(ResourceForAdd resourceForAdd, Guid? userReferenceId);
     }
 }
