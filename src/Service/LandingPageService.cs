@@ -30,9 +30,19 @@ namespace com.Service
             emailBody = emailBody.Replace("##PhoneNumber##", applyJobForAdd.PhoneNumber);
             emailBody = emailBody.Replace("##Education##", applyJobForAdd.Education);
             emailBody = emailBody.Replace("##Experience##", applyJobForAdd.Experience);
+           
             await mailer.SendEmailAsync("info@mobilityintel.com", $"New job application from {applyJobForAdd.FirstName} {applyJobForAdd.LastName}", emailBody, applyJobForAdd.File);
         }
+        public async Task ResponseOnSubmitting(ApplyJobForAdd applyJobForAdd)
+        {
+            var emailBody = Resources.ResponseOnSubmittingTemplate;
+            emailBody = emailBody.Replace("##CareerTitle##", applyJobForAdd.CareerTitle);
+       
+            emailBody = emailBody.Replace("##FirstName##", applyJobForAdd.FirstName);
+            emailBody = emailBody.Replace("##LastName##", applyJobForAdd.LastName);
 
+            await mailer.SendEmailAsync(applyJobForAdd.Email, "New job application ", emailBody, applyJobForAdd.File);
+        }
         public async Task SendMessageByEmail(ContactMessageForAdd contactMessageForAdd)
         {
             var emailBody = Resources.sendMessageByEmailTemplate;

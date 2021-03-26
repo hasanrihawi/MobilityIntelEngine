@@ -8,5 +8,6 @@ namespace com.Service.Interfaces
     {
         Task SendMessageByEmail(ContactMessageForAdd contactMessageForAdd);
         Task SendApplyJobByEmail(ApplyJobForAdd applyJobForAdd);
+        Task ResponseOnSubmitting(ApplyJobForAdd applyJobForAdd);
     }
 }

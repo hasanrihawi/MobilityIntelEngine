@@ -127,6 +127,9 @@
   <data name="SendApplyJobByEmailTemplate" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\SendApplyJobByEmailTemplate.html;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+    <data name="ResponseOnSubmittingTemplate" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ResponseOnSubmittingTemplate.html;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
   <data name="sendMessageByEmailTemplate" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sendMessageByEmailTemplate.html;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>

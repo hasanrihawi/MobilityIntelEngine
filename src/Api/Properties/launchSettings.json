@@ -16,6 +16,10 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
+    },
+    "selfhost": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5010"
     }
   }
 }
