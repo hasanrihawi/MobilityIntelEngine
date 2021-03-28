@@ -84,6 +84,22 @@ namespace Service.DataAccess.Extensions
 
             modelBuilder.Entity<AttendeeInfo>().HasIndex(c => c.ReferenceId).IsUnique();
 
+            modelBuilder.Entity<UserFollowing>().HasKey(t => new { t.UserId, t.FollowingId });
+
+
+            ///https://stackoverflow.com/questions/49214748/many-to-many-self-referencing-relationship
+            ///https://stackoverflow.com/questions/39728016/self-referencing-many-to-many-relations
+            modelBuilder.Entity<UserFollowing>()
+                         .HasOne(pt => pt.Following)
+                         .WithMany(p => p.Followers) // <--
+                         .HasForeignKey(pt => pt.FollowingId)
+                         .OnDelete(DeleteBehavior.Restrict); // see the note at the end
+
+            modelBuilder.Entity<UserFollowing>()
+                        .HasOne(pt => pt.User)
+                        .WithMany(t => t.Followings)
+                        .HasForeignKey(pt => pt.UserId);
+
         }
 
 

@@ -1,0 +1,57 @@
+﻿using com.API.Models;
+using com.Service.Interfaces;
+using com.Shared.Core;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace com.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UserFollowingController : ControllerBase
+    {
+        private readonly IUserFollowingService userFollowingService;
+        private readonly ICurrentRequestData currentRequestData;
+
+        public UserFollowingController(IUserFollowingService userFollowingService, ICurrentRequestData currentRequestData)
+        {
+            this.userFollowingService = userFollowingService;
+            this.currentRequestData = currentRequestData;
+        }
+
+
+        [HttpPost]
+        public async Task Add(Guid referenceId, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            await userFollowingService.Follow(referenceId);
+        }
+
+
+        [HttpDelete]
+        public async Task Delete(Guid referenceId, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            await userFollowingService.Unfollow(referenceId);
+        }
+
+
+        [HttpGet("Following")]
+        public async Task<List<UserForReturn>> GetFollowing([FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await userFollowingService.GetFollowings();
+        }
+
+        [HttpGet("Followers")]
+        public async Task<List<UserForReturn>> GetFollowers([FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await userFollowingService.GetFollowers();
+        }
+    }
+}

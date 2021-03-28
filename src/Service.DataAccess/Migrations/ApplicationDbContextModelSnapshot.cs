@@ -1736,6 +1736,21 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FollowingId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "FollowingId");
+
+                    b.HasIndex("FollowingId");
+
+                    b.ToTable("UserFollowing");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.UserTopic", b =>
                 {
                     b.Property<long>("UserId")
@@ -2117,6 +2132,21 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Business", "Business")
                         .WithMany("Users")
                         .HasForeignKey("BusinessId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "Following")
+                        .WithMany("Followers")
+                        .HasForeignKey("FollowingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany("Followings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.UserTopic", b =>

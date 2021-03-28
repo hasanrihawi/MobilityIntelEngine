@@ -18,6 +18,8 @@ namespace Service.DataAccess.Model
         public string PhoneNumber { get; set; }
         public bool PhoneNumberVerified { get; set; }
         public List<UserTopic> Topics { get; set; }
+        public List<UserFollowing> Followings { get; set; }
+        public List<UserFollowing> Followers { get; set; }
     }
 
     public class UserTopic
@@ -27,5 +29,13 @@ namespace Service.DataAccess.Model
         public long TopicId { get; set; }
         public Topic Topic { get; set; }
         public int Sort { get; set; }
+    }
+
+    public class UserFollowing
+    {
+        public long UserId { get; set; }
+        public User User { get; set; }
+        public long FollowingId { get; set; }
+        public User Following { get; set; }
     }
 }
