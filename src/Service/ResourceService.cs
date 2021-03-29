@@ -16,6 +16,7 @@ using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.Formats;
 using Microsoft.AspNetCore.Http;
 using com.API.Models;
+using System.Linq;
 
 namespace com.Service
 {
@@ -58,13 +59,13 @@ namespace com.Service
 
         public async Task<AttachmentForReturn> UploadResourceFile(ResourceForAdd resourceForAdd, Guid? userReferenceId)
         {
-            if (!resourceForAdd.File.ContentType.Contains("image/") && !resourceForAdd.File.ContentType.Contains("video/"))
+            if (!resourceForAdd.File.ContentType.Contains("image/") && !resourceForAdd.File.ContentType.Contains("video/") && !resourceForAdd.File.ContentType.Contains("application/octet-stream"))
                 throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
 
             var fileStream = resourceForAdd.File.OpenReadStream();
             string fileNameBase = $"{userReferenceId}/{DateTime.UtcNow.Year}{DateTime.UtcNow.Month}{DateTime.UtcNow.Day}_{Guid.NewGuid().ToString().Replace("-", string.Empty).ToLower()}";
 
-            FileType fileType = resourceForAdd.File.ContentType.Contains("image/") ? FileType.Image : FileType.Video;
+            FileType fileType = GetFileType(resourceForAdd);
             string fileExstension = resourceForAdd.File.FileName.Split('.')[1];
 
             string originalFileName = fileNameBase + $".{fileExstension}";
@@ -102,6 +103,16 @@ namespace com.Service
                 Url = $"{appSettings.ResourceSettings.Resource_Domain}{originalFileName}",
                 ThumbUrl = !string.IsNullOrEmpty(thumbUrl) ? $"{appSettings.ResourceSettings.Resource_Domain}{thumbUrl}" : string.Empty,
             };
+        }
+
+        private static FileType GetFileType(ResourceForAdd resourceForAdd)
+        {
+            var fileExtension = resourceForAdd.File.FileName.Split('.')[1].ToLower();
+            if (new[] { "JPG", "PNG", "GIF", "WEBP", "TIFF", "BMP" }.Any(ext => fileExtension.Contains(ext)))
+                    return FileType.Image;
+            else if(new[] { "WEBM", "MPG", "MP2", "MPEG", "MPE", "MPV","MP4", "M4P", "M4V","AVI", "WMV","MOV", "QT","FLV", "SWF" }.Any(ext => fileExtension.Contains(ext.ToLower())))
+                return FileType.Video;
+            throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
         }
 
         private async Task resizeAndUpload(Stream file, string key, int width, int height)
