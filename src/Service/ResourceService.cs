@@ -73,7 +73,7 @@ namespace com.Service
             mStream.Position = 0;
             await uploadToS3(mStream, originalFileName);
 
-            string thumbUrl;
+            string thumbUrl = string.Empty;
             if (fileType == FileType.Image)
             {
                 string resizedFileName = fileNameBase + $"_thumb.{fileExstension}";
@@ -86,18 +86,21 @@ namespace com.Service
             }
             else
             {
-                var thumbStream = resourceForAdd.Thumb.OpenReadStream();
-                string thumbExstension = resourceForAdd.Thumb.FileName.Split('.')[1];
-                string thumbName = fileNameBase + $"_thumb.{thumbExstension}";
-                thumbUrl = thumbName;
-                await uploadToS3(thumbStream, thumbName);
+                if (resourceForAdd.Thumb != null)
+                {
+                    var thumbStream = resourceForAdd.Thumb.OpenReadStream();
+                    string thumbExstension = resourceForAdd.Thumb.FileName.Split('.')[1];
+                    string thumbName = fileNameBase + $"_thumb.{thumbExstension}";
+                    thumbUrl = thumbName;
+                    await uploadToS3(thumbStream, thumbName);
+                }
             }
 
-            return new AttachmentForReturn() 
+            return new AttachmentForReturn()
             {
                 Type = fileType,
                 Url = $"{appSettings.ResourceSettings.Resource_Domain}{originalFileName}",
-                ThumbUrl = $"{appSettings.ResourceSettings.Resource_Domain}{thumbUrl}",
+                ThumbUrl = !string.IsNullOrEmpty(thumbUrl) ? $"{appSettings.ResourceSettings.Resource_Domain}{thumbUrl}" : string.Empty,
             };
         }
 

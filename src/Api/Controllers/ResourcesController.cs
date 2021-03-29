@@ -4,7 +4,6 @@ using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace com.API.Controllers
@@ -22,7 +21,7 @@ namespace com.API.Controllers
             this.currentRequestData = currentRequestData;
         }
 
-        [HttpPut]
+        [HttpPost]
         [DisableRequestSizeLimit]
         [Authorize(ConfigurationConsts.AuthorizationPolicy)]
         public async Task<ActionResult<AttachmentForReturn>> Profile([FromForm]ResourceForAdd resourceForAdd, [FromHeader] string authorization)
