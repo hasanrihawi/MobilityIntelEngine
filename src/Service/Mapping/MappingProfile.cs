@@ -4,7 +4,9 @@ using com.API.Models.ReturnModel;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using FileType = Service.DataAccess.Model.FileType;
 
 namespace com.Service.Mapping
 {
@@ -179,7 +181,9 @@ namespace com.Service.Mapping
                 ;
 
             CreateMap<AttachmentForAdd, Attachment>();
-            CreateMap<Attachment, AttachmentForReturn>();
+            CreateMap<Attachment, AttachmentForReturn>()
+                .ForMember(q => q.ThumbUrl, option => option.MapFrom(q => getThumb(q)));
+                ;
 
             CreateMap<PostForReturn, Post>();
             CreateMap<SearchResult<Post>, SearchResult<PostForReturn>>();
@@ -240,6 +244,18 @@ namespace com.Service.Mapping
                 .ForMember(p => p.YearEstablish, option => option.MapFrom(q => q.Business.YearEstablish))
 
                 ;
+        }
+
+
+        private string getThumb(Attachment att)
+        {
+            if (string.IsNullOrWhiteSpace(att.Url))
+                return string.Empty;
+            var oldExtension = Path.GetExtension(att.Url);
+            string newExtension = oldExtension;
+            if (att.Type == FileType.Video)
+                newExtension = ".jpg";
+            return string.IsNullOrWhiteSpace(oldExtension) ? string.Empty : att.Url.Replace(oldExtension, $"_thumb{newExtension}") ;
         }
 
         private List<KeyValuePair<string, int>> getProductHealth(Product product)

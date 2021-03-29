@@ -85,6 +85,7 @@ namespace com.Service
             spec.AddInclude("Topics.Topic");
             spec.AddInclude("User.Business");
             spec.AddInclude("Comments.User.Business");
+            spec.AddInclude("Attachments");
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
 
