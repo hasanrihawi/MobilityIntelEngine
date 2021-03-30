@@ -108,7 +108,7 @@ namespace com.Service
         private static FileType GetFileType(ResourceForAdd resourceForAdd)
         {
             var fileExtension = resourceForAdd.File.FileName.Split('.')[1].ToLower();
-            if (new[] { "JPG", "PNG", "GIF", "WEBP", "TIFF", "BMP" }.Any(ext => fileExtension.Contains(ext)))
+            if (new[] { "JPG", "PNG", "GIF", "WEBP", "TIFF", "BMP" }.Any(ext => fileExtension.Contains(ext.ToLower())))
                     return FileType.Image;
             else if(new[] { "WEBM", "MPG", "MP2", "MPEG", "MPE", "MPV","MP4", "M4P", "M4V","AVI", "WMV","MOV", "QT","FLV", "SWF" }.Any(ext => fileExtension.Contains(ext.ToLower())))
                 return FileType.Video;
