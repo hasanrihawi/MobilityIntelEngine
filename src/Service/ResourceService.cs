@@ -59,8 +59,8 @@ namespace com.Service
 
         public async Task<AttachmentForReturn> UploadResourceFile(ResourceForAdd resourceForAdd, Guid? userReferenceId)
         {
-            if (!resourceForAdd.File.ContentType.Contains("image/") && !resourceForAdd.File.ContentType.Contains("video/") && !resourceForAdd.File.ContentType.Contains("application/octet-stream"))
-                throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
+            //if (!resourceForAdd.File.ContentType.Contains("image/") && !resourceForAdd.File.ContentType.Contains("video/") && !resourceForAdd.File.ContentType.Contains("application/octet-stream"))
+            //    throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
 
             var fileStream = resourceForAdd.File.OpenReadStream();
             string fileNameBase = $"{userReferenceId}/{DateTime.UtcNow.Year}{DateTime.UtcNow.Month}{DateTime.UtcNow.Day}_{Guid.NewGuid().ToString().Replace("-", string.Empty).ToLower()}";
@@ -112,7 +112,8 @@ namespace com.Service
                     return FileType.Image;
             else if(new[] { "WEBM", "MPG", "MP2", "MPEG", "MPE", "MPV","MP4", "M4P", "M4V","AVI", "WMV","MOV", "QT","FLV", "SWF" }.Any(ext => fileExtension.Contains(ext.ToLower())))
                 return FileType.Video;
-            throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
+            else
+                throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
         }
 
         private async Task resizeAndUpload(Stream file, string key, int width, int height)
