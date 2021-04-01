@@ -44,10 +44,10 @@ namespace com.API
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
                     webBuilder.UseStartup<Startup>();
-                    //webBuilder.UseKestrel(options =>
-                    //{
-                    //    options.Limits.MaxRequestBodySize = null;
-                    //});
+                    webBuilder.ConfigureKestrel(options =>
+                    {
+                        options.Limits.MaxRequestBodySize = null;
+                    });
                 });
             
             
