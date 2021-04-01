@@ -55,6 +55,7 @@ namespace Service.DataAccess.Repository
 
         public virtual DbSet<AttendeeInfo> AttendeeInfos { get; set; }
 
+        public virtual DbSet<SocialSummary> SocialSummaries { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

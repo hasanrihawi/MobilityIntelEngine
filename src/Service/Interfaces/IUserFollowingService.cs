@@ -8,9 +8,9 @@ namespace com.Service.Interfaces
 {
     public interface IUserFollowingService
     {
-        Task<List<UserForReturn>> GetFollowings();
+        Task<List<UserBriefForReturn>> GetFollowings();
 
-        Task<List<UserForReturn>> GetFollowers();
+        Task<List<UserBriefForReturn>> GetFollowers();
 
         Task Follow(Guid referenceId);
 

@@ -20,6 +20,13 @@ namespace Service.DataAccess.Model
         public List<UserTopic> Topics { get; set; }
         public List<UserFollowing> Followings { get; set; }
         public List<UserFollowing> Followers { get; set; }
+
+        public User()
+        {
+            Topics = new List<UserTopic>();
+            Followers = new List<UserFollowing>();
+            Followings = new List<UserFollowing>();
+        }
     }
 
     public class UserTopic

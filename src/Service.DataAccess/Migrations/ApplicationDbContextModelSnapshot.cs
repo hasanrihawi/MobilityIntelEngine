@@ -1417,6 +1417,41 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("RawPrices");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.SocialSummary", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FollowersCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FollowingCount")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("SocialSummaries");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
                 {
                     b.Property<long>("Id")
@@ -2066,6 +2101,15 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Specification", "Specification")
                         .WithMany()
                         .HasForeignKey("SpecificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SocialSummary", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

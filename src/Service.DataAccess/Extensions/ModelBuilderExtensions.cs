@@ -100,6 +100,8 @@ namespace Service.DataAccess.Extensions
                         .WithMany(t => t.Followings)
                         .HasForeignKey(pt => pt.UserId);
 
+            modelBuilder.Entity<SocialSummary>().HasIndex(c => c.UserId).IsUnique();
+            
         }
 
 

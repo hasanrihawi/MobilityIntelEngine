@@ -34,6 +34,9 @@ namespace com.Service
             if (follows == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
 
+            if (userInfo.Id == follows.Id)
+                return;
+
             if (!userInfo.Followings.Any(c => c.FollowingId == follows.Id))
             {
                 userInfo.Followings.Add(new UserFollowing
@@ -43,12 +46,15 @@ namespace com.Service
                 });
 
                 await unitOfWork.Repository<User>().UpdateAsync(userInfo);
+                await updateSummary(userInfo.Id, userInfo.Followings.Count, userInfo.Followers.Count);
 
+                follows = await unitOfWork.Repository<User>().GetByReferenceIdAsync(referenceId, true);
+                await updateSummary(follows.Id, follows.Followings.Count, follows.Followers.Count);
                 await unitOfWork.CompleteAsync();
             }
         }
 
-        public async Task<List<UserForReturn>> GetFollowers()
+        public async Task<List<UserBriefForReturn>> GetFollowers()
         {
             if (currentRequestData == null || currentRequestData.UserId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
@@ -56,11 +62,12 @@ namespace com.Service
             SearchCriteriaSpec<User> spec = new SearchCriteriaSpec<User>();
             spec.AddCriteria(c => c.Id == currentRequestData.UserId.Value);
             spec.AddInclude("Followers.User");
+            spec.AddInclude("Business");
 
             var users = await unitOfWork.Repository<User>().SearchAsync(spec);
             var user = users.Result.FirstOrDefault();
 
-            var forReturns = mapper.Map<List<UserForReturn>>(user.Followers.Select(c => c.User));
+            var forReturns = mapper.Map<List<UserBriefForReturn>>(user.Followers.Select(c => c.User));
 
 
             return forReturns;
@@ -68,7 +75,7 @@ namespace com.Service
 
         }
 
-        public async Task<List<UserForReturn>> GetFollowings()
+        public async Task<List<UserBriefForReturn>> GetFollowings()
         {
             if (currentRequestData == null || currentRequestData.UserId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
@@ -76,11 +83,12 @@ namespace com.Service
             SearchCriteriaSpec<User> spec = new SearchCriteriaSpec<User>();
             spec.AddCriteria(c => c.Id == currentRequestData.UserId.Value);
             spec.AddInclude("Followings.Following");
+            spec.AddInclude("Business");
 
             var users = await unitOfWork.Repository<User>().SearchAsync(spec);
             var user = users.Result.FirstOrDefault();
 
-            var forReturns = mapper.Map<List<UserForReturn>>(user.Followings.Select(c => c.Following));
+            var forReturns = mapper.Map<List<UserBriefForReturn>>(user.Followings.Select(c => c.Following));
 
 
             return forReturns;
@@ -100,7 +108,10 @@ namespace com.Service
                 userInfo.Followings = userInfo.Followings.Where(c => c.FollowingId != follows.Id).ToList();
 
                 await unitOfWork.Repository<User>().UpdateAsync(userInfo);
+                await updateSummary(userInfo.Id, userInfo.Followings.Count, userInfo.Followers.Count);
 
+                follows = await unitOfWork.Repository<User>().GetByReferenceIdAsync(referenceId, true);
+                await updateSummary(follows.Id, follows.Followings.Count, follows.Followers.Count);
                 await unitOfWork.CompleteAsync();
             }
         }
@@ -113,5 +124,24 @@ namespace com.Service
             return await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
         }
 
+        private async Task updateSummary(long userId, int following, int followers)
+        {
+            var socialSummary = await unitOfWork.Repository<SocialSummary>().FirstOrDefaultAsync(c => c.UserId == userId);
+            if (socialSummary == null)
+            {
+                socialSummary = await unitOfWork.Repository<SocialSummary>().AddAsync(new SocialSummary()
+                {
+                    UserId = userId,
+                    FollowersCount = followers,
+                    FollowingCount = following
+                });
+            }
+            else
+            {
+                socialSummary.FollowingCount = following;
+                socialSummary.FollowersCount = followers;
+                await unitOfWork.Repository<SocialSummary>().UpdateAsync(socialSummary);
+            }
+        }
     }
 }

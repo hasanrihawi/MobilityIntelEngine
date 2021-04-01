@@ -41,14 +41,14 @@ namespace com.API.Controllers
 
 
         [HttpGet("Following")]
-        public async Task<List<UserForReturn>> GetFollowing([FromHeader] string authorization)
+        public async Task<List<UserBriefForReturn>> GetFollowing([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
             return await userFollowingService.GetFollowings();
         }
 
         [HttpGet("Followers")]
-        public async Task<List<UserForReturn>> GetFollowers([FromHeader] string authorization)
+        public async Task<List<UserBriefForReturn>> GetFollowers([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
             return await userFollowingService.GetFollowers();
