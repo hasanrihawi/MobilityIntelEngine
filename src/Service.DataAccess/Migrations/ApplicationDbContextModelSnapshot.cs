@@ -835,6 +835,9 @@ namespace Service.DataAccess.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<int>("ReactionLikeCount")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("ReferenceId")
                         .HasColumnType("char(36)");
 
@@ -1417,6 +1420,77 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("RawPrices");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.Reaction", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("PostId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("ReactionType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reactions");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SocialSummary", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FollowersCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FollowingCount")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("SocialSummaries");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
                 {
                     b.Property<long>("Id")
@@ -1734,6 +1808,21 @@ namespace Service.DataAccess.Migrations
                             UpdatedDate = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532),
                             UserName = "SysUser"
                         });
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FollowingId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "FollowingId");
+
+                    b.HasIndex("FollowingId");
+
+                    b.ToTable("UserFollowing");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.UserTopic", b =>
@@ -2055,6 +2144,30 @@ namespace Service.DataAccess.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.Reaction", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Post", "Post")
+                        .WithMany("Reactions")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.SocialSummary", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Edition", "Edition")
@@ -2117,6 +2230,21 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Business", "Business")
                         .WithMany("Users")
                         .HasForeignKey("BusinessId");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "Following")
+                        .WithMany("Followers")
+                        .HasForeignKey("FollowingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany("Followings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.UserTopic", b =>

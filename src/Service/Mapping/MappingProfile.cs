@@ -228,7 +228,7 @@ namespace com.Service.Mapping
             CreateMap<UserProfileForUpdate, Business>()
                      .ForMember(p => p.Name, option => option.MapFrom(q => q.BusinessName));
 
-            CreateMap<Business, UserProfileForReturn> ()
+            CreateMap<Business, UserProfileForReturn>()
                      .ForMember(p => p.BusinessName, option => option.MapFrom(q => q.Name));
 
             CreateMap<User, UserProfileForReturn>()
@@ -243,8 +243,16 @@ namespace com.Service.Mapping
                 .ForMember(p => p.Zip, option => option.MapFrom(q => q.Business.Zip))
                 .ForMember(p => p.State, option => option.MapFrom(q => q.Business.State))
                 .ForMember(p => p.YearEstablish, option => option.MapFrom(q => q.Business.YearEstablish))
-
                 ;
+
+            CreateMap<SocialSummaryForReturn, SocialSummary>();
+            CreateMap<SocialSummary, SocialSummaryForReturn>();
+
+            CreateMap<User, UserBriefForReturn>()
+                .ForMember(p => p.BusinessName, option => option.MapFrom(q => q.Business.Name));
+
+            CreateMap<Reaction, ReactionForReturn>();
+            CreateMap<SearchResult<Reaction>, SearchResult<ReactionForReturn>>();
         }
 
 

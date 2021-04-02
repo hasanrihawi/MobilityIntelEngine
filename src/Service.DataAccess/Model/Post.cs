@@ -11,6 +11,9 @@ namespace Service.DataAccess.Model
         public List<Comment> Comments { get; set; } = new List<Comment>();
         public List<PostTopic> Topics { get; set; } = new List<PostTopic>();
         public List<Attachment> Attachments { get; set; } = new List<Attachment>();
+        public List<Reaction> Reactions { get; set; } = new List<Reaction>();
+
+        public int ReactionLikeCount { get; set; }
     }
 
     public class PostTopic

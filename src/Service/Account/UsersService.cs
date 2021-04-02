@@ -29,7 +29,7 @@ namespace com.Service
         {
             var entity = mapper.Map<User>(objFoAdd);
 
-            var existUser = await unitOfWork.Repository<User>().SingleOrDefaultAsync(x => x.ExternalReferenceId == objFoAdd.ExternalReferenceId);
+            var existUser = await getCurrentUser();
             if (existUser != null)
                 return mapper.Map<UserForReturn>(existUser);
 
@@ -65,9 +65,7 @@ namespace com.Service
 
         public async Task<UserForReturn> Get()
         {
-            var existUser = await unitOfWork.Repository<User>().SingleOrDefaultAsync(x => x.Id == currentRequestData.UserId.Value);
-            if (existUser == null)
-                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+            var existUser = await getCurrentUser();
             return mapper.Map<UserForReturn>(existUser);
         }
 
@@ -85,7 +83,7 @@ namespace com.Service
             if (currentRequestData.UserReferenceId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
 
-            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var originalEntity = await getCurrentUser();
             if (originalEntity == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
 
@@ -107,21 +105,18 @@ namespace com.Service
 
         public async Task ResendCode()
         {
-            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var originalEntity = await getCurrentUser();
             await phoneVerifier.SendPhoneVerificationAsync(originalEntity.PhoneNumber);
         }
 
         public async Task<UserProfileForReturn> UpdateProfile(UserProfileForUpdate model)
         {
-            if (currentRequestData.UserReferenceId == null)
-                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
-
-            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var originalEntity = await getCurrentUser();
             if (originalEntity == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
 
             originalEntity.FullName = model.FullName;
-            originalEntity.Email= model.Email;
+            originalEntity.Email = model.Email;
 
             if (originalEntity.Business == null)
                 originalEntity.Business = new Business();
@@ -136,10 +131,8 @@ namespace com.Service
 
         public async Task<UserProfileForReturn> GetProfile()
         {
-            if (currentRequestData.UserReferenceId == null)
-                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
 
-            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var originalEntity = await getCurrentUser();
             if (originalEntity == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
 
@@ -152,7 +145,7 @@ namespace com.Service
             if (currentRequestData.UserReferenceId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
 
-            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var originalEntity = await getCurrentUser();
             if (originalEntity == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
 
@@ -171,7 +164,7 @@ namespace com.Service
         public async Task<UserForUpdate> UpdateUserAndSendVerifySms(UserForUpdate userForUpdate)
         {
             await phoneVerifier.SendPhoneVerificationAsync(userForUpdate.PhoneNumber);
-            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var originalEntity = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value, false);
             var finalEntity = mapper.Map(userForUpdate, originalEntity);
             var result = await unitOfWork.Repository<User>().UpdateAsync(finalEntity);
             await unitOfWork.CompleteAsync();
@@ -181,7 +174,7 @@ namespace com.Service
 
         public async Task<bool> VerifyUserPhoneNumber(string code)
         {
-            var userToUpdate = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value);
+            var userToUpdate = await unitOfWork.Repository<User>().GetByReferenceIdAsync(currentRequestData.UserReferenceId.Value, false);
             var isPhoneVerified = await phoneVerifier.VerifyPhoneNumberAsync(userToUpdate.PhoneNumber, code);
             if (isPhoneVerified)
             {
@@ -193,6 +186,25 @@ namespace com.Service
             return false;
         }
 
+
+        private async Task<User> getCurrentUser()
+        {
+            if (currentRequestData.UserReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+
+
+            var spec = new SearchCriteriaSpec<User>();
+            spec.AddInclude(x => x.Business);
+            spec.AddCriteria(x => x.ReferenceId == currentRequestData.UserReferenceId.Value);
+            var result = await unitOfWork.Repository<User>().SearchAsync(spec);
+
+            var user = result.Result.FirstOrDefault();
+
+            if (user == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+
+            return user;
+        }
 
     }
 }

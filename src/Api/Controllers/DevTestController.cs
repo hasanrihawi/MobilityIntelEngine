@@ -21,24 +21,24 @@ namespace com.API.Controllers
             this.resourceService = resourceService;
         }
 
-        [HttpPost]
-        public async Task<ActionResult<string>> Execute(IFormFile file)
-        {
-            try
-            {
-                if (file == null || file.Length == 0)
-                    return Content("file not selected");
+        //[HttpPost]
+        //public async Task<ActionResult<string>> Execute(IFormFile file)
+        //{
+        //    try
+        //    {
+        //        if (file == null || file.Length == 0)
+        //            return Content("file not selected");
 
 
-                var fileStream = file.OpenReadStream();
-                var path = await resourceService.UploadProfileImage(fileStream);
+        //        var fileStream = file.OpenReadStream();
+        //        var path = await resourceService.UploadProfileImage(fileStream);
 
-                return Ok(path);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
+        //        return Ok(path);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //}
     }
 }
