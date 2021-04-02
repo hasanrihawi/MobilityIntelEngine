@@ -2,6 +2,7 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using Microsoft.Extensions.Caching.Memory;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
@@ -18,12 +19,14 @@ namespace com.Service
         private readonly ICurrentRequestData currentRequestData;
         private readonly IUnitOfWork unitOfWork;
         private readonly IMapper mapper;
+        private readonly IMemoryCache memoryCache;
 
-        public UserFollowingService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        public UserFollowingService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache)
         {
             this.currentRequestData = currentRequestData;
             this.unitOfWork = unitOfWork;
             this.mapper = mapper;
+            this.memoryCache = memoryCache;
         }
 
         public async Task Follow(Guid referenceId)
@@ -114,6 +117,34 @@ namespace com.Service
                 await updateSummary(follows.Id, follows.Followings.Count, follows.Followers.Count);
                 await unitOfWork.CompleteAsync();
             }
+        }
+
+
+        public async Task<List<UserBriefForReturn>> GetFollowings(string search)
+        {
+            List<UserBriefForReturn> cachedUsers = await memoryCache.GetOrCreate(nameof(UserFollowingService) + " Users", async entry =>
+              {
+                  entry.SetAbsoluteExpiration(TimeSpan.FromHours(1));
+
+                  SearchCriteriaSpec<User> spec = new SearchCriteriaSpec<User>();
+                  spec.AddInclude("Business");
+                  spec.ApplyPaging(0, 10000);
+
+                  var users = await unitOfWork.Repository<User>().SearchAsync(spec);
+
+                  var forReturns = mapper.Map<List<UserBriefForReturn>>(users.Result);
+
+                  return forReturns;
+              });
+
+            List<UserBriefForReturn> result;
+
+            if (!string.IsNullOrWhiteSpace(search))
+                result = cachedUsers.Where(c => c.FullName.ToLower().StartsWith(search?.ToLower())).Take(5).ToList();
+            else
+                result = cachedUsers.Take(6).ToList();
+
+            return result;
         }
 
         private async Task<User> getUser()
