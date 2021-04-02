@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using com.API.Models;
-using com.API.Models.ReturnModel;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
@@ -14,6 +13,8 @@ namespace com.Service.Mapping
     {
         public MappingProfile()
         {
+            CreateMap<DateTime, DateTime>().ConvertUsing<UtcDateConverter>();
+
             // Add as many of these lines as you need to map your objects
             CreateMap<Brand, BrandForReturn>();
             CreateMap<BrandForAdd, Brand>();
@@ -439,6 +440,18 @@ namespace com.Service.Mapping
                 },
                 Count = q.Total,
             };
+        }
+    }
+    public class UtcDateConverter : ITypeConverter<DateTime, DateTime>
+    {
+        public DateTime Convert(DateTime source, DateTime destination, ResolutionContext context)
+        {
+            if (source.Kind != DateTimeKind.Utc)
+            {
+                var specified = DateTime.SpecifyKind(source, DateTimeKind.Utc);
+                return specified;
+            }
+            return source;
         }
     }
 }
