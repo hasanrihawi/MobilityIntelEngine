@@ -58,6 +58,7 @@ namespace com.Service
             services.AddScoped<IAttributeValuesService, AttributeValuesService>();
             services.AddScoped<IUserFollowingService, UserFollowingService>();
             services.AddScoped<ISocialSummaryService, SocialSummaryService>();
+            services.AddScoped<IReactionService, ReactionService>();
 
             ///Agents
             services.AddScoped<IDataCollectorAgentService, DataCollectorAgentService>();

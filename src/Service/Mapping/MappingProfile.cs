@@ -249,6 +249,9 @@ namespace com.Service.Mapping
 
             CreateMap<User, UserBriefForReturn>()
                 .ForMember(p => p.BusinessName, option => option.MapFrom(q => q.Business.Name));
+
+            CreateMap<Reaction, ReactionForReturn>();
+            CreateMap<SearchResult<Reaction>, SearchResult<ReactionForReturn>>();
         }
 
 
