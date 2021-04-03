@@ -71,11 +71,7 @@ namespace com.Service
             var user = users.Result.FirstOrDefault();
 
             var forReturns = mapper.Map<List<UserBriefForReturn>>(user.Followers.Select(c => c.User));
-
-
             return forReturns;
-
-
         }
 
         public async Task<List<UserBriefForReturn>> GetFollowings()
