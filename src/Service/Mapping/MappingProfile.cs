@@ -175,7 +175,9 @@ namespace com.Service.Mapping
                 ;
 
 
-            CreateMap<Post, PostForReturn>();
+            CreateMap<Post, PostForReturn>()
+                .ForMember(q => q.CurrentUserReaction, option => option.MapFrom(q => q.Reactions.FirstOrDefault()));
+
             CreateMap<PostForAdd, Post>()
                 .ForMember(q => q.Topics, option => option.Ignore())
 
@@ -184,7 +186,7 @@ namespace com.Service.Mapping
             CreateMap<AttachmentForAdd, Attachment>();
             CreateMap<Attachment, AttachmentForReturn>()
                 .ForMember(q => q.ThumbUrl, option => option.MapFrom(q => getThumb(q)));
-                ;
+            ;
 
             CreateMap<PostForReturn, Post>();
             CreateMap<SearchResult<Post>, SearchResult<PostForReturn>>();
@@ -264,7 +266,7 @@ namespace com.Service.Mapping
             string newExtension = oldExtension;
             if (att.Type == FileType.Video)
                 newExtension = ".jpg";
-            return string.IsNullOrWhiteSpace(oldExtension) ? string.Empty : att.Url.Replace(oldExtension, $"_thumb{newExtension}") ;
+            return string.IsNullOrWhiteSpace(oldExtension) ? string.Empty : att.Url.Replace(oldExtension, $"_thumb{newExtension}");
         }
 
         private List<KeyValuePair<string, int>> getProductHealth(Product product)
