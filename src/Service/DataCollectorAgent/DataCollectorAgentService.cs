@@ -107,7 +107,7 @@ namespace com.Service.DataCollectorAgent
                                 break;
 
                             case LinkActivityStatus.Failed_PriceOutOfRange:
-                                await addingRawPrice(result.Key, result.Value);
+                                //await addingRawPrice(result.Key, result.Value);
                                 break;
 
                             //case LinkActivityStatus.Failed_PriceNotMatchRule:
@@ -153,7 +153,7 @@ namespace com.Service.DataCollectorAgent
             if (link.SpecificationCurrentAverage == 0)
                 return linkResult;
 
-            if (link.SpecificationForceRead)
+            if (link.ForceRead)
                 return linkResult;
 
             var specPrice = link.SpecificationCurrentAverage;
@@ -352,7 +352,7 @@ namespace com.Service.DataCollectorAgent
 
             var link = await linksService.GetLinkByRefId<LinkForAgent>(Guid.Parse(refId));
             var linkResult = await FetchRawPrice.Process(link);
-
+            linkResult = evaluateLinkResult(link, linkResult);
             return linkResult;
         }
 

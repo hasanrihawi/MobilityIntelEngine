@@ -192,6 +192,7 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<Link>();
             spec.AddCriteria(o => o.ReferenceId == id);
             spec.AddInclude(c => c.Provider.Templates);
+            spec.AddInclude(c => c.Specification);
 
             var result = await unitOfWork.Repository<Link>().SearchAsync(spec);
 
