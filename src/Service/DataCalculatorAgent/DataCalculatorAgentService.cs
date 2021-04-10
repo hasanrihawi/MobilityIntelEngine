@@ -70,7 +70,7 @@ namespace com.Service.DataCalculatorAgent
             calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, marketService, specificationsService, editionsService);
             calcDaily = new CalcDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcMonthly = new CalcMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
-            calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService);
+            calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService, market);
 
             if (market == null)
             {
@@ -81,6 +81,9 @@ namespace com.Service.DataCalculatorAgent
         public async Task<DataCalculatorAgentResult> Process()
         {
             DataCalculatorAgentResult result = new DataCalculatorAgentResult();
+
+            //var temp = new DateTime(2021, 4, 10, 2, 0, 0);
+            //var nextTemp = temp.GetNextActiveHour(market);
 
             this.Log().LogInformation($"Calculator agent just started!!");
             var sw = Stopwatch.StartNew();
@@ -142,6 +145,7 @@ namespace com.Service.DataCalculatorAgent
 
             sw.Stop();
 
+            this.Log().LogInformation($"Stopwatch - CalculatorAgent Full Run: {sw.Elapsed.TotalSeconds}");
             await amazonCloudWatch.PushCalculatorMetricsAsync(sw.Elapsed.TotalSeconds);
 
             return result;

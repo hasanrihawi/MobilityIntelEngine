@@ -63,11 +63,13 @@ namespace com.Service.DataCalculatorAgent
             swHourlyEditionPrices.Stop();
             this.Log().LogInformation($"Stopwatch - HourlyEditionPrices: {swHourlyEditionPrices.Elapsed.TotalSeconds}");
 
+            ///very high Priority- needs performance enhancement
             var swUpdateSpecificationCurrentPrice = Stopwatch.StartNew();
             await UpdateSpecificationCurrentPrice();
             swUpdateSpecificationCurrentPrice.Stop();
             this.Log().LogInformation($"Stopwatch - UpdateSpecificationCurrentPrice: {swUpdateSpecificationCurrentPrice.Elapsed.TotalSeconds}");
 
+            ///needs performance enhancement
             var swUpdateCurrentPrice = Stopwatch.StartNew();
             await UpdateCurrentPrice();
             swUpdateCurrentPrice.Stop();
@@ -329,8 +331,11 @@ namespace com.Service.DataCalculatorAgent
         {
             var currentDate = DateTime.UtcNow.CurrentUTC().AddHours(-1);
 
-            if (currentDate.Subtract(startPoint).TotalHours > 16)
-                currentDate = startPoint.AddHours(16);
+            //if (currentDate.Subtract(startPoint).TotalHours > 16)
+            //    currentDate = startPoint.AddHours(16);
+
+            if (currentDate.Subtract(startPoint).TotalHours > 1)
+                currentDate = startPoint.GetNextActiveHour(market);
 
             return new DateTime(currentDate.Year, currentDate.Month, currentDate.Day, currentDate.Hour, 0, 0);
 

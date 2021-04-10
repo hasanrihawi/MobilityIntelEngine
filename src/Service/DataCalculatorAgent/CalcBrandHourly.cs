@@ -17,13 +17,15 @@ namespace com.Service.DataCalculatorAgent
     {
         private readonly IRawPriceSummaryService rawPriceSummaryService;
         private readonly IBrandsHourlyService brandsDailyService;
+        private readonly MarketForReturn market;
         private List<RawPriceBrandHourly> rows = new List<RawPriceBrandHourly>();
 
         public CalcBrandHourly(IRawPriceSummaryService rawPriceSummaryService,
-                               IBrandsHourlyService brandsDailyService)
+                               IBrandsHourlyService brandsDailyService, MarketForReturn market)
         {
             this.rawPriceSummaryService = rawPriceSummaryService;
             this.brandsDailyService = brandsDailyService;
+            this.market = market;
         }
 
         public async Task Run()
@@ -96,8 +98,8 @@ namespace com.Service.DataCalculatorAgent
         {
             var date = DateTime.UtcNow.CurrentUTC().AddHours(-1);
 
-            if (date.Subtract(start).TotalHours > 16)
-                date = start.AddHours(16);
+            if (date.Subtract(start).TotalHours > 1)
+                date = start.GetNextActiveHour(market);
 
             return new DateTime(date.Year, date.Month, date.Day, date.Hour, 0, 0);
         }
