@@ -212,12 +212,7 @@ namespace com.Service
             spec.AddCriteria(x => x.ExternalReferenceId == externalReferenceId);
             var result = await unitOfWork.Repository<User>().SearchAsync(spec);
 
-            var user = result.Result.FirstOrDefault();
-
-            if (user == null)
-                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
-
-            return user;
+            return result.Result.FirstOrDefault();
         }
 
     }
