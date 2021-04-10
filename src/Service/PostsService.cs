@@ -99,6 +99,9 @@ namespace com.Service
             spec.AddInclude(x => x.User);
             spec.AddInclude(x => x.Reactions.Where(c => c.UserId == currentRequestData.UserId.Value));
 
+            if (searchCriteria?.UserReferenceId != null)
+                spec.AddCriteria(x => x.User.ReferenceId == searchCriteria.UserReferenceId);
+
             if (searchCriteria?.TopicName != null && searchCriteria?.TopicName.Length > 0)
             {
                 Expression<Func<Post, bool>> postsCondition = c => false;
