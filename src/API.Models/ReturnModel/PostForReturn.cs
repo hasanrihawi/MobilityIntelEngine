@@ -11,6 +11,7 @@ namespace com.API.Models
         public string Title { get; set; }
         public string Description { get; set; }
         public int ReactionLikeCount { get; set; }
+        public ReactionForReturn CurrentUserReaction { get; set; }
         public List<CommentForReturn> Comments { get; set; }
         public List<TopicForReturn> Topics { get; set; }
         public List<AttachmentForReturn> Attachments { get; set; }

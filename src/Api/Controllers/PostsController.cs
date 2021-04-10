@@ -35,8 +35,9 @@ namespace com.API.Controllers
 
         // GET api/Posts/5
         [HttpGet("{referenceId}")]
-        public async Task<ActionResult<PostForReturn>> GetByReferenceId(Guid referenceId)
+        public async Task<ActionResult<PostForReturn>> GetByReferenceId(Guid referenceId, [FromHeader] string authorization)
         {
+            currentRequestData.Set(authorization);
             return await postsService.GetByReferenceId(referenceId);
         }
 

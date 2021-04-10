@@ -10,6 +10,7 @@ using System;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
+using ReactionTypeEnum = Service.DataAccess.Model.ReactionTypeEnum;
 
 namespace com.Service
 {
@@ -53,16 +54,24 @@ namespace com.Service
 
         public async Task<PostForReturn> GetByReferenceId(Guid referenceId)
         {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+
             var spec = new SearchCriteriaSpec<Post>();
             spec.AddInclude("Topics.Topic");
             spec.AddInclude("Comments.User.Business");
             spec.AddInclude(x => x.Comments);
+            spec.AddInclude(x => x.Reactions.Where(c => c.UserId == currentRequestData.UserId.Value));
+            //spec.AddInclude("Reactions.User.Business");
             spec.AddInclude(x => x.User);
             spec.AddCriteria(x => x.ReferenceId == referenceId);
 
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
+
             if (result.TotalCount > 0)
                 return mapper.Map<PostForReturn>(result.Result[0]);
+
+
             throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
         }
 
@@ -88,6 +97,7 @@ namespace com.Service
             spec.AddInclude("Attachments");
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
+            spec.AddInclude(x => x.Reactions.Where(c => c.UserId == currentRequestData.UserId.Value));
 
             if (searchCriteria?.UserReferenceId != null)
                 spec.AddCriteria(x => x.User.ReferenceId == searchCriteria.UserReferenceId);

@@ -47,6 +47,13 @@ namespace com.API.Controllers
             return await userFollowingService.GetFollowings();
         }
 
+        [HttpGet("Following/{search}")]
+        public async Task<List<UserBriefForReturn>> GetFollowing(string search, [FromHeader] string authorization)
+        {
+            currentRequestData.Set(authorization);
+            return await userFollowingService.GetFollowings(search);
+        }
+
         [HttpGet("Followers")]
         public async Task<List<UserBriefForReturn>> GetFollowers([FromHeader] string authorization)
         {
