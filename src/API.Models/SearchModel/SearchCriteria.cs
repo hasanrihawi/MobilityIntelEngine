@@ -17,6 +17,7 @@ namespace com.API.Models
 
         public string[] BrandNames { get; set; }
         public Guid? ReferenceId { get; set; }
+        public Guid? UserReferenceId { get; set; }
         public string[] CategoryNames { get; set; }
         public List<AttributeCriteria> AttributeCriteria { get; set; }
         public string ProductName { get; set; }

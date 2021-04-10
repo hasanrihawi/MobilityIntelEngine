@@ -89,6 +89,9 @@ namespace com.Service
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.User);
 
+            if (searchCriteria?.UserReferenceId != null)
+                spec.AddCriteria(x => x.User.ReferenceId == searchCriteria.UserReferenceId);
+
             if (searchCriteria?.TopicName != null && searchCriteria?.TopicName.Length > 0)
             {
                 Expression<Func<Post, bool>> postsCondition = c => false;
