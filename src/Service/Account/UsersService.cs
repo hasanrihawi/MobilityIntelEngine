@@ -29,7 +29,7 @@ namespace com.Service
         {
             var entity = mapper.Map<User>(objFoAdd);
 
-            var existUser = await getCurrentUser();
+            var existUser = await getUserByExternalReferenceId(objFoAdd.ExternalReferenceId);
             if (existUser != null)
                 return mapper.Map<UserForReturn>(existUser);
 
@@ -192,10 +192,24 @@ namespace com.Service
             if (currentRequestData.UserReferenceId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
 
-
             var spec = new SearchCriteriaSpec<User>();
             spec.AddInclude(x => x.Business);
             spec.AddCriteria(x => x.ReferenceId == currentRequestData.UserReferenceId.Value);
+            var result = await unitOfWork.Repository<User>().SearchAsync(spec);
+
+            var user = result.Result.FirstOrDefault();
+
+            if (user == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+
+            return user;
+        }
+
+        private async Task<User> getUserByExternalReferenceId(string externalReferenceId)
+        {
+            var spec = new SearchCriteriaSpec<User>();
+            spec.AddInclude(x => x.Business);
+            spec.AddCriteria(x => x.ExternalReferenceId == externalReferenceId);
             var result = await unitOfWork.Repository<User>().SearchAsync(spec);
 
             var user = result.Result.FirstOrDefault();
