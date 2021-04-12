@@ -27,7 +27,7 @@ namespace com.Service.DataCalculatorAgent
         private DateTime specificationStart;
         private static MarketForReturn market = null;
         private static int offlineDuration = 0;
-        private static int pageSize = 2000;
+        private static int pageSize = 1000;
         public CalcHourly(
                         IRawPriceSummaryService rawPriceSummaryService,
                         IEditionHourlyService editionHourlyService,
