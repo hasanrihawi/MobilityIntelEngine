@@ -67,15 +67,17 @@ namespace com.Service.DataCalculatorAgent
             amazonCloudWatch = _amazonCloudWatch;
             this.rawPriceSummaryService = rawPriceSummaryService;
 
+            if (market == null)
+            {
+                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
+            }
+
             calcHourly = new CalcHourly(rawPriceSummaryService, editionHourlyService, specificationHourlyService, marketService, specificationsService, editionsService);
             calcDaily = new CalcDaily(rawPriceSummaryService, editionDailyService, specificationDailyService);
             calcMonthly = new CalcMonthly(rawPriceSummaryService, editionMonthlyService, specificationMonthlyService);
             calcBrandHourly = new CalcBrandHourly(rawPriceSummaryService, brandsDailyService, market);
 
-            if (market == null)
-            {
-                market = marketService.Find<MarketForReturn>().GetAwaiter().GetResult().Result.First();
-            }
+
         }
 
         public async Task<DataCalculatorAgentResult> Process()

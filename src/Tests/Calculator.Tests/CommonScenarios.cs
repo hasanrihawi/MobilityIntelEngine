@@ -59,8 +59,8 @@ namespace Calculator.Tests
             using var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
             context.Database.EnsureDeleted();
-            context.Database.Migrate();
-            //context.Database.EnsureCreated();
+            context.Database.EnsureCreated();
+            
 
             var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
 
@@ -68,6 +68,7 @@ namespace Calculator.Tests
             SeedQuery = MySqlHelper.Normalize(SeedQuery);
             var res = await seedService.ExecuteSqlCommandAsync(new CommandForExecute() { CommandText = SeedQuery });
 
+            //context.Database.Migrate();
             await Seeding();
             await RunCalc();
         }
