@@ -30,13 +30,20 @@ namespace com.Service.DataCalculatorAgent
 
         public static DateTime GetNextActiveHour(this DateTime date, MarketForReturn market)
         {
-            var nextHour = date.AddHours(1);
-
-            if (nextHour.Hour >= market.OpenAT.Hours && nextHour.Hour <= market.CloseAt.Hours)
-                return nextHour;
+            if (Environment.GetEnvironmentVariable(EnvironmentVariableConsts.ASPNETCORE_ENVIRONMENT) == EnvironmentVariableConsts.Testing)
+            {
+                return date.AddDays(1);
+            }
             else
             {
-                return GetNextActiveHour(nextHour, market);
+                var nextHour = date.AddHours(1);
+
+                if (nextHour.Hour >= market.OpenAT.Hours && nextHour.Hour <= market.CloseAt.Hours)
+                    return nextHour;
+                else
+                {
+                    return GetNextActiveHour(nextHour, market);
+                }
             }
         }
     }

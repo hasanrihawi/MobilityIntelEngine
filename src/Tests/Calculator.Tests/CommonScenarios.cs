@@ -60,7 +60,7 @@ namespace Calculator.Tests
 
             context.Database.EnsureDeleted();
             context.Database.EnsureCreated();
-            
+
 
             var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
 
@@ -209,6 +209,15 @@ namespace Calculator.Tests
 
                 var dataCollectorAgentService = serviceScope.ServiceProvider.GetRequiredService<IDataCalculatorAgentService>();
                 var processResult = await dataCollectorAgentService.Process();
+            }
+
+            using (var serviceScope = serviceCollection.BuildServiceProvider().CreateScope())
+            {
+                DateTime.Parse("2020/09/01 20:50").SetCurrent();
+
+                var dataCollectorAgentService = serviceScope.ServiceProvider.GetRequiredService<IDataCalculatorAgentService>();
+                var processResult = await dataCollectorAgentService.Process();
+
             }
         }
     }

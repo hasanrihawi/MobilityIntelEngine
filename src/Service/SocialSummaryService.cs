@@ -44,7 +44,7 @@ namespace com.Service
             }
             else
             {
-                var user = await getUser(currentRequestData.UserReferenceId.Value); 
+                var user = await getUser(currentRequestData.UserReferenceId.Value);
                 return new SocialSummaryForReturn()
                 {
                     User = mapper.Map<UserBriefForReturn>(user)
@@ -55,11 +55,14 @@ namespace com.Service
 
         public async Task<SocialSummaryForReturn> GetSocialSummary(Guid referenceId)
         {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
 
             var user = await getUser(referenceId);
 
             SearchCriteriaSpec<SocialSummary> spec = new SearchCriteriaSpec<SocialSummary>();
             spec.AddCriteria(c => c.UserId == user.Id);
+            spec.AddInclude(c => c.User.Followers.Where(u => u.FollowingId == currentRequestData.UserId.Value));
             spec.AddInclude("User.Business");
 
             var list = await unitOfWork.Repository<SocialSummary>().SearchAsync(spec);
@@ -67,7 +70,9 @@ namespace com.Service
             if (list.Result.Any())
             {
                 var summary = list.Result.FirstOrDefault();
-                return mapper.Map<SocialSummaryForReturn>(summary);
+                var summaryForReturn = mapper.Map<SocialSummaryForReturn>(summary);
+                summaryForReturn.FollowedByMe = summary.User.Followers.Any();
+                return summaryForReturn;
             }
             else
             {
