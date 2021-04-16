@@ -62,7 +62,7 @@ namespace com.Service
 
             SearchCriteriaSpec<SocialSummary> spec = new SearchCriteriaSpec<SocialSummary>();
             spec.AddCriteria(c => c.UserId == user.Id);
-            spec.AddInclude(c => c.User.Followers.Where(u => u.FollowingId == currentRequestData.UserId.Value));
+            spec.AddInclude(c => c.User.Followers.Where(u => u.UserId == currentRequestData.UserId.Value));
             spec.AddInclude("User.Business");
 
             var list = await unitOfWork.Repository<SocialSummary>().SearchAsync(spec);
