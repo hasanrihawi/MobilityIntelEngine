@@ -7,10 +7,11 @@ using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using ReactionTypeEnum = Service.DataAccess.Model.ReactionTypeEnum;
 
 namespace com.Service
 {
@@ -26,27 +27,10 @@ namespace com.Service
         {
             var entity = mapper.Map<Post>(objFoAdd);
             entity.UserId = currentRequestData.UserId.Value;
-            foreach (var topic in objFoAdd.Topics)
-            {
-                var spec = new SearchCriteriaSpec<Topic>();
-                spec.AddCriteria(x => x.Name == topic.Name);
-                var existTopicResult = await unitOfWork.Repository<Topic>().SearchAsync(spec);
-                Topic topicToAdd = null;
-                if (existTopicResult.TotalCount > 0)
-                    topicToAdd = existTopicResult.Result[0];
-                else
-                {
-                    topicToAdd = await unitOfWork.Repository<Topic>().AddAsync(new Topic()
-                    {
-                        Name = topic.Name,
-                    });
-                    await unitOfWork.CompleteAsync();
-                }
-                entity.Topics.Add(new PostTopic()
-                {
-                    TopicId = topicToAdd.Id,
-                });
-            }
+
+            await prepareMentions(objFoAdd, entity);
+            await prepareTopics(objFoAdd, entity);
+
             var result = await unitOfWork.Repository<Post>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
             return mapper.Map<PostForReturn>(result);
@@ -155,6 +139,90 @@ namespace com.Service
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.NotAuthorized);
 
             await Delete(referenceId);
+        }
+
+
+        private async Task prepareMentions(PostForAdd objFoAdd, Post entity)
+        {
+            var fullMentionlist = objFoAdd.Mentions;
+            var realMentions = extractMentions(objFoAdd.Description);
+
+            List<MentionForAdd> finalList = new List<MentionForAdd>();
+            foreach (var item in realMentions)
+            {
+                var mention = fullMentionlist.Where(d => d.Name == item).LastOrDefault();
+                if (mention != null)
+                    finalList.Add(new MentionForAdd
+                    {
+                        Name = mention.Name,
+                        ReferenceId = mention.ReferenceId
+                    });
+            }
+
+            objFoAdd.Mentions = finalList;
+
+            foreach (var mention in objFoAdd.Mentions)
+            {
+                var spec = new SearchCriteriaSpec<User>();
+                spec.AddCriteria(x => x.ReferenceId == mention.ReferenceId);
+                var existUser = await unitOfWork.Repository<User>().SearchAsync(spec);
+
+                if (existUser.Result.Any())
+                {
+                    var user = existUser.Result.First();
+
+                    entity.Mentions.Add(new PostMention()
+                    {
+                        Name = mention.Name,
+                        UserId = user.Id
+                    });
+                }
+            }
+        }
+
+        private async Task prepareTopics(PostForAdd objFoAdd, Post entity)
+        {
+            var topicsFromDesc = extractTopics(objFoAdd.Description);
+            foreach (var item in topicsFromDesc)
+            {
+                if (!objFoAdd.Topics.Any(d => d.Name == item))
+                    objFoAdd.Topics.Add(new TopicForAdd { Name = item, });
+            }
+
+            foreach (var topic in objFoAdd.Topics)
+            {
+                var spec = new SearchCriteriaSpec<Topic>();
+                spec.AddCriteria(x => x.Name == topic.Name);
+                var existTopicResult = await unitOfWork.Repository<Topic>().SearchAsync(spec);
+                Topic topicToAdd = null;
+                if (existTopicResult.TotalCount > 0)
+                    topicToAdd = existTopicResult.Result[0];
+                else
+                {
+                    topicToAdd = await unitOfWork.Repository<Topic>().AddAsync(new Topic()
+                    {
+                        Name = topic.Name,
+                    });
+                    await unitOfWork.CompleteAsync();
+                }
+                entity.Topics.Add(new PostTopic()
+                {
+                    TopicId = topicToAdd.Id,
+                });
+            }
+        }
+        private List<string> extractMentions(string txt)
+        {
+            Regex rgx = new Regex(@"@\w+", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            MatchCollection matches = rgx.Matches(txt);
+            return matches.Select(c => c.Value.Replace("_", " ").Replace("@", "")).ToList();
+        }
+
+        private List<string> extractTopics(string txt)
+        {
+            Regex rgx = new Regex(@"#\w+", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            MatchCollection matches = rgx.Matches(txt);
+            return matches.Select(c => c.Value.Replace("_", " ").Replace("#", "")).ToList();
         }
     }
 }

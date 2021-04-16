@@ -15,5 +15,6 @@ namespace com.API.Models
         public List<CommentForReturn> Comments { get; set; }
         public List<TopicForReturn> Topics { get; set; }
         public List<AttachmentForReturn> Attachments { get; set; }
+        public List<MentionForReturn> Mentions { get; set; } = new List<MentionForReturn>();
     }
 }

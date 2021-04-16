@@ -180,7 +180,7 @@ namespace com.Service.Mapping
 
             CreateMap<PostForAdd, Post>()
                 .ForMember(q => q.Topics, option => option.Ignore())
-
+                .ForMember(q => q.Mentions, option => option.Ignore())
                 ;
 
             CreateMap<AttachmentForAdd, Attachment>();
@@ -255,6 +255,11 @@ namespace com.Service.Mapping
 
             CreateMap<Reaction, ReactionForReturn>();
             CreateMap<SearchResult<Reaction>, SearchResult<ReactionForReturn>>();
+
+            CreateMap<PostMention, MentionForReturn>()
+                        .ForMember(q => q.Name, option => option.MapFrom(q => q.User.FullName))
+                        .ForMember(q => q.ReferenceId, option => option.MapFrom(q => q.User.ReferenceId))
+                        ;
         }
 
 

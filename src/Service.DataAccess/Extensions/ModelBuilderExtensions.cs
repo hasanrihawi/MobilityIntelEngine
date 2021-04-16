@@ -101,7 +101,10 @@ namespace Service.DataAccess.Extensions
                         .HasForeignKey(pt => pt.UserId);
 
             modelBuilder.Entity<SocialSummary>().HasIndex(c => c.UserId).IsUnique();
-            
+
+
+            modelBuilder.Entity<PostMention>().HasKey(t => new { t.PostId, t.UserId });
+
         }
 
 

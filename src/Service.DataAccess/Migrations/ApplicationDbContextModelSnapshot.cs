@@ -14,8 +14,8 @@ namespace Service.DataAccess.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0")
-                .HasAnnotation("Relational:MaxIdentifierLength", 64);
+                .HasAnnotation("Relational:MaxIdentifierLength", 64)
+                .HasAnnotation("ProductVersion", "5.0.4");
 
             modelBuilder.Entity("Service.DataAccess.Model.Attachment", b =>
                 {
@@ -430,6 +430,14 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("Comments");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.CountResult", b =>
+                {
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.ToView("CountResult");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Edition", b =>
                 {
                     b.Property<long>("Id")
@@ -770,6 +778,97 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("LinkActivities");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.LinkStatistics", b =>
+                {
+                    b.Property<string>("BrandName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("CategoryName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Failed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Failed_LinkBlocked")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Failed_PageNotFound")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Failed_PriceNotFound")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Failed_PriceNotMatchRule")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Failed_ServerUnavailable")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Failed_UnexpectedError")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsReported")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("LastActivityDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LastActivityDescription")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<int>("LastActivityStatus")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("LinkReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ProductName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("ProviderName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("ReportDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("SpecificationName")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<Guid>("SpecificationReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Success")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Total")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.ToView("LinkStatistics");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.LinksStatus", b =>
+                {
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.ToView("LinksStatus");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Market", b =>
                 {
                     b.Property<long>("Id")
@@ -855,6 +954,24 @@ namespace Service.DataAccess.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Posts");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.PostMention", b =>
+                {
+                    b.Property<long>("PostId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("PostId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PostMention");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.PostTopic", b =>
@@ -1420,6 +1537,122 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("RawPrices");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.RawPriceBrandHourly", b =>
+                {
+                    b.Property<double>("Avg")
+                        .HasColumnType("double");
+
+                    b.Property<long>("BrandId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Hour")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.ToView("RawPriceBrandHourly");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.RawPriceSpecDaily", b =>
+                {
+                    b.Property<double>("Avg")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Close")
+                        .HasColumnType("double");
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
+
+                    b.Property<double>("Max")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Min")
+                        .HasColumnType("double");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.ToView("RawPriceSpecDaily");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.RawPriceSpecHourly", b =>
+                {
+                    b.Property<double>("Avg")
+                        .HasColumnType("double");
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EditionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Hour")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Max")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Min")
+                        .HasColumnType("double");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Open")
+                        .HasColumnType("double");
+
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.ToView("RawPriceSpecHourly");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.RawPriceSpecMonthly", b =>
+                {
+                    b.Property<double>("Avg")
+                        .HasColumnType("double");
+
+                    b.Property<long>("EditionId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<long>("SpecificationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.ToView("RawPriceSpecMonthly");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.Reaction", b =>
                 {
                     b.Property<long>("Id")
@@ -1899,6 +2132,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("PostId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Post");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeName", b =>
@@ -1908,6 +2143,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.AttributeValue", b =>
@@ -1923,6 +2160,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AttributeName");
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Brand", b =>
@@ -1932,6 +2173,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.BrandHourly", b =>
@@ -1941,6 +2184,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Brand");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Category", b =>
@@ -1950,6 +2195,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.CategoryAttribute", b =>
@@ -1965,6 +2212,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AttributeName");
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Comment", b =>
@@ -1980,6 +2231,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Edition", b =>
@@ -1995,6 +2250,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionAttribute", b =>
@@ -2016,6 +2275,12 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("EditionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AttributeName");
+
+                    b.Navigation("AttributeValue");
+
+                    b.Navigation("Edition");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionDaily", b =>
@@ -2025,6 +2290,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("EditionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Edition");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionHourly", b =>
@@ -2034,6 +2301,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("EditionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Edition");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.EditionMonthly", b =>
@@ -2043,6 +2312,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("EditionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Edition");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Link", b =>
@@ -2064,6 +2335,12 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Provider");
+
+                    b.Navigation("Specification");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.LinkActivity", b =>
@@ -2073,6 +2350,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("LinkId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Link");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Post", b =>
@@ -2082,6 +2361,27 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.PostMention", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.Post", "Post")
+                        .WithMany("Mentions")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.PostTopic", b =>
@@ -2097,6 +2397,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("TopicId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("Topic");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.ProcessingTemplate", b =>
@@ -2106,6 +2410,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("ProviderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Provider");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
@@ -2127,6 +2433,12 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("CreatedById")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Brand");
+
+                    b.Navigation("Category");
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.RawPrice", b =>
@@ -2142,6 +2454,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Link");
+
+                    b.Navigation("Specification");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Reaction", b =>
@@ -2157,6 +2473,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SocialSummary", b =>
@@ -2166,6 +2486,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
@@ -2175,6 +2497,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("EditionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Edition");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationAttribute", b =>
@@ -2196,6 +2520,12 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AttributeName");
+
+                    b.Navigation("AttributeValue");
+
+                    b.Navigation("Specification");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationDaily", b =>
@@ -2205,6 +2535,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Specification");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationHourly", b =>
@@ -2214,6 +2546,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Specification");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.SpecificationMonthly", b =>
@@ -2223,6 +2557,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("SpecificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Specification");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.User", b =>
@@ -2230,6 +2566,8 @@ namespace Service.DataAccess.Migrations
                     b.HasOne("Service.DataAccess.Model.Business", "Business")
                         .WithMany("Users")
                         .HasForeignKey("BusinessId");
+
+                    b.Navigation("Business");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
@@ -2245,6 +2583,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Following");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.UserTopic", b =>
@@ -2260,6 +2602,10 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Topic");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
@@ -2269,6 +2615,8 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.WatchListEditions", b =>
@@ -2284,6 +2632,76 @@ namespace Service.DataAccess.Migrations
                         .HasForeignKey("WatchListId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Edition");
+
+                    b.Navigation("WatchList");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.AttributeName", b =>
+                {
+                    b.Navigation("AttributeValues");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Business", b =>
+                {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Category", b =>
+                {
+                    b.Navigation("CategoryAttributes");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Edition", b =>
+                {
+                    b.Navigation("Attributes");
+
+                    b.Navigation("Specifications");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Post", b =>
+                {
+                    b.Navigation("Attachments");
+
+                    b.Navigation("Comments");
+
+                    b.Navigation("Mentions");
+
+                    b.Navigation("Reactions");
+
+                    b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Product", b =>
+                {
+                    b.Navigation("Editions");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Provider", b =>
+                {
+                    b.Navigation("Templates");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.Specification", b =>
+                {
+                    b.Navigation("Attributes");
+
+                    b.Navigation("Links");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.User", b =>
+                {
+                    b.Navigation("Followers");
+
+                    b.Navigation("Followings");
+
+                    b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>
+                {
+                    b.Navigation("Editions");
                 });
 #pragma warning restore 612, 618
         }
