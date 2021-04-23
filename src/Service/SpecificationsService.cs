@@ -217,7 +217,13 @@ namespace com.Service
                 await unitOfWork.Repository<Link>().MarkAsDeletedAsync(link.ReferenceId);
             }
 
-            await unitOfWork.Repository<Specification>().MarkAsDeletedAsync(referenceId);
+            //await unitOfWork.Repository<Specification>().MarkAsDeletedAsync(referenceId);
+
+            specification.Name = $"{specification.Name}_Deleted_{DateTime.UtcNow.Ticks}";
+            specification.IsDeleted = true;
+            await unitOfWork.Repository<Specification>().UpdateAsync(specification);
+
+
 
             if (completeOperation)
                 await unitOfWork.CompleteAsync();
