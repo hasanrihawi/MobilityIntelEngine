@@ -1,4 +1,5 @@
 ﻿using com.Shared.Core.AppSettings;
+using com.Shared.Core.Audit;
 using com.Shared.Core.Consts;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -40,7 +41,8 @@ namespace com.Shared.Core
             })
                 .AddTypedClient((client, provider) => RestService.For<T>(client, new RefitSettings
                 {
-                    JsonSerializerSettings = settings
+                    //not supported with last refit version 
+                    //JsonSerializerSettings = settings 
                 }))
                 .AddTransientHttpErrorPolicy(opt =>
                     opt.WaitAndRetryAsync(httpClientSettings.RetryAttempts,
@@ -71,7 +73,12 @@ namespace com.Shared.Core
                 );
             return builder;
         }
+
+        public static IServiceCollection AddAuditClient(this IServiceCollection builder, AppSettings.AppSettings settings)
+        {
+           return builder.AddAppHttpClient<IAuditService>(StringsConsts.HttpClientServices.AuditService, settings.AuditSettings);
+        }
     }
 
-   
+
 }

@@ -2,9 +2,19 @@
 {
     public static class StringsConsts
     {
+        public static class Services
+        {
+            public static string AdminApi = "AdminApi";
+            public static string ExperienceApi = "ExperienceApi";
+            public static string DataCalculatorAgentApi = "DataCalculatorAgentApi";
+            public static string DataCollectorAgentApi = "DataCollectorAgentApi";
+
+        }
+
         public static class HttpClientServices
         {
             public static string AuthenticationService = "authenticationService";
+            public static string AuditService = "auditService";
         }
 
         public static class Locations

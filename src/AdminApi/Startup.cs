@@ -53,6 +53,9 @@ namespace com.API
 
             try
             {
+
+
+
                 services.AddDomainEvents();
                 services.AddJsonSettings();
                 services.AddAppSettings(Configuration);
@@ -114,6 +117,7 @@ namespace com.API
 
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
+                services.AddAuditClient(appSettings);
                 services.AddDbContext();
                 services.AddServices(Configuration);
                 services.AddControllers(op =>

@@ -10,6 +10,8 @@ using Newtonsoft.Json;
 using System.IO;
 using System.Text;
 using System.Linq;
+using com.Shared.Core.Audit;
+using Microsoft.AspNetCore.Hosting;
 
 namespace com.API.Middleware
 {
@@ -26,10 +28,15 @@ namespace com.API.Middleware
             public string Verb;
             public long UserId;
         }
-        public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData)
+        public async Task InvokeAsync(HttpContext httpContext, IOptionsSnapshot<AppSettings> logSettings, ICurrentRequestData currentRequestData, IAuditService auditService, IWebHostEnvironment env)
         {
             httpContext.Request.EnableBuffering();
-            //httpContext.Request.ReadFormAsync();
+            var bodyAsText = string.Empty;
+            try
+            {
+                bodyAsText = new StreamReader(httpContext.Request.Body).ReadToEndAsync().Result;
+            }
+            catch { }
 
             var minLogLevel = logSettings.Value.LogSettings.MinLogLevel;
             LogHelper.SetLogLevel(minLogLevel);
@@ -55,6 +62,9 @@ namespace com.API.Middleware
                     !httpContext.Request.Path.Value.Contains("/import", StringComparison.InvariantCultureIgnoreCase))
                 {
                     this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
+
+                    var audit = httpContext.GenerateRequest(currentRequestData, $"{env.EnvironmentName}-{StringsConsts.Services.AdminApi}", bodyAsText);
+                    await auditService.Audit(audit);
                 }
             }
         }

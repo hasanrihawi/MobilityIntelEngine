@@ -26,5 +26,6 @@ namespace com.Shared.Core.AppSettings
         public TwilioSettings TwilioSettings { get; set; }
 
         public ResourceSettings ResourceSettings { get; set; }
+        public AuditSettings AuditSettings { get; set; }
     }
 }
