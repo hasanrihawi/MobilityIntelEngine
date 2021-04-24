@@ -1,4 +1,5 @@
 ﻿
+using com.API.Models;
 using Service.DataAccess.Model;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,6 @@ namespace com.Service.Interfaces
 {
     public interface ITopicsService : IBaseService
     {
-
+        Task<SummaryTopicForReturn> GetSummaryTopic(string topicName);
     }
 }

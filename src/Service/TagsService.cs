@@ -13,6 +13,10 @@ using System.Threading.Tasks;
 
 namespace com.Service
 {
+    /// <summary>
+    /// Tags are suggested topics (like Brands, categories and produacts name)
+    /// which are cached in memory
+    /// </summary>
     public class TagsService : ITagsService
     {
         protected readonly ICurrentRequestData currentRequestData;

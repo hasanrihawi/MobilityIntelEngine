@@ -8,6 +8,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
+    /// <summary>
+    /// Tags are suggested topics (like Brands, categories and produacts name)
+    /// which are cached in memory
+    /// </summary>
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(ConfigurationConsts.AuthorizationPolicy)]
