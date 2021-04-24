@@ -64,7 +64,7 @@ namespace com.API.Middleware
                     this.Log().LogTrace($"UserId {userid}, TimeTaken(ms):{timeTaken}, Path:{httpContext.Request.Method} {httpContext.Request.Path} ");
 
                     var audit = httpContext.GenerateRequest(currentRequestData, $"{env.EnvironmentName}-{StringsConsts.Services.AdminApi}", bodyAsText);
-                    await auditService.Audit(audit);
+                    await auditService.Audit(currentRequestData.Authorization, audit);
                 }
             }
         }

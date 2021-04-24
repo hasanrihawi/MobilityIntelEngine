@@ -9,6 +9,6 @@ namespace com.Shared.Core.Audit
     public interface IAuditService
     {
         [Post("/AddUsage")]
-        Task Audit(UsageRequest request);
+        Task Audit([Header("Authorization")] string authorization, UsageRequest request);
     }
 }

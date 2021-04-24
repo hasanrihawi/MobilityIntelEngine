@@ -14,7 +14,7 @@ namespace com.Shared.Core.Audit
         {
             UsageRequest request = new UsageRequest();
             request.CorrelationId = currentRequestData.CorrelationId;
-            request.UserName = currentRequestData.UserId?.ToString() ?? "*Anonymous*";
+            request.UserName = currentRequestData.UserReferenceId?.ToString() ?? "*Anonymous*";
 
             request.RequestHttpStatus = httpContext.Request.Method;
             request.ResponseHttpStatus = httpContext.Response.StatusCode.ToString();
@@ -24,9 +24,7 @@ namespace com.Shared.Core.Audit
             if (httpContext.Request.Method == HttpMethods.Get)
             {
                 foreach (var query in httpContext.Request.Query)
-                {
                     request.Payload.Add(new ApiPayload(query.Key, query.Value));
-                }
             }
             else
             {
@@ -36,11 +34,8 @@ namespace com.Shared.Core.Audit
 
                     foreach (var item in stuff)
                         request.Payload.Add(new ApiPayload(item.Name, item.Value.ToString()));
-
                 }
-
             }
-
             return request;
         }
     }
