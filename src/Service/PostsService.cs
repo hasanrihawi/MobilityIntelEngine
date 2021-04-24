@@ -96,6 +96,7 @@ namespace com.Service
             }
 
             applySorting(searchCriteria, spec);
+            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
 
             var result = await unitOfWork.Repository<Post>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(result);
