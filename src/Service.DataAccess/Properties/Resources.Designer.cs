@@ -68,11 +68,16 @@ namespace Service.DataAccess.Properties {
         ///OriginalNextTime = NextTime,
         ///NextTime = DATE_ADD(NOW(), INTERVAL {0} minute)
         ///WHERE IsDeleted = 0 And IsActive=1 And NextTime &lt;= NOW() AND ProviderId NOT IN ({2})
-        ///order by NextTime
-        ///LIMIT {1};
-        ///
-        ///SELECT * FROM Links lnk
-        ///Where BookSessionId = @SessionId;.
+        ///AND Id
+        ///NOT IN (
+        ///SELECT processedLinks.Id FROM 
+        ///    (Select ss.Id 
+        ///          FROM Links ss 
+        ///              WHERE 
+        ///                    Date(NOW()) = Date(LastCall) 
+        ///              AND   Hour(NOW()) = Hour(LastCall)  
+        ///              AND   LastStatus = 1
+        ///      ) as proc [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string BookLinks {
             get {
