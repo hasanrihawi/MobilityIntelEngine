@@ -81,6 +81,7 @@ namespace com.Service
             spec.AddInclude("Attachments");
             spec.AddInclude(x => x.Comments);
             spec.AddInclude(x => x.Mentions);
+            spec.AddInclude("Mentions.User");
             spec.AddInclude(x => x.User);
             spec.AddInclude(x => x.Reactions.Where(c => c.UserId == currentRequestData.UserId.Value));
 
