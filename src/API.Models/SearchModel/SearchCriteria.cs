@@ -25,6 +25,7 @@ namespace com.API.Models
         public Guid? SpecificationReferenceId { get; set; }
         public Guid? AttributeNameReferenceId { get; set; }
         public string EditionName { get; set; }
+        public string PostDescription { get; set; }
         public string TagName { get; set; }
         public bool IsEditionAttribute { get; set; } = true;
         public string UserName { get; set; }
