@@ -141,14 +141,14 @@ namespace Service.DataAccess.Properties {
         ///Set @MarketStartAt = (SELECT Hour(OpenAt) FROM Markets limit 1);
         ///Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM Markets limit 1);
         ///
-        ///Set @StartId = (SELECT MIN(Id) FROM RawPrices WHERE CreatedDate &gt; @From);
+        ///Set @StartId = (SELECT MIN(Id) FROM RawPrices WHERE Date(CreatedDate) &gt;= Date(@From));
         ///
         ///SELECT   m.Id BrandId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour,
         ///ifnull((
         ///		Select AVG(Price)
         ///		From RawPrices as  r 
         ///		Inner JOIN Specifications AS spc on r.SpecificationId = spc.id
-        ///		Inner Join Editions e on [rest of string was truncated]&quot;;.
+        ///		Inner Join  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string RawPriceSummaryBrandHourly {
             get {

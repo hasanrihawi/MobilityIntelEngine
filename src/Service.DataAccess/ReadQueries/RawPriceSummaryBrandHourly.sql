@@ -5,7 +5,7 @@ Set @To = {1};
 Set @MarketStartAt = (SELECT Hour(OpenAt) FROM Markets limit 1);
 Set @MarketCloseAt = (SELECT Hour(CloseAt) FROM Markets limit 1);
 
-Set @StartId = (SELECT MIN(Id) FROM RawPrices WHERE CreatedDate > @From);
+Set @StartId = (SELECT MIN(Id) FROM RawPrices WHERE Date(CreatedDate) >= Date(@From));
 
 SELECT   m.Id BrandId,  Year(m.date) Year, Month(m.date) Month, Day(m.date) Day, Hour(m.date) Hour,
 ifnull((

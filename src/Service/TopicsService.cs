@@ -49,7 +49,7 @@ namespace com.Service
 
             ///Search for topic
             var spec = new SearchCriteriaSpec<Topic>();
-            spec.AddCriteria(x => x.Name.ToLower().Equals(topicName));
+            spec.AddCriteria(x => x.Name.ToLower().Equals(topicName.ToLower()));
             var topics = await unitOfWork.Repository<Topic>().SearchAsync(spec);
 
             if (!topics.Result.Any())
@@ -68,7 +68,7 @@ namespace com.Service
             ///Search for product
             var SpecProduct = new SearchCriteriaSpec<Product>();
             SpecProduct.AddInclude("Editions");
-            SpecProduct.AddCriteria(x => x.Name.ToLower().Equals(topicName));
+            SpecProduct.AddCriteria(x => x.Name.ToLower().Equals(topicName.ToLower()));
             var productResult = await unitOfWork.Repository<Product>().SearchAsync(SpecProduct);
 
             if (productResult.Result.Any())
@@ -80,7 +80,7 @@ namespace com.Service
                 {
                     result.Editions = mapper.Map<List<EditionForReturn>>(product.Editions);
 
-                    result.MinPrice = result.Editions.Min(c => c.CurrentAverage);
+                    result.MinPrice = result.Editions.Where(c => c.CurrentAverage > 0).Min(c => c.CurrentAverage);
                     result.MaxPrice = result.Editions.Max(c => c.CurrentAverage);
                     result.EditionCount = result.Editions.Count;
 
