@@ -88,7 +88,7 @@ namespace com.Service
             if (searchCriteria?.UserReferenceId != null)
                 spec.AddCriteria(x => x.User.ReferenceId == searchCriteria.UserReferenceId);
 
-            if (searchCriteria?.PostDescription != null)
+            if (!string.IsNullOrWhiteSpace(searchCriteria?.PostDescription))
             {
                 var postDescriptionKeywords = searchCriteria?.PostDescription.ToLower().Split(' ');
                 foreach (var postDescriptionKeyword in postDescriptionKeywords.Where(x => !string.IsNullOrWhiteSpace(x)))
