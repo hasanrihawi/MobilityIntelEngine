@@ -69,7 +69,6 @@ namespace com.Service
             SpecTopicUser.AddCriteria(x => x.Topics.Any(x => x.TopicId == topic.Id));
             result.InterestedCount = await unitOfWork.Repository<User>().CountAsync(SpecTopicUser);
 
-
             result.IsFollowing = user.Topics.Any(t => t.TopicId == topic.Id);
 
             ///Search for product

@@ -44,7 +44,7 @@ namespace com.Service
 
         public async Task<BusinessForReturn> GetByName(string name)
         {
-            var entity = await unitOfWork.Repository<Business>().SingleOrDefaultAsync(x => x.Name == name);
+            var entity = await unitOfWork.Repository<Business>().FirstOrDefaultAsync(x => x.Name == name);
 
             if (entity == null)
                 throw new DetailedException(StringsConsts.Locations.RequestBody, ErrorCodes.ResourceNotFound);
