@@ -38,6 +38,10 @@ namespace com.Service
 
         public async Task<SummaryTopicForReturn> GetSummaryTopic(string topicName)
         {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+
+            var user = await getCurrentUser();
             var result = new SummaryTopicForReturn();
 
             if (string.IsNullOrEmpty(topicName))
@@ -65,6 +69,9 @@ namespace com.Service
             SpecTopicUser.AddCriteria(x => x.Topics.Any(x => x.TopicId == topic.Id));
             result.InterestedCount = await unitOfWork.Repository<User>().CountAsync(SpecTopicUser);
 
+
+            result.IsFollowing = user.Topics.Any(t => t.TopicId == topic.Id);
+
             ///Search for product
             var SpecProduct = new SearchCriteriaSpec<Product>();
             SpecProduct.AddInclude("Editions");
@@ -86,10 +93,28 @@ namespace com.Service
                     result.EditionCount = result.Editions.Count;
 
                 }
-
             }
 
             return result;
+        }
+
+        private async Task<User> getCurrentUser()
+        {
+            if (currentRequestData.UserReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+
+            var spec = new SearchCriteriaSpec<User>();
+            spec.AddInclude(x => x.Business);
+            spec.AddInclude(x => x.Topics);
+            spec.AddCriteria(x => x.ReferenceId == currentRequestData.UserReferenceId.Value);
+            var result = await unitOfWork.Repository<User>().SearchAsync(spec);
+
+            var user = result.Result.FirstOrDefault();
+
+            if (user == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+
+            return user;
         }
     }
 }
