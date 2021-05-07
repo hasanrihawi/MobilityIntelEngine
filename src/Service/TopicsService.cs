@@ -86,7 +86,7 @@ namespace com.Service
                 {
                     result.Editions = mapper.Map<List<EditionForReturn>>(product.Editions);
                     result.Editions = result.Editions.Where(c => c.CurrentAverage > 0).ToList();
-                    if(product.Editions.Any())
+                    if(result.Editions.Any())
                     {
                         result.MinPrice = result.Editions.Min(c => c.CurrentAverage);
                         result.MaxPrice = result.Editions.Max(c => c.CurrentAverage);
