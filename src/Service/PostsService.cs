@@ -223,7 +223,7 @@ namespace com.Service
         }
         private List<string> extractMentions(string txt)
         {
-            Regex rgx = new Regex(@"@\w+", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            Regex rgx = new Regex(@"@(\w|@|-|\.)*", RegexOptions.Compiled | RegexOptions.IgnoreCase);
             MatchCollection matches = rgx.Matches(txt);
             return matches.Select(c => c.Value.Replace("_", " ").Replace("@", "")).ToList();
         }
