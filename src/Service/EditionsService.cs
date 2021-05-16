@@ -32,6 +32,11 @@ namespace com.Service
             spec.AddInclude("Attributes.AttributeValue");
             spec.AddCriteria(x => x.CurrentAverage > 0);
 
+            if (searchCriteria?.ReferenceId != null)
+            {
+                spec.AddCriteria(x => x.ReferenceId == searchCriteria.ReferenceId.Value);
+            }
+
             if (searchCriteria?.EditionName != null)
             {
                 var editionKeywords = searchCriteria?.EditionName.ToLower().Split(' ');
