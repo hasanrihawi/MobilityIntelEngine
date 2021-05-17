@@ -29,10 +29,12 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<BrandHourly>();
             spec.AddInclude(x => x.Brand);
             spec.ApplyOrderBy(x => x.TimeFrame);
-            var startDayDateTime = dayDateTime.Value.AddDays(-1).Date;
+            var startDayDateTime = dayDateTime.Value.AddDays(-2).Date;
             spec.AddCriteria(x => x.TimeFrame >= startDayDateTime);
             var endDayDateTime = new DateTime(dayDateTime.Value.Year, dayDateTime.Value.Month, dayDateTime.Value.Day, 23, 59, 59);
             spec.AddCriteria(x => x.TimeFrame < endDayDateTime);
+
+            spec.AddCriteria(x => x.Ratio > 0);
 
             var queryResult = await unitOfWork.Repository<BrandHourly>().SearchAsync(spec);
             var groupedResults =
