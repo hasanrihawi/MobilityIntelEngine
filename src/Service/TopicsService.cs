@@ -75,6 +75,8 @@ namespace com.Service
             var SpecProduct = new SearchCriteriaSpec<Product>();
             SpecProduct.AddInclude("Editions");
             SpecProduct.AddInclude("Editions.Attributes");
+            SpecProduct.AddInclude("Editions.Attributes.AttributeName");
+            SpecProduct.AddInclude("Editions.Attributes.AttributeValue");
             SpecProduct.AddCriteria(x => x.Name.ToLower().Equals(topicName.ToLower()));
             var productResult = await unitOfWork.Repository<Product>().SearchAsync(SpecProduct);
 
