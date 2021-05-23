@@ -43,7 +43,7 @@ namespace com.API.Controllers
         }
 
         [HttpGet()]
-        public async Task<List<UserBriefForReturn>> GetFollowing([FromHeader] string authorization)
+        public async Task<List<UserBriefForReturn>> GetBocks([FromHeader] string authorization)
         {
             currentRequestData.Set(authorization);
             return await userBlockService.GetBlocks();
