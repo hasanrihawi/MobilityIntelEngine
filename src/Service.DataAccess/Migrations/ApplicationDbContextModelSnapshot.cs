@@ -2043,6 +2043,21 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.UserBlock", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BlockedUserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "BlockedUserId");
+
+                    b.HasIndex("BlockedUserId");
+
+                    b.ToTable("UserBlock");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
                 {
                     b.Property<long>("UserId")
@@ -2570,6 +2585,25 @@ namespace Service.DataAccess.Migrations
                     b.Navigation("Business");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.UserBlock", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "BlockedUser")
+                        .WithMany()
+                        .HasForeignKey("BlockedUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany("UserBlocks")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BlockedUser");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.User", "Following")
@@ -2697,6 +2731,8 @@ namespace Service.DataAccess.Migrations
                     b.Navigation("Followings");
 
                     b.Navigation("Topics");
+
+                    b.Navigation("UserBlocks");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>

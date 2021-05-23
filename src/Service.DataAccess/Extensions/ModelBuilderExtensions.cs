@@ -86,6 +86,8 @@ namespace Service.DataAccess.Extensions
 
             modelBuilder.Entity<UserFollowing>().HasKey(t => new { t.UserId, t.FollowingId });
 
+            modelBuilder.Entity<UserBlock>().HasKey(t => new { t.UserId, t.BlockedUserId });
+
 
             ///https://stackoverflow.com/questions/49214748/many-to-many-self-referencing-relationship
             ///https://stackoverflow.com/questions/39728016/self-referencing-many-to-many-relations
@@ -99,6 +101,20 @@ namespace Service.DataAccess.Extensions
                         .HasOne(pt => pt.User)
                         .WithMany(t => t.Followings)
                         .HasForeignKey(pt => pt.UserId);
+
+
+            ///https://stackoverflow.com/a/54401037/397167
+            modelBuilder.Entity<UserBlock>()
+             .HasOne(pt => pt.BlockedUser)
+             .WithMany()
+             .HasForeignKey(pt => pt.BlockedUserId)
+             .OnDelete(DeleteBehavior.Restrict); 
+
+            modelBuilder.Entity<UserBlock>()
+                        .HasOne(pt => pt.User)
+                        .WithMany(t => t.UserBlocks)
+                        .HasForeignKey(pt => pt.UserId);
+
 
             modelBuilder.Entity<SocialSummary>().HasIndex(c => c.UserId).IsUnique();
 

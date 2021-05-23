@@ -60,7 +60,15 @@ namespace Calculator.Tests
 
             context.Database.EnsureDeleted();
             context.Database.EnsureCreated();
+            //DateTime dateTime = new DateTime(2020, 7, 27, 15, 53, 2, 901, DateTimeKind.Utc).AddTicks(8532);
+            //var entity = context.Users.Add(new Service.DataAccess.Model.User() { BusinessId = 1, ReferenceId = Guid.Parse("a4757a78-9137-4303-aaa4-8f65141d915c"), ExternalReferenceId = "SeedUser2", FullName = "SysUser2", UserName = "SysUser", CreatedDate = dateTime, UpdatedDate = dateTime });
+            //context.SaveChanges();
 
+            //var use1 = context.Users.First(x => x.Id == 1);
+            //use1.UserBlocks.Add(new Service.DataAccess.Model.UserBlock() { UserId = 1, BlockedUserId = entity.Entity.Id });
+            //context.Users.Update(use1);
+            //context.SaveChanges();
+            //var use2 = context.Users.First(x => x.Id == 1);
 
             var seedService = serviceScope.ServiceProvider.GetService<ISeedService>();
 
