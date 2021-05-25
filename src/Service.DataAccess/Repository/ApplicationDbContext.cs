@@ -58,6 +58,8 @@ namespace Service.DataAccess.Repository
         public virtual DbSet<SocialSummary> SocialSummaries { get; set; }
 
         public virtual DbSet<Reaction> Reactions { get; set; }
+
+        public virtual DbSet<PostReport> PostReports { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

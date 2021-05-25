@@ -260,6 +260,14 @@ namespace com.Service.Mapping
                         .ForMember(q => q.Name, option => option.MapFrom(q => q.User.FullName))
                         .ForMember(q => q.ReferenceId, option => option.MapFrom(q => q.User.ReferenceId))
                         ;
+
+
+
+            CreateMap<PostReport, PostReportForReturn>();
+            CreateMap<PostReportForAdd, PostReport>();
+            CreateMap<PostReportForReturn, PostReport>();
+            CreateMap<SearchResult<PostReport>, SearchResult<PostReportForReturn>>();
+
         }
 
 
