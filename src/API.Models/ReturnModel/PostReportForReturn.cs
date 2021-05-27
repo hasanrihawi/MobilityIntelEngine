@@ -10,6 +10,8 @@ namespace com.API.Models
 
         public PostReportTypeEnum ReportType { get; set; }
 
+        public DateTime CreatedDate { get; set; }
+
         public UserForReturn CreatedBy { get; set; }
     }
 }

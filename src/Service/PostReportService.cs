@@ -4,6 +4,7 @@ using com.Service.Interfaces;
 using com.Shared.Core;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
+using Service.DataAccess.Specifications;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -48,9 +49,15 @@ namespace com.Service
             await unitOfWork.CompleteAsync();
         }
 
-        public Task<SearchResult<PostReportForReturn>> Find(SearchCriteria searchCriteria = null)
+        public async Task<SearchResult<PostReportForReturn>> Find(SearchCriteria searchCriteria = null)
         {
-            throw new NotImplementedException();
+            var spec = new SearchCriteriaSpec<PostReport>();
+            spec.AddInclude("Post");
+            spec.AddInclude("CreatedBy");
+            spec.ApplyPaging(searchCriteria.Skip, searchCriteria.Take);
+
+            var result = await unitOfWork.Repository<PostReport>().SearchAsync(spec);
+            return mapper.Map<SearchResult<PostReportForReturn>>(result);
         }
     }
 }

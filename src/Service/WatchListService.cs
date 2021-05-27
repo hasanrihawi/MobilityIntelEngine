@@ -27,6 +27,12 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<WatchList>();
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
             spec.AddInclude("Editions.Edition");
+            spec.AddInclude("Editions.Edition.Product");
+            spec.AddInclude("Editions.Edition.Attributes");
+            spec.AddInclude("Editions.Edition.Attributes.AttributeName");
+            spec.AddInclude("Editions.Edition.Attributes.AttributeValue");
+            spec.AddInclude("Editions.Edition.Specification");
+
             var existWatchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
             if (existWatchList.TotalCount > 0)
             {
