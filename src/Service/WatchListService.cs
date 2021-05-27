@@ -102,7 +102,6 @@ namespace com.Service
             spec.AddInclude("Editions.Edition.Attributes.AttributeValue");
 
             spec.AddInclude("Editions.Edition.Product");
-            spec.AddInclude("Editions.Edition.Specification");
 
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
             spec.AddCriteria(x => x.Editions.All(y => y.Edition.IsDeleted == false));
