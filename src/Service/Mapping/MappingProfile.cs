@@ -106,6 +106,7 @@ namespace com.Service.Mapping
                 .ForMember(q => q.BrandName, option => option.MapFrom(q => q.Edition.Product.Brand.Name))
                 .ForMember(q => q.CategoryName, option => option.MapFrom(q => q.Edition.Product.Category.Name))
                 .ForMember(q => q.Attributes, option => option.MapFrom(q => q.Edition.Attributes))
+                .ForMember(q => q.ProductName, option => option.MapFrom(q => q.Edition.Product.Name))
                 .ForMember(q => q.IsExistInWatchList, option => option.MapFrom(q => true))
                 ;
 
