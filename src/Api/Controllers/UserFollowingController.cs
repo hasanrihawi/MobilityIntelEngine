@@ -1,6 +1,8 @@
 ﻿using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using com.Shared.Core.Consts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -12,6 +14,7 @@ namespace com.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(ConfigurationConsts.AuthorizationPolicy)]
     public class UserFollowingController : ControllerBase
     {
         private readonly IUserFollowingService userFollowingService;

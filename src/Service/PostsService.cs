@@ -74,6 +74,9 @@ namespace com.Service
 
         public override async Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
+            var currentUser = await getCurrentUser();
+
+
             var spec = new SearchCriteriaSpec<Post>();
             spec.AddInclude("Topics.Topic");
             spec.AddInclude("User.Business");
@@ -101,6 +104,12 @@ namespace com.Service
                 foreach (var topicName in searchCriteria?.TopicName)
                     postsCondition = postsCondition.Or(x => x.Topics.Any(x => x.Topic.Name.ToLower() == topicName.ToLower()));
                 spec.AddCriteria(postsCondition);
+            }
+
+            if (currentUser.UserBlocks.Any())
+            {
+                var blockedList = currentUser.UserBlocks.Select(c => c.BlockedUserId).ToList();
+                spec.AddCriteria(x => !blockedList.Contains(x.UserId));
             }
 
             applySorting(searchCriteria, spec);
@@ -223,7 +232,7 @@ namespace com.Service
         }
         private List<string> extractMentions(string txt)
         {
-            Regex rgx = new Regex(@"@\w+", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            Regex rgx = new Regex(@"@(\w|@|-|\.)*", RegexOptions.Compiled | RegexOptions.IgnoreCase);
             MatchCollection matches = rgx.Matches(txt);
             return matches.Select(c => c.Value.Replace("_", " ").Replace("@", "")).ToList();
         }
@@ -234,5 +243,22 @@ namespace com.Service
             MatchCollection matches = rgx.Matches(txt);
             return matches.Select(c => c.Value.Replace("_", " ").Replace("#", "")).ToList();
         }
+
+
+        private async Task<User> getCurrentUser()
+        {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+
+            SearchCriteriaSpec<User> spec = new SearchCriteriaSpec<User>();
+            spec.AddCriteria(c => c.Id == currentRequestData.UserId.Value);
+            spec.AddInclude("UserBlocks.BlockedUser");
+
+            var users = await unitOfWork.Repository<User>().SearchAsync(spec);
+            var user = users.Result.FirstOrDefault();
+
+            return await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
+        }
+
     }
 }

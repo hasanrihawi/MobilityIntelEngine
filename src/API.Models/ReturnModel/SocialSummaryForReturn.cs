@@ -12,5 +12,7 @@ namespace com.API.Models
         public int FollowersCount { get; set; }
 
         public bool FollowedByMe { get; set; }
+
+        public bool BlockByMe { get; set; }
     }
 }

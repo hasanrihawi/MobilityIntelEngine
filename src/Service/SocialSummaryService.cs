@@ -72,6 +72,10 @@ namespace com.Service
                 var summary = list.Result.FirstOrDefault();
                 var summaryForReturn = mapper.Map<SocialSummaryForReturn>(summary);
                 summaryForReturn.FollowedByMe = summary.User.Followers.Any();
+
+                var currentUser = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
+                summaryForReturn.BlockByMe = currentUser.UserBlocks.Any(x => x.BlockedUserId == user.Id);
+
                 return summaryForReturn;
             }
             else
@@ -81,6 +85,8 @@ namespace com.Service
                     User = mapper.Map<UserBriefForReturn>(user)
                 };
             }
+
+            
         }
 
         private async Task<User> getUser(Guid referenceId)

@@ -974,6 +974,42 @@ namespace Service.DataAccess.Migrations
                     b.ToTable("PostMention");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.PostReport", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("CreatedById")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("PostId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("ReferenceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("ReportType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("PostId");
+
+                    b.ToTable("PostReports");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.PostTopic", b =>
                 {
                     b.Property<long>("PostId")
@@ -2043,6 +2079,21 @@ namespace Service.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.UserBlock", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BlockedUserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "BlockedUserId");
+
+                    b.HasIndex("BlockedUserId");
+
+                    b.ToTable("UserBlock");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
                 {
                     b.Property<long>("UserId")
@@ -2384,6 +2435,25 @@ namespace Service.DataAccess.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.PostReport", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.Post", "Post")
+                        .WithMany()
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Post");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.PostTopic", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.Post", "Post")
@@ -2570,6 +2640,25 @@ namespace Service.DataAccess.Migrations
                     b.Navigation("Business");
                 });
 
+            modelBuilder.Entity("Service.DataAccess.Model.UserBlock", b =>
+                {
+                    b.HasOne("Service.DataAccess.Model.User", "BlockedUser")
+                        .WithMany()
+                        .HasForeignKey("BlockedUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Service.DataAccess.Model.User", "User")
+                        .WithMany("UserBlocks")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BlockedUser");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Service.DataAccess.Model.UserFollowing", b =>
                 {
                     b.HasOne("Service.DataAccess.Model.User", "Following")
@@ -2697,6 +2786,8 @@ namespace Service.DataAccess.Migrations
                     b.Navigation("Followings");
 
                     b.Navigation("Topics");
+
+                    b.Navigation("UserBlocks");
                 });
 
             modelBuilder.Entity("Service.DataAccess.Model.WatchList", b =>

@@ -27,6 +27,9 @@ namespace com.Service
             if (currentRequestData == null || currentRequestData.UserId == null)
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
 
+            if (string.IsNullOrEmpty(topicName))
+                return;
+
             var userInfo = await unitOfWork.Repository<User>().GetByIdAsync(currentRequestData.UserId.Value);
 
             var spec = new SearchCriteriaSpec<Topic>();

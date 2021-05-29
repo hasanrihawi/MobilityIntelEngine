@@ -38,6 +38,10 @@ namespace com.Service
 
         public async Task<SummaryTopicForReturn> GetSummaryTopic(string topicName)
         {
+            if (currentRequestData == null || currentRequestData.UserId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
+
+            var user = await getCurrentUser();
             var result = new SummaryTopicForReturn();
 
             if (string.IsNullOrEmpty(topicName))
@@ -49,7 +53,7 @@ namespace com.Service
 
             ///Search for topic
             var spec = new SearchCriteriaSpec<Topic>();
-            spec.AddCriteria(x => x.Name.ToLower().Equals(topicName));
+            spec.AddCriteria(x => x.Name.ToLower().Equals(topicName.ToLower()));
             var topics = await unitOfWork.Repository<Topic>().SearchAsync(spec);
 
             if (!topics.Result.Any())
@@ -65,10 +69,15 @@ namespace com.Service
             SpecTopicUser.AddCriteria(x => x.Topics.Any(x => x.TopicId == topic.Id));
             result.InterestedCount = await unitOfWork.Repository<User>().CountAsync(SpecTopicUser);
 
+            result.IsFollowing = user.Topics.Any(t => t.TopicId == topic.Id);
+
             ///Search for product
             var SpecProduct = new SearchCriteriaSpec<Product>();
             SpecProduct.AddInclude("Editions");
-            SpecProduct.AddCriteria(x => x.Name.ToLower().Equals(topicName));
+            SpecProduct.AddInclude("Editions.Attributes");
+            SpecProduct.AddInclude("Editions.Attributes.AttributeName");
+            SpecProduct.AddInclude("Editions.Attributes.AttributeValue");
+            SpecProduct.AddCriteria(x => x.Name.ToLower().Equals(topicName.ToLower()));
             var productResult = await unitOfWork.Repository<Product>().SearchAsync(SpecProduct);
 
             if (productResult.Result.Any())
@@ -79,16 +88,36 @@ namespace com.Service
                 if (product.Editions.Any())
                 {
                     result.Editions = mapper.Map<List<EditionForReturn>>(product.Editions);
-
-                    result.MinPrice = result.Editions.Min(c => c.CurrentAverage);
-                    result.MaxPrice = result.Editions.Max(c => c.CurrentAverage);
-                    result.EditionCount = result.Editions.Count;
-
+                    result.Editions = result.Editions.Where(c => c.CurrentAverage > 0).ToList();
+                    if(result.Editions.Any())
+                    {
+                        result.MinPrice = result.Editions.Min(c => c.CurrentAverage);
+                        result.MaxPrice = result.Editions.Max(c => c.CurrentAverage);
+                        result.EditionCount = result.Editions.Count;
+                    }    
                 }
-
             }
 
             return result;
+        }
+
+        private async Task<User> getCurrentUser()
+        {
+            if (currentRequestData.UserReferenceId == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.NoUserIdFound);
+
+            var spec = new SearchCriteriaSpec<User>();
+            spec.AddInclude(x => x.Business);
+            spec.AddInclude(x => x.Topics);
+            spec.AddCriteria(x => x.ReferenceId == currentRequestData.UserReferenceId.Value);
+            var result = await unitOfWork.Repository<User>().SearchAsync(spec);
+
+            var user = result.Result.FirstOrDefault();
+
+            if (user == null)
+                throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.UserNotRegistered);
+
+            return user;
         }
     }
 }

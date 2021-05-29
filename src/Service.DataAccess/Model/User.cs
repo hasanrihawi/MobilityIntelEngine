@@ -20,12 +20,15 @@ namespace Service.DataAccess.Model
         public List<UserTopic> Topics { get; set; }
         public List<UserFollowing> Followings { get; set; }
         public List<UserFollowing> Followers { get; set; }
+        public List<UserBlock> UserBlocks { get; set; }
+
 
         public User()
         {
             Topics = new List<UserTopic>();
             Followers = new List<UserFollowing>();
             Followings = new List<UserFollowing>();
+            UserBlocks = new List<UserBlock>();
         }
     }
 
@@ -44,5 +47,13 @@ namespace Service.DataAccess.Model
         public User User { get; set; }
         public long FollowingId { get; set; }
         public User Following { get; set; }
+    }
+
+    public class UserBlock
+    {
+        public long UserId { get; set; }
+        public User User { get; set; }
+        public long BlockedUserId { get; set; }
+        public User BlockedUser { get; set; }
     }
 }
