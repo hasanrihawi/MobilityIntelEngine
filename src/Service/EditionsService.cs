@@ -62,13 +62,14 @@ namespace com.Service
 
             applySorting(searchCriteria, spec);
 
-            foreach (var attcriteria in searchCriteria?.AttributeCriteria)
-            {
-                if (attcriteria.AttributeValues.Count() == 0)
-                    continue;
-                spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
-                attcriteria.AttributeValues.Any(av => av == a.AttributeValue.Value)));
-            }
+            if (searchCriteria?.AttributeCriteria != null && searchCriteria?.AttributeCriteria.Count() > 0)
+                foreach (var attcriteria in searchCriteria?.AttributeCriteria)
+                {
+                    if (attcriteria.AttributeValues.Count() == 0)
+                        continue;
+                    spec.AddCriteria(x => x.Attributes.Any(a => a.AttributeName.Name == attcriteria.AttributeKey &&
+                    attcriteria.AttributeValues.Any(av => av == a.AttributeValue.Value)));
+                }
             if (searchCriteria?.MinPrice != null)
                 spec.AddCriteria(x => x.CurrentAverage >= searchCriteria.MinPrice.Value);
             if (searchCriteria?.MaxPrice != null)

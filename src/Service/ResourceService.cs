@@ -5,16 +5,12 @@ using com.Shared.Core;
 using com.Shared.Core.AppSettings;
 using Microsoft.Extensions.Options;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using System.Threading.Tasks;
 using SixLabors.ImageSharp;
 using Image = SixLabors.ImageSharp.Image;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Formats.Jpeg;
-using SixLabors.ImageSharp.Formats;
-using Microsoft.AspNetCore.Http;
 using com.API.Models;
 using System.Linq;
 
@@ -59,48 +55,47 @@ namespace com.Service
 
         public async Task<AttachmentForReturn> UploadResourceFile(ResourceForAdd resourceForAdd, Guid? userReferenceId)
         {
-            //if (!resourceForAdd.File.ContentType.Contains("image/") && !resourceForAdd.File.ContentType.Contains("video/") && !resourceForAdd.File.ContentType.Contains("application/octet-stream"))
-            //    throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
-
-            var fileStream = resourceForAdd.File.OpenReadStream();
             string fileNameBase = $"{userReferenceId}/{DateTime.UtcNow.Year}{DateTime.UtcNow.Month}{DateTime.UtcNow.Day}_{Guid.NewGuid().ToString().Replace("-", string.Empty).ToLower()}";
-
-            FileType fileType = GetFileType(resourceForAdd);
             string fileExstension = resourceForAdd.File.FileName.Split('.')[1];
-
-            string originalFileName = fileNameBase + $".{fileExstension}";
-            using Stream mStream = new MemoryStream();
-            fileStream.CopyTo(mStream);
-            mStream.Position = 0;
-            await uploadToS3(mStream, originalFileName);
+            string fileName = fileNameBase + $".{fileExstension}";
+            using (var ms = new MemoryStream())
+            {
+                resourceForAdd.File.CopyTo(ms);
+                ms.Position = 0;
+                await uploadToS3(ms, fileName);
+            }
 
             string thumbUrl = string.Empty;
+            FileType fileType = GetFileType(resourceForAdd);
             if (fileType == FileType.Image)
             {
-                string resizedFileName = fileNameBase + $"_thumb.{fileExstension}";
-                thumbUrl = resizedFileName;
-                using Stream mStream2 = new MemoryStream();
-                fileStream.Position = 0;
-                fileStream.CopyTo(mStream2);
-                mStream2.Position = 0;
-                await resizeAndUpload(mStream2, resizedFileName, 470, 0);
+                thumbUrl = fileNameBase + $"_thumb.{fileExstension}";
+                using (var ms = new MemoryStream())
+                {
+                    resourceForAdd.File.CopyTo(ms);
+                    ms.Position = 0;
+                    await resizeAndUpload(ms, thumbUrl, 470, 0);
+                }
             }
             else
             {
                 if (resourceForAdd.Thumb != null)
                 {
-                    var thumbStream = resourceForAdd.Thumb.OpenReadStream();
                     string thumbExstension = resourceForAdd.Thumb.FileName.Split('.')[1];
-                    string thumbName = fileNameBase + $"_thumb.{thumbExstension}";
-                    thumbUrl = thumbName;
-                    await uploadToS3(thumbStream, thumbName);
+                    thumbUrl = fileNameBase + $"_thumb.{thumbExstension}";
+                    using (var ms = new MemoryStream())
+                    {
+                        resourceForAdd.Thumb.CopyTo(ms);
+                        ms.Position = 0;
+                        await uploadToS3(ms, thumbUrl);
+                    }
                 }
             }
 
             return new AttachmentForReturn()
             {
                 Type = fileType,
-                Url = $"{appSettings.ResourceSettings.Resource_Domain}{originalFileName}",
+                Url = $"{appSettings.ResourceSettings.Resource_Domain}{fileName}",
                 ThumbUrl = !string.IsNullOrEmpty(thumbUrl) ? $"{appSettings.ResourceSettings.Resource_Domain}{thumbUrl}" : string.Empty,
             };
         }
@@ -109,8 +104,8 @@ namespace com.Service
         {
             var fileExtension = resourceForAdd.File.FileName.Split('.')[1].ToLower();
             if (new[] { "JPG", "PNG", "GIF", "WEBP", "TIFF", "BMP" }.Any(ext => fileExtension.Contains(ext.ToLower())))
-                    return FileType.Image;
-            else if(new[] { "WEBM", "MPG", "MP2", "MPEG", "MPE", "MPV","MP4", "M4P", "M4V","AVI", "WMV","MOV", "QT","FLV", "SWF" }.Any(ext => fileExtension.Contains(ext.ToLower())))
+                return FileType.Image;
+            else if (new[] { "WEBM", "MPG", "MP2", "MPEG", "MPE", "MPV", "MP4", "M4P", "M4V", "AVI", "WMV", "MOV", "QT", "FLV", "SWF" }.Any(ext => fileExtension.Contains(ext.ToLower())))
                 return FileType.Video;
             else
                 throw new DetailedException(StringsConsts.Locations.ContentType, ErrorCodes.FieldNotProvided);
