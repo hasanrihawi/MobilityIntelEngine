@@ -14,7 +14,11 @@
   <ItemGroup>
     <Content Include="dockerfile" />
   </ItemGroup>
-
+<ItemGroup>
+    <Content Include="wwwroot\.well-known\**">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>  
   <ItemGroup>
     <Content Include=".ebextensions\00_myconf.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -67,6 +71,10 @@
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\.well-known\pki-validation\" />
   </ItemGroup>
 
 </Project>
