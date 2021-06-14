@@ -32,6 +32,8 @@ using Service.DataAccess.Repository;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Converters;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.Extensions.FileProviders;
+using System.IO;
 
 namespace com.API
 {
@@ -168,6 +170,13 @@ namespace com.API
                 }
             };
             app.UseHealthChecks("/health", options);
+            app.UseStaticFiles(); // <-- don't forget this
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), @"wwwroot/.well-known")),
+                RequestPath = new PathString("/.well-known"),
+                ServeUnknownFileTypes = true
+            });
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllers();

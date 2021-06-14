@@ -95,6 +95,7 @@ namespace com.Service
         public async override Task<SearchResult<TReturn>> Find<TReturn>(SearchCriteria searchCriteria = null)
         {
             var spec = new SearchCriteriaSpec<WatchList>();
+            spec.AddInclude(x => x.Editions.Where(y => y.Edition.IsDeleted == false));
             spec.AddInclude("Editions.Edition.Product.Brand");
             spec.AddInclude("Editions.Edition.Product.Category");
             spec.AddInclude("Editions.Edition.Attributes");
@@ -104,7 +105,7 @@ namespace com.Service
             spec.AddInclude("Editions.Edition.Product");
 
             spec.AddCriteria(x => x.UserId == currentRequestData.UserId);
-            spec.AddCriteria(x => x.Editions.All(y => y.Edition.IsDeleted == false));
+            //spec.AddCriteria(x => x.Editions.All(y => y.Edition.IsDeleted == false));
 
             var watchList = await unitOfWork.Repository<WatchList>().SearchAsync(spec);
             return mapper.Map<SearchResult<TReturn>>(watchList);
