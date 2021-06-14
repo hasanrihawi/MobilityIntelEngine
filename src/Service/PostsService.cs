@@ -17,10 +17,12 @@ namespace com.Service
 {
     public class PostsService : BaseService<Post>, IPostsService
     {
-        public PostsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly INotificationService notificationService;
+
+        public PostsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, INotificationService notificationService)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.notificationService = notificationService;
         }
 
         public async Task<PostForReturn> Add(PostForAdd objFoAdd)
@@ -189,6 +191,15 @@ namespace com.Service
                 if (existUser.Result.Any())
                 {
                     var user = existUser.Result.First();
+
+                    _ = notificationService.SendNotification(currentRequestData.Authorization, new NotificationInfo()
+                    {
+                        ListUser = new List<string>
+                        {
+                            user.ReferenceId.ToString()
+                        },
+                        Message = $"{currentRequestData.FullName} mentioned you in a post"
+                    });
 
                     entity.Mentions.Add(new PostMention()
                     {

@@ -2,20 +2,24 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
+using com.Shared.Core.Audit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace com.Service
 {
     public class CommentsService : BaseService<Comment>, ICommentsService
     {
-        public CommentsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly INotificationService notificationService;
+
+        public CommentsService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, INotificationService notificationService)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.notificationService = notificationService;
         }
 
         public async Task<CommentForReturn> AddComment(CommentForAdd objFoAdd)
@@ -24,6 +28,7 @@ namespace com.Service
                 throw new DetailedException(StringsConsts.Locations.Authorization, ErrorCodes.HeaderNotProvided);
 
             var spec = new SearchCriteriaSpec<Post>();
+            spec.AddInclude(x => x.User);
             spec.AddCriteria(x => x.ReferenceId == objFoAdd.PostReferenceId);
             var existPostResult = await unitOfWork.Repository<Post>().SearchAsync(spec);
 
@@ -38,7 +43,14 @@ namespace com.Service
 
             var commentToAdd = await unitOfWork.Repository<Comment>().AddAsync(entity);
             await unitOfWork.CompleteAsync();
-
+            _ = notificationService.SendNotification(currentRequestData.Authorization, new NotificationInfo()
+            {
+                ListUser = new List<string>
+                {
+                    existPost.User.ReferenceId.ToString()
+                },
+                Message = $"{currentRequestData.FullName} commented on your post"
+            });
             return mapper.Map<CommentForReturn>(commentToAdd);
         }
 

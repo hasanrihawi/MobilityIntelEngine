@@ -10,6 +10,9 @@ function CompleteRegistrationRule(user, context, callback) {
                 context.accessToken['https://mobilityintel.com/referenceId'] = user.app_metadata.referenceId;
                 context.accessToken['https://mobilityintel.com/externalReferenceId'] = user.app_metadata.externalReferenceId;
                 context.accessToken['https://mobilityintel.com/businessName'] = user.app_metadata.businessName;
+                context.accessToken['https://mobilityintel.com/fullName'] = user.name;
+                context.accessToken['https://mobilityintel.com/userName'] = user.nickname;
+                context.accessToken['https://mobilityintel.com/email'] = user.email;
                 return callback(null, user, context);
             }
         }
@@ -41,6 +44,9 @@ function CompleteRegistrationRule(user, context, callback) {
         context.accessToken['https://mobilityintel.com/externalReferenceId'] = user.app_metadata.externalReferenceId || body.externalReferenceId;
         if (body.business !== null)
             context.accessToken['https://mobilityintel.com/businessName'] = user.app_metadata.businessName || body.business.name;
+        context.accessToken['https://mobilityintel.com/fullName'] = user.name;
+        context.accessToken['https://mobilityintel.com/userName'] = user.nickname;
+        context.accessToken['https://mobilityintel.com/email'] = user.email;
 
         auth0.users.updateAppMetadata(user.user_id, user.app_metadata)
             .then(function () {

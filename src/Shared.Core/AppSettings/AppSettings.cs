@@ -27,5 +27,6 @@ namespace com.Shared.Core.AppSettings
 
         public ResourceSettings ResourceSettings { get; set; }
         public AuditSettings AuditSettings { get; set; }
+        public NotificationSettings NotificationSettings { get; set; }
     }
 }

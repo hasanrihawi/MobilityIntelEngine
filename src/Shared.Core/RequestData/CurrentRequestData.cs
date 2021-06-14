@@ -19,6 +19,9 @@ namespace com.Shared.Core
         public long? UserId { get; set; }
         public Guid? UserReferenceId { get; set; }
         public string UserExternalReferenceId { get; set; }
+        public string FullName { get; set; }
+        public string UserName { get; set; }
+        public string Email { get; set; }
 
         public void Set(string authorization, string correlationId = null)
         {
@@ -42,6 +45,10 @@ namespace com.Shared.Core
                 UserReferenceId = _userReferenceId;
 
             UserExternalReferenceId = tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/externalReferenceId").Value;
+
+            FullName = tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/fullName").Value;
+            UserName = tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/userName").Value;
+            Email = tokenInfo.Claims.FirstOrDefault(x => x.Type == "https://mobilityintel.com/email").Value;
 
         }
 

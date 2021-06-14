@@ -15,6 +15,7 @@
         {
             public static string AuthenticationService = "authenticationService";
             public static string AuditService = "auditService";
+            public static string NotificationService = "notificationService";
         }
 
         public static class Locations
