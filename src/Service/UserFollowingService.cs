@@ -66,6 +66,7 @@ namespace com.Service
             spec.AddCriteria(c => c.Id == currentRequestData.UserId.Value);
             spec.AddInclude("Followers.User");
             spec.AddInclude("Business");
+            spec.AddInclude("Followers.User.Business");
 
             var users = await unitOfWork.Repository<User>().SearchAsync(spec);
             var user = users.Result.FirstOrDefault();
@@ -83,6 +84,7 @@ namespace com.Service
             spec.AddCriteria(c => c.Id == currentRequestData.UserId.Value);
             spec.AddInclude("Followings.Following");
             spec.AddInclude("Business");
+            spec.AddInclude("Followings.Following.Business");
 
             var users = await unitOfWork.Repository<User>().SearchAsync(spec);
             var user = users.Result.FirstOrDefault();
