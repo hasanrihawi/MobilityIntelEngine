@@ -20,13 +20,15 @@ namespace com.Service
         private readonly IUnitOfWork unitOfWork;
         private readonly IMapper mapper;
         private readonly IMemoryCache memoryCache;
+        private readonly INotificationService notificationService;
 
-        public UserFollowingService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache)
+        public UserFollowingService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, IMemoryCache memoryCache, INotificationService notificationService)
         {
             this.currentRequestData = currentRequestData;
             this.unitOfWork = unitOfWork;
             this.mapper = mapper;
             this.memoryCache = memoryCache;
+            this.notificationService = notificationService;
         }
 
         public async Task Follow(Guid referenceId)
@@ -54,6 +56,15 @@ namespace com.Service
                 follows = await unitOfWork.Repository<User>().GetByReferenceIdAsync(referenceId, true);
                 await updateSummary(follows.Id, follows.Followings.Count, follows.Followers.Count);
                 await unitOfWork.CompleteAsync();
+
+                _ = notificationService.SendNotification(currentRequestData.Authorization, new NotificationInfo()
+                {
+                    ListUser = new List<string>
+                    {
+                        referenceId.ToString()
+                    },
+                    Message = $"{userInfo.FullName} started following you"
+                });
             }
         }
 

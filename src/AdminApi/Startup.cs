@@ -118,6 +118,7 @@ namespace com.API
                 });
                 services.AddAuthentication(appSettings.AuthenticationSettings);
                 services.AddAuditClient(appSettings);
+                services.AddNotificationClient(appSettings);
                 services.AddDbContext();
                 services.AddServices(Configuration);
                 services.AddControllers(op =>

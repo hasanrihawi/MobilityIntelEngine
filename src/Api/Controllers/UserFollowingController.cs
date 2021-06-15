@@ -3,11 +3,9 @@ using com.Service.Interfaces;
 using com.Shared.Core;
 using com.Shared.Core.Consts;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace com.API.Controllers

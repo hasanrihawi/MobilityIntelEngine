@@ -2,13 +2,12 @@
 using com.API.Models;
 using com.Service.Interfaces;
 using com.Shared.Core;
-using LinqKit;
 using Service.DataAccess.Interfaces;
 using Service.DataAccess.Model;
 using Service.DataAccess.Specifications;
 using System;
+using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Threading.Tasks;
 using ReactionTypeEnum = Service.DataAccess.Model.ReactionTypeEnum;
 
@@ -16,10 +15,12 @@ namespace com.Service
 {
     public class ReactionService : BaseService<Reaction>, IReactionService
     {
-        public ReactionService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly INotificationService notificationService;
+
+        public ReactionService(ICurrentRequestData currentRequestData, IUnitOfWork unitOfWork, IMapper mapper, INotificationService notificationService)
             : base(currentRequestData, unitOfWork, mapper)
         {
-
+            this.notificationService = notificationService;
         }
 
         public async Task AddLike(Guid postReferenceId)
@@ -30,6 +31,7 @@ namespace com.Service
             var spec = new SearchCriteriaSpec<Post>();
             spec.AddCriteria(x => x.ReferenceId == postReferenceId);
             spec.AddInclude(x => x.Reactions);
+            spec.AddInclude(x => x.User);
             var existPostResult = await unitOfWork.Repository<Post>().SearchAsync(spec);
 
             if (existPostResult.TotalCount == 0)
@@ -49,6 +51,15 @@ namespace com.Service
 
                 await unitOfWork.Repository<Post>().UpdateAsync(existPost);
                 await unitOfWork.CompleteAsync();
+
+                _ = notificationService.SendNotification(currentRequestData.Authorization, new NotificationInfo()
+                {
+                    ListUser = new List<string>
+                    {
+                        existPost.User.ReferenceId.ToString()
+                    },
+                    Message = $"{currentRequestData.FullName} liked your post"
+                });
             }
         }
 
